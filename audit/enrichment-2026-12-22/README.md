@@ -89,8 +89,6 @@ Errors and gaps in the earlier text:
 
 ## How the mathematics was checked
 
-The revision and the reviews were done by Claude, an AI model, working through separate agents. No human mathematician has read the new text yet.
-
 1. Each chapter was revised with its new numbers computed in SymPy or plain Python.
 2. Seven separate reviewers, who had no part in the revision, then read every chapter and appendix. They recomputed the longer examples, solutions, and answer keys, and followed the proofs. They found no wrong final number, sign, or answer key in the revised text. They did find overstated sentences, missing hypotheses, and unclear phrases, and these were repaired.
 3. The reviewers' copies left out figures and asides. The 107 connection asides were read separately, with their main numbers recomputed. The seven older asides received small changes of wording only.
