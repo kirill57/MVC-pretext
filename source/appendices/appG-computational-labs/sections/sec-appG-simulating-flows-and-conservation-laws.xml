@@ -6,42 +6,74 @@
 
   <subsection xml:id="appG-flow-subsec-flow-lines">
     <title>Flow lines</title>
-
     <p>
-      A flow line of a vector field
-      <md>\mathbf F</md>
-      solves the differential equation
+      A flow line of a vector field <m>\mathbf F</m> is the path of a particle whose velocity at
+      every moment is the field at its position:
       <md>\frac{d\mathbf r}{dt}=\mathbf F(\mathbf r(t)).</md>
-    </p>
-
-    <p>
-      In the plane:
+      In the plane, this is a pair of equations:
       <md>x'=P(x,y), \qquad y'=Q(x,y).</md>
-    </p>
-
-    <p>
-      In space:
+      In space, there are three:
       <md>x'=P(x,y,z), \qquad y'=Q(x,y,z), \qquad z'=R(x,y,z).</md>
     </p>
   </subsection>
 
   <subsection xml:id="appG-flow-subsec-euler-method">
     <title>Euler method</title>
-
     <p>
-      For
-      <md>\mathbf r'=\mathbf F(\mathbf r),</md>
-      Euler's method is
+      Follow the current velocity for a short time <m>\Delta t</m>, then look at the field again.
+      For <m>\mathbf r'=\mathbf F(\mathbf r)</m>, Euler's method is
       <md>\mathbf r_{n+1} = \mathbf r_n+\Delta t\,\mathbf F(\mathbf r_n).</md>
+      Each step moves along a tangent line of a flow line.
     </p>
 
-    <p>
-      It approximates each step using the current velocity.
-    </p>
+    <exercise xml:id="checkpoint-appG-drifting-off-the-circle">
+      <title>Self-check: drifting off the circle</title>
+      <statement>
+        <p>
+          The flow lines of <m>\mathbf F(x,y)=(-y,x)</m> are circles around the origin. Start at
+          <m>(1,0)</m> and take two Euler steps with <m>\Delta t=0.1</m>. Find the squared distance
+          from the origin after each step. What will the computed path look like after many steps?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          An Euler step follows the arrow of the field for a short time along a straight line.
+          Compare a straight step along a tangent with the circle itself.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\mathbf r_1=(1,0)+0.1\,\mathbf F(1,0)</m>. Evaluate <m>\mathbf F</m> at the
+          new point before you take the second step.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The step <m>\Delta t\,\mathbf F(\mathbf r_n)</m> is perpendicular to
+          <m>\mathbf r_n</m>. Draw the right triangle with these two sides and use the
+          Pythagorean theorem to see what one step does to the squared distance.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The squared distance should be multiplied by the same factor in both steps. Compare
+          the ratio of your two results with the ratio of the first result to the starting value
+          <m>1</m>.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="appG-flow-subsec-euler-method-code">
     <title>Euler method code</title>
+
+    <p>
+      The function returns an array with one row for each point of the path, including the start:
+    </p>
 
     <program language="python">
       <code>def euler_flow(F, r0, dt, steps):
@@ -58,6 +90,11 @@
 
   <subsection xml:id="appG-flow-subsec-using-an-ode-solver">
     <title>Using an ODE solver</title>
+
+    <p>
+      The command <c>solve_ivp</c> uses more accurate steps and adjusts their size as it goes. Use
+      it for final pictures:
+    </p>
 
     <program language="python">
       <code>from scipy.integrate import solve_ivp
@@ -82,6 +119,10 @@ plt.show()</code>
   <subsection xml:id="appG-flow-subsec-several-initial-points">
     <title>Several initial points</title>
 
+    <p>
+      Several starting points together show the shape of the flow:
+    </p>
+
     <program language="python">
       <code>for r0 in initial_points:
     sol = solve_ivp(ode, [t0, t1], r0, max_step=0.02)
@@ -96,17 +137,11 @@ plt.show()</code>
     <title>Equilibrium points</title>
 
     <p>
-      Equilibrium points satisfy
+      A particle placed at an equilibrium point stays there. These points satisfy
       <md>\mathbf F(\mathbf p)=\mathbf 0.</md>
-    </p>
-
-    <p>
-      In the plane:
+      In the plane, solve the pair of equations
       <md>P(x,y)=0, \qquad Q(x,y)=0.</md>
-    </p>
-
-    <p>
-      Use symbolic solving:
+      A symbolic solver finds exact solutions for many simple fields:
     </p>
 
     <program language="python">
@@ -114,7 +149,8 @@ plt.show()</code>
     </program>
 
     <p>
-      Or numerical root finding if symbolic solving is too hard.
+      For other fields, use a numerical root finder such as <c>scipy.optimize.fsolve</c>. Read a
+      starting guess from a quiver plot, near a point where the arrows shrink to zero.
     </p>
   </subsection>
 
@@ -122,18 +158,16 @@ plt.show()</code>
     <title>Linearization near an equilibrium</title>
 
     <p>
-      If
-      <md>\mathbf F(\mathbf p)=\mathbf 0,</md>
-      then near <m>\mathbf p</m>,
+      Let <m>\mathbf F</m> be differentiable with <m>\mathbf F(\mathbf p)=\mathbf 0</m>. Its
+      linear approximation near <m>\mathbf p</m> gives
       <md>\mathbf r' \approx J_{\mathbf F}(\mathbf p)(\mathbf r-\mathbf p).</md>
     </p>
 
     <p>
-      The eigenvalues of
-      <md>J_{\mathbf F}(\mathbf p)</md>
-      describe the associated linear system. The table below records that linear behavior;
-      applying it to a nonlinear field requires additional differential-equation results.
-      In particular, purely imaginary eigenvalues do not determine nonlinear stability.
+      The eigenvalues of <m>J_{\mathbf F}(\mathbf p)</m> describe this linear system, as
+      <xref ref="appG-flow-table-eigenvalue-patterns"/> records. Carrying the conclusion over to
+      the nonlinear field requires further results about differential equations. Purely imaginary
+      eigenvalues leave the nonlinear stability undecided.
     </p>
 
     <table xml:id="appG-flow-table-eigenvalue-patterns">
@@ -169,23 +203,20 @@ plt.show()</code>
         </row>
       </tabular>
     </table>
-    <p>For example, the nonlinear field
+    <p>For example, the field
       <m>\mathbf F=(-y+x(x^2+y^2),x+y(x^2+y^2))</m> has eigenvalues <m>\pm i</m>
-      at the origin. Nevertheless, along its nonconstant trajectories,
-      <m>\frac{d}{dt}(x^2+y^2)=2(x^2+y^2)^2\gt0</m>, so they move outward rather
-      than forming closed orbits. A plot of the linearized rotation misses this effect.</p>
+      at the origin, and its linearization is a pure rotation. Along the nonconstant
+      trajectories of the field itself,
+      <m>\frac{d}{dt}(x^2+y^2)=2(x^2+y^2)^2\gt0</m>, so they spiral outward. Plot the nonlinear
+      field to see this effect.</p>
   </subsection>
 
   <subsection xml:id="appG-flow-subsec-conservation-law">
     <title>Conservation law</title>
-
     <p>
-      A conservation law has the form
+      A conservation law records that the amount of a substance near a point changes in two ways:
+      by flowing in or out, and by being produced there:
       <md>\frac{\partial \rho}{\partial t} + \nabla\cdot\mathbf J = s.</md>
-    </p>
-
-    <p>
-      Here:
     </p>
 
     <table xml:id="appG-flow-table-conservation-law-symbols">
@@ -193,34 +224,30 @@ plt.show()</code>
       <tabular>
         <row>
           <cell><m>\rho</m></cell>
-          <cell>density</cell>
+          <cell>density, the amount per unit volume</cell>
         </row>
         <row>
           <cell><m>\mathbf J</m></cell>
-          <cell>flux density</cell>
+          <cell>flux density, the amount crossing a unit area per unit time</cell>
         </row>
         <row>
           <cell><m>s</m></cell>
-          <cell>source rate</cell>
+          <cell>source rate, the amount produced per unit volume per unit time</cell>
         </row>
       </tabular>
     </table>
 
     <p>
-      If there are no sources or sinks:
+      When nothing is produced or removed, <m>s=0</m> and
       <md>\rho_t+\nabla\cdot\mathbf J=0.</md>
     </p>
   </subsection>
 
   <subsection xml:id="appG-flow-subsec-integral-balance-law">
     <title>Integral balance law</title>
-
     <p>
-      For a fixed region <m>E</m>,
+      Integrate over a fixed region <m>E</m> and use the divergence theorem:
       <md>\frac{d}{dt}\iiint_E \rho\,dV = -\iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS + \iiint_E s\,dV.</md>
-    </p>
-
-    <p>
       In words:
       <md>\text{rate of stored amount} = -\text{outward flux} + \text{source production}.</md>
     </p>
@@ -228,21 +255,16 @@ plt.show()</code>
 
   <subsection xml:id="appG-flow-subsec-numerical-balance-check">
     <title>Numerical balance check</title>
-
     <p>
-      At two nearby times,
+      Use the balance law to test a simulation. Let <m>A(t)</m> be the computed amount in
+      <m>E</m>. At two nearby times,
       <md>\frac{A(t+\Delta t)-A(t)}{\Delta t}</md>
       approximates
       <md>\frac{dA}{dt}.</md>
-    </p>
-
-    <p>
-      Compare it to
+      Compare it with
       <md>-\text{outward flux}+\text{source integral}.</md>
-    </p>
-
-    <p>
-      This is a useful diagnostic for simulations.
+      The gap between the two numbers should shrink as you refine the grid and the time step. A gap
+      that stays signals an error in the program or in the boundary conditions.
     </p>
   </subsection>
 
@@ -250,15 +272,18 @@ plt.show()</code>
     <title>Discrete divergence in two dimensions</title>
 
     <p>
-      On a grid with spacing <m>\Delta x,\Delta y</m>, for
-      <md>\mathbf J=(M,N),</md>
-      a central-difference approximation is
+      For <m>\mathbf J=(M,N)</m> on a grid with spacing <m>\Delta x,\Delta y</m>, central
+      differences give
       <md>\nabla\cdot\mathbf J \approx \frac{M(x+\Delta x,y)-M(x-\Delta x,y)}{2\Delta x} + \frac{N(x,y+\Delta y)-N(x,y-\Delta y)}{2\Delta y}.</md>
     </p>
   </subsection>
 
   <subsection xml:id="appG-flow-subsec-discrete-divergence-code">
     <title>Discrete divergence code</title>
+
+    <p>
+      The arguments <c>M</c> and <c>N</c> are arrays of grid values:
+    </p>
 
     <program language="python">
       <code>def divergence2(M, N, dx, dy):
@@ -268,60 +293,49 @@ plt.show()</code>
     </program>
 
     <p>
-      Array-axis warning:
-      <md>\texttt{np.gradient} \text{ usually returns } y\text{-derivatives first.}</md>
+      Check the array axes. For arrays built with <c>np.meshgrid(x, y)</c>, <c>np.gradient</c>
+      returns the <m>y</m>-derivative first.
     </p>
   </subsection>
 
   <subsection xml:id="appG-flow-subsec-advection-by-a-velocity-field">
     <title>Advection by a velocity field</title>
-
     <p>
-      If density moves with velocity
-      <md>\mathbf v,</md>
-      then the flux density is
+      If a density <m>\rho</m> is carried along with velocity <m>\mathbf v</m>, then the flux
+      density is
       <md>\mathbf J=\rho\mathbf v.</md>
-    </p>
-
-    <p>
-      With no sources:
+      When <m>s=0</m>, the conservation law becomes
       <md>\rho_t+\nabla\cdot(\rho\mathbf v)=0.</md>
     </p>
 
     <p>
       For a smooth velocity field, <m>\nabla\cdot\mathbf v=0</m> expresses
-      incompressibility. Under the source-free transport law above, it then follows
-      that <m>\rho</m> is constant along moving particles.
+      incompressibility. The product rule then reduces the law to
+      <m>\rho_t+\mathbf v\cdot\nabla\rho=0</m>. By the chain rule, <m>\rho</m> is constant along
+      moving particles.
     </p>
   </subsection>
 
   <subsection xml:id="appG-flow-subsec-common-simulation-warnings">
-    <title>Common simulation warnings</title>
+    <title>Points to check</title>
 
-    <warning>
+    <note>
       <p>
-        Euler's method can be unstable for large time steps.
+        <ul>
+          <li><p>Test the program on a case with a known answer first.</p></li>
+          <li><p>
+            Check the time step. Euler's method can become unstable when the step is large. Halve
+            the step and compare.
+          </p></li>
+          <li><p>Check conservation with the balance law, even when the picture looks right.</p></li>
+          <li><p>
+            Check sharp fronts. Numerical diffusion can smear them, and a finer grid shows how much
+            of the smearing comes from the method.
+          </p></li>
+          <li><p>State the boundary conditions, because they shape the whole solution.</p></li>
+          <li><p>Keep the computation away from singular points of the field.</p></li>
+        </ul>
       </p>
-
-      <p>
-        A good-looking picture may violate conservation.
-      </p>
-
-      <p>
-        Numerical diffusion can smear sharp features.
-      </p>
-
-      <p>
-        Boundary conditions matter.
-      </p>
-
-      <p>
-        A vector field with a singularity should not be simulated through the singular point.
-      </p>
-
-      <p>
-        Always test a simulation on a case with a known answer.
-      </p>
-    </warning>
+    </note>
   </subsection>
 </section>

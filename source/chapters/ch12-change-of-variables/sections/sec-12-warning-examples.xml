@@ -1,49 +1,38 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Converted from multivariable_calculus/chapters/ch12-change-of-variables.tex, Section 6.
      Status: CONVERTED. --><section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec-12-warning-examples">
-  <title>Warning examples</title>
+  <title>Testing the hypotheses</title>
 
   <introduction>
-<p>
-    The determinant is a local measurement. It knows how one tiny tile changes near one point.
-    It does not know whether another tile lands on top of the same place.
+  <p>
+    The determinant is a local measurement. It reports how one tiny tile changes near one point.
+    Whether another tile lands on top of the same place is a global question, and the determinant is
+    silent about it.
   </p>
 
   <p>
-    That is why the change-of-variables theorem had hypotheses: smoothness, one-to-one behavior,
-    and nonzero Jacobian in the interior. The examples below show what those conditions are
-    protecting.
+    That is why the change-of-variables theorem has hypotheses: smoothness, one-to-one behavior,
+    and nonzero Jacobian in the interior. This section takes maps that stretch or break these
+    conditions and follows the arithmetic to see what each condition protects.
   </p>
 
   </introduction>
 
   <subsection xml:id="c12s6-not-one-to-one">
-    <title>A transformation that is not one-to-one</title>
-
-    <p>Polar coordinates give the cleanest warning.</p>
+    <title>A transformation that covers a region twice</title>
 
     <p>
-      Use
-      <md>x=r\cos\theta, \qquad y=r\sin\theta.</md>
-      The Jacobian determinant is
-      <md>J=r.</md>
-      Now choose the parameter region
+      Take polar coordinates <m>x=r\cos\theta</m>, <m>y=r\sin\theta</m>, with Jacobian determinant
+      <m>J=r</m>, on the parameter region
       <md>S=\{(r,\theta):0\le r\le1,\ 0\le\theta\le4\pi\}.</md>
-      This region traces the unit disk twice. The angles from <m>0</m> to <m>2\pi</m> cover the
-      disk once. The angles from <m>2\pi</m> to <m>4\pi</m> cover it again.
-    </p>
-
-    <p>
-      If we blindly compute
-      <md>\iint_S r\,dr\,d\theta,</md>
-      we get
+      The angles from <m>0</m> to <m>2\pi</m> cover the unit disk once, and the angles from
+      <m>2\pi</m> to <m>4\pi</m> cover it again. Integrating the area factor over all of <m>S</m>
+      gives
       <md>
         <mrow>\int_0^{4\pi}\int_0^1 r\,dr\,d\theta \amp= \int_0^{4\pi}\frac12\,d\theta</mrow>
-        <mrow>\amp= 2\pi.</mrow>
+        <mrow>\amp= 2\pi,</mrow>
       </md>
-      But the ordinary area of the unit disk is
-      <md>\pi.</md>
-      The answer is twice too large because the disk was counted twice.
+      twice the area <m>\pi</m> of the disk.
     </p>
 
     <figure xml:id="c12s6-fig-polar-double-cover">
@@ -91,33 +80,81 @@
 
     <p>
       The integral counted exactly what the parametrization did: one disk
-      with multiplicity <m>2</m>.
+      with multiplicity <m>2</m>. For the ordinary area of the image, use a parameter region on which
+      the map is one-to-one in the interior, such as <m>0\le r\le1</m>, <m>0\le\theta\le2\pi</m>. Then
+      <md>\int_0^{2\pi}\int_0^1 r\,dr\,d\theta=\pi.</md>
     </p>
 
     <exercise xml:id="checkpoint-12-6-multiplicity">
-      <title>Where did the extra area come from?</title>
+      <title>One and a half turns</title>
       <statement>
         <p>
-          The Jacobian <m>J=r</m> was correct at every single point, yet the integral over
-          <m>0\le\theta\le4\pi</m> reported twice the area of the disk. Which hypothesis of the
-          change-of-variables theorem was quietly violated here, and why can a perfectly correct
-          local measurement still add up to the wrong total?
+          Integrate the polar area factor over <m>0\le r\le1</m>, <m>0\le\theta\le3\pi</m>. Which part
+          of the unit disk is covered twice, and which part once? Show that these multiplicities
+          account for your answer.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The determinant only ever looks at one tiny tile near one point. Ask yourself whether two
-          different parameter points were allowed to land on the same place in the disk.
+          The integral adds the area of a part of the disk once for every time the angle sweeps
+          over it. Follow the ray as <m>\theta</m> runs from <m>0</m> to <m>3\pi</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The area factor is <m>r</m>, so integrate <m>r</m> over the parameter rectangle. Then
+          cut the interval at <m>\theta=\pi</m> and <m>\theta=2\pi</m>, and find the half disk
+          swept by each piece.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Compare the three half disks. Which two are the same set of points? Each half disk has
+          area <m>\frac\pi2</m>, so multiply this area by the number of visits and add.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Divide your integral by the area of the disk. The quotient should be the number of
+          full turns that <m>\theta</m> makes.
         </p>
       </hint>
     </exercise>
 
-    <p>
-      For ordinary area of the image, use a one-to-one parameter region, such as
-      <md>0\le r\le1, \qquad 0\le\theta\le2\pi.</md>
-      Then
-      <md>\int_0^{2\pi}\int_0^1 r\,dr\,d\theta=\pi.</md>
-    </p>
+    <example xml:id="c12s6-ex-limacon-inner-loop">
+      <title>A curve with a loop inside a loop</title>
+      <statement>
+        <p>
+          The polar curve <m>r=1+2\cos\theta</m>, <m>0\le\theta\le2\pi</m>, is a large loop with a small
+          loop inside it. The standard formula <m>\frac12\int_0^{2\pi}r^2\,d\theta</m> gives
+          <md>\frac12\int_0^{2\pi}(1+4\cos\theta+4\cos^2\theta)\,d\theta=\frac12(2\pi+0+4\pi)=3\pi.</md>
+          Is <m>3\pi</m> the area enclosed by the large loop?
+        </p>
+        <p>
+          The formula is a change of variables. Let <m>s</m> be the fraction of the way from the origin
+          to the curve:
+          <md>T(s,\theta)=\bigl(s(1+2\cos\theta)\cos\theta,\ s(1+2\cos\theta)\sin\theta\bigr),\qquad 0\le s\le1.</md>
+          Its Jacobian determinant is <m>s(1+2\cos\theta)^2</m>, and integrating over <m>s</m> produces
+          <m>\frac12r^2</m>. So the question is whether <m>T</m> covers each point once.
+        </p>
+        <p>
+          For <m>\frac{2\pi}{3}\lt\theta\lt\frac{4\pi}{3}</m> the value <m>1+2\cos\theta</m> is negative.
+          The point is then plotted on the opposite ray, and these angles sweep out the small loop,
+          which lies inside the region already covered by the other angles. The small loop has area
+          <md>\frac12\int_{2\pi/3}^{4\pi/3}(1+2\cos\theta)^2\,d\theta=\pi-\frac{3\sqrt3}{2}\approx0.54.</md>
+          The total <m>3\pi</m> counts the small loop twice. The area enclosed by the large loop is
+          <md>\boxed{3\pi-\left(\pi-\frac{3\sqrt3}{2}\right)=2\pi+\frac{3\sqrt3}{2}\approx8.88.}</md>
+        </p>
+        <p>
+          The factor <m>(1+2\cos\theta)^2</m> is a square, so the negative values of <m>r</m> left
+          no trace in the integral. The sketch of the region reveals the overlap.
+        </p>
+      </statement>
+    </example>
   </subsection>
 
   <subsection xml:id="c12s6-zero-jacobian">
@@ -125,112 +162,152 @@
 
     <p>
       A zero Jacobian means that the derivative has crushed area or volume at that point.
-      Sometimes this is harmless for integration. Polar coordinates have
-      <md>J=r,</md>
-      which vanishes at <m>r=0</m>, and the origin is only one point. That single collapse does
-      not ruin the area formula.
+      For polar coordinates, <m>J=r</m> vanishes at <m>r=0</m>. The origin is a single point of the
+      image, and the area formula survives. A zero Jacobian can also announce that the map behaves
+      badly near that point.
     </p>
-
-    <p>But a zero Jacobian often warns us that the map is not a clean coordinate system near that point.</p>
 
     <p>
       Consider
       <md>T(u,v)=(x,y)=(u^2-v^2,\;2uv).</md>
       This is the complex squaring map:
       <md>x+iy=(u+iv)^2.</md>
-      The derivative matrix is
+      Its derivative matrix and determinant are
       <md>
         DT(u,v)=
         \begin{pmatrix}
             2u&amp;-2v\\
             2v&amp;2u
-        \end{pmatrix}.
+        \end{pmatrix},
       </md>
-      Its determinant is
       <md>
         <mrow>J_T(u,v) \amp= (2u)(2u)-(-2v)(2v)</mrow>
         <mrow>\amp= 4u^2+4v^2</mrow>
         <mrow>\amp= 4(u^2+v^2).</mrow>
       </md>
-      So
-      <md>J_T(0,0)=0.</md>
+      The determinant is positive everywhere except at the origin, where <m>J_T(0,0)=0</m>.
     </p>
 
     <p>
-      To see the geometry, write
-      <md>u=s\cos\alpha, \qquad v=s\sin\alpha.</md>
-      Then
+      To see the geometry, write <m>u=s\cos\alpha</m> and <m>v=s\sin\alpha</m>. Then
       <md>x = s^2\cos^2\alpha-s^2\sin^2\alpha = s^2\cos(2\alpha),</md>
-      and
       <md>y = 2s^2\cos\alpha\sin\alpha = s^2\sin(2\alpha).</md>
-      So the map sends
-      <md>\text{radius }s \quad\longmapsto\quad \text{radius }s^2,</md>
-      and
-      <md>\text{angle }\alpha \quad\longmapsto\quad \text{angle }2\alpha.</md>
+      So the map squares the radius and doubles the angle:
+      <md>(s,\alpha)\quad\longmapsto\quad(s^2,\,2\alpha).</md>
+      A tiny circle around the origin is sent to an even tinier circle, which is traced twice. The
+      points <m>(u,v)</m> and <m>(-u,-v)</m> have the same image, so every neighborhood of the origin
+      contains pairs of points that <m>T</m> glues together. The map has no inverse near the origin.
     </p>
 
     <p>
-      A tiny circle around the origin is sent to an even tinier circle, and it is traced twice.
-      The map folds directions together near the origin. There is no smooth inverse coordinate
-      system through that point.
-    </p>
-
-    <exercise xml:id="checkpoint-12-6-zero-jacobian-meaning">
-      <title>What is the vanishing Jacobian trying to tell us?</title>
-      <statement>
-        <p>
-          At the origin the determinant collapses to <m>J_T(0,0)=0</m>. We saw that for polar
-          coordinates a vanishing Jacobian at a single point did no harm. Here it does signal real
-          trouble. What is the geometric difference between the two situations, and what does a zero
-          Jacobian say about whether <m>T</m> can serve as a coordinate system near that point?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          A genuine coordinate chart needs a smooth inverse nearby. Think about what happens to two
-          directions leaving the origin once the map doubles every angle.
-        </p>
-      </hint>
-    </exercise>
-
-    <p>
-      If <m>D_a</m> is the disk
-      <md>u^2+v^2\le a^2,</md>
-      then <m>T(D_a)</m> is the disk
-      <md>x^2+y^2\le a^4.</md>
-      Its ordinary area is
-      <md>\pi a^4.</md>
-      But integrating the absolute Jacobian over the full parameter disk gives
+      Let <m>D_a</m> be the disk <m>u^2+v^2\le a^2</m>. Its image is the disk
+      <m>x^2+y^2\le a^4</m>, of ordinary area <m>\pi a^4</m>. Integrating the absolute Jacobian over
+      the full parameter disk gives
       <md>
         <mrow>\iint_{D_a}4(u^2+v^2)\,du\,dv \amp= \int_0^{2\pi}\int_0^a 4s^2\,s\,ds\,d\alpha</mrow>
         <mrow>\amp= 2\pi a^4.</mrow>
       </md>
-      Again the answer is twice the image area, because the disk is covered twice.
+      The answer is twice the image area, because the disk is covered twice. The zero at the origin
+      was the local sign of this global double covering.
     </p>
 
-    <p>
-      The zero Jacobian at the origin is not the only problem. The global problem is the double
-      covering. But the zero Jacobian is a visible warning: the map is not a regular coordinate
-      chart at the origin.
-    </p>
+    <exercise xml:id="checkpoint-12-6-cover-once">
+      <title>Cover the disk once</title>
+      <statement>
+        <p>
+          The squaring map <m>T(u,v)=(u^2-v^2,\,2uv)</m> doubles angles. Which parameter region covers
+          the unit disk <m>x^2+y^2\le1</m> exactly once, apart from boundary overlap?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p>The full disk <m>u^2+v^2\le1</m></p></statement>
+          <feedback><p>As <m>\alpha</m> makes one turn, <m>2\alpha</m> makes two, so this region covers the disk twice.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The quarter disk <m>u^2+v^2\le1</m>, <m>u\ge0</m>, <m>v\ge0</m></p></statement>
+          <feedback><p>Here <m>2\alpha</m> runs from <m>0</m> to <m>\pi</m>, so the image is the upper half of the disk.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The smaller disk <m>u^2+v^2\le\frac12</m></p></statement>
+          <feedback><p>Radii are squared, so the image is the disk of radius <m>\frac12</m>, and it is covered twice.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>The half disk <m>u^2+v^2\le1</m>, <m>v\ge0</m></p></statement>
+          <feedback><p>The angle <m>\alpha</m> runs from <m>0</m> to <m>\pi</m>, so <m>2\alpha</m> makes exactly one full turn.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          In polar form the map sends radius <m>s</m> and angle <m>\alpha</m> to radius
+          <m>s^2</m> and angle <m>2\alpha</m>. Which radii and which interval of angles fill the
+          unit disk exactly once?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The image angle <m>2\alpha</m> must run through an interval of length <m>2\pi</m>, and
+          the image radius <m>s^2</m> must run from <m>0</m> to <m>1</m>. Write the ranges of
+          <m>s</m> and <m>\alpha</m> for each region and test both conditions.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-12-6-zero-jacobian-meaning">
+      <title>Two maps, the same zero</title>
+      <statement>
+        <p>
+          On the rectangle <m>[-1,1]\times[0,1]</m>, compare <m>F(u,v)=(u^2,v)</m> with
+          <m>G(u,v)=(u^3,v)</m>. Both Jacobian determinants vanish along <m>u=0</m>. For each map,
+          compute the area of the image and the integral of <m>|J|</m>. For which map do they agree, and
+          what property makes the difference?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A zero of the Jacobian asks you to look at the map near that place. As <m>u</m> passes
+          through <m>0</m>, does the image point turn back, or does it continue in the same
+          direction?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The Jacobian determinants are <m>2u</m> and <m>3u^2</m>. Watch their signs as <m>u</m>
+          passes through <m>0</m>. Then list the <m>x</m>-values that each map reaches as
+          <m>u</m> runs from <m>-1</m> to <m>1</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Integrate <m>|2u|</m> and <m>3u^2</m> from <m>-1</m> to <m>1</m>. The
+          <m>v</m>-integral contributes the factor <m>1</m>. For each map, ask whether two
+          different values of <m>u</m> can give the same <m>x</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Treat the halves <m>u\le0</m> and <m>u\ge0</m> separately. On each half both maps are
+          one-to-one, so the integral of <m>|J|</m> over a half should equal the area of its
+          image. Then see whether the two images overlap.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c12s6-why-absolute-value">
     <title>Why absolute value appears for ordinary area and volume</title>
 
     <p>
-      Now take a map that is perfectly one-to-one and has nonzero determinant everywhere:
+      Now take a map that satisfies every hypothesis and has a negative determinant:
       <md>T(u,v)=(x,y)=(u,\;1-v).</md>
-      It sends the unit square
-      <md>0\le u\le1,\qquad 0\le v\le1</md>
-      onto the unit square
-      <md>0\le x\le1,\qquad 0\le y\le1.</md>
-      The image area is plainly
-      <md>1.</md>
-    </p>
-
-    <p>
-      The Jacobian matrix is
+      It turns the unit square upside down, so the image is the unit square again, with area
+      <m>1</m>. The Jacobian matrix is
       <md>
         DT=
         \begin{pmatrix}
@@ -238,51 +315,29 @@
             0&amp;-1
         \end{pmatrix},
       </md>
-      so
-      <md>J_T=-1.</md>
-      If ordinary area used <m>J_T</m> instead of <m>|J_T|</m>, it would give
-      <md>\int_0^1\int_0^1 (-1)\,dv\,du=-1.</md>
-      That cannot be ordinary area.
-    </p>
-
-    <p>
-      The correct ordinary area computation is
-      <md>\int_0^1\int_0^1 |{-1}|\,dv\,du=1.</md>
+      so <m>J_T=-1</m>. Compare the two integrals:
+      <md>\int_0^1\int_0^1 J_T\,dv\,du=-1,\qquad \int_0^1\int_0^1 |J_T|\,dv\,du=1.</md>
+      An ordinary area is always positive or zero, so the second integral is the one that measures it.
       The absolute value converts the signed area factor into the ordinary area factor.
     </p>
 
     <p>
       The same thing happens for volume. The reflection
       <md>T(u,v,w)=(u,v,-w)</md>
-      has
-      <md>J_T=-1.</md>
-      It preserves ordinary volume, but it reverses orientation. So
-      <md>dV=du\,dv\,dw,</md>
-      while
-      <md>T^*(dx\wedge dy\wedge dz)=-du\wedge dv\wedge dw.</md>
+      has <m>J_T=-1</m>. It preserves ordinary volume and reverses orientation, so
+      <md>dV=du\,dv\,dw,\qquad T^*(dx\wedge dy\wedge dz)=-du\wedge dv\wedge dw.</md>
     </p>
   </subsection>
 
   <subsection xml:id="c12s6-oriented-integrals-remember-sign">
     <title>Why oriented integrals remember the sign</title>
 
-    <p>The sign becomes useful as soon as orientation matters.</p>
-
     <p>
-      Return to
-      <md>T(u,v)=(u,1-v).</md>
-      Pull back the signed area form:
-      <md>T^*(dx)=du,</md>
-      and
-      <md>T^*(dy)=-dv.</md>
-      Therefore
+      The sign becomes useful as soon as orientation matters. Return to <m>T(u,v)=(u,1-v)</m> and pull
+      back the signed area form. Since <m>T^*(dx)=du</m> and <m>T^*(dy)=-dv</m>,
       <md>T^*(dx\wedge dy)=du\wedge(-dv)=-du\wedge dv.</md>
-      So the parametrized unit square has signed area
-      <md>-1.</md>
-    </p>
-
-    <p>
-      Why negative? Follow the boundary induced by the parameter square.
+      So the parametrized unit square has signed area <m>-1</m>. The boundary of the square shows
+      what the sign means.
     </p>
 
     <p>
@@ -292,25 +347,6 @@
       <md>(0,1)\to(1,1)\to(1,0)\to(0,0)\to(0,1).</md>
       That path goes clockwise around the <m>xy</m>-square.
     </p>
-
-    <exercise xml:id="checkpoint-12-6-orientation-flip">
-      <title>Why must we keep the minus sign?</title>
-      <statement>
-        <p>
-          This map is one-to-one and its Jacobian never vanishes, so it breaks none of the
-          hypotheses that caused the earlier failures. Yet ordinary area uses <m>|J_T|=1</m> while
-          the oriented form keeps <m>J_T=-1</m>. What information would be thrown away if oriented
-          integrals also took the absolute value, and why does the boundary's reversed direction
-          make that information worth keeping?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Notice that the counterclockwise <m>uv</m>-loop became a clockwise <m>xy</m>-loop. If both
-          loops gave the same answer, how would an integral ever tell the two directions apart?
-        </p>
-      </hint>
-    </exercise>
 
     <figure xml:id="c12s6-fig-orientation-reversal">
       <caption>The reflection <m>y=1-v</m> reverses the orientation of the square and its
@@ -356,21 +392,58 @@
       The negative sign in
       <md>T^*(dx\wedge dy)=-du\wedge dv</md>
       is the same negative sign seen by walking around the boundary in the opposite direction.
+      Oriented integrals keep this sign. With <m>|J|</m> in place of <m>J</m>, clockwise and
+      counterclockwise parametrizations would give the same answer, and the theorems ahead need to
+      tell them apart.
     </p>
 
-    <p>
-      This is why oriented integrals do not use absolute value. If we replaced <m>J</m> by
-      <md>|J|,</md>
-      then clockwise and counterclockwise parametrizations would give the same answer. That would
-      destroy the bookkeeping needed for the theorems ahead.
-    </p>
+    <exercise xml:id="checkpoint-12-6-orientation-flip">
+      <title>Walk around the image</title>
+      <statement>
+        <p>
+          Walk counterclockwise around the unit square in the <m>uv</m>-plane, starting at the origin.
+          Find the images of the four corners under <m>T(u,v)=(u+v,\,u-v)</m> and sketch the image
+          path. Is it clockwise or counterclockwise? How does the pullback
+          <m>T^*(dx\wedge dy)</m> predict this, and what does it say about the enclosed area?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A linear map sends edges to edges, so the images of the corners, taken in order, show
+          the whole path. The sign in the pullback records which way the image turns.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The first two images are <m>T(0,0)=(0,0)</m> and <m>T(1,0)=(1,1)</m>. Continue with
+          <m>(1,1)</m> and <m>(0,1)</m>, return to the start, and draw the path with arrows.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the pullback, use <m>T^*(dx)=du+dv</m> and <m>T^*(dy)=du-dv</m>. Wedge them and
+          collect the terms in <m>du\wedge dv</m>. Read the sign and the size of the coefficient
+          separately.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          At the second corner of your path, do you turn left or right? This should fit the sign
+          of your coefficient. Find the side of the image square with the Pythagorean theorem:
+          its area should be the size of the coefficient times the area of the unit square.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
       The change-of-variables formula has taught us how areas and volumes transform inside a
-      region. But the last example hints at another kind of transformation: the boundary itself
-      changes direction. The next time orientation appears, it will be attached not to a tiny
-      parallelogram, but to a curve we walk along. That is where vector fields, work integrals,
-      and <m>1</m>-forms begin.
+      region. The last example points to the boundary, where a map can reverse the direction of a
+      walk. In the next chapter, orientation will be attached to a curve we walk along. That is where
+      vector fields, work integrals, and <m>1</m>-forms begin.
     </p>
   </subsection>
 </section>

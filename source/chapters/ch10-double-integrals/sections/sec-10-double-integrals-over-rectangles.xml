@@ -7,7 +7,8 @@
 <p>
     <xref ref="sec-10-from-area-to-volume-by-slicing"/> built the double integral from a
     picture: columns over small rectangles. Now we make the pieces precise. The goal is the
-    same as in single-variable calculus: define an integral whose value is independent of the choice of sample points.
+    same as in single-variable calculus: define an integral whose value is independent of the
+    choice of sample points, and find out which functions have one.
   </p>
 
   </introduction>
@@ -16,25 +17,21 @@
     <title>Partitions and sample points</title>
 
     <p>
-      Start with a rectangle
-      <md>R=[a,b]\times[c,d].</md>
-      A partition of the <m>x</m>-interval is a list
-      <md>a=x_0\lt x_1\lt\cdots\lt x_m=b.</md>
-      A partition of the <m>y</m>-interval is a list
-      <md>c=y_0\lt y_1\lt\cdots\lt y_n=d.</md>
+      Start with a rectangle <m>R=[a,b]\times[c,d]</m>. A partition of the <m>x</m>-interval and a
+      partition of the <m>y</m>-interval are lists
+      <md>a=x_0\lt x_1\lt\cdots\lt x_m=b,\qquad c=y_0\lt y_1\lt\cdots\lt y_n=d.</md>
       Together they cut <m>R</m> into subrectangles
       <md>R_{ij}=[x_{i-1},x_i]\times[y_{j-1},y_j].</md>
-      The area of <m>R_{ij}</m> is
-      <md>\Delta A_{ij}=\Delta x_i\,\Delta y_j,</md>
-      where
-      <md>\Delta x_i=x_i-x_{i-1}, \qquad \Delta y_j=y_j-y_{j-1}.</md>
+      With <m>\Delta x_i=x_i-x_{i-1}</m> and <m>\Delta y_j=y_j-y_{j-1}</m>, the area of
+      <m>R_{ij}</m> is
+      <md>\Delta A_{ij}=\Delta x_i\,\Delta y_j.</md>
     </p>
 
     <figure xml:id="c10s2-fig-partition-rectangle">
       <caption>A partition cuts a rectangle into smaller rectangles. A Riemann sum chooses
       one sample point in each piece.</caption>
       <image width="60%">
-        <shortdescription>A partition cuts a rectangle into smaller rectangles. A Riemann sum chooses one sample point in each piece.</shortdescription>
+        <shortdescription>A rectangle cut into sixteen smaller rectangles of different sizes, with one sample point in each.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.75, &gt;=stealth]
             \draw[-&gt;] (-0.4,0) -- (6.6,0) node[right] {\(x\)};
@@ -65,9 +62,8 @@
     </figure>
 
     <p>
-      Choose a sample point
-      <md>(x_{ij}^*,y_{ij}^*)\in R_{ij}</md>
-      for each subrectangle. The corresponding Riemann sum is
+      Choose a sample point <m>(x_{ij}^*,y_{ij}^*)\in R_{ij}</m> for each subrectangle. The
+      corresponding Riemann sum is
       <md>
       \boxed{
           S=
@@ -81,15 +77,10 @@
       <title>A midpoint estimate on a rectangle</title>
       <statement>
         <p>
-          Let
-          <md>R=[0,4]\times[0,2],</md>
-          and let
-          <md>f(x,y)=3+x+\frac12y.</md>
-          Cut <m>R</m> into four rectangles of size <m>2\times1</m>. The midpoint sample points
-          are
+          Estimate the integral of <m>f(x,y)=3+x+\frac12y</m> over
+          <m>R=[0,4]\times[0,2]</m>. Cut <m>R</m> into four rectangles of size <m>2\times1</m>, each
+          of area <m>\Delta A=2</m>. The midpoint sample points are
           <md>(1,0.5),\quad (3,0.5),\quad (1,1.5),\quad (3,1.5).</md>
-          Each subrectangle has area
-          <md>\Delta A=2.</md>
           The midpoint Riemann sum is
           <md>
             <mrow>S \amp= 2\Bigl[ f(1,0.5)+f(3,0.5)+f(1,1.5)+f(3,1.5) \Bigr]</mrow>
@@ -98,83 +89,71 @@
             <mrow>\amp= 2\cdot 22</mrow>
             <mrow>\amp= 44.</mrow>
           </md>
-          So this grid estimates
-          <md>\iint_R f\,dA</md>
-          by <m>44</m>.
+          So this grid gives the estimate <m>\iint_R f\,dA\approx44</m>. The graph of <m>f</m> is a
+          plane. Over each rectangle this slanted roof is as much above its center height on one side as it
+          is below on the other, so for a plane the midpoint estimate is already exact. In the next section an
+          iterated integral will confirm the value.
         </p>
       </statement>
     </example>
 
-    <p>
-      For this linear function, the midpoint estimate is already exact. We will prove such
-      facts later using iterated integrals. For now, the sum is the object to understand.
-    </p>
-
     <exercise xml:id="checkpoint-10-2-sample-points-stop-mattering">
-      <title>Why do the sample points stop mattering?</title>
+      <title>Two friends, two sums</title>
       <statement>
         <p>
-          For a continuous function <m>f</m>, two friends compute Riemann sums over the same
-          rectangle, but they pick different sample points
-          <m>(x_{ij}^*,y_{ij}^*)</m> inside each subrectangle, so their sums disagree. As the
-          grid is refined and every subrectangle shrinks, why should this disagreement shrink to
-          <m>0</m>, no matter how stubbornly each friend keeps choosing different points?
+          A rectangle has area <m>12</m>. On a certain grid, the values of <m>f</m> inside any one
+          cell differ by at most <m>0.002</m>. Two friends use this grid and choose their own sample
+          points. How far apart can their Riemann sums be? How small must the variation inside each
+          cell be to bring the two sums within <m>0.0006</m> of each other?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Think about how much <m>f</m> can change across a single tiny subrectangle. Two sample
-          points in the same cell can differ in value by at most the spread of <m>f</m> on that
-          cell, and that contribution is weighted by <m>\Delta A_{ij}</m>.
+          Both sums use the same cells with the same areas. The friends can differ only in the
+          value of <m>f</m> that they pick in each cell.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          In a cell of area <m>\Delta A_{ij}</m> the two contributions differ by at most
+          <m>0.002\,\Delta A_{ij}</m>. Add this bound over all the cells. What do the areas
+          <m>\Delta A_{ij}</m> add up to?
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the second question, let <m>\delta</m> be the largest variation inside a cell. The
+          same argument bounds the difference of the sums by <m>\delta</m> times the total area.
+          Set this bound equal to <m>0.0006</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The bound is proportional to the variation. So the ratio of your new variation to
+          <m>0.002</m> should equal the ratio of <m>0.0006</m> to your first bound.
         </p>
       </hint>
     </exercise>
   </subsection>
 
   <subsection xml:id="c10s2-subsec-integrable-functions-informally">
-    <title>Integrable functions, informally</title>
+    <title>Which functions are integrable?</title>
 
     <p>
-      A function is integrable over a rectangle when the Riemann sums settle down to one
-      number as the rectangles get small.
+      A function is integrable over a rectangle when the Riemann sums settle down to one number as
+      the rectangles get small. Every choice of sample points and every sufficiently fine rectangular
+      partition should lead to the same limiting value, determined by the function and the region.
     </p>
-
-    <p>
-      As the grid is refined, every choice of sample points and sufficiently fine
-      rectangular partitions should give the same limiting value, determined by the
-      function and the region.
-    </p>
-
-    <exercise xml:id="checkpoint-10-2-what-breaks-integrability">
-      <title>What kind of bad behavior breaks integrability?</title>
-      <statement>
-        <p>
-          We just asked that the sample points stop mattering as the grid refines. Imagine a
-          bounded function for which that never happens: no matter how fine the grid, you can
-          still pick sample points that push the sum high and others that push it low. What would
-          kind of oscillation would have to persist across enough subrectangles to keep the
-          upper and lower estimates from closing in on each other? Must every cell be bad?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          The difference between upper and lower sums is the sum of each cell's spread in
-          values multiplied by its area. For integrability to fail, this total must stay away
-          from zero as the mesh shrinks. Wild behavior in a few cells of vanishing total area
-          need not cause failure. The rational-coordinate example below has a spread of
-          <m>1</m> in every cell.
-        </p>
-      </hint>
-    </exercise>
 
     <definition xml:id="c10s2-def-integrable-rectangle">
       <title>Integrable over a rectangle</title>
       <statement>
         <p>
-          A bounded function
-          <md>f:R\to\mathbb R</md>
-          on a rectangle
-          <md>R=[a,b]\times[c,d]</md>
+          A bounded function <m>f:R\to\mathbb R</m> on a rectangle <m>R=[a,b]\times[c,d]</m>
           is <term>integrable over <m>R</m></term> if all Riemann sums
           <md>\sum_i\sum_j f(x_{ij}^*,y_{ij}^*)\,\Delta A_{ij}</md>
           approach the same number as the largest side length of the subrectangles approaches
@@ -192,51 +171,45 @@
     </definition>
 
     <p>
-      There is another way to say the same thing. On each subrectangle, the function has a
-      largest possible value and a smallest possible value, at least for the functions we first
-      meet. If we use all the largest values, we get an upper estimate. If we use all the
-      smallest values, we get a lower estimate.
-    </p>
-
-    <p>
-      If the upper and lower estimates can be forced close together by using a fine enough
-      partition, then the function is integrable.
+      Upper and lower estimates say the same thing in a way that is easier to test. On each
+      subrectangle, take the largest and the smallest value of the function. (For a bounded function
+      that fails to reach a largest or smallest value on the piece, use its least upper bound and
+      greatest lower bound.) Using all the largest values gives an upper sum, and using all the
+      smallest values gives a lower sum. Every Riemann sum on that partition lies between them. If the
+      upper and lower sums can be brought as close together as we like by a fine enough partition,
+      then the function is integrable.
     </p>
 
     <theorem xml:id="c10s2-thm-continuous-integrable">
       <title>Continuous functions on rectangles are integrable</title>
       <statement>
         <p>
-          If <m>f</m> is continuous on a rectangle
-          <md>R=[a,b]\times[c,d],</md>
-          then <m>f</m> is integrable over <m>R</m>.
+          If <m>f</m> is continuous on a rectangle <m>R=[a,b]\times[c,d]</m>, then <m>f</m> is
+          integrable over <m>R</m>.
         </p>
       </statement>
       <proof>
         <title>Idea of proof</title>
         <p>
           A continuous function on a closed rectangle varies by uniformly small amounts inside
-        sufficiently small rectangles. If the partition is fine enough, then the largest and smallest
-          values of <m>f</m> on each subrectangle are close. Multiplying those small
+          sufficiently small rectangles. If the partition is fine enough, then the largest and
+          smallest values of <m>f</m> on each subrectangle are close. Multiplying those small
           differences by the areas of the subrectangles and adding them gives upper and lower
-          sums that are close. So every reasonable Riemann sum is trapped between two nearly
-          equal numbers.
+          sums that are close. So every Riemann sum is trapped between two nearly equal numbers.
         </p>
       </proof>
     </theorem>
 
     <p>
-      We required continuity because it gives a clean guarantee. Without it, the conclusion can
-      fail.
+      Continuity gives a clean guarantee. The next example shows a bounded function that is
+      discontinuous everywhere, and its sums refuse to settle.
     </p>
 
     <example xml:id="c10s2-ex-bounded-not-integrable">
-      <title>A bounded function that is not integrable</title>
+      <title>A bounded function that jumps in every rectangle</title>
       <statement>
         <p>
-          Define a function on the unit square
-          <md>R=[0,1]\times[0,1]</md>
-          by
+          Define a function on the unit square <m>R=[0,1]\times[0,1]</m> by
           <md>
           D(x,y)=
           \begin{cases}
@@ -245,57 +218,94 @@
           \end{cases}
           </md>
           Every small rectangle contains points with rational coordinates and also points where
-          at least one coordinate is irrational. So on every subrectangle,
-          <md>\text{largest value}=1, \qquad \text{smallest value}=0.</md>
-          Every upper sum is therefore
+          at least one coordinate is irrational. So on every subrectangle the largest value is
+          <m>1</m> and the smallest value is <m>0</m>. Every upper sum is therefore
           <md>1\cdot \operatorname{Area}(R)=1,</md>
-          and every lower sum is
-          <md>0.</md>
-          The upper and lower sums never get close.
+          and every lower sum is <m>0</m>. Refining the grid leaves the gap between them equal to
+          <m>1</m>.
         </p>
         <p>
-          The function is bounded, but not integrable. It jumps too wildly on every tiny piece.
+          The function <m>D</m> is bounded, and it fails to be integrable. Two friends who sample at
+          rational points and at irrational points get the sums <m>1</m> and <m>0</m> on every grid.
         </p>
       </statement>
     </example>
 
-    <p>The boundedness condition is also part of this definition.</p>
+    <exercise xml:id="checkpoint-10-2-what-breaks-integrability">
+      <title>A few bad cells, or all of them?</title>
+      <statement>
+        <p>
+          On the unit square let <m>g(x,y)=1</m> when <m>x\le\frac12</m> and <m>g(x,y)=0</m> when
+          <m>x\gt\frac12</m>. Cut the square into <m>n^2</m> equal cells. In how many cells does
+          <m>g</m> take both values? Find the difference between the upper and lower sums, and decide
+          whether <m>g</m> is integrable. Then compare with the function <m>D</m> of the previous
+          example.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Upper and lower sums differ only in the cells where the function takes both values.
+          The question is how much area these cells cover together, and what happens to this
+          area on finer grids.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The two values of <m>g</m> meet along the line <m>x=\frac12</m>. Draw the grids for
+          <m>n=3</m> and <m>n=4</m>, and mark the cells that contain points of this line and
+          also points to the right of it.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In each marked cell the largest value exceeds the smallest by <m>1</m>, and the area
+          is <m>\frac1{n^2}</m>. Multiply by the number of marked cells and let <m>n</m> grow.
+          Then count the marked cells for <m>D</m> in the same way.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          For <m>n=2</m> there are only four cells. Write out the upper sum and the lower sum of
+          <m>g</m> directly and subtract. The result should agree with your formula.
+        </p>
+      </hint>
+    </exercise>
+
+    <p>
+      Boundedness is also part of the definition, and the next example shows what it prevents.
+    </p>
 
     <example xml:id="c10s2-ex-unbounded-function">
       <title>An unbounded function needs a different treatment</title>
       <statement>
         <p>
-          Define
+          On the square <m>[-1,1]\times[-1,1]</m> define
           <md>
           u(x,y)=
           \begin{cases}
           \dfrac{1}{x^2+y^2}, \amp (x,y)\ne(0,0),\\[2mm]
-          0, \amp (x,y)=(0,0),
+          0, \amp (x,y)=(0,0).
           \end{cases}
           </md>
-          on
-          <md>[-1,1]\times[-1,1].</md>
-          The function is unbounded near the origin. A sample point very close to the origin
-          can make a Riemann sum extremely large.
+          The function is unbounded near the origin. In a cell that touches the origin, one sample
+          point close enough to the origin makes the Riemann sum larger than any number we name. So
+          the sums have no common limit.
         </p>
         <p>
-          This function does not fit the ordinary rectangle definition above. Integrals of
-          unbounded functions require a limiting process. Those are improper double integrals,
-          which return in <xref ref="sec-10-improper-double-integrals"/>.
+          Integrals of unbounded functions use one more limiting process. They are called improper
+          double integrals, and we study them in <xref ref="sec-10-improper-double-integrals"/>. The
+          same process handles regions of infinite area, such as the whole plane.
         </p>
       </statement>
     </example>
 
     <p>
-      The rectangle itself also has finite area. If we try to integrate
-      <md>f(x,y)=1</md>
-      over the whole plane, the sums do not approach a finite number. They grow with the area
-      being covered. Infinite regions also need improper integrals.
-    </p>
-
-    <p>
-      For now, rectangles are finite, functions are bounded, and continuity is the safe
-      condition that makes the integral exist.
+      Until that section, rectangles are finite and functions are bounded, and continuity is the
+      condition that guarantees the integral exists.
     </p>
   </subsection>
 
@@ -304,31 +314,10 @@
 
     <p>
       Single-variable calculus defined the average value of a function on an interval by
-      <md>f_{\text{avg}} = \frac{1}{b-a}\int_a^b f(x)\,dx.</md>
-      The denominator was the length of the interval.
+      <md>f_{\text{avg}} = \frac{1}{b-a}\int_a^b f(x)\,dx,</md>
+      the total divided by the length of the interval. For a rectangle, area takes the place of
+      length.
     </p>
-
-    <p>For a rectangle, length is replaced by area.</p>
-
-    <exercise xml:id="checkpoint-10-2-why-divide-by-area">
-      <title>Why does dividing by area give the average?</title>
-      <statement>
-        <p>
-          Suppose <m>f</m> were a constant, say <m>f(x,y)=7</m>, on a rectangle <m>R</m>. What is
-          <m>\iint_R f\,dA</m> in that case, and what do you get when you divide it by
-          <m>\operatorname{Area}(R)</m>? Use that simplest case to explain why dividing a general
-          integral by the area deserves to be called the average value of <m>f</m>.
-        </p>
-      </statement>
-      <hint>
-        <p>
-          The average value should be the single constant height that, spread evenly over <m>R</m>,
-          accumulates the same total <m>\iint_R f\,dA</m>. Setting
-          <m>(\text{height})\times\operatorname{Area}(R)=\iint_R f\,dA</m> and solving for the
-          height gives the formula.
-        </p>
-      </hint>
-    </exercise>
 
     <definition xml:id="c10s2-def-average-value-rectangle">
       <title>Average value over a rectangle</title>
@@ -349,13 +338,9 @@
     </definition>
 
     <p>
-      The units work out exactly as they should. If <m>f</m> is temperature in degrees Celsius,
-      then
-      <md>\iint_R f\,dA</md>
-      has units
-      <md>{}^\circ\text{C}\cdot \text{m}^2.</md>
-      Dividing by area leaves
-      <md>{}^\circ\text{C}.</md>
+      The units agree with the name. If <m>f</m> is a temperature in degrees Celsius, then
+      <m>\iint_R f\,dA</m> has units <m>{}^\circ\text{C}\cdot \text{m}^2</m>, and dividing by area
+      leaves <m>{}^\circ\text{C}</m>.
     </p>
 
     <example xml:id="c10s2-ex-average-canopy">
@@ -363,22 +348,18 @@
       <statement>
         <p>
           In <xref ref="sec-10-from-area-to-volume-by-slicing"/>, the canopy over the rectangle
-          <md>[0,4]\times[0,3]</md>
-          had estimated volume
-          <md>33\text{ m}^3.</md>
-          The floor area is
-          <md>4\cdot 3=12\text{ m}^2.</md>
-          So the average canopy height is
+          <m>[0,4]\times[0,3]</m> had volume <m>33\text{ m}^3</m>. The floor area is
+          <m>4\cdot 3=12\text{ m}^2</m>, so the average canopy height is
           <md>\frac{33}{12}=\frac{11}{4}=2.75\text{ m}.</md>
-          The average height is the height of a flat roof over the same floor that would enclose
-          the same volume.
+          A flat roof at this height over the same floor would enclose the same volume. The value
+          also equals the height of the canopy above the center of the floor,
+          <m>f(2,1.5)=2+0.5+0.25</m>, as it must for a flat slanted roof.
         </p>
       </statement>
     </example>
 
-    <p>That last sentence is often the best way to remember average value:</p>
-
     <p>
+      The flat roof is a good way to remember average value:
       <md>
       \boxed{
           \text{average height}\times\text{base area}
@@ -387,24 +368,103 @@
       }
       </md>
     </p>
+
+    <exercise xml:id="checkpoint-10-2-why-divide-by-area">
+      <title>Level the sand</title>
+      <statement>
+        <p>
+          A sandbox is <m>2</m> meters by <m>3</m> meters. The depth of the sand is
+          <m>f(x,y)</m> meters, and <m>\iint_R f\,dA=1.5</m>. How deep is the sand after it is raked
+          flat? What is the new average depth after <m>0.6</m> cubic meters of sand are added? If the
+          sand had been at most <m>0.2</m> meters deep everywhere, could the integral have been
+          <m>1.5</m>?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Raking moves the sand and keeps its volume. Afterward the sand is a flat box, and the
+          integral tells you its volume.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The sandbox has area <m>6</m> square meters. Solve <m>(\text{depth})\times6=1.5</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The added sand changes the volume to <m>1.5+0.6</m>. For the last question, find the
+          largest volume that a depth of at most <m>0.2</m> meters allows over <m>6</m> square
+          meters.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Your two depths should differ by the depth of a flat layer made of the added
+          <m>0.6</m> cubic meters alone. For the last question, compare <m>0.2</m> with your
+          first depth: can an average exceed the largest value?
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-10-2-unequal-areas">
+      <title>Averaging two rooms</title>
+      <statement>
+        <p>
+          A greenhouse has two rooms. The first has area <m>20\text{ m}^2</m> and average temperature
+          <m>18^\circ\text{C}</m>. The second has area <m>30\text{ m}^2</m> and average temperature
+          <m>23^\circ\text{C}</m>. What is the average temperature over the whole greenhouse?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>20.5^\circ\text{C}</m></p></statement>
+          <feedback><p>This is the average of <m>18</m> and <m>23</m>, which gives both rooms equal weight. The second room is larger and counts for more.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>21^\circ\text{C}</m></p></statement>
+          <feedback><p>The integral over both rooms is <m>18\cdot20+23\cdot30=1050</m>, and the total area is <m>50</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>41^\circ\text{C}</m></p></statement>
+          <feedback><p>Temperatures of separate rooms do not add. The integrals add, and then we divide by the total area.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>More information is needed.</p></statement>
+          <feedback><p>The average and the area of a room determine its integral, and that is all we need.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          An average temperature times the area of its room is a total, the integral of
+          temperature over that room. When two rooms are joined, which adds: the averages or the
+          totals?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Recover the integral over each room as average times area. Add the two integrals, and
+          divide by the area of the whole greenhouse.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c10s2-subsec-numerical-estimates">
     <title>Numerical estimates from tables and contour maps</title>
 
     <p>
-      In applications, we often do not know a formula for <m>f(x,y)</m>. We may only have
-      measurements.
-    </p>
-
-    <p>
-      Suppose a greenhouse floor is
+      In applications a formula for <m>f(x,y)</m> is often unavailable, and measurements take its
+      place. Suppose a greenhouse floor is
       <md>0\le x\le 6,\qquad 0\le y\le 4,</md>
-      and temperature is measured at the centers of six equal rectangles. Each rectangle has
-      dimensions
-      <md>2\times2,</md>
-      so each has area
-      <md>4.</md>
+      and temperature is measured at the centers of six equal rectangles. Each is <m>2</m> meters by
+      <m>2</m> meters, so each has area <m>4\text{ m}^2</m>.
     </p>
 
     <table xml:id="c10s2-tab-temperature-grid">
@@ -442,26 +502,23 @@
         <mrow>\amp= 4(126)</mrow>
         <mrow>\amp= 504.</mrow>
       </md>
-      The total area is
-      <md>6\cdot4=24.</md>
-      So the estimated average temperature is
+      The total area is <m>6\cdot4=24\text{ m}^2</m>, so the estimated average temperature is
       <md>T_{\text{avg}} \approx \frac{504}{24} = 21{}^\circ\text{C}.</md>
+      The table supplies the sample values, and the grid supplies the area pieces. Since the six
+      pieces have equal areas, the average is the ordinary average of the six readings.
     </p>
 
     <p>
-      This is a double integral computed from a table. The table supplies the sample values.
-      The grid supplies the area pieces.
-    </p>
-
-    <p>
-      Contour maps give another kind of estimate. They show curves of equal value. We can estimate by splitting the region into bands.
+      A contour map gives another kind of estimate. It shows curves of equal value, and these curves
+      split the region into bands. Within one band the value is known approximately, and the area of
+      the band can be measured.
     </p>
 
     <figure xml:id="c10s2-fig-pond-contours">
       <caption>A contour map can be turned into an estimate by using the areas between
       contours.</caption>
       <image width="60%">
-        <shortdescription>A contour map can be turned into an estimate by using the areas between contours.</shortdescription>
+        <shortdescription>A pond outline with three nested depth contours inside it, labeled 1, 2, and 3 meters toward the middle.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.82, &gt;=stealth]
             \draw[thick, fill=blue!6]
@@ -566,26 +623,60 @@
             <mrow>\amp= 970\text{ m}^3.</mrow>
           </md>
           The pond area is
-          <md>120+200+160+60=540\text{ m}^2.</md>
-          So the estimated average depth is
+          <md>120+200+160+60=540\text{ m}^2,</md>
+          so the estimated average depth is
           <md>\frac{970}{540}\approx 1.80\text{ m}.</md>
+          How far off can the volume be? In each band the true depth is within <m>0.5</m> meters of the
+          typical depth, so the error is at most <m>0.5\cdot540=270\text{ m}^3</m>. Closer contours
+          would shrink this bound.
         </p>
       </statement>
     </example>
 
     <p>
-      Both the table method and the contour method are Riemann sums in disguise. Each small
-      contribution has the form
+      The table method and the contour method are both Riemann sums. Each small contribution has the
+      form
       <md>\text{value}\times\text{area}.</md>
     </p>
 
+    <aside xml:id="c10s2-connection-random-darts">
+      <title>Connection: integrating by throwing darts</title>
+      <p>
+        A Riemann sum samples a function on a regular grid. What if we choose the sample points at
+        random? The average of many random samples is close to the average value of the function, so
+        <md>\iint_R f\,dA\approx \operatorname{Area}(R)\cdot(\text{average of }f
+            \text{ at random points of }R).</md>
+      </p>
+      <p>
+        Try it on a function whose integral we know. On the unit square, let <m>f(x,y)=1</m> when
+        <m>x^2+y^2\le1</m>, and <m>f(x,y)=0</m> otherwise. The integral is the area of a quarter
+        disk, <m>\frac\pi4</m>. So the fraction of random points that land in the quarter disk is
+        about <m>\frac{\pi}{4}\approx0.785</m>. If <m>7854</m> of <m>10\,000</m> darts land inside, the
+        estimate is <m>\pi\approx4(0.7854)=3.1416</m>. A typical run is less lucky: with
+        <m>10\,000</m> darts the estimate is usually within about <m>0.03</m> of <m>\pi</m>.
+      </p>
+      <p>
+        For two variables a grid is better. The error of random sampling shrinks slowly, in proportion
+        to <m>1/\sqrt N</m> for <m>N</m> points (a fact from probability that we quote), so one more
+        correct digit costs a hundred times more points. The advantage appears when there are many
+        variables. A grid with only <m>10</m> points along each side needs <m>10^2</m> points in the
+        plane and <m>10^{20}</m> points in a space of twenty dimensions. Random sampling keeps the same
+        rate <m>1/\sqrt N</m> in every dimension.
+      </p>
+      <p>
+        Animated films use this idea in every frame. The brightness of a pixel is an integral over all
+        the paths light can take through a scene, a space with a great many dimensions. The software
+        follows a few hundred random paths per pixel and averages them. The grain in an unfinished
+        frame is the error of the estimate.
+      </p>
+    </aside>
+
     <p>
-      So far, our double integrals have been built by estimates. That is honest, but slow.
-      Single-variable calculus became powerful when area sums turned into ordinary
-      antiderivatives. The same thing happens here in a surprising way: a double integral over
-      a rectangle can often be computed by doing two single-variable integrals, one after the
-      other. The next step is to slice the rectangle into strips and let the old Fundamental
-      Theorem of Calculus do part of the work.
+      So far, our double integrals have been built by estimates. In single-variable calculus the
+      Fundamental Theorem turned area sums into antiderivatives. The same thing happens here: a double
+      integral over a rectangle can be computed by doing two single-variable integrals, one after the
+      other. The next step is to slice the rectangle into strips and let the Fundamental Theorem of
+      Calculus work on each strip.
     </p>
   </subsection>
 </section>

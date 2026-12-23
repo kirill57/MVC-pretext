@@ -1,17 +1,15 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Converted from multivariable_calculus/chapters/ch18-generalized-stokes.tex, Section 18.9.
      Status: CONVERTED. --><section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec-18-warning-examples">
-  <title>Warning examples</title>
+  <title>Testing the hypotheses</title>
 
   <introduction>
 <p>
-    The grand table in <xref ref="sec-18-the-grand-translation-table"/> compresses many theorems into one
-    line:
+    The table in <xref ref="sec-18-the-grand-translation-table"/> compresses many theorems into one line:
     <md>\int_{\partial M}\omega=\int_M d\omega.</md>
-    Each hypothesis determines how the two integrals are formed.
+    Each hypothesis tells us how to form one of the two integrals. This section takes the hypotheses one at a
+    time, shows what goes wrong when each is dropped, and shows how to repair the computation.
   </p>
-
-  <p>This section collects the most common ways the formula is misread.</p>
 
   </introduction>
 
@@ -19,80 +17,24 @@
     <title>Boundary orientation reversed</title>
 
     <p>
-      Start with the simplest two-dimensional example:
-      <md>R=[0,1]\times[0,1],</md>
-      oriented by
-      <md>dx\wedge dy.</md>
-      The induced boundary orientation is counterclockwise.
-    </p>
-
-    <p>
-      Take
-      <md>\omega=x\,dy.</md>
-      Then
-      <md>d\omega=dx\wedge dy.</md>
-      So the interior integral is
-      <md>\int_R d\omega=\int_R dx\wedge dy=1.</md>
-    </p>
-
-    <p>
-      Now compute the boundary integral with the correct orientation. The bottom edge and top
-      edge have
-      <md>dy=0,</md>
-      so they contribute <m>0</m>. On the right edge,
-      <md>x=1,\qquad 0\le y\le1,</md>
-      so
+      Start with the square <m>R=[0,1]\times[0,1]</m>, oriented by <m>dx\wedge dy</m>, and
+      <m>\omega=x\,dy</m>. Since <m>d\omega=dx\wedge dy</m>, the interior integral is
+      <m>\int_R d\omega=\int_R dx\wedge dy=1</m>. On the boundary, walked counterclockwise, <m>dy=0</m> on the
+      bottom and top edges and <m>x=0</m> on the left edge. Only the right edge contributes:
       <md>\int_{\text{right edge}}x\,dy=\int_0^1dy=1.</md>
-      On the left edge,
-      <md>x=0,</md>
-      so the contribution is <m>0</m>. Therefore
+      Therefore
       <md>\boxed{\int_{\partial R}\omega=1=\int_Rd\omega.}</md>
-    </p>
-
-    <p>
-      But if we walk the same square clockwise, every <m>1</m>-form integral changes sign:
+      Walk the same square clockwise, and every <m>1</m>-form integral changes sign:
       <md>\int_{-\partial R}\omega=-1.</md>
-      The interior integral is still
-      <md>\int_R d\omega=1.</md>
-      So the false statement would be
-      <md>-1=1.</md>
-    </p>
-
-    <p>The reversed boundary gives the opposite sign.</p>
-
-    <exercise xml:id="checkpoint-18-9-orientation-truth-value">
-      <title>Which line actually changed?</title>
-      <statement>
-        <p>
-          When we walked the square clockwise we landed on the false statement <m>-1=1</m>. Yet
-          neither <m>\int_R d\omega</m> nor the form <m>\omega</m> changed. So which of the two
-          sides of <m>\int_{\partial M}\omega=\int_M d\omega</m> was secretly altered, and which
-          hypothesis of the theorem is the one we quietly violated?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Ask yourself what the symbol <m>\partial M</m> is actually <em>told to mean</em> by the
-          theorem. Only one side of the equation depends on the direction we walk.
-        </p>
-      </hint>
-    </exercise>
-
-    <p>
-<md>\boxed{\text{The boundary orientation is not optional.}}</md>
-</p>
-
-    <p>
-      The same warning appears for surfaces. If a disk is oriented upward, its boundary is
-      counterclockwise when viewed from above. If we keep the upward surface but walk the
-      boundary clockwise, Stokes' theorem changes sign on only one side. The two sides no longer
-      match.
+      The interior integral still equals <m>1</m>, so the equation fails by a sign. The boundary symbol in the
+      theorem includes a direction:
+<md>\boxed{\text{The boundary orientation is part of the statement.}}</md>
     </p>
 
     <figure xml:id="c18s9-fig-boundary-orientation-reversed">
       <caption>Reversing the boundary direction reverses the boundary integral.</caption>
       <image width="70%">
-        <shortdescription>Reversing the boundary direction reverses the boundary integral.</shortdescription>
+        <shortdescription>Two squares. The boundary arrows of the left run counterclockwise, correct. Those of the right run clockwise, reversed.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.9, &gt;=stealth]
             \begin{scope}
@@ -118,179 +60,231 @@
         </latex-image>
       </image>
     </figure>
+
+    <p>
+      Surfaces follow the same rule. If a disk is oriented upward, its induced boundary direction is
+      counterclockwise when viewed from above. Keep the upward normal and walk the boundary clockwise, and only
+      one side of Stokes' theorem changes sign.
+    </p>
+
+    <exercise xml:id="checkpoint-18-9-orientation-truth-value">
+      <title>One of these reports is impossible</title>
+      <statement>
+        <p>
+          Let <m>S</m> be the unit disk in the plane <m>z=0</m>, and let <m>\omega</m> be a <m>1</m>-form that
+          is smooth near <m>S</m>. Three students report values for the same <m>\omega</m>. Directions are as
+          seen from above.
+          <md>
+            \begin{array}{c|c|c|c|c}
+            \amp \text{normal} \amp \text{boundary} \amp \int_S d\omega \amp \int_{\partial S}\omega\\ \hline
+            \text{A} \amp \text{up} \amp \text{counterclockwise} \amp 4 \amp 4\\
+            \text{B} \amp \text{down} \amp \text{clockwise} \amp -4 \amp -4\\
+            \text{C} \amp \text{down} \amp \text{counterclockwise} \amp 4 \amp 4
+            \end{array}
+          </md>
+          Report A is correct. Which of the other two contains an error, and what is the correct value?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Two choices enter each report: the normal and the walk. Reversing the normal affects
+          <m>\int_S d\omega</m>, and reversing the walk affects <m>\int_{\partial S}\omega</m>.
+          What does each reversal do to the number?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Start from Report A, which is correct. For B and for C, note which of the two choices
+          was reversed.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Use these reversals to predict both entries of Report B and both entries of Report C
+          from the two numbers of Report A. Then compare your predictions with the table.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Use the right-hand rule on each corrected report. If the walk is the one induced by
+          the normal, the two integrals should agree. If it is the opposite walk, they should
+          differ by a sign.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c18s9-subsec-missing-boundary-components">
     <title>Missing boundary components around holes</title>
 
-    <p>A hole introduces an inner boundary.</p>
-
     <p>
-      Let
-      <md>A=\{(x,y):1\le x^2+y^2\le4\}</md>
-      be the annulus between the circles of radius <m>1</m> and <m>2</m>. Use the standard
-      orientation
-      <md>dx\wedge dy.</md>
-      The outer boundary is counterclockwise, and the inner boundary is clockwise.
-    </p>
-
-    <p>
-      Take the area-measuring form
-      <md>\omega=\frac12(-y\,dx+x\,dy).</md>
-      Then
-      <md>d\omega=dx\wedge dy.</md>
-      So
+      A hole introduces an inner boundary. Let <m>A=\{(x,y):1\le x^2+y^2\le4\}</m> be the annulus between the
+      circles of radius <m>1</m> and <m>2</m>, with the standard orientation <m>dx\wedge dy</m>. The outer
+      boundary is counterclockwise and the inner boundary is clockwise. Take the area-measuring form
+      <md>\omega=\frac12(-y\,dx+x\,dy),\qquad d\omega=dx\wedge dy,</md>
+      so that
       <md>\int_A d\omega=\operatorname{Area}(A)=4\pi-\pi=3\pi.</md>
     </p>
 
     <p>
-      Now compute the boundary integral. On a counterclockwise circle of radius <m>r</m>,
-      <md>x=r\cos t,\qquad y=r\sin t,\qquad 0\le t\le2\pi.</md>
-      Then
-      <md>dx=-r\sin t\,dt,\qquad dy=r\cos t\,dt.</md>
-      Substitute:
+      On a counterclockwise circle of radius <m>r</m>, with <m>x=r\cos t</m> and <m>y=r\sin t</m> for
+      <m>0\le t\le2\pi</m>, we have <m>dx=-r\sin t\,dt</m> and <m>dy=r\cos t\,dt</m>, so
       <md>
         <mrow>\omega \amp= \frac12\left(-r\sin t(-r\sin t\,dt)+r\cos t(r\cos t\,dt)\right)</mrow>
-        <mrow>\amp= \frac12r^2\,dt.</mrow>
+        <mrow>\amp= \frac12r^2\,dt,</mrow>
       </md>
-      So a counterclockwise circle of radius <m>r</m> contributes
-      <md>\pi r^2.</md>
-    </p>
-
-    <p>
-      The outer circle contributes
-      <md>4\pi.</md>
-      The inner circle has radius <m>1</m>, but it is oriented clockwise, so it contributes
-      <md>-\pi.</md>
-      Therefore
-      <md>\boxed{\int_{\partial A}\omega=4\pi-\pi=3\pi.}</md>
-      This matches
-      <md>\int_A d\omega=3\pi.</md>
-    </p>
-
-    <p>
-      If we forgot the inner boundary, we would get
-      <md>4\pi,</md>
-      which is wrong.
-    </p>
-
-    <p>
+      and the circle contributes <m>\pi r^2</m>. The outer circle gives <m>4\pi</m>. The inner circle has radius
+      <m>1</m> and is walked clockwise, so it gives <m>-\pi</m>. Therefore
+      <md>\boxed{\int_{\partial A}\omega=4\pi-\pi=3\pi,}</md>
+      which matches the area. The outer circle alone would report <m>4\pi</m>, the area with the hole filled in.
 <md>\boxed{\text{The boundary of a region with holes has all its boundary components.}}</md>
-</p>
+    </p>
 
     <p>
-      The same warning holds in three dimensions. For <m>0\lt b\lt a</m>, a solid shell
+      The same holds in three dimensions. For <m>0\lt b\lt a</m>, a solid shell
       <md>b^2\le x^2+y^2+z^2\le a^2</md>
-      has two boundary spheres. The outer sphere is oriented outward from the shell, away from
-      the origin. The inner sphere is also oriented outward from the shell, which points toward
-      the origin. That sign is exactly what makes flux contributions cancel when the field has no
-      source inside the shell.
+      has two boundary spheres. Both are oriented outward from the shell. On the outer sphere that direction
+      points away from the origin, and on the inner sphere it points toward the origin.
     </p>
+
+    <exercise xml:id="checkpoint-18-9-shell-accounting">
+      <title>Account for both spheres</title>
+      <statement>
+        <p>
+          Let <m>E</m> be the shell <m>1\le x^2+y^2+z^2\le9</m>, and let <m>\mathbf F=(x,y,z)</m>. A student
+          integrates <m>\mathbf F</m> over the outer sphere and reports <m>108\pi</m> as the flux out of
+          <m>E</m>. Find the flux through the inner sphere, correct the report, and check it with the divergence
+          theorem.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The boundary of the shell has two spheres, and both are oriented outward from the
+          shell. At a point of the inner sphere, which way leads out of the material?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          On a sphere of radius <m>\rho</m>, the field <m>\mathbf F</m> is perpendicular to the
+          surface with length <m>\rho</m>, and the area is <m>4\pi\rho^2</m>. Use <m>\rho=1</m>,
+          and compare the direction of <m>\mathbf F</m> with the outward direction from the
+          shell.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Add the contributions of the two spheres for the corrected report. For the divergence
+          theorem, find <m>\nabla\cdot\mathbf F</m> and the volume of the shell as a difference
+          of two balls.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The student's <m>108\pi</m> equals the integral of the divergence over the full ball
+          of radius <m>3</m>. The gap between <m>108\pi</m> and your total should equal the
+          integral of the divergence over the ball that was removed.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c18s9-subsec-singularities-inside-region">
     <title>Singularities inside the region</title>
 
     <p>
-      Some forms look harmless on the boundary but fail inside. Stokes' theorem needs the form to
-      be defined on an open set containing the whole object <m>M</m>, not only on
-      <m>\partial M</m>.
-    </p>
-
-    <p>
-      Consider the <m>1</m>-form
-      <md>\alpha=\frac{-y}{x^2+y^2}\,dx+\frac{x}{x^2+y^2}\,dy.</md>
-      It is defined on
-      <md>\mathbb R^2\setminus\{(0,0)\}.</md>
-      Where it is defined,
-      <md>d\alpha=0.</md>
-    </p>
-
-    <p>
-      On the unit circle
+      Some forms behave well on the boundary and fail inside. Stokes' theorem needs the form to be defined on an
+      open set containing the whole object <m>M</m>, interior included. The angle form
+      <md>\alpha=\frac{-y}{x^2+y^2}\,dx+\frac{x}{x^2+y^2}\,dy</md>
+      is defined on <m>\mathbb R^2\setminus\{(0,0)\}</m>, and <m>d\alpha=0</m> there. On the unit circle
       <md>C:\quad x=\cos t,\qquad y=\sin t,\qquad 0\le t\le2\pi,</md>
       we have
-      <md>dx=-\sin t\,dt,\qquad dy=\cos t\,dt.</md>
-      So
       <md>
         <mrow>\alpha \amp= (-\sin t)(-\sin t\,dt)+(\cos t)(\cos t\,dt)</mrow>
-        <mrow>\amp= dt.</mrow>
+        <mrow>\amp= dt,</mrow>
       </md>
-      Therefore
+      and therefore
       <md>\boxed{\int_C\alpha=2\pi.}</md>
+      To pass from <m>d\alpha=0</m> to <m>\int_C\alpha=0</m>, one would have to apply Stokes' theorem to the unit
+      disk. The disk contains the origin, where <m>\alpha</m> is undefined, so that step is unavailable.
     </p>
 
     <p>
-      A careless argument would say:
-      <md>d\alpha=0,\qquad \text{so } \int_C\alpha=0.</md>
-      But that argument tries to use Stokes' theorem on the unit disk. The form <m>\alpha</m> is
-      not defined at the origin, and the origin lies inside the disk. The theorem is not
-      available.
+      Remove a small disk around the origin, and the theorem applies again. On the annulus
+      <md>\varepsilon\le x^2+y^2\le1</md>
+      we have <m>d\alpha=0</m>. The outer boundary contributes <m>2\pi</m>. The inner boundary is clockwise and
+      contributes <m>-2\pi</m>. The total is <m>2\pi-2\pi=0</m>, matching
+      <m>\int_{\text{annulus}}d\alpha=0</m>. Cutting out the singularity turned it into a boundary component,
+      where its effect can be computed.
+<md>\boxed{\text{A missing point inside can be detected by a loop around it.}}</md>
     </p>
-
-    <p>
-      If we remove a small disk around the origin, the theorem works again. The region is an
-      annulus:
-      <md>\varepsilon\le x^2+y^2\le1.</md>
-      On that annulus,
-      <md>d\alpha=0.</md>
-      The outer boundary contributes
-      <md>2\pi.</md>
-      The inner boundary is clockwise, so it contributes
-      <md>-2\pi.</md>
-      The total boundary integral is
-      <md>2\pi-2\pi=0,</md>
-      matching
-      <md>\int_{\text{annulus}}d\alpha=0.</md>
-    </p>
-
-    <p>The singularity did not disappear. We turned it into a boundary component.</p>
 
     <exercise xml:id="checkpoint-18-9-why-zero-fails">
-      <title>If <m>d\alpha=0</m>, why isn't the loop integral zero?</title>
+      <title>Four regions, one form</title>
       <statement>
         <p>
-          Everywhere it is defined, <m>\alpha</m> satisfies <m>d\alpha=0</m>, and yet
-          <m>\int_C\alpha=2\pi\neq 0</m>. The careless argument tries to write
-          <m>\int_C\alpha=\int_D d\alpha=0</m> over the unit disk <m>D</m>. Exactly which
-          requirement of the generalized Stokes theorem does the disk <m>D</m> fail to meet, and
-          why does switching to the annulus rescue the computation?
+          For each region, decide whether Stokes' theorem applies to the angle form <m>\alpha</m>. Where it does,
+          give the value of <m>\int_{\partial M}\alpha</m>. All boundaries are positively oriented.
+          <ol marker="(a)">
+            <li><p>The disk of radius <m>1</m> centered at <m>(3,0)</m></p></li>
+            <li><p>The annulus <m>1\le x^2+y^2\le16</m></p></li>
+            <li><p>The square <m>[-1,1]\times[-1,1]</m></p></li>
+            <li><p>The square <m>[0,1]\times[0,1]</m></p></li>
+          </ol>
+          Then find the integral of <m>\alpha</m> along the two edges of the square in (d) that avoid the origin,
+          from <m>(1,0)</m> to <m>(1,1)</m> to <m>(0,1)</m>.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The theorem asks <m>\omega</m> to be defined on an open set containing <em>all</em> of
-          <m>M</m>. Look hard at the single point sitting at the center of the disk.
+          The theorem asks for a form that is defined on an open set containing all of <m>M</m>,
+          and <m>M</m> includes its edges and corners. Where is the angle form undefined?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Sketch the four regions, mark the origin, and decide for each closed region whether
+          the origin belongs to it. Where the theorem applies, use <m>d\alpha=0</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the last part, <m>\alpha</m> measures the change in polar angle along a path. Find
+          the polar angle at <m>(1,0)</m>, follow it through <m>(1,1)</m>, and find it at
+          <m>(0,1)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          For (b), add the contributions of the two circles with their induced directions. For
+          the last part, <m>\alpha</m> becomes <m>\dfrac{dy}{1+y^2}</m> on the edge <m>x=1</m>.
+          Integrate it from <m>0</m> to <m>1</m>, and use the symmetry across the line
+          <m>y=x</m> for the second edge.
         </p>
       </hint>
     </exercise>
 
     <p>
-<md>\boxed{\text{A missing point inside can be detected by a loop around it.}}</md>
-</p>
-
-    <p>
-      There is a three-dimensional version of the same warning. Let
-      <md>r=\sqrt{x^2+y^2+z^2}</md>
-      and consider the flux <m>2</m>-form
-      <md>\Psi=\frac{x}{r^3}\,dy\wedge dz+\frac{y}{r^3}\,dz\wedge dx+\frac{z}{r^3}\,dx\wedge dy.</md>
-      This is the flux form of
-      <md>\mathbf G=\frac{(x,y,z)}{r^3}.</md>
-      The field is not defined at the origin. Away from the origin,
-      <md>d\Psi=0.</md>
-    </p>
-
-    <p>
-      Yet the outward flux through a sphere of radius <m>a</m> is
-      <md>4\pi.</md>
-      It would be wrong to apply the divergence theorem to the whole ball and conclude zero flux.
-      The form is not defined at the origin. If we remove a smaller ball around the origin, the
-      outer flux <m>4\pi</m> and inner flux <m>-4\pi</m> cancel, just as they should.
-    </p>
-
-    <p>
-      A singularity inside a region behaves like a source the ordinary derivative does not see,
-      because the ordinary derivative is not defined there.
+      In space, a closed surface does the detecting. Let <m>r=\sqrt{x^2+y^2+z^2}</m>, and consider the flux
+      <m>2</m>-form
+      <md>\Psi=\frac{x}{r^3}\,dy\wedge dz+\frac{y}{r^3}\,dz\wedge dx+\frac{z}{r^3}\,dx\wedge dy</md>
+      of the field <m>\mathbf G=\frac{(x,y,z)}{r^3}</m>. It is undefined at the origin, and <m>d\Psi=0</m>
+      everywhere else. The outward flux through a sphere of radius <m>a</m> about the origin is <m>4\pi</m>. The
+      divergence theorem does not apply to the whole ball, and the value <m>4\pi</m> stands. Remove a smaller ball
+      around the origin, and the outer flux <m>4\pi</m> and the inner flux <m>-4\pi</m> cancel, as the theorem
+      predicts for the shell. A singularity inside a region acts like a source located at a point where the
+      derivative is undefined.
     </p>
   </subsection>
 
@@ -298,104 +292,84 @@
     <title>Smoothness assumptions and piecewise smooth objects</title>
 
     <p>
-      The theorem also asks for the form to be smooth enough. In this book, the safe condition
-      is:
-      <md>\omega\text{ has }C^1\text{ coefficients}</md>
-      on an open set containing <m>M</m>.
-    </p>
-
-    <p>A jump can hide an internal boundary.</p>
-
-<p>
-      Let
-      <md>R=[-1,1]\times[-1,1],</md>
-      and define
+      The theorem also asks that <m>\omega</m> have <m>C^1</m> coefficients on an open set containing
+      <m>M</m>. A jump in the coefficients hides an internal boundary. In
+      <xref ref="c18s4-ex-jump-hidden-edge"/> we took
+      <m>R=[-1,1]\times[-1,1]</m> and <m>\omega=H(y)\,dx</m> with
       <md>H(y)=\begin{cases}0, &amp; y&lt;0,\\1, &amp; y\ge 0.\end{cases}</md>
-      Consider the <m>1</m>-form
-      <md>\omega=H(y)\,dx.</md>
-      This form is not continuous across the line
-      <md>y=0.</md>
-      It is certainly not <m>C^1</m>.
+      On each open half of the square <m>d\omega=0</m>, and the boundary integral came entirely from the top
+      edge, traveled from <m>x=1</m> to <m>x=-1</m>:
+      <md>\boxed{\int_{\partial R}\omega=\int_1^{-1}dx=-2.}</md>
     </p>
 
     <p>
-      If we ignore the jump and look only on the two open halves of the square, then <m>H</m> is
-      constant on each half, so a careless computation would say
-      <md>d\omega=0.</md>
-      That would suggest
-      <md>\int_{\partial R}\omega=0.</md>
+      To repair the computation, cut the region along the jump and apply the theorem to each piece. Along the cut
+      the two pieces see different coefficients, so their contributions fail to cancel, and the leftover is the
+      size of the jump integrated along the cut. Here the lower half sees <m>0</m> and the upper half sees
+      <m>1</m>, and the leftover is <m>\int_{-1}^{1}(1-0)\,dx=2</m>. For the two pieces together the total is
+      <m>-2+2=0</m>, in agreement with <m>d\omega=0</m> on each piece.
     </p>
 
-    <p>
-      But compute the boundary integral directly. On the bottom edge, <m>y=-1</m>, so
-      <md>H(y)=0,</md>
-      and the contribution is <m>0</m>. On the right and left edges,
-      <md>dx=0,</md>
-      so the contribution is <m>0</m>. On the top edge, <m>y=1</m>, and the positive boundary
-      orientation travels from
-      <md>x=1\quad\text{to}\quad x=-1.</md>
-      There
-      <md>H(y)=1,</md>
-      so the top contributes
-      <md>\int_1^{-1}dx=-2.</md>
-      Thus
-      <md>\boxed{\int_{\partial R}\omega=-2.}</md>
-    </p>
     <exercise xml:id="checkpoint-18-9-jump-hidden-edge">
-      <title>Where did the missing <m>-2</m> come from?</title>
+      <title>Measure the hidden edge</title>
       <statement>
         <p>
-          On each open half of the square <m>H(y)</m> is constant, so the careless reader sets
-          <m>d\omega=0</m> and predicts <m>\int_{\partial R}\omega=0</m>; the honest boundary
-          calculation gives <m>-2</m>. Since the theorem balances <m>\int_{\partial R}\omega</m>
-          against <m>\int_R d\omega</m>, which hypothesis broke along the line <m>y=0</m>, and
-          what is the geometric object the jump is secretly standing in for?
+          On <m>R=[-1,1]\times[0,2]</m>, let <m>\omega=g(x)\,dy</m> with
+          <md>g(x)=\begin{cases}x, &amp; x&lt;0,\\x+3, &amp; x\ge 0.\end{cases}</md>
+          <ol marker="(a)">
+            <li><p>Compute <m>\int_{\partial R}\omega</m> directly.</p></li>
+            <li><p>Away from the line <m>x=0</m>, what is <m>d\omega</m>? What is its integral over the two
+              halves of <m>R</m>?</p></li>
+            <li><p>Explain the difference between your two answers in terms of the jump.</p></li>
+          </ol>
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Constant on each piece is not the same as smooth across the seam. Think about what
-          <m>d\omega</m> would have to record at <m>y=0</m> for the two sides to balance.
+          The coefficient <m>g</m> is smooth on each side of <m>x=0</m> and jumps on that line.
+          The line acts like an edge inside <m>R</m>. Which of your two computations sees it?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          In (a), only the vertical edges contribute, since <m>dy=0</m> on the others. Evaluate
+          <m>g(1)</m> and <m>g(-1)</m>, and walk the right edge upward and the left edge
+          downward.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In (b), differentiate each formula for <m>g</m> on its own side of <m>0</m>. For (c),
+          find how far <m>g</m> jumps at <m>x=0</m>, and find the length of the part of this
+          line that lies in <m>R</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Cut <m>R</m> along <m>x=0</m> and compute the boundary integral of each half, using on
+          the cut the value of <m>g</m> that this half sees. Each half should give its own area.
         </p>
       </hint>
     </exercise>
 
-
     <p>
-      The jump along <m>y=0</m> is hiding an internal edge. The <m>C^1</m> hypothesis excludes this jump across the edge. More advanced versions of Stokes' theorem can handle jumps,
-      but then the jump contributes its own term.
-    </p>
-
-    <p>Smoothness of the boundary is a separate issue.</p>
-
-    <p>
-      A rectangle is allowed even though it has corners. Its boundary is made of finitely many
-      smooth edges. A box is allowed even though it has edges and corners. Its boundary is made
-      of finitely many smooth faces. That is what piecewise smooth means.
-    </p>
-
-    <p>Corners do not create extra terms. Interior shared edges cancel.</p>
-
-    <p>
-      For example, split the rectangle
-      <md>[0,2]\times[0,1]</md>
-      into two rectangles:
+      Corners of the object are a separate matter, and the theorem allows them. A rectangle has finitely many
+      smooth edges, and a box has finitely many smooth faces. That is what piecewise smooth means. Corners create
+      no extra terms, and shared interior edges cancel. For example, split the rectangle <m>[0,2]\times[0,1]</m>
+      into
       <md>R_1=[0,1]\times[0,1],\qquad R_2=[1,2]\times[0,1].</md>
-      The shared edge is
-      <md>x=1,\qquad 0\le y\le1.</md>
-      As part of <m>\partial R_1</m>, that edge is traveled upward. As part of
-      <m>\partial R_2</m>, the same edge is traveled downward. The two line integrals cancel for
-      every <m>1</m>-form:
+      The shared edge is <m>x=1</m>, <m>0\le y\le1</m>. As part of <m>\partial R_1</m> it is traveled upward, and
+      as part of <m>\partial R_2</m> it is traveled downward. The two line integrals cancel for every
+      <m>1</m>-form with continuous coefficients:
       <md>\int_{\text{shared edge from }R_1}\omega+\int_{\text{shared edge from }R_2}\omega=0.</md>
-      Only the outside boundary survives.
-    </p>
-
-    <p>Corners fit naturally into piecewise smooth geometry. The warning is more precise:</p>
-
-    <p>
+      Only the outside boundary survives. In summary,
 <md>\boxed{\begin{array}{c}
-\text{finite piecewise smooth geometry is allowed,}\\[1mm]
-\text{but jumps, singularities, and wild boundaries are not covered by the basic theorem.}
+\text{the basic theorem covers finite piecewise smooth geometry;}\\[1mm]
+\text{jumps, singularities, and wild boundaries need separate treatment.}
 \end{array}}</md>
 </p>
   </subsection>
@@ -404,12 +378,7 @@
     <title>The checklist</title>
 
     <p>
-      Before using
-      <md>\int_{\partial M}\omega=\int_M d\omega,</md>
-      check the grammar.
-    </p>
-
-    <p>
+      Before using <m>\int_{\partial M}\omega=\int_M d\omega</m>, run through six questions.
 <md>\begin{array}{c|l}
 \text{Check} \amp \text{Question} \\ \hline
 \text{Degree} \amp
@@ -428,23 +397,84 @@ M\text{ and }\partial M\text{ are compact and piecewise smooth?}
 </p>
 
     <p>
-      When one of these checks fails, the formula may still have a more advanced version. But the
-      missing condition must be paid for. A reversed orientation pays with a minus sign. A
-      missing hole pays with an extra boundary component. A singularity pays by acting like a
-      hidden source. A jump pays by creating an internal edge or sheet.
+      When a check fails, there is usually a repair.
+      <ul>
+        <li><p>Reversed orientation: change the sign of one side.</p></li>
+        <li><p>Missing boundary component: add it, with its induced direction. An open surface can be closed with a
+          lid.</p></li>
+        <li><p>Singularity inside: cut out a small disk or ball around it, and include the new inner
+          boundary.</p></li>
+        <li><p>Jump: cut along it, and include the leftover from the cut.</p></li>
+      </ul>
     </p>
 
-    <p>
-      This is why the generalized Stokes theorem is both simple and strict. It gives one sentence
-      for the Fundamental Theorem of Calculus, Green's theorem, Stokes' theorem, and the
-      divergence theorem. The checklist puts its hypotheses into practice.
-    </p>
+    <exercise xml:id="checkpoint-18-9-which-check-fails">
+      <title>Which check fails?</title>
+      <statement>
+        <p>
+          Let <m>S</m> be the bowl <m>z=x^2+y^2</m>, <m>0\le z\le1</m>, with the normal pointing down and away from
+          the axis, and let <m>\mathbf F=(0,0,z)</m>. A student writes
+          <md>\iint_S\mathbf F\cdot\widehat{\mathbf n}\,dS=\iiint_E\nabla\cdot\mathbf F\,dV=\operatorname{Volume}(E)=\frac\pi2,</md>
+          where <m>E</m> is the solid <m>x^2+y^2\le z\le1</m>. The volume is right. Which check fails?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p>Degree</p></statement>
+          <feedback>
+            <p>
+              The flux form has degree <m>2</m> and <m>E</m> has dimension <m>3</m>, so the degrees fit.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement><p>Domain</p></statement>
+          <feedback>
+            <p>
+              The field <m>(0,0,z)</m> is defined on all of space.
+            </p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement><p>Smoothness</p></statement>
+          <feedback>
+            <p>
+              The components are polynomials, so they are <m>C^1</m> everywhere.
+            </p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Boundary</p></statement>
+          <feedback>
+            <p>
+              Correct. The boundary of <m>E</m> consists of the bowl and a flat lid at <m>z=1</m>, and the lid was
+              left out.
+            </p>
+          </feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each check of the list can be tested on this <m>\mathbf F</m>, this <m>S</m>, and this
+          <m>E</m>. For which of them does the first equality in the student's line ask for more
+          than the problem supplies?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Sketch the solid <m>x^2+y^2\le z\le1</m>, and list the surfaces that enclose it. Then
+          go through the four checks: the degree of the flux form, the points where
+          <m>\mathbf F</m> is defined, its smoothness, and your list of surfaces.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
-      The chapter review will turn this into practice: translate the old vector formulas into
-      forms, choose the right boundary, and decide which side of the theorem is easier to
-      compute. After that, the same boundary idea begins to move in time. A conserved quantity
-      changes inside a region only because it flows through the boundary. That is where Stokes'
+      The chapter review puts this checklist to work: translate the vector formulas into forms, choose the right
+      boundary, and decide which side of the theorem is easier to compute. After that the boundary idea begins to
+      move in time. A conserved quantity changes inside a region only by flowing through the boundary, and Stokes'
       theorem becomes the language of conservation laws.
     </p>
   </subsection>

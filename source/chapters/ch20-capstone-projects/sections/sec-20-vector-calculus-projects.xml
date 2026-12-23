@@ -5,13 +5,14 @@
 
   <introduction>
     <p>
-      The previous projects added quantities over regions. Vector calculus asks what happens
-      along boundaries and through surfaces. Work follows curves. Flux crosses surfaces.
-      Green's theorem, Stokes' theorem, and the divergence theorem say that boundary
-      measurements can reveal interior information.
+      The previous projects added quantities over regions. Vector calculus asks what happens along
+      boundaries and through surfaces: work follows curves, and flux crosses surfaces. Green's
+      theorem, Stokes' theorem, and the divergence theorem say that measurements on a boundary
+      reveal what is inside.
     </p>
     <p>
-      The projects below are meant to make that principle measurable.
+      The four projects below put that principle to the test with numbers. In each one you compute the
+      same quantity twice, once on the boundary and once inside, and compare.
     </p>
   </introduction>
 
@@ -19,104 +20,72 @@
     <title>Project 1: work around closed curves</title>
 
     <p>
-      A closed curve returns to where it started. A conservative field does no net work
-      around such a curve. A rotating field may do positive or negative work, depending on
-      the direction of travel.
-    </p>
-    <p>
-      The line integral detects the difference.
+      A closed curve ends where it started. A conservative field does zero net work around such a
+      curve. A rotating field may do positive or negative work, depending on the direction of travel.
+      The line integral tells the two apart, and Green's theorem explains the answer from the inside of
+      the curve.
     </p>
 
-    <p>
-      <em>A seed example: a field that measures area.</em> Let
-      <md>
-        \mathbf F(x,y)=\left(-\frac y2,\frac x2\right),
-      </md>
-      and let
-      <md>
-        \omega=-\frac y2\,dx+\frac x2\,dy
-      </md>
-      be its work <m>1</m>-form.
-    </p>
-    <p>
-      Walk counterclockwise around the rectangle
-      <md>
-        R=[0,4]\times[0,3].
-      </md>
-      We compute the work around the four sides.
-    </p>
-
-    <p>
-      <em>Bottom side.</em> Here <m>y=0</m> and <m>dy=0</m>. So
-      <md>
-        \omega=0.
-      </md>
-      The bottom contributes <m>0</m>.
-    </p>
-
-    <p>
-      <em>Right side.</em> Here <m>x=4</m>, <m>dx=0</m>, and <m>y</m> goes from <m>0</m> to <m>3</m>. Thus
-      <md>
-        <mrow>\int_{\text{right}}\omega \amp = \int_0^3 \frac{4}{2}\,dy</mrow>
-        <mrow>\amp = 6.</mrow>
-      </md>
-    </p>
-
-    <p>
-      <em>Top side.</em> Here <m>y=3</m>, <m>dy=0</m>, and <m>x</m> goes from <m>4</m> back to <m>0</m>. Thus
-      <md>
-        <mrow>\int_{\text{top}}\omega \amp = \int_4^0 -\frac32\,dx</mrow>
-        <mrow>\amp = 6.</mrow>
-      </md>
-    </p>
-
-    <p>
-      <em>Left side.</em> Here <m>x=0</m>, <m>dx=0</m>, and <m>y</m> goes downward. Thus
-      <md>
-        \omega=0.
-      </md>
-      The left side contributes <m>0</m>.
-    </p>
-
-    <p>
-      So
-      <md>
-        \boxed{
-        \oint_{\partial R}\omega=12.
-        }
-      </md>
-      The rectangle has area
-      <md>
-        4\cdot3=12.
-      </md>
-      Green's theorem connects this circulation with the rectangle's area. Compute the exterior derivative:
-      <md>
-        <mrow>d\omega \amp = d\left(-\frac y2\,dx+\frac x2\,dy\right)</mrow>
-        <mrow>\amp = \left(\frac{\partial}{\partial x}\frac x2 - \frac{\partial}{\partial y}\left(-\frac y2\right) \right)dx\wedge dy</mrow>
-        <mrow>\amp = \left(\frac12+\frac12\right)dx\wedge dy</mrow>
-        <mrow>\amp = dx\wedge dy.</mrow>
-      </md>
-    </p>
-    <p>
-      Green's theorem gives
-      <md>
-        \boxed{
-        \oint_{\partial R}\omega
-        =
-        \iint_R d\omega
-        =
-        \iint_R dx\wedge dy
-        =
-        \operatorname{Area}(R).
-        }
-      </md>
-      The work form is secretly an area-measuring instrument.
-    </p>
+    <example xml:id="c20s4-ex-field-that-measures-area">
+      <title>Seed example: a field whose work around a rectangle equals the area</title>
+      <statement>
+        <p>
+          Let
+          <md>
+            \mathbf F(x,y)=\left(-\frac y2,\frac x2\right),
+            \qquad
+            \omega=-\frac y2\,dx+\frac x2\,dy,
+          </md>
+          where <m>\omega</m> is the work <m>1</m>-form of <m>\mathbf F</m>. Walk counterclockwise around
+          the rectangle <m>R=[0,4]\times[0,3]</m>. How much work does the field do?
+        </p>
+        <p>
+          On the bottom side <m>y=0</m> and <m>dy=0</m>, so <m>\omega=0</m>. On the left side
+          <m>x=0</m> and <m>dx=0</m>, so <m>\omega=0</m> again. On the right side <m>x=4</m>,
+          <m>dx=0</m>, and <m>y</m> goes from <m>0</m> to <m>3</m>:
+          <md>
+            \int_{\text{right}}\omega = \int_0^3 \frac{4}{2}\,dy = 6.
+          </md>
+          On the top side <m>y=3</m>, <m>dy=0</m>, and <m>x</m> goes from <m>4</m> back to <m>0</m>:
+          <md>
+            \int_{\text{top}}\omega = \int_4^0 -\frac32\,dx = 6.
+          </md>
+          Altogether
+          <md>
+            \boxed{
+            \oint_{\partial R}\omega=12.
+            }
+          </md>
+        </p>
+        <p>
+          The rectangle has area <m>4\cdot3=12</m>, the same number, and Green's theorem explains the
+          match. The exterior derivative is
+          <md>
+            <mrow>d\omega \amp = \left(\frac{\partial}{\partial x}\frac x2 - \frac{\partial}{\partial y}\left(-\frac y2\right) \right)dx\wedge dy</mrow>
+            <mrow>\amp = \left(\frac12+\frac12\right)dx\wedge dy = dx\wedge dy,</mrow>
+          </md>
+          and therefore
+          <md>
+            \boxed{
+            \oint_{\partial R}\omega
+            =
+            \iint_R d\omega
+            =
+            \iint_R dx\wedge dy
+            =
+            \operatorname{Area}(R).
+            }
+          </md>
+          The same argument works for every region to which Green's theorem applies. For this field, work
+          around the boundary measures the area inside.
+        </p>
+      </statement>
+    </example>
 
     <figure xml:id="c20s4-fig-rotational-work-rectangle">
       <caption>A rotational field can do positive work around a closed curve.</caption>
       <image xml:id="c20s4-img-rotational-work-rectangle">
-        <shortdescription>A rotational field can do positive work around a closed curve.</shortdescription>
+        <shortdescription>A 4 by 3 rectangle with counterclockwise red arrows on its sides and a field of blue arrows turning about the origin.</shortdescription>
 <latex-image>
 \begin{tikzpicture}[scale=0.8, &gt;=stealth]
     \draw[-&gt;] (-0.5,0) -- (5.2,0) node[right] {\(x\)};
@@ -142,6 +111,57 @@
       </image>
     </figure>
 
+    <exercise xml:id="checkpoint-20-4-same-walk-new-field">
+      <title>Milestone: the same walk in a new field</title>
+      <statement>
+        <p>
+          Keep the counterclockwise walk around <m>R=[0,4]\times[0,3]</m> and change the field to
+          <m>\mathbf F=(y^2,x)</m>.
+        </p>
+        <p>
+<ol>
+          <li><p>Compute the work around the four sides directly.</p></li>
+          <li><p>Compute it again with Green's theorem.</p></li>
+          <li><p>In which part of the rectangle does the field help the counterclockwise direction, and in
+            which part does it oppose it?</p></li>
+        </ol>
+</p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The work is the integral of <m>\omega=y^2\,dx+x\,dy</m> around the boundary. Green's
+          theorem adds up the scalar curl inside, and the sign of the scalar curl shows which
+          direction of travel the field favors at each point.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          On the horizontal sides <m>dy=0</m>, and on the vertical sides <m>dx=0</m>. The form
+          is zero on the bottom and on the left. On the right <m>x=4</m>. On the top
+          <m>y^2=9</m>, and <m>x</m> runs from <m>4</m> to <m>0</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For Green's theorem compute <m>Q_x-P_y</m> with <m>P=y^2</m> and <m>Q=x</m>, and
+          integrate it over <m>0\le x\le4</m>, <m>0\le y\le3</m>. It depends on <m>y</m> alone.
+          At which height does it change sign?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Your two totals should agree. If their sizes or signs differ, look first at the
+          direction of travel along the top. Then integrate the scalar curl separately over the
+          part where it is positive and the part where it is negative. The two results should
+          add to the same total.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
       <em>Your task.</em> Choose one field and one closed curve.
       <md>
@@ -152,11 +172,11 @@
         \mathbf F=(2x,2y) \amp \text{gradient field}\\[1mm]
         \mathbf F=(y^2,x) \amp \text{nonconstant scalar curl}\\[1mm]
         \mathbf F=\left(\dfrac{-y}{x^2+y^2},\dfrac{x}{x^2+y^2}\right)
-        \amp \text{punctured-plane warning}
+        \amp \text{defined away from the origin only}
         \end{array}
       </md>
-      For curves, use a circle, ellipse, rectangle, triangle, or a piecewise smooth curve of
-      your own.
+      For the curve, use a circle, ellipse, triangle, or a piecewise smooth curve of your own. If you take
+      the last field, choose two curves, one that surrounds the origin and one that leaves it outside.
     </p>
 
     <p>
@@ -165,21 +185,16 @@
     <p>
 <ol>
       <li>
-        <p>Draw the vector field and the closed curve.</p>
+        <p>Draw the vector field and the closed curve, with an arrow showing the orientation.</p>
       </li>
       <li>
-        <p>Choose an orientation for the curve.</p>
+        <p>Predict the sign of the work from the picture.</p>
       </li>
       <li>
         <p>
-          Write the work form
-          <md>
-            \omega=P\,dx+Q\,dy.
-          </md>
+          Write the work form <m>\omega=P\,dx+Q\,dy</m>, parametrize the curve, and compute the line
+          integral directly.
         </p>
-      </li>
-      <li>
-        <p>Compute the line integral directly, if possible.</p>
       </li>
       <li>
         <p>
@@ -190,13 +205,14 @@
         </p>
       </li>
       <li>
-        <p>Use Green's theorem if the field is defined on the region enclosed by the curve.</p>
+        <p>Check that the field is defined and smooth on the whole region enclosed by the curve. If it is,
+          use Green's theorem.</p>
       </li>
       <li>
         <p>Compare the direct calculation with the theorem calculation.</p>
       </li>
       <li>
-        <p>Reverse the curve orientation and state what changes.</p>
+        <p>Reverse the orientation and state what changes.</p>
       </li>
     </ol>
 </p>
@@ -207,22 +223,18 @@
     <p>
 <ol>
       <li>
-        <p>Is the work positive, negative, or zero?</p>
+        <p>Did your prediction of the sign hold? Which part of the curve contributes the most work?</p>
       </li>
       <li>
-        <p>Does the field help the chosen direction of travel?</p>
-      </li>
-      <li>
-        <p>Is the field a gradient field?</p>
+        <p>Is the field a gradient field? Support your answer with a potential function or with a closed curve
+          whose work is nonzero.</p>
       </li>
       <li>
         <p>
-          If the field has zero curl away from a missing point, can the closed integral still
-          be nonzero?
+          The last field in the table has scalar curl zero wherever it is defined. Compute its work around
+          the unit circle. Which hypothesis of Green's theorem fails, and what does the answer reveal about
+          the domain?
         </p>
-      </li>
-      <li>
-        <p>What does the answer say about the domain?</p>
       </li>
     </ol>
 </p>
@@ -233,155 +245,170 @@
     <p>
 <ol>
       <li>
-        <p>the chosen field and curve,</p>
+        <p>the chosen field and curve, drawn together,</p>
       </li>
       <li>
-        <p>the parametrization of the curve,</p>
-      </li>
-      <li>
-        <p>the line integral,</p>
+        <p>the parametrization and the line integral,</p>
       </li>
       <li>
         <p>the exterior derivative <m>d\omega</m>,</p>
       </li>
       <li>
-        <p>the Green's theorem calculation, when allowed,</p>
+        <p>the Green's theorem calculation, with its hypotheses checked,</p>
       </li>
       <li>
-        <p>a paragraph explaining the role of orientation and domain holes.</p>
+        <p>a paragraph on how orientation and a missing point can each change the answer.</p>
       </li>
     </ol>
 </p>
-
-    <p>
-      A closed curve can hide a surprise. Even if every local test looks harmless, a missing
-      point inside the loop can change the answer.
-    </p>
   </subsection>
 
   <subsection xml:id="c20s4-project-flux-through-complicated-surfaces">
-    <title>Project 2: flux through complicated surfaces</title>
+    <title>Project 2: flux through curved and assembled surfaces</title>
 
     <p>
-      Flux measures how much a vector field crosses a surface. A flat disk is friendly. A
-      curved dome is less friendly. A surface made of several pieces can look intimidating.
-    </p>
-    <p>
-      The divergence theorem offers a shortcut, but only after the surface is closed.
+      Flux measures how much of a vector field crosses a surface. Through a flat disk it takes one line of
+      work. Through a dome, or a surface assembled from several pieces, a direct integral can be long. The
+      divergence theorem offers a shorter route when the surface can be closed: add a simple lid, compute
+      the total from the inside, and subtract the flux through the lid.
     </p>
 
-    <p>
-      <em>A seed example: flux through a paraboloid dome.</em> Let <m>S</m> be the dome
-      <md>
-        z=4-x^2-y^2,
-        \qquad
-        x^2+y^2\le4,
-      </md>
-      oriented upward. Together with the disk
-      <md>
-        D:\quad z=0,\qquad x^2+y^2\le4,
-      </md>
-      the dome bounds a solid <m>E</m>.
-    </p>
-    <p>
-      Let
-      <md>
-        \mathbf F(x,y,z)=(x,y,z).
-      </md>
-      We want the flux through the dome <m>S</m>.
-    </p>
-    <p>
-      The closed surface is
-      <md>
-        \partial E=S\cup D,
-      </md>
-      with outward orientation. On the dome, outward means upward and outward. On the
-      bottom disk, outward means downward.
-    </p>
-    <p>
-      The divergence is
-      <md>
-        \nabla\cdot\mathbf F
-        =
-        1+1+1
-        =
-        3.
-      </md>
-      By the divergence theorem,
-      <md>
-        \iint_{\partial E}\mathbf F\cdot\widehat{\mathbf n}\,dS
-        =
-        \iiint_E 3\,dV
-        =
-        3\operatorname{Volume}(E).
-      </md>
-    </p>
-    <p>
-      Find the volume of <m>E</m>:
-      <md>
-        <mrow>\operatorname{Volume}(E) \amp = \int_0^{2\pi}\int_0^2(4-r^2)r\,dr\,d\theta</mrow>
-        <mrow>\amp = 2\pi\left[ 2r^2-\frac14r^4 \right]_0^2</mrow>
-        <mrow>\amp = 2\pi(8-4)</mrow>
-        <mrow>\amp = 8\pi.</mrow>
-      </md>
-      So the total outward flux through the closed surface is
-      <md>
-        3(8\pi)=24\pi.
-      </md>
-    </p>
-    <p>
-      Now check the bottom disk. On <m>D</m>,
-      <md>
-        z=0,
-        \qquad
-        \widehat{\mathbf n}=(0,0,-1).
-      </md>
-      Thus
-      <md>
-        \mathbf F\cdot\widehat{\mathbf n}
-        =
-        (x,y,0)\cdot(0,0,-1)
-        =
-        0.
-      </md>
-      So the bottom disk contributes <m>0</m>. Therefore the flux through the dome is
-      <md>
-        \boxed{
-        \iint_S \mathbf F\cdot\widehat{\mathbf n}\,dS=24\pi.
-        }
-      </md>
-    </p>
-    <p>
-      In forms language, the flux form is
-      <md>
-        \Phi_{\mathbf F}
-        =
-        x\,dy\wedge dz
-        +
-        y\,dz\wedge dx
-        +
-        z\,dx\wedge dy,
-      </md>
-      and
-      <md>
-        d\Phi_{\mathbf F}
-        =
-        3\,dx\wedge dy\wedge dz.
-      </md>
-      The same computation says
-      <md>
-        \int_{\partial E}\Phi_{\mathbf F}
-        =
-        \int_E d\Phi_{\mathbf F}.
-      </md>
-    </p>
+    <example xml:id="c20s4-ex-paraboloid-dome">
+      <title>Seed example: flux through a dome, found by closing it with a disk</title>
+      <statement>
+        <p>
+          Let <m>S</m> be the dome
+          <md>
+            z=4-x^2-y^2,
+            \qquad
+            x^2+y^2\le4,
+          </md>
+          oriented upward, and let <m>\mathbf F(x,y,z)=(x,y,z)</m>. We want the flux of <m>\mathbf F</m>
+          through <m>S</m>.
+        </p>
+        <p>
+          The dome is open at the bottom. Close it with the disk <m>D</m> given by <m>z=0</m>,
+          <m>x^2+y^2\le4</m>. The two surfaces together bound a solid <m>E</m>, and
+          <m>\partial E=S\cup D</m> is oriented outward: away from the solid, which means upward on the dome
+          and downward on the disk.
+        </p>
+        <p>
+          The divergence is <m>\nabla\cdot\mathbf F=1+1+1=3</m>, so the divergence theorem gives
+          <md>
+            \iint_{\partial E}\mathbf F\cdot\widehat{\mathbf n}\,dS
+            =
+            \iiint_E 3\,dV
+            =
+            3\operatorname{Volume}(E).
+          </md>
+          The volume is
+          <md>
+            <mrow>\operatorname{Volume}(E) \amp = \int_0^{2\pi}\int_0^2(4-r^2)r\,dr\,d\theta</mrow>
+            <mrow>\amp = 2\pi\left[ 2r^2-\frac14r^4 \right]_0^2
+            = 2\pi(8-4)
+            = 8\pi,</mrow>
+          </md>
+          so the total outward flux is <m>3(8\pi)=24\pi</m>.
+        </p>
+        <p>
+          Now subtract the lid. On <m>D</m> we have <m>z=0</m> and
+          <m>\widehat{\mathbf n}=(0,0,-1)</m>, so
+          <md>
+            \mathbf F\cdot\widehat{\mathbf n}
+            =
+            (x,y,0)\cdot(0,0,-1)
+            =
+            0.
+          </md>
+          The field runs along the disk, and the disk contributes <m>0</m>. Therefore
+          <md>
+            \boxed{
+            \iint_S \mathbf F\cdot\widehat{\mathbf n}\,dS=24\pi.
+            }
+          </md>
+        </p>
+        <p>
+          In forms language, the flux form is
+          <md>
+            \Phi_{\mathbf F}
+            =
+            x\,dy\wedge dz
+            +
+            y\,dz\wedge dx
+            +
+            z\,dx\wedge dy,
+            \qquad
+            d\Phi_{\mathbf F}
+            =
+            3\,dx\wedge dy\wedge dz,
+          </md>
+          and the same computation reads
+          <md>
+            \int_{\partial E}\Phi_{\mathbf F}
+            =
+            \int_E d\Phi_{\mathbf F}.
+          </md>
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-20-4-lid-that-counts">
+      <title>Milestone: a lid that counts</title>
+      <statement>
+        <p>
+          Let <m>S</m> be the upper unit hemisphere <m>x^2+y^2+z^2=1</m>, <m>z\ge0</m>, oriented upward, and
+          let <m>\mathbf F=(0,0,z+1)</m>.
+        </p>
+        <p>
+<ol>
+          <li><p>Find the outward flux through the closed surface made of <m>S</m> and its flat base.</p></li>
+          <li><p>Find the outward flux through the base alone.</p></li>
+          <li><p>Find the flux through <m>S</m>. A classmate answers <m>\frac{2\pi}3</m>. What was
+            forgotten?</p></li>
+        </ol>
+</p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The dome alone is an open surface. With its flat base it encloses a solid, and the
+          divergence theorem gives the flux through both pieces together. The dome's share is
+          what remains after the base is accounted for.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The divergence is <m>1</m>, so the flux through the closed surface equals the volume
+          of the half ball. The ball of radius <m>1</m> has volume <m>\frac{4\pi}3</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          On the base <m>z=0</m> the field is <m>(0,0,1)</m> and the outward normal is
+          <m>(0,0,-1)</m>. The dot product is constant, so multiply it by the area of the disk.
+          Then solve <m>\text{closed}=\text{dome}+\text{base}</m> for the dome, and keep the
+          sign of the base.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Compute the dome directly. On the unit sphere the outward normal is <m>(x,y,z)</m>, so
+          <m>\mathbf F\cdot\widehat{\mathbf n}=(z+1)z</m>. Set <m>z=\cos\phi</m> and integrate
+          with <m>dS=\sin\phi\,d\phi\,d\theta</m> over <m>0\le\phi\le\frac\pi2</m>. The result
+          should match yours.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
       <em>Your task.</em> Choose one surface.
       <md>
         \begin{array}{c|c}
         \text{Surface} \amp \text{Suggested field} \\ \hline
-        \text{paraboloid cap} \amp (x,y,z)\\[1mm]
+        \text{paraboloid cap above a plane }z=c \amp (x,y,z)\\[1mm]
         \text{hemisphere with disk base} \amp (0,0,z)\\[1mm]
         \text{cylinder side plus caps} \amp (x,y,1)\\[1mm]
         \text{box with one face removed} \amp (x^2,y,z)\\[1mm]
@@ -396,25 +423,26 @@
     <p>
 <ol>
       <li>
-        <p>Draw the surface and state its orientation.</p>
+        <p>Draw the surface with a normal arrow on every piece.</p>
       </li>
       <li>
-        <p>Decide whether the surface is closed.</p>
-      </li>
-      <li>
-        <p>If it is not closed, add simple pieces to close it.</p>
+        <p>Decide whether the surface is closed. If it is open, add simple pieces that close it, and orient
+          every piece outward.</p>
       </li>
       <li>
         <p>
-          Compute the flux through the closed surface using the divergence theorem, if
-          possible.
+          Check that the field is smooth on the enclosed solid, and compute the closed flux with the
+          divergence theorem.
         </p>
       </li>
       <li>
-        <p>Compute or subtract the flux through the added pieces.</p>
+        <p>Compute the flux through each added piece and subtract it.</p>
       </li>
       <li>
-        <p>State the flux through the original surface.</p>
+        <p>State the flux through the original surface, with its orientation.</p>
+      </li>
+      <li>
+        <p>Confirm the result by a direct surface integral, at least on one piece.</p>
       </li>
       <li>
         <p>
@@ -439,19 +467,24 @@
     <p>
 <ol>
       <li>
-        <p>Is the surface open or closed?</p>
+        <p>On which pieces is the flux positive, and where does the field enter the solid?</p>
       </li>
       <li>
-        <p>What does <q>outward</q> mean for each piece?</p>
+        <p>Which pieces have zero flux because the field runs along them, and which because contributions
+          cancel?</p>
       </li>
       <li>
-        <p>Which pieces contribute zero flux by symmetry or by the direction of the field?</p>
-      </li>
-      <li>
-        <p>Is the divergence theorem faster than a direct surface integral?</p>
+        <p>Compare the lengths of the two methods. Which one would you choose for a different field on the same
+          surface?</p>
       </li>
       <li>
         <p>What would change if the orientation were reversed?</p>
+      </li>
+      <li>
+        <p>Let <m>\mathbf F</m> be the gravity field of a planet, and let the surface be a sphere centered at
+          its center. Follow <xref ref="c15s6-connection-shell-theorem" text="title"/> to find the mass inside
+          from the flux. How does the answer lead to the motion in
+          <xref ref="c11s4-connection-falling-through-earth" text="title"/>?</p>
       </li>
     </ol>
 </p>
@@ -462,57 +495,43 @@
     <p>
 <ol>
       <li>
-        <p>a drawing of the surface,</p>
+        <p>a drawing of the surface, its added pieces, and all normals,</p>
       </li>
       <li>
-        <p>the vector field,</p>
+        <p>the vector field and its divergence,</p>
       </li>
       <li>
-        <p>the orientation,</p>
+        <p>a table with the flux through each piece and the closed total,</p>
       </li>
       <li>
-        <p>the closed-surface construction,</p>
+        <p>the final flux through the requested surface,</p>
       </li>
       <li>
-        <p>the divergence calculation,</p>
+        <p>a direct check on at least one piece,</p>
       </li>
       <li>
-        <p>the flux through any added pieces,</p>
-      </li>
-      <li>
-        <p>the final flux through the requested surface.</p>
+        <p>a paragraph explaining which part of the difficulty moved from the surface into the
+          solid.</p>
       </li>
     </ol>
 </p>
-
-    <p>
-      A surface integral can be hard because the surface is curved. The divergence theorem
-      moves the difficulty into the solid it bounds. Sometimes the inside is easier than the
-      skin.
-    </p>
   </subsection>
 
   <subsection xml:id="c20s4-project-greens-theorem-area-from-gps">
     <title>Project 3: Green's theorem and area from GPS boundary data</title>
 
     <p>
-      A region's area can be found without filling the region with a grid. It can be found by
-      walking around the boundary.
-    </p>
-    <p>
-      Green's theorem explains why.
-    </p>
-    <p>
-      Let
+      A surveyor can find the area of a field by walking around its edge. The person inside the field,
+      counting squares, gets the same number. Green's theorem explains why. Let
       <md>
         \eta=\frac12(x\,dy-y\,dx).
       </md>
       Then
       <md>
-        <mrow>d\eta \amp = \frac12(dx\wedge dy-dy\wedge dx)</mrow>
-        <mrow>\amp = dx\wedge dy.</mrow>
+        d\eta = \frac12(dx\wedge dy-dy\wedge dx)
+        = dx\wedge dy,
       </md>
-      So, for a positively oriented boundary,
+      so for a positively oriented boundary
       <md>
         \boxed{
         \operatorname{Area}(R)
@@ -520,65 +539,64 @@
         \oint_{\partial R}\frac12(x\,dy-y\,dx).
         }
       </md>
-      This formula is the continuous version of the shoelace formula for polygons.
+      For a polygon this integral becomes a short sum, known as the shoelace formula. A mechanical
+      instrument that evaluates the same integral by rolling a wheel along the boundary is described in
+      <xref ref="c14s2-connection-planimeter" text="title"/>.
     </p>
 
-    <p>
-      <em>A seed example: four boundary points.</em> Suppose a surveyor records four boundary
-      points of a small field, measured in meters from a local reference point:
-      <md>
-        \begin{array}{c|cc}
-        \text{Point} \amp x \amp y \\ \hline
-        P_0 \amp 0 \amp 0\\
-        P_1 \amp 5 \amp 1\\
-        P_2 \amp 4 \amp 4\\
-        P_3 \amp 1 \amp 3
-        \end{array}
-      </md>
-      Assume the points are listed counterclockwise and connected by straight segments.
-    </p>
-    <p>
-      On a line segment from
-      <md>
-        (x_i,y_i)
-      </md>
-      to
-      <md>
-        (x_{i+1},y_{i+1}),
-      </md>
-      the integral of <m>\eta</m> is
-      <md>
-        \boxed{
-        \frac12(x_i y_{i+1}-y_i x_{i+1}).
-        }
-      </md>
-      Therefore
-      <md>
-        <mrow>\operatorname{Area} \amp = \frac12\sum_{i=0}^{3} (x_i y_{i+1}-y_i x_{i+1})</mrow>
-        <mrow>\amp = \frac12\Bigl[ (0\cdot1-0\cdot5) + (5\cdot4-1\cdot4)</mrow>
-        <mrow>\amp \qquad + (4\cdot3-4\cdot1) + (1\cdot0-3\cdot0) \Bigr]</mrow>
-        <mrow>\amp = \frac12(0+16+8+0)</mrow>
-        <mrow>\amp = 12.</mrow>
-      </md>
-      So the field has area
-      <md>
-        \boxed{
-        12\text{ m}^2.
-        }
-      </md>
-    </p>
-    <p>
-      If the points were listed clockwise, the same calculation would give
-      <md>
-        -12.
-      </md>
-      The negative sign records the reversed boundary orientation; physical area is the absolute value.
-    </p>
+    <example xml:id="c20s4-ex-four-survey-points">
+      <title>Seed example: the area of a field from four corners</title>
+      <statement>
+        <p>
+          A surveyor records four corners of a small field, in meters from a local reference point:
+          <md>
+            \begin{array}{c|cc}
+            \text{Point} \amp x \amp y \\ \hline
+            P_0 \amp 0 \amp 0\\
+            P_1 \amp 5 \amp 1\\
+            P_2 \amp 4 \amp 4\\
+            P_3 \amp 1 \amp 3
+            \end{array}
+          </md>
+          The points are listed counterclockwise and connected by straight segments. What is the area?
+        </p>
+        <p>
+          On the segment from <m>(x_i,y_i)</m> to <m>(x_{i+1},y_{i+1})</m>, the integral of <m>\eta</m>
+          is
+          <md>
+            \boxed{
+            \frac12(x_i y_{i+1}-y_i x_{i+1}).
+            }
+          </md>
+          This is the signed area of the triangle formed by the origin and the segment. Adding the four
+          sides, with <m>P_4=P_0</m>, gives
+          <md>
+            <mrow>\operatorname{Area} \amp = \frac12\sum_{i=0}^{3} (x_i y_{i+1}-y_i x_{i+1})</mrow>
+            <mrow>\amp = \frac12\Bigl[ (0\cdot1-0\cdot5) + (5\cdot4-1\cdot4)</mrow>
+            <mrow>\amp \qquad + (4\cdot3-4\cdot1) + (1\cdot0-3\cdot0) \Bigr]</mrow>
+            <mrow>\amp = \frac12(0+16+8+0)</mrow>
+            <mrow>\amp = 12.</mrow>
+          </md>
+          So the field has area
+          <md>
+            \boxed{
+            12\text{ m}^2.
+            }
+          </md>
+          The answer is plausible: the field fits inside a <m>5</m> by <m>4</m> rectangle of area
+          <m>20\text{ m}^2</m>.
+        </p>
+        <p>
+          Listing the points clockwise gives <m>-12</m>. The sign records the direction of the walk, and the
+          physical area is the absolute value.
+        </p>
+      </statement>
+    </example>
 
     <figure xml:id="c20s4-fig-shoelace-boundary">
       <caption>Green's theorem turns a boundary walk into an area calculation.</caption>
       <image xml:id="c20s4-img-shoelace-boundary">
-        <shortdescription>Green's theorem turns a boundary walk into an area calculation.</shortdescription>
+        <shortdescription>A quadrilateral with corners (0,0), (5,1), (4,4), and (1,3), with red arrows running counterclockwise on its sides.</shortdescription>
 <latex-image>
 \begin{tikzpicture}[scale=0.75, &gt;=stealth]
     \draw[-&gt;] (-0.5,0) -- (6.2,0) node[right] {\(x\)};
@@ -604,24 +622,82 @@
       </image>
     </figure>
 
+    <exercise xml:id="checkpoint-20-4-swapped-survey-points">
+      <title>Milestone: two points in the wrong order</title>
+      <statement>
+        <p>
+          A tired surveyor writes the four corners of the seed example in the order
+          <m>P_0,P_2,P_1,P_3</m>.
+        </p>
+        <p>
+<ol>
+          <li><p>Sketch the polygon that this list describes.</p></li>
+          <li><p>Compute the shoelace sum for the wrong list.</p></li>
+          <li><p>The sum is far from <m>12</m>. Use your sketch to explain its size and its sign.</p></li>
+        </ol>
+</p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The shoelace sum adds signed areas. A loop traveled counterclockwise counts as
+          positive, and a loop traveled clockwise counts as negative.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The closed path now runs through <m>(0,0)</m>, <m>(4,4)</m>, <m>(5,1)</m>,
+          <m>(1,3)</m>, and back. Draw it with arrows. In the shoelace sum, the two terms that
+          involve <m>(0,0)</m> are zero.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Two sides cross: the one along <m>y=x</m> and the one from <m>(5,1)</m> to
+          <m>(1,3)</m>, which lies on <m>x+2y=7</m>. Find the crossing point. It cuts the figure
+          into two triangles. Mark the direction of travel around each one.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Compute the area of each triangle from its corners. Give it a plus sign for
+          counterclockwise travel and a minus sign for clockwise travel. The two signed areas
+          should add to your shoelace sum.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
       <em>Your task.</em> Choose one boundary data set.
     </p>
 
     <p>
-      <em>Option A. Use provided data.</em> Use the four-point data from the seed example. Then
-      add more points to create a six-point or eight-point polygon and compute its area.
+      <em>Option A. A growing polygon.</em> Start from the four points of the seed example. Add points to
+      make a six-point or eight-point polygon, and compute its area. Predict how the area changes with each
+      new point before you compute.
     </p>
 
     <p>
       <em>Option B. Create a boundary.</em> Draw an irregular region on graph paper. Record its
-      boundary points in order. Compute the area using the shoelace formula.
+      boundary points in order, and compute the area with the shoelace formula.
     </p>
 
     <p>
-      <em>Option C. Use local GPS-style data.</em> Record boundary points of a small region.
-      Convert the locations to local planar coordinates measured in meters before using the
-      formula. Latitude and longitude degrees are not distances.
+      <em>Option C. Use local GPS-style data.</em> Record boundary points of a small region, such as a
+      playground or a parking lot. GPS gives latitude and longitude in degrees, and the formula needs
+      lengths in meters. Choose a reference point with latitude <m>\varphi_0</m>. With angles in radians and
+      <m>R=6.371\times10^6</m> meters,
+      <md>
+        x\approx R\cos\varphi_0\,\Delta(\text{longitude}),
+        \qquad
+        y\approx R\,\Delta(\text{latitude}).
+      </md>
+      Explain where the factor <m>\cos\varphi_0</m> comes from. The connection
+      <xref ref="c7s3-connection-flat-earth" text="title"/> shows why flat coordinates are accurate enough
+      over such a small region.
     </p>
 
     <p>
@@ -636,13 +712,10 @@
     <p>
 <ol>
       <li>
-        <p>List the boundary points in order.</p>
+        <p>List the boundary points in order and plot the polygon.</p>
       </li>
       <li>
-        <p>Plot the polygon.</p>
-      </li>
-      <li>
-        <p>Check the orientation.</p>
+        <p>Check the orientation, and check that the sides meet only at the corners.</p>
       </li>
       <li>
         <p>
@@ -656,11 +729,12 @@
         <p>Interpret the sign.</p>
       </li>
       <li>
-        <p>Compare with a rough grid-counting estimate.</p>
+        <p>Estimate the area a second time by counting grid squares.</p>
       </li>
       <li>
         <p>
-          Explain how this formula comes from Green's theorem:
+          Derive the segment formula by parametrizing one side, and explain how the whole sum comes from
+          Green's theorem:
           <md>
             \oint_{\partial R}\frac12(x\,dy-y\,dx)
             =
@@ -677,19 +751,18 @@
     <p>
 <ol>
       <li>
-        <p>What happens if two boundary points are listed in the wrong order?</p>
+        <p>Shift every point by the same vector. Show that the shoelace sum stays the same.</p>
       </li>
       <li>
-        <p>What happens if the boundary crosses itself?</p>
+        <p>Why must an inner boundary be oriented clockwise? Compute what happens if it is counterclockwise.</p>
       </li>
       <li>
-        <p>How does the sign detect clockwise versus counterclockwise order?</p>
+        <p>If the true boundary is curved, does the polygon overestimate or underestimate the area? How does the
+          answer depend on which way the boundary bends?</p>
       </li>
       <li>
-        <p>Why must an inner boundary be oriented clockwise?</p>
-      </li>
-      <li>
-        <p>How accurate is the polygon area if the true boundary is curved?</p>
+        <p>If your corners have integer coordinates, count the grid points inside and on the boundary, and test
+          the formula in <xref ref="c14s3-connection-pick-heat" text="title"/>.</p>
       </li>
     </ol>
 </p>
@@ -700,30 +773,26 @@
     <p>
 <ol>
       <li>
-        <p>a table of boundary points,</p>
+        <p>a table of boundary points with units,</p>
       </li>
       <li>
-        <p>a plot of the boundary,</p>
+        <p>a plot of the boundary with its orientation,</p>
       </li>
       <li>
-        <p>the shoelace computation,</p>
+        <p>the shoelace computation and the area with units,</p>
       </li>
       <li>
-        <p>the area with units,</p>
+        <p>the grid-counting estimate,</p>
       </li>
       <li>
-        <p>a Green's theorem explanation,</p>
+        <p>the derivation from Green's theorem,</p>
       </li>
       <li>
-        <p>a short error discussion.</p>
+        <p>a short discussion of measurement error: if each point may be off by <m>3</m> meters, as with a
+          telephone, how uncertain is your area?</p>
       </li>
     </ol>
 </p>
-
-    <p>
-      This project is a good example of the book's main theme. The area lies inside the
-      region, but the calculation only walks around the edge.
-    </p>
   </subsection>
 
   <subsection xml:id="c20s4-project-divergence-theorem-flux-balance">
@@ -739,73 +808,68 @@
         \iiint_E \nabla\cdot\mathbf J\,dV.
         }
       </md>
-    </p>
-    <p>
-      In <xref ref="ch19-conservation-laws"/>, this became a conservation law. If <m>\mathbf J</m> is a flux
-      density, then outward flux is loss from the region unless sources replace it.
-    </p>
-    <p>
-      This project checks that balance numerically.
+      In <xref ref="ch19-conservation-laws"/> this became part of a conservation law. If <m>\mathbf J</m> is
+      the flux density of a stored substance, the outward flux is the rate at which the region loses it
+      through its boundary. Programs that simulate heat, air, or water check this balance constantly. In this
+      project you carry out the same check.
     </p>
 
-    <p>
-      <em>A seed example: flux through a unit cube.</em> Let
-      <md>
-        E=[0,1]\times[0,1]\times[0,1],
-      </md>
-      and let
-      <md>
-        \mathbf J(x,y,z)=(x^2,y,z).
-      </md>
-      First compute the divergence:
-      <md>
-        \nabla\cdot\mathbf J
-        =
-        2x+1+1
-        =
-        2x+2.
-      </md>
-      The volume integral is
-      <md>
-        <mrow>\iiint_E(2x+2)\,dV \amp = \int_0^1\int_0^1\int_0^1(2x+2)\,dz\,dy\,dx</mrow>
-        <mrow>\amp = \int_0^1(2x+2)\,dx</mrow>
-        <mrow>\amp = \left[x^2+2x\right]_0^1</mrow>
-        <mrow>\amp = 3.</mrow>
-      </md>
-    </p>
-    <p>
-      Now compute the outward flux through the six faces.
-      <md>
-        \begin{array}{c|c|c|c}
-        \text{Face} \amp \widehat{\mathbf n} \amp \mathbf J\cdot\widehat{\mathbf n}
-        \amp \text{Flux} \\ \hline
-        x=1 \amp (1,0,0) \amp 1 \amp 1\\
-        x=0 \amp (-1,0,0) \amp 0 \amp 0\\
-        y=1 \amp (0,1,0) \amp 1 \amp 1\\
-        y=0 \amp (0,-1,0) \amp 0 \amp 0\\
-        z=1 \amp (0,0,1) \amp 1 \amp 1\\
-        z=0 \amp (0,0,-1) \amp 0 \amp 0
-        \end{array}
-      </md>
-      So the total outward flux is
-      <md>
-        1+0+1+0+1+0=3.
-      </md>
-      The two sides match:
-      <md>
-        \boxed{
-        \iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS
-        =
-        \iiint_E\nabla\cdot\mathbf J\,dV
-        =
-        3.
-        }
-      </md>
-    </p>
+    <example xml:id="c20s4-ex-flux-balance-cube">
+      <title>Seed example: both sides of the balance on a unit cube</title>
+      <statement>
+        <p>
+          Let <m>E=[0,1]\times[0,1]\times[0,1]</m> and <m>\mathbf J(x,y,z)=(x^2,y,z)</m>. We compute both
+          sides of the divergence theorem.
+        </p>
+        <p>
+          The divergence is
+          <md>
+            \nabla\cdot\mathbf J
+            =
+            2x+1+1
+            =
+            2x+2,
+          </md>
+          and its integral over the cube is
+          <md>
+            \iiint_E(2x+2)\,dV = \int_0^1\int_0^1\int_0^1(2x+2)\,dz\,dy\,dx
+            = \left[x^2+2x\right]_0^1 = 3.
+          </md>
+        </p>
+        <p>
+          On each face of the cube, <m>\mathbf J\cdot\widehat{\mathbf n}</m> is constant, and the face has
+          area <m>1</m>:
+          <md>
+            \begin{array}{c|c|c|c}
+            \text{Face} \amp \widehat{\mathbf n} \amp \mathbf J\cdot\widehat{\mathbf n}
+            \amp \text{Flux} \\ \hline
+            x=1 \amp (1,0,0) \amp 1 \amp 1\\
+            x=0 \amp (-1,0,0) \amp 0 \amp 0\\
+            y=1 \amp (0,1,0) \amp 1 \amp 1\\
+            y=0 \amp (0,-1,0) \amp 0 \amp 0\\
+            z=1 \amp (0,0,1) \amp 1 \amp 1\\
+            z=0 \amp (0,0,-1) \amp 0 \amp 0
+            \end{array}
+          </md>
+          The total outward flux is <m>1+0+1+0+1+0=3</m>. The two sides match:
+          <md>
+            \boxed{
+            \iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS
+            =
+            \iiint_E\nabla\cdot\mathbf J\,dV
+            =
+            3.
+            }
+          </md>
+          Everything produced inside the cube leaves through the three faces <m>x=1</m>, <m>y=1</m>, and
+          <m>z=1</m>.
+        </p>
+      </statement>
+    </example>
 
     <p>
-      <em>Numerical flux balance.</em> In a numerical calculation, the two sides may not match
-      exactly. We can measure the error by the residual
+      <em>Numerical flux balance.</em> When both sides are estimated by sums, they usually differ a little.
+      The difference is called the residual:
       <md>
         \boxed{
         \mathcal R
@@ -819,45 +883,88 @@
         \right).
         }
       </md>
-      For an exact calculation,
-      <md>
-        \mathcal R=0.
-      </md>
-      For a numerical calculation, the residual tests agreement of the two estimates.
-      A small residual alone does not guarantee either estimate is accurate, because their
-      errors can cancel. Compare refined grids or a known exact answer as well.
-      A large residual can reveal errors in the grid, data, formula, or orientation.
+      An exact calculation has <m>\mathcal R=0</m>. For estimates, the residual tests whether the two
+      agree. A large residual points to an error in the grid, the data, a formula, or an orientation. A small
+      residual is good evidence and still leaves room for doubt, because two errors can cancel. Refine the
+      grid, or compare with a known exact answer, before you trust the numbers.
     </p>
+
+    <exercise xml:id="checkpoint-20-4-residual-drops-by-four">
+      <title>Milestone: watch the residual shrink</title>
+      <statement>
+        <p>
+          On the unit cube, take <m>\mathbf J=(x^3,y,z)</m>.
+        </p>
+        <p>
+<ol>
+          <li><p>Compute the exact outward flux through the six faces.</p></li>
+          <li><p>Estimate the interior integral of <m>\nabla\cdot\mathbf J</m> with one midpoint, the center
+            of the cube. Find the residual.</p></li>
+          <li><p>Cut the cube into two halves at <m>x=\frac12</m> and use the midpoint of each half. Find the
+            new residual, and predict the residual for four slabs.</p></li>
+        </ol>
+</p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The boundary flux here is exact, so the residual is the error of the midpoint estimate
+          inside the cube. How does the error of the midpoint rule respond when the cells are
+          cut in half?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          On each face <m>\mathbf J\cdot\widehat{\mathbf n}</m> is constant and the area is
+          <m>1</m>, as in the seed example. For the interior, the divergence <m>3x^2+2</m>
+          depends on <m>x</m> alone.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          With one cell, evaluate the divergence at <m>x=\frac12</m> and multiply by the volume
+          <m>1</m>. With two halves, evaluate it at <m>x=\frac14</m> and at <m>x=\frac34</m>,
+          and give each value the volume <m>\frac12</m>. Then divide the first residual by the
+          second.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The exact integral <m>\int_0^1(3x^2+2)\,dx</m> should equal your boundary flux. Test
+          your prediction for four slabs with the midpoints
+          <m>x=\frac18,\frac38,\frac58,\frac78</m>, each with volume <m>\frac14</m>.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
       <em>Your task.</em> Choose one version.
     </p>
 
     <p>
-      <em>Option A. Exact cube check.</em> Use a rectangular box and a polynomial field. Compute
-      both sides exactly.
+      <em>Option A. Exact box check.</em> Use a rectangular box with three different side lengths and a
+      polynomial field in which each component depends on at least two variables. Compute both sides exactly.
     </p>
 
     <p>
       <em>Option B. Numerical cube check.</em> Use midpoint or trapezoid sums on the six faces
-      and inside the box. Estimate both sides and compute the residual.
+      and inside the box. Estimate both sides on three grids, each twice as fine as the one before, and
+      record the residuals.
     </p>
 
     <p>
       <em>Option C. Incompressible flow.</em> Choose a divergence-free field, such as
-      <md>
-        \mathbf J=(-y,x,0)
-      </md>
-      or
-      <md>
-        \mathbf J=(yz,xz,xy)
-      </md>
-      after checking its divergence. Estimate the outward flux through a closed surface and
-      explain why it should be close to <m>0</m>.
+      <m>\mathbf J=(-y,x,0)</m> or <m>\mathbf J=(yz,xz,xy)</m>, after checking its divergence. Estimate the
+      outward flux through a closed surface, and explain why it should be close to <m>0</m>. Show which
+      parts of the surface the flow enters and which parts it leaves.
     </p>
 
     <p>
-      <em>Option D. Flux balance with sources.</em> Use a source function <m>s(x,y,z)</m>. Compare
+      <em>Option D. Flux balance with sources.</em> Use a density <m>\rho(x,y,z,t)</m>, a flux density
+      <m>\mathbf J</m>, and a source function <m>s(x,y,z)</m>. Check
       the conservation law
       <md>
         \frac{d}{dt}\iiint_E\rho\,dV
@@ -866,7 +973,7 @@
         =
         \iiint_E s\,dV.
       </md>
-      Use simple functions so the terms can be computed by hand or by a small program.
+      Use polynomial functions, so that you can compute every term by hand or with a small program.
     </p>
 
     <p>
@@ -875,25 +982,20 @@
     <p>
 <ol>
       <li>
-        <p>State the region <m>E</m>.</p>
+        <p>State the region <m>E</m> and the vector field <m>\mathbf J</m>, with units if they have a physical
+          meaning.</p>
       </li>
       <li>
-        <p>Draw or describe the boundary orientation.</p>
-      </li>
-      <li>
-        <p>State the vector field <m>\mathbf J</m>.</p>
+        <p>Draw the region with an outward normal on every face.</p>
       </li>
       <li>
         <p>
-          Compute
-          <md>
-            \nabla\cdot\mathbf J.
-          </md>
+          Compute <m>\nabla\cdot\mathbf J</m>.
         </p>
       </li>
       <li>
         <p>
-          Estimate or compute the volume integral:
+          Estimate or compute the volume integral
           <md>
             \iiint_E\nabla\cdot\mathbf J\,dV.
           </md>
@@ -901,26 +1003,17 @@
       </li>
       <li>
         <p>
-          Estimate or compute the boundary flux:
+          Estimate or compute the boundary flux
           <md>
-            \iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS.
+            \iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS,
           </md>
+          face by face.
         </p>
       </li>
       <li>
         <p>
-          Compute the residual:
-          <md>
-            \mathcal R
-            =
-            \text{boundary flux}
-            -
-            \text{interior divergence}.
-          </md>
+          Compute the residual <m>\mathcal R</m>, boundary flux minus interior divergence, on every grid.
         </p>
-      </li>
-      <li>
-        <p>Explain the sign convention.</p>
       </li>
     </ol>
 </p>
@@ -931,29 +1024,26 @@
     <p>
 <ol>
       <li>
-        <p>Which faces contribute positive flux?</p>
+        <p>Which faces contribute positive flux, which negative, and which zero? Describe the flow in
+          words.</p>
       </li>
       <li>
-        <p>Which faces contribute negative flux?</p>
-      </li>
-      <li>
-        <p>Which faces contribute zero flux?</p>
-      </li>
-      <li>
-        <p>Does the residual shrink when the grid is refined?</p>
+        <p>By what factor does the residual shrink when the grid is refined?</p>
       </li>
       <li>
         <p>
-          If the residual is large, is the likely problem numerical error, orientation error, or
-          a wrong formula?
+          Reverse the normal on one face on purpose. How large is the residual now, and does refinement
+          reduce it?
         </p>
       </li>
       <li>
         <p>
-          How does this project connect to the continuity equation
+          Suppose <m>\mathbf J</m> is the flux density of a substance with density <m>\rho</m>, and there are
+          no sources. Use the continuity equation
           <md>
-            \rho_t+\nabla\cdot\mathbf J=s?
+            \rho_t+\nabla\cdot\mathbf J=0
           </md>
+          to say where in your region the density is falling fastest.
         </p>
       </li>
     </ol>
@@ -971,16 +1061,13 @@
         <p>the divergence calculation,</p>
       </li>
       <li>
-        <p>the boundary flux calculation,</p>
-      </li>
-      <li>
         <p>a table of face contributions,</p>
       </li>
       <li>
-        <p>the residual,</p>
+        <p>a table of residuals for each grid, or a statement that both sides are exact,</p>
       </li>
       <li>
-        <p>a short paragraph explaining what the balance law means.</p>
+        <p>a short paragraph explaining what the balance law says about your field.</p>
       </li>
     </ol>
 </p>
@@ -990,8 +1077,8 @@
     <p>
       Vector calculus has two dialects. One uses gradients, curls, divergences, dot products,
       and normal vectors. The other uses <m>1</m>-forms, <m>2</m>-forms, <m>3</m>-forms, and the single
-      operator <m>d</m>. The next group of projects asks you to translate between those dialects
-      and to check, by examples, that the theorem underneath them is the same:
+      operator <m>d</m>. The next group of projects asks you to translate between them and to check, by
+      examples, that one theorem stands behind both:
       <md>
         \int_{\partial M}\omega=\int_M d\omega.
       </md>

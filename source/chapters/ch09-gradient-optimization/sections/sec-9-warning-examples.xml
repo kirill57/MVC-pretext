@@ -1,66 +1,75 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Converted from multivariable_calculus/chapters/ch09-gradient-optimization.tex, Section 9.6.
      Status: CONVERTED. --><section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec-9-warning-examples">
-  <title>Warning examples</title>
+  <title>Testing the hypotheses</title>
 
   <introduction>
 <p>
-    The tests in this chapter are powerful because they are conditional. They say:
-    <md>\text{if the hypotheses hold, then the conclusion follows.}</md>
-    A warning example shows what can happen when one of the hypotheses is missing, or when a
-    test is used beyond what it says.
+    Every test in this chapter has the form <q>if the hypotheses hold, then the conclusion
+    follows.</q> One way to understand a theorem well is to remove one hypothesis and watch what
+    happens. This section collects one example for each tool. Each example is small enough to
+    remember, and each one tells you what to check before you trust the tool.
   </p>
 
   </introduction>
 
   <subsection xml:id="c9s6-critical-point-not-extremum">
-    <title>A critical point that is not an extremum</title>
+    <title>A zero gradient at a saddle</title>
 
     <p>
-      The equation
-      <md>\nabla f=\mathbf 0</md>
-      does not mean maximum or minimum. It means first-order silence.
-    </p>
-
-    <p>
-      Let
+      The equation <m>\nabla f=\mathbf 0</m> says that <m>f</m> is flat to first order. Let
       <md>f(x,y)=x^2-y^2.</md>
-      Then
-      <md>f_x=2x,\qquad f_y=-2y.</md>
-      So
-      <md>\nabla f(0,0)=\mathbf 0.</md>
-      The origin is a critical point.
+      Then <m>f_x=2x</m> and <m>f_y=-2y</m>, so <m>\nabla f(0,0)=\mathbf 0</m> and the origin is a
+      critical point. The two axes disagree about it:
+      <md>f(x,0)=x^2\gt0\quad\text{for }x\ne0,\qquad f(0,y)=-y^2\lt0\quad\text{for }y\ne0.</md>
+      Every small disk around the origin contains larger values and smaller values, so the origin
+      is a saddle point.
     </p>
 
     <p>
-      But along the <m>x</m>-axis,
-      <md>f(x,0)=x^2\gt0</md>
-      for <m>x\ne0</m>. Along the <m>y</m>-axis,
-      <md>f(0,y)=-y^2\lt0</md>
-      for <m>y\ne0</m>.
+      The gradient equation finds candidates. Classifying them takes information of second or
+      higher order.
     </p>
-
-    <p>
-      Thus every small disk around the origin contains points where <m>f</m> is larger than
-      <m>f(0,0)</m> and points where <m>f</m> is smaller. The origin is a saddle point.
-    </p>
-
-    <p>The gradient equation finds candidates. It does not classify them.</p>
 
     <exercise xml:id="checkpoint-9-6-zero-gradient-no-extremum">
-      <title>Why does <m>\nabla f=\mathbf 0</m> not settle the question?</title>
+      <title>Turn the dial</title>
       <statement>
         <p>
-          At a critical point we have <m>\nabla f=\mathbf 0</m>, yet the point may be neither a
-          maximum nor a minimum. In your own words, why can a vanishing gradient fail to tell a
-          peak from a valley from a saddle?
+          Let <m>f_k(x,y)=x^2+ky^2</m>, where <m>k</m> is a dial you can turn. Show that the origin
+          is a critical point for every <m>k</m>. Classify it for <m>k=1</m>, <m>k=0</m>, and
+          <m>k=-1</m>. For which values of <m>k</m> does the second derivative test decide?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          A zero gradient only reports that <m>f</m> is flat to first order. Think about what the
-          two axes do in <m>f(x,y)=x^2-y^2</m>: along one direction the value rises, along another
-          it falls.
+          The dial <m>k</m> controls the bending along the <m>y</m>-axis, and the bending along
+          the <m>x</m>-axis stays the same. Picture the slice <m>f_k(0,y)=ky^2</m> as <m>k</m>
+          passes from positive values through zero to negative values.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\nabla f_k</m> and evaluate it at the origin. Then write out the function
+          for each of the three settings and find which signs its values take near the origin.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For <m>k=0</m>, compare the value at the origin with the values along the
+          <m>y</m>-axis, and look closely at the inequality sign in the definition of a local
+          minimum. For the last part, find <m>\Delta=f_{xx}f_{yy}-f_{xy}^2</m> in terms of
+          <m>k</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Put <m>k=1</m> and <m>k=-1</m> into your formula for <m>\Delta</m>, and read the
+          verdicts of the second derivative test. They should agree with the types you found
+          from the signs of the function.
         </p>
       </hint>
     </exercise>
@@ -70,217 +79,263 @@
     <title>A degenerate Hessian with a minimum</title>
 
     <p>
-      The second derivative test also has limits. If the Hessian is degenerate, second-order
-      information may not decide the shape.
+      The second derivative test asks for <m>\Delta\ne0</m>. Recall the function
+      <md>f(x,y)=x^4+y^4</md>
+      from <xref ref="c9s4-ex-degenerate-min"/>. Its gradient <m>(4x^3,4y^3)</m> is zero at the
+      origin, and
+      <md>H_f(x,y)=\begin{pmatrix}12x^2 \amp 0\\ 0 \amp 12y^2\end{pmatrix},\qquad
+          H_f(0,0)=\begin{pmatrix}0\amp0\\ 0\amp0\end{pmatrix}.</md>
+      So <m>\Delta=0</m> and the test is silent. The function itself answers: <m>x^4+y^4\ge0</m>,
+      with equality only at <m>(0,0)</m>, so the origin is a local minimum. The graph is a bowl
+      with a very flat bottom. At distance <m>0.1</m> from the origin along an axis,
+      <m>x^4=0.0001</m>, while a quadratic bowl <m>x^2</m> has already risen to <m>0.01</m>.
     </p>
-
-    <p>
-      Let
-      <md>f(x,y)=x^4+y^4.</md>
-      Then
-      <md>\nabla f(x,y)=(4x^3,4y^3),</md>
-      so
-      <md>\nabla f(0,0)=\mathbf 0.</md>
-      The Hessian is
-      <md>H_f(x,y)=\begin{pmatrix}12x^2 \amp 0\\ 0 \amp 12y^2\end{pmatrix}.</md>
-      At the origin,
-      <md>H_f(0,0)=\begin{pmatrix}0\amp0\\ 0\amp0\end{pmatrix}.</md>
-      So
-      <md>\Delta=0.</md>
-      The second derivative test gives no conclusion.
-    </p>
-
-    <p>
-      But
-      <md>x^4+y^4\ge0</md>
-      for all <m>(x,y)</m>, with equality only at
-      <md>(0,0).</md>
-      Therefore the origin is a local minimum.
-    </p>
-
-    <p>Here the first nonzero visible terms are fourth order, not second order.</p>
   </subsection>
 
   <subsection xml:id="c9s6-degenerate-hessian-saddle">
     <title>A degenerate Hessian with a saddle point</title>
 
     <p>
-      Now change only one sign:
+      Change one sign:
       <md>g(x,y)=x^4-y^4.</md>
-      Again
-      <md>\nabla g(0,0)=\mathbf 0,</md>
-      and again
+      Again <m>\nabla g(0,0)=\mathbf 0</m>, and again
       <md>H_g(0,0)=\begin{pmatrix}0\amp0\\ 0\amp0\end{pmatrix}.</md>
-      The Hessian at the origin is exactly the same as in the previous example.
+      Now <m>g(t,0)=t^4\gt0</m> and <m>g(0,t)=-t^4\lt0</m> for <m>t\ne0</m>, so the origin is a
+      saddle point. The same Hessian appeared at a minimum. When <m>\Delta=0</m>, terms of higher
+      order decide.
     </p>
 
     <p>
-      But along the <m>x</m>-axis,
-      <md>g(t,0)=t^4\gt0</md>
-      for <m>t\ne0</m>, while along the <m>y</m>-axis,
-      <md>g(0,t)=-t^4\lt0</md>
-      for <m>t\ne0</m>.
+      One natural idea for such cases is to test every straight line through the point. The next
+      example shows how carefully the word <q>every</q> must be used.
     </p>
 
-    <p>So the origin is a saddle point.</p>
+    <example xml:id="c9s6-ex-minimum-along-every-line">
+      <title>A minimum along every line and still a saddle</title>
+      <statement>
+        <p>
+          Let <m>f(x,y)=(y-x^2)(y-3x^2)</m>. What kind of critical point is the origin?
+        </p>
+        <p>
+          Expanding gives <m>f=y^2-4x^2y+3x^4</m>, so <m>\nabla f(0,0)=\mathbf 0</m>,
+          <m>f_{xx}(0,0)=0</m>, <m>f_{xy}(0,0)=0</m>, <m>f_{yy}(0,0)=2</m>, and
+          <m>\Delta=0</m>. The second derivative test is silent.
+        </p>
+        <p>
+          Test the straight lines. On the line <m>y=mx</m> with <m>m\ne0</m>,
+          <md>f(x,mx)=x^2(m-x)(m-3x).</md>
+          For small <m>x\ne0</m> both factors have the sign of <m>m</m>, so <m>f\gt0</m>. On the
+          <m>x</m>-axis <m>f=3x^4\gt0</m>, and on the <m>y</m>-axis <m>f=y^2\gt0</m>. Along every
+          line through the origin, the origin is a strict local minimum.
+        </p>
+        <p>
+          Now follow the parabola <m>y=2x^2</m>, which runs between the two parabolas
+          <m>y=x^2</m> and <m>y=3x^2</m>:
+          <md>f(x,2x^2)=(x^2)(-x^2)=-x^4\lt0.</md>
+          There are negative values as close to the origin as we like, so the origin is a saddle
+          point.
+        </p>
 
-    <p>
-      The same degenerate Hessian led to a minimum in one example and a saddle point in the
-      other. When
-      <md>\Delta=0,</md>
-      the second derivative test is inconclusive because higher-order behavior can
-      determine the outcome.
-    </p>
+        <figure xml:id="c9s6-fig-between-parabolas">
+          <caption>The function <m>f(x,y)=(y-x^2)(y-3x^2)</m> is negative only between the two
+          parabolas. Every straight line through the origin leaves this shaded region near the
+          origin, and the dashed parabola stays inside it.</caption>
+          <image xml:id="c9s6-img-between-parabolas" width="52%">
+            <shortdescription>A thin shaded region between two parabolas, a line that leaves it near the origin, and a dashed parabola inside it.</shortdescription>
+<latex-image>
+            \begin{tikzpicture}[xscale=3.0, yscale=2.6, &gt;=stealth]
+                \fill[red!18] plot[domain=-0.8:0.8, samples=60, variable=\t] ({\t},{3*\t*\t})
+                    -- (1.18,1.92) -- (1.18,1.3924)
+                    -- plot[domain=1.18:-1.18, samples=80, variable=\t] ({\t},{\t*\t})
+                    -- (-1.18,1.92) -- cycle;
+                \draw[-&gt;] (-1.35,0) -- (1.4,0) node[right] {\(x\)};
+                \draw[-&gt;] (0,-0.45) -- (0,2.05) node[above] {\(y\)};
+                \draw[thick] plot[domain=-0.8:0.8, samples=60, variable=\t] ({\t},{3*\t*\t});
+                \draw[thick] plot[domain=-1.18:1.18, samples=60, variable=\t] ({\t},{\t*\t});
+                \draw[very thick, dashed, red!70!black] plot[domain=-0.97:0.97, samples=60, variable=\t] ({\t},{2*\t*\t});
+                \draw[blue!60!black, thick] (-0.6,-0.36) -- (1.25,0.75);
+                \node[blue!60!black, below right] at (1.0,0.62) {line};
+                \node at (0,1.45) {\(f&gt;0\)};
+                \node at (0.75,-0.25) {\(f&gt;0\)};
+                \node[right] at (1.18,1.42) {\(y=x^2\)};
+                \node[above] at (0.8,1.95) {\(y=3x^2\)};
+                \draw[red!70!black] (-1.3,1.55) node[left] {\(f&lt;0\)} -- (-1.02,1.45);
+            \end{tikzpicture}
+            </latex-image>
+          </image>
+        </figure>
+
+        <p>
+          A local minimum concerns every nearby point. Lines reach every nearby point too, and each
+          line has its own safe distance, which shrinks to zero as the line tilts toward the
+          <m>x</m>-axis. No single disk works for all lines at once.
+        </p>
+      </statement>
+    </example>
   </subsection>
 
   <subsection xml:id="c9s6-multiplier-misses-endpoint">
-    <title>A constrained problem where the multiplier method misses an endpoint</title>
+    <title>A maximum at an endpoint</title>
 
     <p>
-      Lagrange multipliers are for smooth constraint pieces. They do not automatically find
-      endpoints or corners.
-    </p>
-
-    <p>
-      Find the maximum and minimum of
-      <md>f(x,y)=x</md>
-      on the line segment
+      Lagrange multipliers belong to smooth constraint pieces, at points where motion is possible
+      in both directions. Find the maximum and minimum of <m>f(x,y)=x</m> on the line segment
       <md>-1\le x\le1,\qquad y=0.</md>
-      The smooth constraint is
-      <md>g(x,y)=y=0.</md>
-      Then
+      The constraint is <m>g(x,y)=y=0</m>, with
       <md>\nabla f=(1,0),\qquad \nabla g=(0,1).</md>
-      The multiplier equation would be
-      <md>(1,0)=\lambda(0,1),</md>
-      which has no solution.
+      The multiplier equation <m>(1,0)=\lambda(0,1)</m> has no solution, because the two gradients
+      are perpendicular.
     </p>
 
     <p>
-      The domain is the closed line segment. The
-      maximum occurs at
-      <md>(1,0),</md>
-      and the minimum occurs at
-      <md>(-1,0).</md>
-    </p>
-
-    <p>
-      The multiplier method found no interior point of the segment because the function is
-      increasing all along the segment. The extrema live at the endpoints, where the allowed set
-      stops.
+      The segment is closed and bounded, so a maximum and a minimum exist. The function increases
+      all along the segment, so they are at the ends: the maximum at <m>(1,0)</m> and the minimum at
+      <m>(-1,0)</m>. The equation was right to be empty. It lists interior points of the segment
+      where <m>f</m> is momentarily constant, and here there are none.
     </p>
 
     <exercise xml:id="checkpoint-9-6-multiplier-misses-boundary">
-      <title>Why must endpoints and corners be checked separately?</title>
-      <statement><p>The multiplier argument uses smooth constraint curves
-        through the point with both positive and negative small parameter
-        changes allowed. Explain why this interior stationary-point argument
-        need not apply at a segment endpoint or a corner. Does an endpoint
-        necessarily lack a tangent line?</p></statement>
-      <hint><p>Use the segment <m>\mathbf r(t)=(t,0)</m>,
-        <m>0\le t\le1</m>. At <m>t=0</m>, which signs of a small
-        change remain feasible? Compare the minimum of <m>f(x,y)=x</m>
-        there with its derivative along the segment.</p></hint>
-      <solution><p>The segment has the horizontal tangent line, but at
-        <m>t=0</m> only nonnegative changes are feasible.
-        <m>f(\mathbf r(t))=t</m> has a minimum there with derivative
-        <m>1</m>, not zero. At a corner, the allowed one-sided branches
-        can have different tangents. These points require separate checks;
-        the issue at an endpoint is one-sided feasible motion, not necessarily
-        a missing tangent.</p></solution>
+      <title>One-sided motion at an endpoint</title>
+      <statement>
+        <p>
+          The segment from <m>(0,0)</m> to <m>(1,0)</m> is <m>\mathbf r(t)=(t,0)</m> for
+          <m>0\le t\le1</m>. Let <m>f(x,y)=x</m>. Find the minimum of <m>f</m> on the segment and
+          the derivative of <m>f(\mathbf r(t))</m> at that point. Does the segment have a tangent
+          line there? Which step of the multiplier argument uses more than the segment provides?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The multiplier argument relies on Fermat's theorem from one-variable calculus: at an
+          extreme value the derivative of <m>f(\mathbf r(t))</m> is zero, provided that the
+          point meets a condition. Which condition is it?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>f(\mathbf r(t))</m> as a function of <m>t</m> on <m>0\le t\le1</m>. Find
+          its smallest value and its derivative there. For the tangent line, look at
+          <m>\mathbf r'(t)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          At the value of <m>t</m> that you found, list the small changes of <m>t</m> that stay
+          on the segment. Then find the sentence in the multiplier argument that sets the
+          derivative along the constraint equal to zero, and see which motions it needs.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Replace <m>f</m> by <m>-x</m>, which moves the minimum to the other end of the
+          segment. Your explanation should work there too, with the allowed changes of <m>t</m>
+          and the sign of the derivative reversed.
+        </p>
+      </hint>
     </exercise>
   </subsection>
 
   <subsection xml:id="c9s6-mixed-partials-fail">
-    <title>Mixed partials can fail to agree without regularity</title>
+    <title>Mixed partials that disagree</title>
 
     <p>
-      For smooth functions, the mixed partials agree:
-      <md>f_{xy}=f_{yx}.</md>
-      But the continuity hypothesis in the mixed-partials theorem is not optional.
-    </p>
-
-    <p>
-      Define
+      The equality <m>f_{xy}=f_{yx}</m> rests on continuity of the mixed partials. In
+      <xref ref="c9s3-ex-mixed-partials-can-fail"/> we met the function
       <md>F(x,y)=\begin{cases}\dfrac{xy(x^2-y^2)}{x^2+y^2}, \amp (x,y)\ne(0,0),\\ 0, \amp (x,y)=(0,0).\end{cases}</md>
-      At the origin, compute the mixed partials by looking along the axes.
-    </p>
-
-    <p>
-      First, for <m>y\ne0</m>,
+      The limits along the axes gave
       <md>
-        <mrow>F_x(0,y) \amp= \lim_{h\to0}\frac{F(h,y)-F(0,y)}{h}</mrow>
-        <mrow>\amp= \lim_{h\to0}\frac{hy(h^2-y^2)}{h(h^2+y^2)}</mrow>
-        <mrow>\amp= \lim_{h\to0}\frac{y(h^2-y^2)}{h^2+y^2}</mrow>
-        <mrow>\amp= -y.</mrow>
+        <mrow>F_x(0,y) \amp= -y, \amp F_{xy}(0,0)\amp=\lim_{k\to0}\frac{F_x(0,k)-F_x(0,0)}{k}=\lim_{k\to0}\frac{-k}{k}=-1,</mrow>
+        <mrow>F_y(x,0) \amp= x, \amp F_{yx}(0,0)\amp=\lim_{h\to0}\frac{F_y(h,0)-F_y(0,0)}{h}=\lim_{h\to0}\frac{h}{h}=1.</mrow>
       </md>
-      Also <m>F_x(0,0)=0</m>, so near the origin along the <m>y</m>-axis,
-      <md>F_x(0,y)=-y.</md>
-      Therefore
-      <md>F_{xy}(0,0)=\lim_{k\to0}\frac{F_x(0,k)-F_x(0,0)}{k}=\lim_{k\to0}\frac{-k}{k}=-1.</md>
-    </p>
-
-    <p>
-      Now reverse the order. For <m>x\ne0</m>,
-      <md>
-        <mrow>F_y(x,0) \amp= \lim_{k\to0}\frac{F(x,k)-F(x,0)}{k}</mrow>
-        <mrow>\amp= \lim_{k\to0}\frac{xk(x^2-k^2)}{k(x^2+k^2)}</mrow>
-        <mrow>\amp= \lim_{k\to0}\frac{x(x^2-k^2)}{x^2+k^2}</mrow>
-        <mrow>\amp= x.</mrow>
-      </md>
-      Also <m>F_y(0,0)=0</m>, so near the origin along the <m>x</m>-axis,
-      <md>F_y(x,0)=x.</md>
-      Therefore
-      <md>F_{yx}(0,0)=\lim_{h\to0}\frac{F_y(h,0)-F_y(0,0)}{h}=\lim_{h\to0}\frac{h}{h}=1.</md>
-    </p>
-
-    <p>
       So
       <md>\boxed{F_{xy}(0,0)=-1,\qquad F_{yx}(0,0)=1.}</md>
-      Both mixed partials exist at the origin, but they are not equal. The missing condition is
-      regularity near the point, such as continuity of the mixed partials.
+    </p>
+
+    <p>
+      Polar coordinates explain what is unusual about this surface. With <m>x=r\cos\theta</m> and
+      <m>y=r\sin\theta</m>, we have <m>xy=\frac12r^2\sin2\theta</m> and
+      <m>x^2-y^2=r^2\cos2\theta</m>, so
+      <md>F=\tfrac12r^2\sin2\theta\cos2\theta=\tfrac14r^2\sin4\theta.</md>
+      In each fixed direction <m>F</m> is a parabola, as it is for a quadratic form. But in one turn
+      around the origin <m>\sin4\theta</m> rises and falls four times. A quadratic form
+      <m>Au^2+2Buv+Cv^2</m> on the unit circle is a constant plus a combination of
+      <m>\cos2\theta</m> and <m>\sin2\theta</m>, so it rises and falls only twice. This surface has
+      second derivatives in every direction, and no single matrix describes them.
     </p>
 
     <exercise xml:id="checkpoint-9-6-unequal-mixed-partials">
-      <title>What has failed when <m>f_{xy}\ne f_{yx}</m>?</title>
+      <title>Locate the broken hypothesis</title>
       <statement>
         <p>
-          Suppose at some point a function satisfies <m>f_{xy}\ne f_{yx}</m>. Which hypothesis of
-          the mixed-partials theorem must have failed there, and what does its failure say about
-          how trustworthy the order of differentiation is at that point?
+          Away from the origin, the function <m>F</m> above satisfies <m>F_{xy}(x,0)=1</m> for
+          <m>x\ne0</m> and <m>F_{xy}(0,y)=-1</m> for <m>y\ne0</m>. Use these values to show that
+          <m>F_{xy}</m> is discontinuous at the origin. How does this explain the result
+          <m>F_{xy}(0,0)\ne F_{yx}(0,0)</m>?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The theorem does not just ask that both mixed partials exist. Look at the regularity
-          condition it requires near the point, and ask what guarantees the two orders of
-          differentiation agree.
+          If a function is continuous at the origin, its values approach one and the same number
+          along every path into the origin. Two paths are enough to test this.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Let <m>x\to0</m> in <m>F_{xy}(x,0)</m>, and let <m>y\to0</m> in <m>F_{xy}(0,y)</m>.
+          Write down the two limits and compare them.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Look up the theorem on equality of mixed partials and find what it assumes about
+          <m>F_{xy}</m> at the point. When an assumption fails, what does the theorem still
+          promise there?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The section found <m>F_{xy}(0,0)=-1</m>. For a continuous <m>F_{xy}</m> this number
+          would have to be the limit along both axes. Compare it with each of your two limits.
         </p>
       </hint>
     </exercise>
   </subsection>
 
   <subsection xml:id="c9s6-the-common-lesson">
-    <title>The common lesson</title>
+    <title>What each tool establishes</title>
 
-    <p>The warnings are different, but they share one pattern.</p>
+    <p>
+      The examples share one pattern. Each tool gives a definite conclusion under definite
+      hypotheses, and the remaining cases need a check of their own.
+    </p>
 
     <table xml:id="c9s6-tab-common-lesson">
-      <title>What each tool does not do.</title>
+      <title>What each tool establishes and what to check next.</title>
       <tabular>
-        <row header="yes" bottom="medium"><cell>Tool</cell><cell>What it does not do</cell></row>
-        <row><cell><m>\nabla f=\mathbf 0</m></cell><cell>does not guarantee an extremum</cell></row>
-        <row><cell>second derivative test</cell><cell>does not classify degenerate Hessians</cell></row>
-        <row><cell>Lagrange multipliers</cell><cell>does not check endpoints, corners, or singular constraints</cell></row>
-        <row><cell><m>f_{xy}=f_{yx}</m></cell><cell>does not hold without enough regularity</cell></row>
+        <col width="27%"/>
+        <col width="30%"/>
+        <col width="32%"/>
+        <row header="yes" bottom="medium"><cell><p>Tool</p></cell><cell><p>What it establishes</p></cell><cell><p>What to check next</p></cell></row>
+        <row><cell><p><m>\nabla f=\mathbf 0</m></p></cell><cell><p>a candidate for an extremum</p></cell><cell><p>the type of the point</p></cell></row>
+        <row><cell><p>second derivative test</p></cell><cell><p>the type, when <m>\Delta\ne0</m></p></cell><cell><p>the function itself, when <m>\Delta=0</m></p></cell></row>
+        <row><cell><p>Lagrange multipliers</p></cell><cell><p>candidates on smooth constraint pieces</p></cell><cell><p>endpoints, corners, and points where <m>\nabla g=\mathbf 0</m></p></cell></row>
+        <row><cell><p><m>f_{xy}=f_{yx}</m></p></cell><cell><p>a symmetric Hessian</p></cell><cell><p>continuity of the mixed partials</p></cell></row>
       </tabular>
     </table>
 
     <p>
-      This chapter has been about special points: peaks, valleys, saddles, and constrained
-      extrema. The next chapter changes the question. Instead of asking where a function is
-      largest or smallest, we will ask how to add its values over a whole region. A hill will no
-      longer be judged by its highest point, but by the total amount of earth under it. That new
-      operation is the double integral.
+      This chapter has been about special points: peaks, valleys, saddles, and constrained extrema.
+      The next chapter asks for a total. Given a hill, it asks for the volume of earth under the
+      whole surface. Adding the values of a function over a region is a new operation, the double
+      integral.
     </p>
   </subsection>
 </section>

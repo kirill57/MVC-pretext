@@ -5,14 +5,16 @@
 
   <introduction>
     <p>
-      Chapter <xref ref="ch09-gradient-optimization"/> taught us the local tests for best points:
-      <md>\nabla f=\mathbf 0</md>
-      for free interior extrema, the Hessian for second-order shape, and
-      <md>\nabla f=\lambda\nabla g</md>
-      for one smooth constraint.
+      <xref ref="ch09-gradient-optimization"/> gave three tools for finding best points. The equation
+      <m>\nabla f=\mathbf 0</m> locates candidates inside a region, the Hessian describes the shape of
+      the graph near each candidate, and <m>\nabla f=\lambda\nabla g</m> handles one smooth
+      constraint.
     </p>
     <p>
-      These projects turn those tools into models. The hardest part is often choosing the variables, the objective, and the constraints.
+      These projects turn the tools into models of a tank, a set of measurements, a list of
+      probabilities, and a computer search. In each of them, most of the thinking happens before the
+      first derivative: naming the variables, writing the quantity to be made best, and writing the
+      constraints. Allow time for that step.
     </p>
   </introduction>
 
@@ -20,58 +22,100 @@
     <title>Project 1: constrained design problems</title>
 
     <p>
-      A design problem becomes a calculus problem only after we name the variables.
-    </p>
-    <p>
-      A tank has dimensions. A package has side lengths. A fence has segments. A shape
-      has area, volume, cost, or strength. Optimization begins when those quantities become
-      functions.
+      A designer has a requirement, such as a fixed volume, and a cost, such as the amount of
+      material. Calculus enters when both become functions of the same few variables. The project asks
+      you to choose a container, write those functions, find the best shape, and explain why the shape
+      makes sense.
     </p>
 
-    <p>
-      <em>A seed example: a closed cylindrical tank.</em>
-    </p>
-    <p>
-      A field station needs a closed cylindrical water tank with fixed volume
-      <md>V.</md>
-      Let <m>r\gt0</m> be the radius and <m>h\gt0</m> be the height, with prescribed <m>V\gt0</m>.
-    </p>
-    <p>
-      The volume constraint is
-      <md>\boxed{\pi r^2h=V.}</md>
-      The surface area is
-      <md>\boxed{A(r,h)=2\pi r^2+2\pi rh.}</md>
-      The first term is the top and bottom. The second term is the side.
-    </p>
-    <p>
-      Use the constraint to eliminate <m>h</m>:
-      <md>h=\frac{V}{\pi r^2}.</md>
-      Then
-      <md>
-        <mrow>A(r) \amp = 2\pi r^2+2\pi r\left(\frac{V}{\pi r^2}\right)</mrow>
-        <mrow>\amp = 2\pi r^2+\frac{2V}{r}.</mrow>
-      </md>
-      Differentiate:
-      <md>A'(r)=4\pi r-\frac{2V}{r^2}.</md>
-      At a critical point,
-      <md>4\pi r=\frac{2V}{r^2},</md>
-      so
-      <md>4\pi r^3=2V,</md>
-      and therefore
-      <md>\boxed{r^3=\frac{V}{2\pi}.}</md>
-      Now use the constraint:
-      <md>h=\frac{V}{\pi r^2}.</md>
-      Since
-      <md>V=2\pi r^3,</md>
-      we get
-      <md>\boxed{h=2r.}</md>
-      The height equals the diameter. Since <m>A^{\prime\prime}(r)=4\pi+4V/r^3\gt0</m> for <m>r\gt0</m>, and <m>A(r)\to\infty</m> as <m>r\to0^+</m> or <m>r\to\infty</m>, this is the unique absolute minimum.
-    </p>
-    <p>
-      The optimum balances the costs associated with the tank dimensions. If the tank is too tall and narrow, the side wall is
-      expensive. If it is too flat and wide, the top and bottom are expensive. The optimum
-      balances those costs.
-    </p>
+    <example xml:id="c20s2-ex-closed-tank">
+      <title>Seed example: the closed tank that uses the least steel</title>
+      <statement>
+        <p>
+          A field station needs a closed cylindrical water tank with a prescribed volume
+          <m>V\gt0</m>. Which radius <m>r\gt0</m> and height <m>h\gt0</m> use the least material?
+        </p>
+        <p>
+          The volume constraint is
+          <md>\boxed{\pi r^2h=V.}</md>
+          The surface area is
+          <md>\boxed{A(r,h)=2\pi r^2+2\pi rh.}</md>
+          The first term is the top and bottom, and the second term is the side.
+        </p>
+        <p>
+          The constraint gives <m>h=\frac{V}{\pi r^2}</m>, which leaves a function of one variable:
+          <md>
+            <mrow>A(r) \amp = 2\pi r^2+2\pi r\left(\frac{V}{\pi r^2}\right)</mrow>
+            <mrow>\amp = 2\pi r^2+\frac{2V}{r}.</mrow>
+          </md>
+          Its derivative is
+          <md>A'(r)=4\pi r-\frac{2V}{r^2},</md>
+          and <m>A'(r)=0</m> gives <m>4\pi r^3=2V</m>, that is,
+          <md>\boxed{r^3=\frac{V}{2\pi}.}</md>
+          To see the shape, substitute <m>V=2\pi r^3</m> into the constraint:
+          <md>h=\frac{V}{\pi r^2}=\frac{2\pi r^3}{\pi r^2},
+          \qquad\text{so}\qquad
+          \boxed{h=2r.}</md>
+          The height equals the diameter.
+        </p>
+        <p>
+          This critical point is the absolute minimum. Indeed <m>A^{\prime\prime}(r)=4\pi+4V/r^3\gt0</m>
+          for <m>r\gt0</m>, and <m>A(r)\to\infty</m> as <m>r\to0^+</m> or <m>r\to\infty</m>.
+        </p>
+        <p>
+          The answer balances two costs. A tall, narrow tank spends its material on the side wall, and
+          a flat, wide tank spends it on the top and bottom. At the best shape, a small change in
+          <m>r</m> saves on one part exactly what it adds to the other.
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-20-2-price-of-a-poor-shape">
+      <title>Milestone: the price of a poor shape</title>
+      <statement>
+        <p>
+          A closed tank must hold <m>V=54\pi</m> cubic meters.
+        </p>
+        <p>
+<ol>
+          <li><p>Find the best radius, the best height, and the area of material they need.</p></li>
+          <li><p>Space at the station allows only <m>r=2</m> meters. Find the height and the material
+            now required.</p></li>
+          <li><p>By what percentage does the second tank exceed the best one?</p></li>
+        </ol>
+</p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The seed example shows which radius and which proportions use the least material for a
+          given volume. Any other radius holds the same volume at a higher price, and this
+          checkpoint measures the difference.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          For the best tank use <m>r^3=\frac{V}{2\pi}</m> and <m>h=2r</m>. Then compute
+          <m>A=2\pi r^2+2\pi rh</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the second tank, find <m>h</m> from the constraint <m>\pi r^2h=54\pi</m> with
+          <m>r=2</m> before you touch the area formula. For the percentage, divide the extra
+          area by the area of the best tank.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Recompute both areas from <m>A(r)=2\pi r^2+\frac{2V}{r}</m>. In the best tank the side
+          should take exactly twice as much material as the two ends together.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
       <em>Your task.</em> Choose one design problem from the list below, or create your own.
@@ -79,40 +123,35 @@
 
     <p>
       <em>Option A. Open-top box.</em>
-      An open-top rectangular box has side lengths
-      <md>x,\qquad y,\qquad z.</md>
-      Its volume must be
-      <md>xyz=32.</md>
-      The material area is
+      An open-top rectangular box with base sides <m>x</m> and <m>y</m> and height <m>z</m>, in
+      decimeters, must have volume <m>xyz=32</m>. The material area is
       <md>A(x,y,z)=xy+2xz+2yz.</md>
       Find the dimensions that minimize material.
     </p>
 
     <p>
-      <em>Option B. Closed cylindrical tank.</em>
-      A closed cylinder has volume <m>V</m>. Minimize
-      <md>A(r,h)=2\pi r^2+2\pi rh</md>
-      subject to
-      <md>\pi r^2h=V.</md>
+      <em>Option B. Closed tank with expensive ends.</em>
+      The top and bottom of a closed cylinder need thicker steel, which costs <m>k</m> times as much
+      per square meter as the side. Minimize
+      <md>C(r,h)=2\pi k r^2+2\pi rh</md>
+      subject to <m>\pi r^2h=V</m>. Find how the best ratio <m>h/r</m> depends on <m>k</m>, and check
+      that <m>k=1</m> gives the seed example.
     </p>
 
     <p>
       <em>Option C. Open cylindrical tank.</em>
-      An open cylindrical tank has no top. Its volume is <m>V</m>. Minimize
+      An open cylindrical tank has a bottom and a side and is open above. Its volume is <m>V</m>. Minimize
       <md>A(r,h)=\pi r^2+2\pi rh</md>
-      subject to
-      <md>\pi r^2h=V.</md>
-      Compare your answer with the closed-tank answer.
+      subject to <m>\pi r^2h=V</m>. Compare the best shape with the closed tank, and explain the
+      change of shape in terms of the missing top.
     </p>
 
     <p>
       <em>Option D. Rectangular package with square cross-section.</em>
-      A shipping tube has square cross-section <m>x\times x</m> and length <m>L</m>. Its volume is
-      fixed:
-      <md>x^2L=V.</md>
-      The material cost is
+      A shipping tube has square cross-section <m>x\times x</m>, length <m>L</m>, and fixed volume
+      <m>x^2L=V</m>. The material cost is
       <md>C(x,L)=2x^2+4xL.</md>
-      Find the least-cost dimensions.
+      Find the least-cost dimensions and name the solid you obtain.
     </p>
 
     <p>
@@ -121,7 +160,7 @@
     <p>
 <ol>
       <li>
-        <p>Draw a diagram and label the variables.</p>
+        <p>Draw a diagram and label the variables with their units.</p>
       </li>
       <li>
         <p>Write the quantity to be optimized.</p>
@@ -131,20 +170,25 @@
       </li>
       <li>
         <p>
-          Solve the problem in two ways if possible:
-          <md>\text{eliminate one variable} \qquad\text{and}\qquad \text{use Lagrange multipliers}.</md>
+          Solve the problem twice, once by eliminating a variable and once with Lagrange multipliers,
+          and confirm that the answers agree.
         </p>
       </li>
       <li>
         <p>
-          Check that your critical point is a minimum, not a maximum or a saddle. You may
-          use a one-variable second derivative test after eliminating a variable.
+          Prove that your critical point is a minimum. After eliminating a variable, a second
+          derivative and the behavior at the ends of the interval are enough.
         </p>
       </li>
       <li>
         <p>
-          Interpret the answer in words. Why does the shape make physical or economic
-          sense?
+          Compute the cost of one compromise shape and compare it with the minimum, as in the
+          milestone.
+        </p>
+      </li>
+      <li>
+        <p>
+          Interpret the answer. Which two costs does the best shape balance?
         </p>
       </li>
     </ol>
@@ -152,112 +196,193 @@
 
     <p>
       <em>What to hand in.</em> Your report should include:
-      <md>
-        \begin{array}{ll}
-        1. \amp \text{a labeled diagram,}\\
-        2. \amp \text{the objective function,}\\
-        3. \amp \text{the constraint,}\\
-        4. \amp \text{the derivative or Lagrange multiplier equations,}\\
-        5. \amp \text{the final dimensions,}\\
-        6. \amp \text{a check that the point is a minimum,}\\
-        7. \amp \text{a short interpretation.}
-        \end{array}
-      </md>
-      Explain what the optimum means for the design. In a modeling problem, the formula and the story
-      must agree.
     </p>
+    <p>
+<ol>
+      <li><p>a labeled diagram,</p></li>
+      <li><p>the objective function and the constraint,</p></li>
+      <li><p>the derivative calculation and the Lagrange multiplier equations,</p></li>
+      <li><p>the final dimensions with units,</p></li>
+      <li><p>a check that the point is a minimum,</p></li>
+      <li><p>the comparison with a compromise shape,</p></li>
+      <li><p>a paragraph that advises the designer in words, without formulas.</p></li>
+    </ol>
+</p>
   </subsection>
 
   <subsection xml:id="c20s2-proj-least-squares">
     <title>Project 2: least-squares fitting and the Hessian</title>
 
     <p>
-      A best-fit model usually does not pass through every data point. The errors remain.
-      The least-squares idea chooses the model that makes the squared errors as small as
-      possible.
-    </p>
-    <p>
-      Chapter <xref ref="ch09-gradient-optimization"/> studied a best-fit line. This project moves one step higher: fitting a
-      plane.
+      Measurements carry small errors, so a simple model usually passes near the data points, with a
+      gap at each one. The least-squares method chooses the model that makes the sum of the squared
+      gaps as small as possible. <xref ref="ch09-gradient-optimization"/> used it to fit a line. This
+      project fits a plane or a curve, and tests how one unusual point affects a line.
     </p>
 
+    <example xml:id="c20s2-ex-calibration-plane">
+      <title>Seed example: fitting a calibration plane to five readings</title>
+      <statement>
+        <p>
+          A sensor output <m>z</m> depends on two inputs <m>x</m> and <m>y</m>. A lab records the data
+          <md>
+            \begin{array}{c|c|c}
+            x \amp y \amp z \\ \hline
+            0 \amp 0 \amp 2\\
+            1 \amp 0 \amp 3\\
+            0 \amp 1 \amp 4\\
+            1 \amp 1 \amp 6\\
+            2 \amp 1 \amp 7
+            \end{array}
+          </md>
+          and wants a formula that predicts the output for other inputs. Fit a plane
+          <md>\boxed{z=ax+by+c.}</md>
+          The unknowns are the coefficients <m>a,b,c</m>. For the <m>i</m>-th data point, the
+          residual is the predicted output minus the measured one,
+          <md>ax_i+by_i+c-z_i,</md>
+          and the squared-error function is
+          <md>\boxed{E(a,b,c)=\sum_{i=1}^5(ax_i+by_i+c-z_i)^2.}</md>
+        </p>
+        <p>
+          For this data set, expanding gives
+          <md>
+            <mrow>E(a,b,c) \amp = 6a^2+6ab+8ac-46a</mrow>
+            <mrow>\amp\qquad +3b^2+6bc-34b</mrow>
+            <mrow>\amp\qquad +5c^2-44c+114.</mrow>
+          </md>
+          Its partial derivatives are
+          <md>
+            <mrow>E_a\amp=12a+6b+8c-46,</mrow>
+            <mrow>E_b\amp=6a+6b+6c-34,</mrow>
+            <mrow>E_c\amp=8a+6b+10c-44.</mrow>
+          </md>
+          Setting all three equal to zero produces the normal equations
+          <md>
+            \boxed{
+            \begin{aligned}
+            12a+6b+8c\amp=46,\\
+            6a+6b+6c\amp=34,\\
+            8a+6b+10c\amp=44.
+            \end{aligned}
+            }
+          </md>
+          Solving this linear system gives
+          <md>\boxed{a=\frac75,\qquad b=\frac{37}{15},\qquad c=\frac95,}</md>
+          so the best-fit plane is
+          <md>\boxed{z=\frac75x+\frac{37}{15}y+\frac95.}</md>
+          The model says that one more unit of <m>x</m> raises the output by about <m>1.4</m>, and one
+          more unit of <m>y</m> raises it by about <m>2.5</m>.
+        </p>
+        <p>
+          Next we confirm that this critical point is a minimum. The Hessian is
+          <md>
+            H_E=
+            \begin{pmatrix}
+            12\amp6\amp8\\
+            6\amp6\amp6\\
+            8\amp6\amp10
+            \end{pmatrix}.
+          </md>
+          Its leading principal minors are
+          <md>
+            12\gt0,
+            \qquad
+            \begin{vmatrix}
+            12\amp6\\
+            6\amp6
+            \end{vmatrix}
+            =
+            72-36=36\gt0,
+            \qquad
+            \det H_E=120\gt0,
+          </md>
+          which is the standard test for a positive definite matrix. The sum of squares shows the same
+          thing directly. For <m>h=(h_a,h_b,h_c)</m>,
+          <md>h^T H_E h=2\sum_{i=1}^5(h_a x_i+h_b y_i+h_c)^2\ge0.</md>
+          If this sum is zero, every term is zero. The first data point then gives <m>h_c=0</m>, the
+          second gives <m>h_a=0</m>, and the third gives <m>h_b=0</m>. So the expression is positive for
+          every nonzero <m>h</m>. Since <m>E</m> is quadratic, moving away from the critical point by
+          <m>h</m> changes it by exactly <m>\frac12h^TH_Eh</m>. The critical point is the unique
+          absolute minimum.
+        </p>
+      </statement>
+    </example>
+
     <p>
-      <em>A seed example: fitting a calibration plane.</em>
-      A sensor output <m>z</m> depends on two inputs <m>x</m> and <m>y</m>. A lab records the data
+      <em>The geometry of the residual.</em>
+      The normal equations have a geometric meaning, and it gives you a quick way to check a fit. For
+      a line fit <m>y=mx+b</m>, collect the inputs in a vector <m>\mathbf x</m>, the outputs in a
+      vector <m>\mathbf y</m>, and write <m>\mathbf 1</m> for the vector whose entries are all
+      <m>1</m>. The predictions form the vector
+      <md>\widehat{\mathbf y}=m\mathbf x+b\mathbf 1.</md>
+      As <m>m</m> and <m>b</m> vary, these predictions fill a plane in the space of all possible
+      outputs. The best fit is the point of that plane closest to <m>\mathbf y</m>, so the residual
+      <m>\mathbf r=\widehat{\mathbf y}-\mathbf y</m> is perpendicular to the plane:
       <md>
-        \begin{array}{c|c|c}
-        x \amp y \amp z \\ \hline
-        0 \amp 0 \amp 2\\
-        1 \amp 0 \amp 3\\
-        0 \amp 1 \amp 4\\
-        1 \amp 1 \amp 6\\
-        2 \amp 1 \amp 7
-        \end{array}
+        \mathbf r\cdot\mathbf x=0,
+        \qquad
+        \mathbf r\cdot\mathbf 1=0.
       </md>
-      Fit a plane
-      <md>\boxed{z=ax+by+c.}</md>
-      For the <m>i</m>-th data point, the residual is
-      <md>ax_i+by_i+c-z_i.</md>
-      The squared-error function is
-      <md>\boxed{E(a,b,c)=\sum_{i=1}^5(ax_i+by_i+c-z_i)^2.}</md>
     </p>
     <p>
-      For this data set, expanding gives
-      <md>
-        <mrow>E(a,b,c) \amp = 6a^2+6ab+8ac-46a</mrow>
-        <mrow>\amp\qquad +3b^2+6bc-34b</mrow>
-        <mrow>\amp\qquad +5c^2-44c+114.</mrow>
-      </md>
-      At a critical point,
-      <md>E_a=E_b=E_c=0.</md>
-      Compute:
-      <md>E_a=12a+6b+8c-46,</md>
-      <md>E_b=6a+6b+6c-34,</md>
-      <md>E_c=8a+6b+10c-44.</md>
-      So the normal equations are
-      <md>
-        \boxed{
-        \begin{aligned}
-        12a+6b+8c\amp=46,\\
-        6a+6b+6c\amp=34,\\
-        8a+6b+10c\amp=44.
-        \end{aligned}
-        }
-      </md>
-      Solving gives
-      <md>\boxed{a=\frac75,\qquad b=\frac{37}{15},\qquad c=\frac95.}</md>
-      So the best-fit plane is
-      <md>\boxed{z=\frac75x+\frac{37}{15}y+\frac95.}</md>
+      For a plane fit, the outputs form a vector <m>\mathbf z</m>, and there are three prediction
+      directions: <m>\mathbf x</m>, <m>\mathbf y</m>, and <m>\mathbf 1</m>. At the best fit the
+      residual is perpendicular to all three. This is why the equations are called
+      <term>normal equations</term>: the remaining error is normal to the space of predictions.
+      <xref ref="c2s4-connection-correlation-cosine" text="title"/> uses the same picture of a data set
+      as one arrow in a space of many dimensions.
     </p>
-    <p>
-      Now check that this critical point is a minimum. The Hessian is
-      <md>
-        H_E=
-        \begin{pmatrix}
-        12\amp6\amp8\\
-        6\amp6\amp6\\
-        8\amp6\amp10
-        \end{pmatrix}.
-      </md>
-      Its leading principal minors are
-      <md>12\gt0,</md>
-      <md>
-        \begin{vmatrix}
-        12\amp6\\
-        6\amp6
-        \end{vmatrix}
-        =
-        72-36=36\gt0,
-      </md>
-      and
-      <md>\det H_E=120\gt0.</md>
-      We can verify positive definiteness directly from the sum of squares. For <m>h=(h_a,h_b,h_c)</m>,
-      <md>h^T H_E h=2\sum_{i=1}^5(h_a x_i+h_b y_i+h_c)^2.</md>
-      The first three data points force <m>h_c=h_a=h_b=0</m> if this sum is zero.
-      Thus it is positive for every nonzero <m>h</m>. Since <m>E</m> is quadratic,
-      its expansion at the critical point has zero linear term and this positive
-      quadratic term. The critical point is the unique absolute minimum.
-    </p>
+
+    <exercise xml:id="checkpoint-20-2-perpendicular-residuals">
+      <title>Milestone: residuals at right angles</title>
+      <statement>
+        <p>
+          Check the calibration plane of the seed example.
+        </p>
+        <p>
+<ol>
+          <li><p>Compute the five residuals of the best-fit plane, in the order of the table.</p></li>
+          <li><p>Verify that the residual vector is perpendicular to
+            <m>\mathbf x=(0,1,0,1,2)</m>, <m>\mathbf y=(0,0,1,1,1)</m>, and
+            <m>\mathbf 1=(1,1,1,1,1)</m>.</p></li>
+          <li><p>A lab partner prefers the plane <m>z=x+3y+2</m>, because it passes exactly through four
+            of the five points. Compare the squared errors of the two planes.</p></li>
+        </ol>
+</p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A residual is the predicted output minus the measured one. At the best fit, the vector
+          of residuals is perpendicular to every direction in which the predictions can move.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write the best-fit plane with a common denominator, <m>z=\frac{21x+37y+27}{15}</m>. At
+          the first point it predicts <m>\frac{27}{15}</m>, and the measured value is
+          <m>\frac{30}{15}</m>. Treat the other four points in the same way.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Multiply all five residuals by <m>15</m> and compute the dot products with whole
+          numbers. For the squared error, add the squares and divide by <m>15^2</m>. For the
+          partner's plane, find the one point where <m>x+3y+2</m> differs from <m>z</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The seed example has a formula for <m>E(a,b,c)</m>. Put in <m>(1,3,2)</m> for the
+          partner's plane and <m>\left(\frac75,\frac{37}{15},\frac95\right)</m> for the best
+          fit. You should get your two squared errors. Which of them has to be smaller, by the
+          meaning of <q>best fit</q>?
+        </p>
+      </hint>
+    </exercise>
 
     <p>
       <em>Your task.</em> Choose one of the following.
@@ -265,29 +390,29 @@
 
     <p>
       <em>Option A. Fit a line.</em>
-      Use data points
+      Use the data points
       <md>(0,1),\qquad (1,2),\qquad (2,2),\qquad (3,4),\qquad (4,5).</md>
-      Fit
-      <md>y=mx+b</md>
-      by minimizing
+      Fit <m>y=mx+b</m> by minimizing
       <md>E(m,b)=\sum (mx_i+b-y_i)^2.</md>
+      Then change the last output from <m>5</m> to <m>9</m>, fit again, and describe how strongly one
+      unusual point pulls the line.
     </p>
 
     <p>
       <em>Option B. Fit a plane.</em>
-      Use the calibration data from the seed example, or collect your own data with two
-      inputs and one output. Fit
-      <md>z=ax+by+c.</md>
+      Collect your own data with two inputs and one output, at least six points. Examples are the
+      stretch of a rubber band against its load and its width, or the time of a rolling marble against
+      the length and the height of a ramp. Fit <m>z=ax+by+c</m>.
     </p>
 
     <p>
       <em>Option C. Fit a quadratic curve.</em>
-      Use data points
+      Use the data points
       <md>(-2,5),\qquad (-1,2),\qquad (0,1),\qquad (1,2),\qquad (2,6).</md>
-      Fit
-      <md>y=Ax^2+Bx+C.</md>
-      Minimize
+      Fit <m>y=Ax^2+Bx+C</m> by minimizing
       <md>E(A,B,C)=\sum (Ax_i^2+Bx_i+C-y_i)^2.</md>
+      The model is a curve, and the normal equations are still linear in <m>A</m>, <m>B</m>, and
+      <m>C</m>. Explain why.
     </p>
 
     <p>
@@ -296,7 +421,7 @@
     <p>
 <ol>
       <li>
-        <p>Write the model.</p>
+        <p>Write the model and state which letters are unknown.</p>
       </li>
       <li>
         <p>Write the residuals.</p>
@@ -311,10 +436,11 @@
         <p>Solve the resulting linear system.</p>
       </li>
       <li>
-        <p>Compute the Hessian of the error function.</p>
+        <p>Compute the Hessian of the error function and explain why it shows that the critical point is
+          a minimum.</p>
       </li>
       <li>
-        <p>Explain why the Hessian shows that the critical point is a minimum.</p>
+        <p>Check that the residual vector is perpendicular to every prediction direction.</p>
       </li>
       <li>
         <p>Plot the data and the fitted model.</p>
@@ -323,189 +449,205 @@
 </p>
 
     <p>
-      <em>The geometry of the residual.</em>
-      For a line fit, the predicted vector has the form
-      <md>\widehat{\mathbf y}=m\mathbf x+b\mathbf 1.</md>
-      At the best fit, the residual
-      <md>\mathbf r=\widehat{\mathbf y}-\mathbf y</md>
-      is perpendicular to the prediction directions:
-      <md>
-        \mathbf r\cdot\mathbf x=0,
-        \qquad
-        \mathbf r\cdot\mathbf 1=0.
-      </md>
-    </p>
-    <p>
-      For a plane fit, the same idea appears with three prediction directions:
-      <md>\mathbf x,\qquad \mathbf y,\qquad \mathbf 1.</md>
-      At the best-fit plane, the residual is perpendicular to all three.
-    </p>
-    <p>
-      This is why the equations are called <term>normal equations</term>. The remaining error is
-      normal to the space of predictions.
-    </p>
-
-    <p>
       <em>What to hand in.</em> Your report should include:
     </p>
     <p>
 <ol>
       <li>
-        <p>the data table,</p>
+        <p>the data table, with units if you measured the data yourself,</p>
       </li>
       <li>
-        <p>the model,</p>
+        <p>the model and the error function,</p>
       </li>
       <li>
-        <p>the error function,</p>
-      </li>
-      <li>
-        <p>the normal equations,</p>
-      </li>
-      <li>
-        <p>the fitted coefficients,</p>
+        <p>the normal equations and the fitted coefficients,</p>
       </li>
       <li>
         <p>the Hessian calculation,</p>
       </li>
       <li>
+        <p>the table of residuals and the perpendicularity check,</p>
+      </li>
+      <li>
         <p>a plot,</p>
       </li>
       <li>
-        <p>a paragraph explaining the perpendicular-residual interpretation.</p>
+        <p>a paragraph explaining in what sense the best fit is the nearest point in a space of possible
+          predictions.</p>
       </li>
     </ol>
 </p>
-
-    <p>
-      The best-fit model minimizes the sum of squared residuals. It is the nearest point in a space of possible
-      predictions.
-    </p>
   </subsection>
 
   <subsection xml:id="c20s2-proj-entropy">
     <title>Project 3: entropy maximization as a Lagrange multiplier problem</title>
 
     <p>
-      Optimization also describes distributions of probabilities.
+      Suppose a system can be in one of several states, and you know very little about which one. What
+      probabilities should you assign? This project answers the question with a Lagrange multiplier.
     </p>
     <p>
-      Suppose a system can fall into several states. A probability distribution is a list
-      <md>p_1,p_2,\ldots,p_n</md>
-      with
+      A probability distribution on <m>n</m> states is a list <m>p_1,p_2,\ldots,p_n</m> with
       <md>
         p_i\ge0,
         \qquad
         p_1+\cdots+p_n=1.
       </md>
-      The entropy of this distribution is
-      <md>\boxed{S(p_1,\ldots,p_n)=-\sum_{i=1}^n p_i\ln p_i.}</md>
-      Entropy measures spread. A distribution concentrated in one state has low entropy.
-      A distribution spread evenly across many states has high entropy.
-    </p>
-    <p>
-      For this project, use the convention
-      <md>0\ln0=0.</md>
+      The <term>entropy</term> of this distribution is
+      <md>\boxed{S(p_1,\ldots,p_n)=-\sum_{i=1}^n p_i\ln p_i,}</md>
+      with the convention <m>0\ln0=0</m>, which agrees with the limit of <m>p\ln p</m> as
+      <m>p\to0^+</m>. Entropy measures spread, or uncertainty. It is low when one state is nearly
+      certain, and high when many states are about equally likely.
     </p>
 
-    <p>
-      <em>A seed example: no information except total probability.</em>
-      Suppose there are <m>n</m> possible states and no extra information. Maximize
-      <md>S=-\sum_{i=1}^n p_i\ln p_i</md>
-      subject to
-      <md>p_1+\cdots+p_n=1.</md>
-      Inside the region where all <m>p_i\gt0</m>, use a Lagrange multiplier:
-      <md>g(p_1,\ldots,p_n)=p_1+\cdots+p_n.</md>
-      The equation
-      <md>\nabla S=\lambda\nabla g</md>
-      gives
-      <md>-\ln p_i-1=\lambda</md>
-      for every <m>i</m>. Therefore all the <m>p_i</m>'s are equal:
-      <md>p_1=p_2=\cdots=p_n.</md>
-      Since they add to <m>1</m>,
-      <md>\boxed{p_i=\frac1n \qquad \text{for every }i.}</md>
-      The maximum-entropy distribution is uniform.
-    </p>
-    <p>
-      The Hessian of <m>S</m> in the positive region is diagonal:
-      <md>
-        H_S=
-        \begin{pmatrix}
-        -1/p_1\amp0\amp\cdots\amp0\\
-        0\amp-1/p_2\amp\cdots\amp0\\
-        \vdots\amp\vdots\amp\ddots\amp\vdots\\
-        0\amp0\amp\cdots\amp-1/p_n
-        \end{pmatrix}.
-      </md>
-      For every nonzero vector <m>h</m>,
-      <md>h^TH_Sh=-\sum_i h_i^2/p_i\lt0.</md>
-      Along any line segment of positive probabilities starting at the uniform
-      distribution, the first derivative is initially zero and the second derivative is
-      negative. Entropy therefore decreases along that segment. Extending continuously
-      to the boundary using <m>0\ln0=0</m> shows that no boundary distribution has larger
-      entropy. This proves the claimed global maximum.
-    </p>
+    <exercise xml:id="checkpoint-20-2-rank-the-uncertainty">
+      <title>Milestone: rank the uncertainty</title>
+      <statement>
+        <p>
+          A robot is in one of four rooms. Here are three opinions about its position:
+          <md>
+            <mrow>A \amp = \left(\tfrac12,\tfrac12,0,0\right),</mrow>
+            <mrow>B \amp = \left(\tfrac12,\tfrac14,\tfrac18,\tfrac18\right),</mrow>
+            <mrow>C \amp = \left(\tfrac14,\tfrac14,\tfrac14,\tfrac14\right).</mrow>
+          </md>
+        </p>
+        <p>
+<ol>
+          <li><p>Rank the three from least to most uncertain without computing.</p></li>
+          <li><p>Compute each entropy as a multiple of <m>\ln2</m>.</p></li>
+          <li><p>You may ask yes or no questions to find the robot. For opinion <m>B</m>, ask first
+            about room 1, then about room 2, then about room 3. How many questions do you need on
+            average?</p></li>
+        </ol>
+</p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Entropy measures spread. For the ranking, imagine that you must guess the room. Under
+          which opinion are you most confident, and under which do you have no preference at
+          all?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Each positive probability is a power of <m>\frac12</m>, and
+          <m>-\ln\frac1{2^k}=k\ln2</m>. So a room with probability <m>\frac1{2^k}</m>
+          contributes <m>\frac{k}{2^k}\ln2</m>. A room with probability <m>0</m> contributes
+          <m>0</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the questions, make a list of the four rooms with the number of questions that
+          each one takes. After three answers of <q>no</q> you know the room without asking
+          again. Then average the numbers of questions, using the probabilities in <m>B</m> as
+          weights.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Your three entropies should come out in the order of your ranking. For opinion
+          <m>B</m>, divide the entropy by <m>\ln2</m> and compare the quotient with your average
+          number of questions. The two should be equal.
+        </p>
+      </hint>
+    </exercise>
+
+    <example xml:id="c20s2-ex-uniform-entropy">
+      <title>Seed example: with only the total known, the best guess is uniform</title>
+      <statement>
+        <p>
+          Suppose there are <m>n</m> possible states and the only information is that the probabilities
+          add to <m>1</m>. We maximize
+          <md>S=-\sum_{i=1}^n p_i\ln p_i</md>
+          subject to <m>g(p_1,\ldots,p_n)=p_1+\cdots+p_n=1</m>. Where all <m>p_i\gt0</m>, the equation
+          <m>\nabla S=\lambda\nabla g</m> gives
+          <md>-\ln p_i-1=\lambda</md>
+          for every <m>i</m>. The right side is the same for all states, so all the <m>p_i</m> are
+          equal. Since they add to <m>1</m>,
+          <md>\boxed{p_i=\frac1n \qquad \text{for every }i.}</md>
+          The only candidate is the uniform distribution, with entropy <m>\ln n</m>.
+        </p>
+        <p>
+          To prove that it is the maximum, look at the Hessian of <m>S</m> in the positive region:
+          <md>
+            H_S=
+            \begin{pmatrix}
+            -1/p_1\amp0\amp\cdots\amp0\\
+            0\amp-1/p_2\amp\cdots\amp0\\
+            \vdots\amp\vdots\amp\ddots\amp\vdots\\
+            0\amp0\amp\cdots\amp-1/p_n
+            \end{pmatrix}.
+          </md>
+          For every nonzero vector <m>h</m>,
+          <md>h^TH_Sh=-\sum_i h_i^2/p_i\lt0.</md>
+          Walk from the uniform distribution toward any other distribution along a straight segment.
+          The first derivative of <m>S</m> along the segment is zero at the start, by the multiplier
+          equation, and the second derivative is negative. So <m>S</m> decreases all the way. By
+          continuity, with <m>0\ln0=0</m>, the same comparison holds for distributions on the boundary,
+          where some probabilities are zero. The uniform distribution has the largest entropy of all.
+        </p>
+      </statement>
+    </example>
 
     <p>
       <em>Your task.</em> Choose one of the following entropy problems.
     </p>
 
     <p>
-      <em>Option A. Four equally possible rooms.</em>
-      A robot is in one of four rooms, but you have no information about which room. Let
-      <md>p_1+p_2+p_3+p_4=1.</md>
-      Maximize
-      <md>S=-p_1\ln p_1-p_2\ln p_2-p_3\ln p_3-p_4\ln p_4.</md>
-      Show that
+      <em>Option A. Four rooms and one hint.</em>
+      A robot is in one of four rooms, and you have no information about which one. Maximize
+      <md>S=-p_1\ln p_1-p_2\ln p_2-p_3\ln p_3-p_4\ln p_4</md>
+      subject to <m>p_1+p_2+p_3+p_4=1</m>, and show that
       <md>\boxed{p_1=p_2=p_3=p_4=\frac14.}</md>
+      Now a sensor reports that room 1 or room 2 holds the robot with probability <m>\frac34</m>.
+      Add the constraint <m>p_1+p_2=\frac34</m>, maximize again with two multipliers, and state how
+      much entropy the report removed.
     </p>
 
     <p>
-      <em>Option B. A loaded three-state system.</em>
-      A system has three energy levels:
-      <md>E_1=0,\qquad E_2=1,\qquad E_3=2.</md>
-      The probabilities satisfy
-      <md>p_1+p_2+p_3=1.</md>
-      Suppose the average energy is fixed with <m>0\lt U\lt2</m>:
+      <em>Option B. A three-state system with known average energy.</em>
+      A system has three energy levels <m>E_1=0</m>, <m>E_2=1</m>, and <m>E_3=2</m>. The probabilities
+      satisfy
+      <md>p_1+p_2+p_3=1,</md>
+      and the average energy has a fixed value <m>U</m> with <m>0\lt U\lt2</m>:
       <md>0p_1+1p_2+2p_3=U.</md>
       Maximize
       <md>S=-p_1\ln p_1-p_2\ln p_2-p_3\ln p_3</md>
-      subject to the two constraints.
-    </p>
-    <p>
-      Use two Lagrange multipliers:
+      subject to the two constraints. Use two Lagrange multipliers:
       <md>\nabla S=\lambda\nabla(p_1+p_2+p_3)+\mu\nabla(p_2+2p_3).</md>
       Show that the solution has the form
       <md>\boxed{p_i=C e^{-\beta E_i}}</md>
-      for constants <m>C</m> and <m>\beta</m>.
+      for constants <m>C</m> and <m>\beta</m>, and express both in terms of <m>\lambda</m> and
+      <m>\mu</m>.
     </p>
     <p>
-      This is the beginning of the Boltzmann distribution. Check that a positive solution
-      exists for the prescribed <m>U</m>, and use the same strict-concavity argument to
-      compare it with the boundary. At <m>U=0</m> or <m>U=2</m>, only a distribution
-      concentrated at the corresponding extreme energy is possible; it is not represented
-      by finite <m>\beta</m> with all probabilities positive.
+      This is the <em>Boltzmann distribution</em> of physics, in which higher energy levels are less
+      likely when <m>\beta</m> is positive. Check that a positive solution exists for the prescribed
+      <m>U</m>, and use the concavity argument of the seed example to compare it with the boundary. At
+      the extreme values <m>U=0</m> and <m>U=2</m> the only possible distribution puts all probability
+      on one state, and the exponential formula reaches it only as a limit, when
+      <m>\beta\to\infty</m> or <m>\beta\to-\infty</m>.
     </p>
 
     <p>
       <em>Option C. Three states with average energy <m>1/2</m>.</em>
-      Continue Option B with
-      <md>U=\frac12.</md>
-      Write
-      <md>q=e^{-\beta}.</md>
-      Then
-      <md>(p_1,p_2,p_3)=C(1,q,q^2).</md>
-      The constraints become
-      <md>C(1+q+q^2)=1,</md>
-      and
-      <md>C(q+2q^2)=\frac12.</md>
-      Eliminate <m>C</m> to show that
-      <md>3q^2+q-1=0.</md>
-      Thus
+      Continue Option B with <m>U=\frac12</m>. Write <m>q=e^{-\beta}</m>, so that
+      <m>(p_1,p_2,p_3)=C(1,q,q^2)</m>. The constraints become
+      <md>C(1+q+q^2)=1
+      \qquad\text{and}\qquad
+      C(q+2q^2)=\frac12.</md>
+      Eliminate <m>C</m> to show that <m>3q^2+q-1=0</m>. Thus
       <md>\boxed{q=\frac{-1+\sqrt{13}}{6}.}</md>
       Then compute
       <md>C=\frac{1}{1+q+q^2}</md>
-      and find the three probabilities.
+      and find the three probabilities. Check that their average energy is <m>\frac12</m>, and compare
+      their entropy with that of <m>\left(\frac12,\frac12,0\right)</m>, another distribution with the
+      same average energy.
     </p>
 
     <p>
@@ -517,24 +659,23 @@
         <p>Write the entropy function.</p>
       </li>
       <li>
-        <p>Write every constraint.</p>
+        <p>Write every constraint, and say in words what information each one carries.</p>
       </li>
       <li>
         <p>Set up the Lagrange multiplier equations.</p>
       </li>
       <li>
-        <p>Solve the equations.</p>
+        <p>Solve the equations and check the constraints numerically.</p>
       </li>
       <li>
         <p>
-          Use the Hessian or a concavity argument to explain why the critical point gives a
-          maximum.
+          Use the Hessian or a concavity argument to show that the critical point is the maximum.
         </p>
       </li>
       <li>
         <p>
-          Interpret the result. Why does the distribution spread out as much as the
-          constraints allow?
+          Compare the entropy of your solution with that of one other distribution that satisfies the
+          same constraints.
         </p>
       </li>
     </ol>
@@ -546,31 +687,29 @@
     <p>
 <ol>
       <li>
-        <p>the probability variables,</p>
+        <p>the probability variables and the entropy function,</p>
       </li>
       <li>
-        <p>the entropy function,</p>
+        <p>the constraints with their meaning,</p>
       </li>
       <li>
-        <p>the constraints,</p>
+        <p>the Lagrange multiplier equations and their solution,</p>
       </li>
       <li>
-        <p>the Lagrange multiplier equations,</p>
+        <p>the argument that the solution is a maximum,</p>
       </li>
       <li>
-        <p>the solution,</p>
+        <p>a bar chart of your distribution beside the comparison distribution,</p>
       </li>
       <li>
-        <p>a short explanation of why this is a maximum,</p>
-      </li>
-      <li>
-        <p>a paragraph explaining what the answer means in ordinary language.</p>
+        <p>a paragraph in ordinary language: why is the most spread-out distribution allowed by the
+          constraints a fair description of what you know?</p>
       </li>
     </ol>
 </p>
-
     <p>
-      This project uses Lagrange multipliers to describe admissible probability distributions.
+      The word entropy also names a function of temperature and volume in the physics of gases. You can
+      meet it in <xref ref="c17s5-connection-entropy" text="title"/>.
     </p>
   </subsection>
 
@@ -578,56 +717,51 @@
     <title>Project 4: numerical gradient descent</title>
 
     <p>
-      The equation
-      <md>\nabla f=\mathbf 0</md>
-      finds candidates for minima, but many functions are too large or too complicated to
-      solve exactly. A computer often searches by taking small downhill steps.
+      The equation <m>\nabla f=\mathbf 0</m> locates candidates for minima. For a function of
+      thousands of variables, solving that equation exactly is usually out of reach, and a computer searches
+      instead. It stands at a point, finds the downhill direction, takes a small step, and repeats.
     </p>
     <p>
-      The simplest version is gradient descent:
+      The gradient points in the direction of steepest increase, so the negative gradient points in the
+      direction of steepest decrease. This gives the method of gradient descent:
       <md>\boxed{\mathbf x_{n+1}=\mathbf x_n-\alpha\nabla f(\mathbf x_n).}</md>
-      The number
-      <md>\alpha\gt0</md>
-      is the step size.
-    </p>
-    <p>
-      The gradient points uphill. The negative gradient points downhill.
+      The number <m>\alpha\gt0</m> is the step size. Choosing it well is the main practical question of
+      this project.
     </p>
 
-    <p>
-      <em>A seed example: a tilted quadratic bowl.</em>
-      Let
-      <md>f(x,y)=\frac12(x-2)^2+2(y+1)^2.</md>
-      The minimum is visibly at
-      <md>(2,-1).</md>
-      The gradient is
-      <md>\nabla f(x,y)=(x-2,\ 4(y+1)).</md>
-      Start at
-      <md>\mathbf x_0=(6,4)</md>
-      and take step size
-      <md>\alpha=0.2.</md>
-      Then
-      <md>\nabla f(6,4)=(4,20),</md>
-      so
-      <md>
-        <mrow>\mathbf x_1 \amp = (6,4)-0.2(4,20)</mrow>
-        <mrow>\amp = (5.2,0).</mrow>
-      </md>
-      Now
-      <md>\nabla f(5.2,0)=(3.2,4),</md>
-      so
-      <md>
-        <mrow>\mathbf x_2 \amp = (5.2,0)-0.2(3.2,4)</mrow>
-        <mrow>\amp = (4.56,-0.8).</mrow>
-      </md>
-      The points are moving toward
-      <md>(2,-1).</md>
-    </p>
+    <example xml:id="c20s2-ex-descent-in-a-bowl">
+      <title>Seed example: two steps into a stretched bowl</title>
+      <statement>
+        <p>
+          Let
+          <md>f(x,y)=\frac12(x-2)^2+2(y+1)^2.</md>
+          Both squares are zero at <m>(2,-1)</m>, so the minimum is there and we can judge how well the
+          method finds it. The gradient is
+          <md>\nabla f(x,y)=(x-2,\ 4(y+1)).</md>
+          Start at <m>\mathbf x_0=(6,4)</m> with step size <m>\alpha=0.2</m>. The gradient there is
+          <m>(4,20)</m>, so
+          <md>
+            <mrow>\mathbf x_1 \amp = (6,4)-0.2(4,20)</mrow>
+            <mrow>\amp = (5.2,0).</mrow>
+          </md>
+          The gradient at the new point is <m>\nabla f(5.2,0)=(3.2,4)</m>, so
+          <md>
+            <mrow>\mathbf x_2 \amp = (5.2,0)-0.2(3.2,4)</mrow>
+            <mrow>\amp = (4.56,-0.8).</mrow>
+          </md>
+          The function values are <m>f(\mathbf x_0)=58</m>, <m>f(\mathbf x_1)=7.12</m>, and
+          <m>f(\mathbf x_2)\approx3.36</m>. The first step gained the most. After it, <m>y</m> is
+          already close to <m>-1</m>, while <m>x</m> still has a long way to go toward <m>2</m>,
+          because the bowl is steep in the <m>y</m>-direction and shallow in the
+          <m>x</m>-direction.
+        </p>
+      </statement>
+    </example>
 
     <figure xml:id="c20s2-fig-gradient-descent">
       <caption>Gradient descent takes repeated steps in the negative-gradient direction.</caption>
       <image xml:id="c20s2-img-gradient-descent">
-        <shortdescription>Gradient descent takes repeated steps in the negative-gradient direction.</shortdescription>
+        <shortdescription>Elliptical contours around (2,-1). Three red arrows step from (6,4) to (5.2,0) to (4.56,-0.8) and on toward the minimum.</shortdescription>
 <latex-image>
 \begin{tikzpicture}[scale=0.78, &gt;=stealth]
     \draw[-&gt;] (-0.5,0) -- (7,0) node[right] {\(x\)};
@@ -660,41 +794,74 @@
 
     <p>
       <em>Why step size matters.</em>
-      Even in one variable, the step size can break the method.
-    </p>
-    <p>
-      Let
-      <md>f(x)=x^2.</md>
-      Then
-      <md>f'(x)=2x.</md>
-      Gradient descent gives
+      One variable already shows what can happen. For <m>f(x)=x^2</m> we have <m>f'(x)=2x</m>, and
+      gradient descent gives
       <md>x_{n+1}=x_n-\alpha(2x_n)=(1-2\alpha)x_n.</md>
-      For a nonzero starting value, if <m>0\lt\alpha\lt1,</m> then <m>|1-2\alpha|\lt1</m>, and the iterates move toward <m>0</m>.
+      Each step multiplies the position by the same factor <m>1-2\alpha</m>. If
+      <m>0\lt\alpha\lt1</m>, then <m>|1-2\alpha|\lt1</m>, and the points approach the minimum at
+      <m>0</m>. If <m>\alpha=1</m>, then <m>x_{n+1}=-x_n</m>, and a nonzero start bounces back and
+      forth forever. If <m>\alpha\gt1</m>, then <m>|1-2\alpha|\gt1</m>, and a nonzero start moves
+      farther away at every step. In the last two cases each step begins in the right direction and
+      overshoots the bottom.
     </p>
-    <p>
-      If
-      <md>\alpha=1,</md>
-      then
-      <md>x_{n+1}=-x_n.</md>
-      The sequence bounces back and forth forever.
-    </p>
-    <p>
-      If
-      <md>\alpha\gt1,</md>
-      then
-      <md>|1-2\alpha|\gt1,</md>
-      and the iterates grow in size. The method runs away from the minimum.
-    </p>
-    <p>
-      The direction was right, but the step was too large.
-    </p>
+
+    <exercise xml:id="checkpoint-20-2-how-large-a-step">
+      <title>Milestone: how large a step is safe?</title>
+      <statement>
+        <p>
+          Continue the seed example, with <m>f(x,y)=\frac12(x-2)^2+2(y+1)^2</m>.
+        </p>
+        <p>
+<ol>
+          <li><p>With <m>\alpha=0.2</m>, compute <m>\mathbf x_3</m> and <m>f(\mathbf x_3)</m>.</p></li>
+          <li><p>Write the distances to the minimum in each coordinate, <m>x-2</m> and <m>y+1</m>. By
+            what factor does one step multiply each of them, for a general <m>\alpha</m>?</p></li>
+          <li><p>For which <m>\alpha</m> does the method converge from every starting point? What does
+            it do from <m>(6,4)</m> when <m>\alpha=0.5</m>?</p></li>
+        </ol>
+</p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          For <m>f(x)=x^2</m>, each step multiplied the distance to the minimum by the fixed
+          factor <m>1-2\alpha</m>. Here each coordinate has its own factor. How large may a
+          factor be if the distances are to shrink to zero?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The gradient is <m>(x-2,\,4(y+1))</m>. Evaluate it at <m>\mathbf x_2=(4.56,-0.8)</m>
+          and take one more step with <m>\alpha=0.2</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Subtract <m>2</m> from both sides of <m>x_{n+1}=x_n-\alpha(x_n-2)</m> and collect the
+          factor <m>x_n-2</m>. Do the same for <m>y_{n+1}+1</m>. The method converges from every
+          start when both factors have absolute value less than <m>1</m>, so solve the two
+          inequalities together.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          At <m>(6,4)</m> the two distances are <m>4</m> and <m>5</m>. Multiply each one three
+          times by its factor for <m>\alpha=0.2</m>; you should land on your <m>\mathbf x_3</m>.
+          The numbers that multiply <m>\alpha</m> in the factors should be the diagonal entries
+          of the Hessian of <m>f</m>. Which entry limits the step?
+        </p>
+      </hint>
+    </exercise>
 
     <p>
       <em>Your task.</em> Choose one function from Group A and one from Group B.
     </p>
 
     <p>
-      <em>Group A: friendly quadratic bowls.</em>
+      <em>Group A: quadratic bowls with one minimum.</em>
       <md>
         \begin{array}{c}
         f_1(x,y)=\frac12(x-2)^2+2(y+1)^2,\\[2mm]
@@ -705,7 +872,7 @@
     </p>
 
     <p>
-      <em>Group B: functions with warnings.</em>
+      <em>Group B: landscapes with saddles or several minima.</em>
       <md>
         \begin{array}{c}
         g_1(x,y)=x^2-y^2,\\[1mm]
@@ -721,33 +888,27 @@
     <p>
 <ol>
       <li>
-        <p>Compute the gradient.</p>
+        <p>Compute the gradient and find the critical points by hand, so that you know what the search
+          should find.</p>
       </li>
       <li>
-        <p>Choose a starting point.</p>
-      </li>
-      <li>
-        <p>Choose a step size <m>\alpha</m>.</p>
-      </li>
-      <li>
-        <p>
-          Compute at least five gradient descent steps by hand, spreadsheet, calculator, or
-          code.
-        </p>
-      </li>
-      <li>
-        <p>Plot the contour map and draw the step path.</p>
+        <p>Choose a starting point and a step size <m>\alpha</m>.</p>
       </li>
       <li>
         <p>
-          Record the function values
-          <md>f(\mathbf x_0),\ f(\mathbf x_1),\ f(\mathbf x_2),\ldots</md>
-          or
-          <md>g(\mathbf x_0),\ g(\mathbf x_1),\ g(\mathbf x_2),\ldots</md>
+          Compute at least five gradient descent steps by hand, spreadsheet, calculator, or code.
         </p>
       </li>
       <li>
-        <p>Try a smaller step size and a larger step size. Compare what happens.</p>
+        <p>Plot the contour map and draw the step path on it.</p>
+      </li>
+      <li>
+        <p>
+          Record the function value at every point of the path.
+        </p>
+      </li>
+      <li>
+        <p>Repeat with one smaller and one larger step size, and compare the three paths.</p>
       </li>
     </ol>
 </p>
@@ -758,22 +919,26 @@
     <p>
 <ol>
       <li>
-        <p>Did the function value decrease at every step?</p>
+        <p>For which of your step sizes did the function value decrease at every step?</p>
       </li>
       <li>
-        <p>Did the points appear to approach a minimum?</p>
+        <p>Which critical point did each path approach, if any?</p>
       </li>
       <li>
-        <p>Did a large step size cause bouncing or divergence?</p>
+        <p>Find a step size that causes bouncing or divergence, and explain it with the Hessian. The
+          largest second derivative belongs to the steepest direction, and there a long step
+          overshoots first.</p>
       </li>
       <li>
         <p>
-          What happened for a saddle-shaped function such as
-          <md>g_1(x,y)=x^2-y^2?</md>
+          For <m>g_1(x,y)=x^2-y^2</m> with <m>\alpha=0.1</m>, compare the paths that start at
+          <m>(3,0)</m> and at <m>(3,0.01)</m>. What does the pair say about saddles?
         </p>
       </li>
       <li>
-        <p>How does the Hessian help explain the behavior near a critical point?</p>
+        <p>
+          For <m>g_2</m>, find two starting points whose paths lead to different minima.
+        </p>
       </li>
     </ol>
 </p>
@@ -784,42 +949,40 @@
     <p>
 <ol>
       <li>
-        <p>the two functions you chose,</p>
-      </li>
-      <li>
-        <p>the gradients,</p>
+        <p>the two functions, their gradients, and their critical points,</p>
       </li>
       <li>
         <p>the starting points and step sizes,</p>
       </li>
       <li>
-        <p>a table of iterates,</p>
+        <p>one table for each path, listing the points and the function values,</p>
       </li>
       <li>
-        <p>a table of function values,</p>
+        <p>contour plots with the descent paths drawn,</p>
       </li>
       <li>
-        <p>contour plots with the descent path drawn,</p>
-      </li>
-      <li>
-        <p>a paragraph explaining what worked and what failed.</p>
+        <p>a paragraph that explains, with the Hessian, one path that succeeded and one that went
+          wrong.</p>
       </li>
     </ol>
 </p>
 
     <p>
-      Gradient descent is a local iteration. It listens
-      only to local slope. If the landscape has a saddle, a flat valley, many wells, or a step
-      size that is too large, the path can surprise us.
+      Gradient descent uses only the slope at the present point. Saddles, long flat valleys, and
+      several minima all affect where it ends. Two connections show the method's relatives:
+      <xref ref="c8s2-connection-backpropagation" text="title"/> explains how a neural network computes
+      the gradient that it descends, and <xref ref="c7s5-connection-newton-plane" text="title"/> shows
+      a method that uses more information at each step and needs far fewer steps.
     </p>
   </subsection>
 
   <conclusion>
     <p>
-      Optimization chooses best points. Integration asks a different kind of question: not
-      where a quantity is largest or smallest, but how much of it is spread across a region.
-      The next group of projects returns to the adding machines of Chapters
-      <xref ref="ch10-double-integrals"/><ndash/><xref ref="ch12-change-of-variables"/>: double integrals, triple integrals, and change of variables.
+      Optimization asks where a quantity is largest or smallest. Integration asks how much of the
+      quantity there is in total. The next group of projects returns to the double integrals of
+      <xref ref="ch10-double-integrals"/>, the triple integrals of
+      <xref ref="ch11-triple-higher-integrals"/>, and the changes of variables of
+      <xref ref="ch12-change-of-variables"/>.
     </p>
   </conclusion>
 </section>

@@ -4,11 +4,11 @@
   <title>Quadratic forms and symmetric matrices</title>
 
   <introduction>
-<p>
-    Linear equations gave us flat geometry. A line, a plane, and a hyperplane all come from
-    first powers of the variables. The next layer of geometry comes from second powers:
-    <md>x^2,\qquad xy,\qquad y^2.</md>
-    This is where bowls, domes, ellipses, hyperbolas, and saddle points first appear.
+  <p>
+    First powers of the variables give flat geometry: lines, planes, and hyperplanes. The next
+    layer of geometry comes from the second powers <m>x^2</m>, <m>xy</m>, and <m>y^2</m>. This is
+    where bowls, domes, ellipses, hyperbolas, and saddles first appear. A symmetric matrix records
+    each of these shapes, and its determinant helps to tell them apart.
   </p>
 
   </introduction>
@@ -19,26 +19,21 @@
     <p>
       Picture a shallow metal dish whose height above a flat table is
       <md>q(x,y)=5x^2+4xy+2y^2.</md>
-      The cross term
-      <md>4xy</md>
-      means the dish is not aligned with the <m>x</m>- and <m>y</m>-axes. It is tilted relative
-      to the coordinate grid.
+      The cross term <m>4xy</m> tells us that the dish is turned relative to the coordinate grid.
+      Its longest direction runs between the axes. A matrix keeps track of all three terms at once.
     </p>
 
     <p>
-      The expression can be written with a matrix:
+      Multiply <m>(x,y)</m> by a matrix, then take the dot product of the result with
+      <m>(x,y)</m> again:
       <md>
-        <mrow>q(x,y) \amp= \begin{pmatrix}x\amp y\end{pmatrix}\begin{pmatrix}5\amp 2\\2\amp 2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.</mrow>
-      </md>
-      Check the multiplication:
-      <md>\begin{pmatrix}5\amp 2\\2\amp 2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}5x+2y\\2x+2y\end{pmatrix}.</md>
-      Then
-      <md>
-        <mrow>\begin{pmatrix}x\amp y\end{pmatrix}\begin{pmatrix}5x+2y\\2x+2y\end{pmatrix} \amp= x(5x+2y)+y(2x+2y)\\</mrow>
+        <mrow>\begin{pmatrix}x\amp y\end{pmatrix}\begin{pmatrix}5\amp 2\\2\amp 2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix} \amp= \begin{pmatrix}x\amp y\end{pmatrix}\begin{pmatrix}5x+2y\\2x+2y\end{pmatrix}</mrow>
+        <mrow>\amp= x(5x+2y)+y(2x+2y)</mrow>
         <mrow>\amp= 5x^2+4xy+2y^2.</mrow>
       </md>
-      The off-diagonal entries both contribute to the <m>xy</m>-term:
-      <md>2xy+2xy=4xy.</md>
+      The diagonal entries <m>5</m> and <m>2</m> are the coefficients of <m>x^2</m> and
+      <m>y^2</m>. The two off-diagonal entries share the cross term equally:
+      <m>2xy+2xy=4xy</m>.
     </p>
 
     <definition xml:id="c3s6-def-quadratic-form-two-variables">
@@ -46,8 +41,7 @@
       <statement>
         <p>
           A <term>quadratic form</term> in two variables is a function
-          <md>q:\mathbb R^2\to\mathbb R</md>
-          of the form
+          <m>q:\mathbb R^2\to\mathbb R</m> of the form
           <md>q(x,y)=ax^2+bxy+cy^2.</md>
           It can be written as
           <md>\boxed{q(x,y)=\begin{pmatrix}x\amp y\end{pmatrix}\begin{pmatrix}a\amp b/2\\b/2\amp c\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}.}</md>
@@ -56,67 +50,38 @@
     </definition>
 
     <p>
-      The matrix
-      <md>\begin{pmatrix}a\amp b/2\\b/2\amp c\end{pmatrix}</md>
-      is symmetric: its entries mirror across the diagonal.
-    </p>
-
-    <p>
-      The <term>transpose</term> <m>A^T</m> interchanges rows and columns:
-      <m>(A^T)_{ij}=A_{ji}</m>. In particular, the transpose of a column vector is a row
-      vector. For compatible matrices, the entry formula for multiplication gives
-      <m>(MN)^T=N^TM^T</m>: both sides have <m>(i,j)</m>-entry
-      <m>\sum_k N_{ki}M_{jk}</m>.
+      The matrix in this formula mirrors itself across the diagonal. To describe that property, we
+      need one new operation. The <term>transpose</term> <m>A^T</m> interchanges rows and columns:
+      <m>(A^T)_{ij}=A_{ji}</m>. In particular, the transpose of a column vector is a row vector, so
+      a quadratic form can be written compactly as <m>q(\mathbf x)=\mathbf x^TA\mathbf x</m>. For
+      compatible matrices, the entry formula for multiplication gives <m>(MN)^T=N^TM^T</m>, because
+      both sides have <m>(i,j)</m>-entry <m>\sum_k N_{ki}M_{jk}</m>.
     </p>
 
     <definition xml:id="c3s6-def-symmetric-matrix">
       <title>Symmetric matrix</title>
       <statement>
         <p>
-          A square matrix <m>A</m> is <term>symmetric</term> if
-          <md>A^T=A.</md>
-          For a <m>2\times2</m> matrix, this means
+          A square matrix <m>A</m> is <term>symmetric</term> if <m>A^T=A</m>. For a
+          <m>2\times2</m> matrix, this means
           <md>A=\begin{pmatrix}a\amp b\\b\amp c\end{pmatrix}.</md>
         </p>
       </statement>
     </definition>
 
     <p>
-      Symmetric matrices are the natural matrices for quadratic forms. To see why, try a matrix
-      that is not symmetric:
-      <md>M=\begin{pmatrix}5\amp 4\\0\amp 2\end{pmatrix}.</md>
-      Then
+      Many matrices produce the same quadratic form. For example, put the whole cross term in one
+      corner by taking <m>M=\begin{pmatrix}5\amp 4\\0\amp 2\end{pmatrix}</m>:
       <md>
-        <mrow>\begin{pmatrix}x\amp y\end{pmatrix}M\begin{pmatrix}x\\y\end{pmatrix} \amp= \begin{pmatrix}x\amp y\end{pmatrix}\begin{pmatrix}5x+4y\\2y\end{pmatrix}\\</mrow>
+        <mrow>\begin{pmatrix}x\amp y\end{pmatrix}M\begin{pmatrix}x\\y\end{pmatrix} \amp= \begin{pmatrix}x\amp y\end{pmatrix}\begin{pmatrix}5x+4y\\2y\end{pmatrix}</mrow>
         <mrow>\amp= 5x^2+4xy+2y^2.</mrow>
       </md>
-      This is the same quadratic form as before. The nonsymmetric matrix <m>M</m> did not add a
-      new quadratic form.
-    </p>
-
-    <p>
-      Its symmetric part is
+      This is the dish again. Averaging the matrix <m>M</m> with its transpose shares the cross term
+      evenly between the two corners and brings back the symmetric matrix:
       <md>\frac12(M+M^T)=\frac12\left(\begin{pmatrix}5\amp 4\\0\amp 2\end{pmatrix}+\begin{pmatrix}5\amp 0\\4\amp 2\end{pmatrix}\right)=\begin{pmatrix}5\amp 2\\2\amp 2\end{pmatrix}.</md>
+      The average <m>\frac12(M+M^T)</m> is called the <term>symmetric part</term> of <m>M</m>. It
+      always produces the same form as <m>M</m>.
     </p>
-
-    <exercise xml:id="checkpoint-3-6-why-symmetric">
-      <title>Why symmetric?</title>
-      <statement>
-        <p>
-          We just saw that a nonsymmetric matrix and its symmetric part give the very same
-          quadratic form. So nothing forces us to pick the symmetric one. Why, then, do we
-          agree to always represent a quadratic form <m>q(\mathbf x)=\mathbf x^TA\mathbf x</m>
-          by a <em>symmetric</em> matrix <m>A</m>?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Think about uniqueness. Many matrices give the same form, but how many
-          <em>symmetric</em> ones do? Choosing the symmetric representative gives each form a
-          single, canonical matrix to call its own.
-        </p>
-      </hint>
-    </exercise>
 
     <theorem xml:id="c3s6-thm-only-symmetric-part-matters">
       <title>Only the symmetric part matters</title>
@@ -130,43 +95,77 @@
         <p>
           Split <m>M</m> into two pieces:
           <md>M=\frac{M+M^T}{2}+\frac{M-M^T}{2}.</md>
-          The first piece is symmetric. The second piece is skew-symmetric, meaning its
-          transpose is its negative.
+          The first piece is symmetric. Call the second piece <m>K</m>. It is skew-symmetric, which
+          means that its transpose is its negative: <m>K^T=-K</m>.
         </p>
         <p>
-          Let
-          <md>K=\frac{M-M^T}{2}.</md>
-          Then
-          <md>K^T=-K.</md>
-          The number
-          <md>\mathbf x^TK\mathbf x</md>
-          is a <m>1\times1</m> matrix, so it equals its own transpose:
+          The number <m>\mathbf x^TK\mathbf x</m> is a <m>1\times1</m> matrix, so it equals its own
+          transpose:
           <md>\mathbf x^TK\mathbf x=(\mathbf x^TK\mathbf x)^T=\mathbf x^TK^T\mathbf x=-\mathbf x^TK\mathbf x.</md>
-          Therefore
-          <md>\mathbf x^TK\mathbf x=0.</md>
-          So only the symmetric part contributes.
+          A number equal to its own negative is zero, so <m>\mathbf x^TK\mathbf x=0</m>, and the
+          symmetric part produces the whole value.
         </p>
       </proof>
     </theorem>
 
     <p>
-      The symmetric part determines the quadratic form. For example,
+      The skew-symmetric piece can be large and still contribute nothing. For example,
       <md>K=\begin{pmatrix}0\amp 10\\-10\amp 0\end{pmatrix}</md>
-      has determinant <m>100</m>, but
+      has determinant <m>100</m>. As a linear transformation it turns the plane by a quarter turn and
+      enlarges it tenfold, so <m>K\mathbf x</m> is always perpendicular to <m>\mathbf x</m>. As a
+      quadratic form it gives
       <md>\begin{pmatrix}x\amp y\end{pmatrix}K\begin{pmatrix}x\\y\end{pmatrix}=\begin{pmatrix}x\amp y\end{pmatrix}\begin{pmatrix}10y\\-10x\end{pmatrix}=10xy-10xy=0</md>
-      for every <m>(x,y)</m>. As a linear transformation, <m>K</m> rotates and scales. As a
-      quadratic form, it contributes nothing. That is why quadratic forms belong to symmetric
-      matrices.
+      for every <m>(x,y)</m>. We therefore agree to represent each quadratic form by its symmetric
+      matrix. There is exactly one: its diagonal entries are the coefficients of the squares, and
+      each off-diagonal entry is half the coefficient of the cross term.
     </p>
 
+    <exercise xml:id="checkpoint-3-6-why-symmetric">
+      <title>Share the cross term</title>
+      <statement>
+        <p>
+          Which is the symmetric matrix of the quadratic form <m>q(x,y)=3x^2-8xy+y^2</m>?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice correct="yes">
+          <statement><p><m>\begin{pmatrix}3\amp-4\\-4\amp1\end{pmatrix}</m></p></statement>
+          <feedback><p>The two corners contribute <m>-4xy</m> each, and together they give <m>-8xy</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\begin{pmatrix}3\amp-8\\-8\amp1\end{pmatrix}</m></p></statement>
+          <feedback><p>Both corners contribute to the cross term, so this matrix gives <m>-16xy</m>. Each corner should carry half of the coefficient.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\begin{pmatrix}3\amp-8\\0\amp1\end{pmatrix}</m></p></statement>
+          <feedback><p>This matrix does produce <m>q</m>. It is not symmetric. Average it with its transpose to find the symmetric representative.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          In <m>\mathbf x^TA\mathbf x</m>, both off-diagonal corners of the matrix contribute to
+          the <m>xy</m> term. In a symmetric matrix the two corners are equal.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Multiply out
+          <m>\begin{pmatrix}x\amp y\end{pmatrix}\begin{pmatrix}a\amp b\\b\amp c\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}</m>.
+          Match the coefficients of <m>x^2</m>, <m>xy</m>, and <m>y^2</m> with those of
+          <m>q</m>.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
-      Quadratic forms and differential forms measure different things. A
-      quadratic form takes one vector and returns a number that scales like the square of the
+      A quadratic form takes one vector and returns a number that scales like the square of the
       input:
       <md>q(c\mathbf v)=c^2q(\mathbf v).</md>
-      Differential forms later will be linear, alternating measuring rules used as integrands.
-      The shared word <em>form</em> means <q>a rule with algebraic structure,</q> but the
-      structures are different.
+      Doubling the distance from the origin multiplies the height by four. The differential forms
+      of later chapters share the word <em>form</em>, meaning a rule with algebraic structure. Their
+      structure is different: they are linear and alternating, and they serve as integrands.
     </p>
   </subsection>
 
@@ -174,47 +173,38 @@
     <title>Ellipses, hyperbolas, and rotated axes</title>
 
     <p>
-      The quadratic form
-      <md>q(x,y)=5x^2+4xy+2y^2</md>
-      is always positive except at the origin. One way to see this is to complete the square:
+      What shape is the dish <m>z=5x^2+4xy+2y^2</m>? Completing the square answers the first part of
+      the question:
       <md>
-        <mrow>q(x,y) \amp= 5x^2+4xy+2y^2\\</mrow>
+        <mrow>q(x,y) \amp= 5x^2+4xy+2y^2</mrow>
         <mrow>\amp= 5\left(x+\frac25y\right)^2+\frac65y^2.</mrow>
       </md>
-      Both terms are nonnegative, and both are zero only when
-      <md>x=0,\qquad y=0.</md>
-      So the graph
-      <md>z=q(x,y)</md>
-      is a bowl.
+      Both terms are nonnegative, and both are zero only when <m>x=0</m> and <m>y=0</m>. So the graph
+      rises in every direction from the origin. It is a bowl.
     </p>
 
     <p>
-      The level curves
-      <md>q(x,y)=c</md>
-      for <m>c&gt;0</m> are ellipses. But they are rotated ellipses, because of the cross term
-      <m>4xy</m>.
-    </p>
-
-    <p>
-      A better coordinate system reveals the shape. Let
-      <md>\mathbf p=\frac1{\sqrt5}(2,1),\qquad \mathbf r=\frac1{\sqrt5}(1,-2).</md>
-      These are perpendicular unit vectors. Use them as new axes:
-      <md>(x,y)=u\mathbf p+v\mathbf r.</md>
-      That means
+      The level curves <m>q(x,y)=c</m> with <m>c&gt;0</m> are ellipses, and the cross term
+      <m>4xy</m> turns them away from the coordinate axes. Axes that fit the ellipse reveal its
+      proportions. Take the perpendicular unit vectors
+      <md>\mathbf p=\frac1{\sqrt5}(2,1),\qquad \mathbf r=\frac1{\sqrt5}(1,-2)</md>
+      as new axes, and write each point as <m>(x,y)=u\mathbf p+v\mathbf r</m>. In coordinates,
       <md>x=\frac{2u+v}{\sqrt5},\qquad y=\frac{u-2v}{\sqrt5}.</md>
-      Substituting into <m>q</m> gives
+      Substitute into <m>q</m> and collect terms. The coefficient of <m>u^2</m> is
+      <m>\frac{20+8+2}{5}=6</m>, the coefficient of <m>v^2</m> is <m>\frac{5-8+8}{5}=1</m>, and the
+      coefficient of <m>uv</m> is <m>\frac{20-12-8}{5}=0</m>. So
       <md>\boxed{q(x,y)=6u^2+v^2.}</md>
-      In the rotated coordinates, the cross term disappears. The level curve
-      <md>q(x,y)=1</md>
-      becomes
+      In the rotated coordinates the cross term disappears. The level curve <m>q(x,y)=1</m> becomes
       <md>6u^2+v^2=1,</md>
-      which is an ellipse aligned with the <m>u</m>- and <m>v</m>-axes.
+      an ellipse whose axes are the <m>u</m>-axis and the <m>v</m>-axis. It is narrow along
+      <m>\mathbf p</m>, where the dish is steep, and long along <m>\mathbf r</m>, where the dish is
+      shallow.
     </p>
 
     <figure xml:id="c3s6-fig-rotated-ellipse">
       <caption>
-        The cross term <m>4xy</m> rotates the ellipse. In the right axes, it becomes
-        <m>6u^2+v^2=1</m>.
+        The cross term <m>4xy</m> rotates the ellipse. In the axes <m>\mathbf p</m> and
+        <m>\mathbf r</m>, its equation is <m>6u^2+v^2=1</m>.
       </caption>
       <image width="60%">
         <shortdescription>Rotating the coordinate axes removes the cross term from an ellipse equation.</shortdescription>
@@ -240,51 +230,71 @@
     </figure>
 
     <p>
-      The same idea explains hyperbolas. Consider
-      <md>q(x,y)=2xy.</md>
-      This has only a cross term. Use the rotated coordinates
-      <md>u=\frac{x+y}{\sqrt2},\qquad v=\frac{x-y}{\sqrt2}.</md>
-      Solving for <m>x</m> and <m>y</m>,
-      <md>x=\frac{u+v}{\sqrt2},\qquad y=\frac{u-v}{\sqrt2}.</md>
+      The same idea explains hyperbolas. The form <m>q(x,y)=2xy</m> has only a cross term. Use the
+      diagonal directions as axes:
+      <md>u=\frac{x+y}{\sqrt2},\quad v=\frac{x-y}{\sqrt2},\qquad\text{so}\qquad x=\frac{u+v}{\sqrt2},\quad y=\frac{u-v}{\sqrt2}.</md>
       Then
       <md>
-        <mrow>2xy \amp= 2\left(\frac{u+v}{\sqrt2}\right)\left(\frac{u-v}{\sqrt2}\right)\\</mrow>
+        <mrow>2xy \amp= 2\left(\frac{u+v}{\sqrt2}\right)\left(\frac{u-v}{\sqrt2}\right)</mrow>
         <mrow>\amp= u^2-v^2.</mrow>
       </md>
-      So
-      <md>2xy=1</md>
-      is the rotated version of
-      <md>u^2-v^2=1,</md>
-      a hyperbola.
+      So the curve <m>2xy=1</m>, familiar as the graph <m>y=\frac1{2x}</m>, is the hyperbola
+      <m>u^2-v^2=1</m> turned by <m>45^\circ</m>.
     </p>
 
     <p>
-      The graph
-      <md>z=2xy</md>
-      is a saddle. Along the line <m>y=x</m>,
-      <md>z=2x^2,</md>
-      so the surface curves upward. Along the line <m>y=-x</m>,
-      <md>z=-2x^2,</md>
-      so the surface curves downward.
+      The graph <m>z=2xy</m> is a saddle. Along the line <m>y=x</m> the height is <m>z=2x^2</m>, and
+      the surface curves upward. Along the line <m>y=-x</m> the height is <m>z=-2x^2</m>, and the
+      surface curves downward. A hiker at the origin stands at the bottom of a valley in one
+      direction and at the top of a ridge in the other.
     </p>
 
-    <p>The same point is both valley-like and ridge-like, depending on the direction.</p>
+    <p>
+      In each case, axes that fit the form remove the cross term. The signs of the two remaining
+      coefficients then decide the shape.
+    </p>
 
     <exercise xml:id="checkpoint-3-6-ellipse-or-hyperbola">
-      <title>Ellipse or hyperbola?</title>
+      <title>Let the signs decide</title>
       <statement>
         <p>
-          After rotating to good axes, one form became <m>6u^2+v^2</m> (an ellipse) while
-          another became <m>u^2-v^2</m> (a hyperbola). Looking only at the signs of the two
-          squared coefficients, why does the level curve close up into an ellipse in one case
-          but open out into a hyperbola in the other?
+          Describe each set in the <m>uv</m>-plane, and find where it crosses the axes.
+          <ol marker="(a)">
+            <li><p><m>3u^2+2v^2=6</m></p></li>
+            <li><p><m>3u^2-2v^2=6</m></p></li>
+            <li><p><m>3u^2-2v^2=0</m></p></li>
+            <li><p><m>-3u^2-2v^2=6</m></p></li>
+          </ol>
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Ask what values <m>q</m> can take. If both squared terms push the same way, can the
-          sum ever stay bounded along a direction? Same signs versus opposite signs is the
-          whole story.
+          The signs of the two squares decide the shape. Ask whether the squares work together
+          or against each other, and whether the right-hand side is a value they can reach.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Set <m>v=0</m> to look for crossings with the <m>u</m>-axis, then set <m>u=0</m> to
+          look for crossings with the <m>v</m>-axis. Notice when a square would have to be
+          negative.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In (c), write <m>3u^2=2v^2</m> and take square roots, keeping both signs. In (d),
+          decide which signs the left-hand side can have.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Substitute each crossing back into its equation. Then try <m>u=10</m> in each equation
+          and solve for <m>v^2</m>. A negative <m>v^2</m> means that the set has no points
+          there. Does this fit the shape you named?
         </p>
       </hint>
     </exercise>
@@ -293,33 +303,16 @@
   <subsection xml:id="c3s6-subsec-definite-indefinite">
     <title>Positive definite, negative definite, and indefinite forms</title>
 
-    <p>A quadratic form can have different sign patterns.</p>
-
-    <exercise xml:id="checkpoint-3-6-what-positive-definite-means">
-      <title>What does positive definite say about the shape?</title>
-      <statement>
-        <p>
-          Suppose <m>q(\mathbf x)=\mathbf x^TA\mathbf x</m> is positive definite. In plain
-          words, what does that tell you about the shape of the graph <m>z=q(x,y)</m> near the
-          origin, and what does it say about the origin itself?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Positive definite means <m>q(\mathbf x)&gt;0</m> for every <m>\mathbf x\neq\mathbf 0</m>.
-          So the origin is the only place the surface touches its lowest level. Picture which
-          way every direction bends.
-        </p>
-      </hint>
-    </exercise>
+    <p>
+      Every quadratic form is zero at the origin. The question that matters is what signs it takes
+      elsewhere.
+    </p>
 
     <definition xml:id="c3s6-def-definite-indefinite">
       <title>Definite and indefinite quadratic forms</title>
       <statement>
         <p>
-          Let
-          <md>q(\mathbf x)=\mathbf x^TA\mathbf x</md>
-          be a quadratic form.
+          Let <m>q(\mathbf x)=\mathbf x^TA\mathbf x</m> be a quadratic form.
         </p>
         <tabular>
             <row>
@@ -338,7 +331,7 @@
       </statement>
     </definition>
 
-    <p>The pictures are memorable:</p>
+    <p>Each type has a characteristic picture.</p>
 
     <table xml:id="c3s6-tab-form-shapes">
       <title>Sign patterns of a quadratic form and the shape of its graph.</title>
@@ -367,26 +360,21 @@
     </table>
 
     <p>
-      There is also a borderline case. The form
-      <md>q(x,y)=(2x+y)^2</md>
-      is never negative, but it is zero along the whole line
-      <md>2x+y=0.</md>
-      So it is not positive definite. It has a flat direction.
+      Between a bowl and a saddle there is a borderline case. The form <m>q(x,y)=(2x+y)^2</m> is a
+      square, so it is at least zero everywhere, and it equals zero along the whole line
+      <m>2x+y=0</m>. Its graph is a trough with a flat bottom line. A positive definite form touches
+      zero only at the origin, so this form falls outside the definition.
     </p>
 
-    <p>For <m>2\times2</m> symmetric matrices, there is a simple determinant test.</p>
+    <p>For <m>2\times2</m> symmetric matrices, the determinant gives a quick test.</p>
 
     <theorem xml:id="c3s6-thm-2x2-quadratic-form-test">
       <title>The <m>2\times2</m> quadratic-form test</title>
       <statement>
         <p>
-          Let
-          <md>A=\begin{pmatrix}a\amp b\\b\amp c\end{pmatrix}</md>
-          be symmetric, and let
+          Let <m>A=\begin{pmatrix}a\amp b\\b\amp c\end{pmatrix}</m> be symmetric, and let
           <md>q(x,y)=\begin{pmatrix}x\amp y\end{pmatrix}A\begin{pmatrix}x\\y\end{pmatrix}=ax^2+2bxy+cy^2.</md>
-          Let
-          <md>\Delta=\det A=ac-b^2.</md>
-          Then:
+          Let <m>\Delta=\det A=ac-b^2</m>. Then:
         </p>
         <tabular>
             <row>
@@ -407,9 +395,9 @@
         <p>
           Assume first that <m>a\neq0</m>. Complete the square:
           <md>
-            <mrow>q(x,y) \amp= ax^2+2bxy+cy^2\\</mrow>
-            <mrow>\amp= a\left(x+\frac ba y\right)^2+\left(c-\frac{b^2}{a}\right)y^2\\</mrow>
-            <mrow>\amp= a\left(x+\frac ba y\right)^2+\frac{ac-b^2}{a}y^2\\</mrow>
+            <mrow>q(x,y) \amp= ax^2+2bxy+cy^2</mrow>
+            <mrow>\amp= a\left(x+\frac ba y\right)^2+\left(c-\frac{b^2}{a}\right)y^2</mrow>
+            <mrow>\amp= a\left(x+\frac ba y\right)^2+\frac{ac-b^2}{a}y^2</mrow>
             <mrow>\amp= a\left(x+\frac ba y\right)^2+\frac{\Delta}{a}y^2.</mrow>
           </md>
         </p>
@@ -426,67 +414,181 @@
           The form takes both positive and negative values, so it is indefinite.
         </p>
         <p>
-          If <m>a=0</m> and <m>\Delta&lt;0</m>, then
-          <md>\Delta=-b^2&lt;0,</md>
-          so <m>b\neq0</m>. In that case
+          If <m>a=0</m> and <m>\Delta&lt;0</m>, then <m>\Delta=-b^2&lt;0</m>, so <m>b\neq0</m>. In
+          that case
           <md>q(x,y)=2bxy+cy^2.</md>
           Taking <m>y=1</m>, the expression
           <md>q(x,1)=2bx+c</md>
           takes both positive and negative values as <m>x</m> varies. So <m>q</m> is indefinite.
         </p>
         <p>
-          Conversely, if <m>q</m> is positive definite, then <m>a=q(1,0)&gt;0</m>,
-          and evaluating the completed square at <m>(-b/a,1)</m> gives
-          <m>\Delta/a&gt;0</m>, so <m>\Delta&gt;0</m>. Applying the same reasoning
-          to <m>-q</m> proves necessity in the negative-definite case.
+          Conversely, if <m>q</m> is positive definite, then <m>a=q(1,0)&gt;0</m>, and evaluating
+          the completed square at <m>(-b/a,1)</m> gives <m>\Delta/a&gt;0</m>, so
+          <m>\Delta&gt;0</m>. Applying the same reasoning to <m>-q</m> proves necessity in the
+          negative-definite case.
         </p>
       </proof>
     </theorem>
 
-    <p>Each condition matters.</p>
+    <p>
+      The test needs both numbers, the corner entry <m>a</m> and the determinant <m>\Delta</m>.
+      Three examples show the role of each.
+    </p>
 
     <p>
-      First, <m>\Delta&gt;0</m> alone does not mean positive definite. The matrix
+      First, <m>\Delta&gt;0</m> says that both squares carry the same sign, and <m>a</m> says which
+      sign. The matrix
       <md>A=\begin{pmatrix}-1\amp 0\\0\amp -1\end{pmatrix}</md>
-      has
-      <md>\det A=1&gt;0,</md>
-      but
-      <md>q(x,y)=-x^2-y^2</md>
-      is negative definite, not positive definite. We also need the sign of <m>a</m>.
+      has <m>\det A=1&gt;0</m> and <m>a=-1</m>. Its form <m>q(x,y)=-x^2-y^2</m> is negative definite,
+      a dome.
     </p>
 
     <p>
-      Second, <m>a&gt;0</m> alone does not mean positive definite. The matrix
+      Second, <m>a&gt;0</m> describes only one direction, the <m>x</m>-axis. The matrix
       <md>A=\begin{pmatrix}1\amp 0\\0\amp -1\end{pmatrix}</md>
-      has
-      <md>a=1&gt;0,</md>
-      but
-      <md>q(x,y)=x^2-y^2</md>
-      takes both signs. The determinant is
-      <md>\det A=-1&lt;0,</md>
-      and the form is indefinite.
+      has <m>a=1&gt;0</m> and <m>\det A=-1&lt;0</m>. Its form <m>q(x,y)=x^2-y^2</m> rises along the
+      <m>x</m>-axis and falls along the <m>y</m>-axis, so it is indefinite.
     </p>
 
     <p>
-      Third, when
-      <md>\Delta=0,</md>
-      there is a flat direction. For example,
-      <md>q(x,y)=(2x+y)^2</md>
-      has matrix
-      <md>A=\begin{pmatrix}4\amp 2\\2\amp 1\end{pmatrix},</md>
-      and
-      <md>\det A=4\cdot1-2\cdot2=0.</md>
-      The form is not positive definite because
-      <md>q(1,-2)=0</md>
-      even though
-      <md>(1,-2)\neq(0,0).</md>
+      Third, when <m>\Delta=0</m>, there is a flat direction. The trough <m>q(x,y)=(2x+y)^2</m> has
+      matrix
+      <md>A=\begin{pmatrix}4\amp 2\\2\amp 1\end{pmatrix},\qquad \det A=4\cdot1-2\cdot2=0,</md>
+      and <m>q(1,-2)=0</m> at a point away from the origin.
     </p>
 
     <p>
       The determinant has returned as a collapse detector. For a linear transformation,
-      <m>\det A=0</m> meant area was collapsed. For a quadratic form, <m>\det A=0</m> means one
-      curvature direction has flattened.
+      <m>\det A=0</m> meant that area was collapsed. For a quadratic form, <m>\det A=0</m> means that
+      the graph has gone flat along some direction.
     </p>
+
+    <exercise xml:id="checkpoint-3-6-what-positive-definite-means">
+      <title>Bowl, saddle, or dome?</title>
+      <statement>
+        <p>
+          Classify the quadratic form of each matrix and name the shape of its graph
+          <m>z=q(x,y)</m>:
+          <md>
+            A=\begin{pmatrix}2\amp1\\1\amp3\end{pmatrix},\qquad
+            B=\begin{pmatrix}1\amp2\\2\amp3\end{pmatrix},\qquad
+            C=\begin{pmatrix}-2\amp1\\1\amp-1\end{pmatrix}.
+          </md>
+          For the saddle, find one vector at which <m>q</m> is positive and one at which it is
+          negative.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          For a symmetric matrix <m>\begin{pmatrix}a\amp b\\b\amp c\end{pmatrix}</m>, two
+          numbers decide the type of the form: the corner entry <m>a</m> and the determinant
+          <m>\Delta=ac-b^2</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\Delta</m> for each of the three matrices. A negative <m>\Delta</m> settles
+          the type at once. When <m>\Delta</m> is positive, look at the sign of <m>a</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Write out <m>q(x,y)</m> for the saddle. The two corners together give the coefficient
+          of <m>xy</m>. The value <m>q(1,0)</m> gives one sign. For the other sign, try vectors
+          <m>(t,-1)</m> with a few positive values of <m>t</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Evaluate each form at <m>(1,0)</m>, <m>(0,1)</m>, and <m>(1,-1)</m>. A bowl must give
+          three positive values, and a dome must give three negative ones. Your two vectors for
+          the saddle must give values of opposite signs.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-3-6-cross-term-limit">
+      <title>How strong a cross term can a bowl survive?</title>
+      <statement>
+        <p>
+          The graph of <m>q(x,y)=x^2+2kxy+4y^2</m> is a bowl when <m>k=0</m>. Increase <m>k</m> from
+          <m>0</m>. At which value does the graph stop being a bowl? What shape is it at that value,
+          and what shape is it for larger <m>k</m>?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The graph is a bowl when <m>a\gt0</m> and <m>\Delta\gt0</m>. Here <m>a=1</m> for every
+          <m>k</m>, so the determinant decides when the bowl is lost.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write the symmetric matrix of <m>q</m>. Each corner carries half of the coefficient
+          <m>2k</m>. Then compute its determinant as a function of <m>k</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Find the positive <m>k</m> at which the determinant reaches zero, and put this
+          <m>k</m> into <m>q</m>. The expression is then a perfect square. Where in the plane is
+          it zero?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Find a nonzero vector at which <m>q=0</m> for your value of <m>k</m>. Evaluate
+          <m>q</m> at the same vector for a slightly smaller <m>k</m> and for a slightly larger
+          one. The two signs should fit the shapes you named.
+        </p>
+      </hint>
+    </exercise>
+
+    <aside xml:id="c3s6-connection-fibonacci-hyperbola">
+      <title>Connection: Fibonacci numbers on two hyperbolas</title>
+      <p>
+        Evaluate the quadratic form
+        <md>q(x,y)=x^2-xy-y^2</md>
+        at pairs of consecutive Fibonacci numbers, with the larger number first:
+        <md>q(1,1)=-1,\quad q(2,1)=1,\quad q(3,2)=-1,\quad q(5,3)=1,\quad q(8,5)=-1.</md>
+        The values alternate between <m>-1</m> and <m>1</m> forever. Why?
+      </p>
+      <p>
+        The step from one pair to the next is <m>(x,y)\to(x+y,x)</m>, the linear map with matrix
+        <m>\begin{pmatrix}1\amp1\\1\amp0\end{pmatrix}</m>. Follow the form through one step:
+        <md>
+          <mrow>q(x+y,x)\amp=(x+y)^2-(x+y)x-x^2</mrow>
+          <mrow>\amp=y^2+xy-x^2=-q(x,y).</mrow>
+        </md>
+        Each step reverses the sign and keeps the size. This is the determinant identity of
+        <xref ref="c3s4-connection-fibonacci-determinant" text="title"/> in another form, since
+        <m>q(F_{n+1},F_n)=F_{n+1}(F_{n+1}-F_n)-F_n^2=F_{n+1}F_{n-1}-F_n^2</m>.
+      </p>
+      <p>
+        Now look at the picture this describes. The symmetric matrix of <m>q</m> has determinant
+        <m>1\cdot(-1)-\left(-\tfrac12\right)^2=-\tfrac54</m>, so the form is indefinite and its level
+        curves are hyperbolas. The Fibonacci pairs are points of the integer grid that jump back and
+        forth between the hyperbola <m>q=1</m> and the hyperbola <m>q=-1</m>.
+      </p>
+      <p>
+        The two hyperbolas share the asymptotes <m>q=0</m>. In the first quadrant this means
+        <m>\left(\tfrac xy\right)^2-\tfrac xy-1=0</m>, so
+        <md>\frac xy=\frac{1+\sqrt5}2=\varphi\approx1.618,</md>
+        the golden ratio. The asymptote is the line of slope <m>1/\varphi\approx0.618</m>. The points
+        race outward along hyperbolas that hug this line, so the ratios
+        <md>\frac21=2,\quad\frac32=1.5,\quad\frac53\approx1.667,\quad\frac85=1.6,\quad\frac{13}8=1.625,\;\ldots</md>
+        approach <m>\varphi</m>, alternately from above and from below. The alternation is the jump
+        from one hyperbola to the other.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c3s6-subsec-hessian-preview">
@@ -494,35 +596,27 @@
 
     <paragraphs xml:id="c3s6-optional-hessian-content">
       <title>Optional: how a quadratic form describes curvature</title>
-      <p>The symbols <m>f_{xx},f_{xy},f_{yx},f_{yy}</m> below name
-        second partial derivatives, defined in
-        <xref ref="sec-9-second-derivatives-and-the-hessian-matrix"/>.
-        </p>
     <p>
-      Quadratic forms matter in calculus because a curved function often looks quadratic after
-      its linear part disappears.
+      This preview uses the symbols <m>f_{xx},f_{xy},f_{yx},f_{yy}</m> for second partial
+      derivatives, which are defined in
+      <xref ref="sec-9-second-derivatives-and-the-hessian-matrix"/>.
     </p>
 
     <p>
-      Suppose a hiker stands at a point on a hill where the tangent plane is horizontal. There is
-      no first-order uphill direction at that exact point. The next question is not
-      <q>Which way is the slope?</q> The slope starts at zero. The next question is:
-      <md>\text{Does the surface bend up, bend down, or bend both ways?}</md>
-      That bending is measured by a quadratic form.
+      Suppose a hiker stands at a point on a hill where the tangent plane is horizontal. The slope is
+      zero in every direction there, so the slope alone says nothing about what lies ahead. The
+      useful question is how the ground bends: up, down, or up in some directions and down in others.
+      A quadratic form measures that bending.
     </p>
 
     <p>
-      Later, near a point <m>(a,b)</m>, a function <m>f(x,y)</m> will have an approximation of the
-      form
-      <md>f(a+h,b+k)\approx f(a,b)+\text{linear part}+\frac12\begin{pmatrix}h\amp k\end{pmatrix}H\begin{pmatrix}h\\k\end{pmatrix}.</md>
-      The matrix
+      Near a point <m>(a,b)</m>, a function <m>f(x,y)</m> with continuous second partial derivatives
+      has an approximation of the form
+      <md>f(a+h,b+k)\approx f(a,b)+\text{linear part}+\frac12\begin{pmatrix}h\amp k\end{pmatrix}H\begin{pmatrix}h\\k\end{pmatrix},</md>
+      where
       <md>H=\begin{pmatrix}f_{xx}\amp f_{xy}\\f_{yx}\amp f_{yy}\end{pmatrix}</md>
-      is called the Hessian matrix.
-    </p>
-
-    <p>
-      At a critical point, the linear part is zero. Then the Hessian's quadratic form becomes the
-      first visible shape:
+      is called the Hessian matrix. At a critical point the linear part is zero, and the Hessian's
+      quadratic form becomes the first visible shape.
     </p>
 
     <table xml:id="c3s6-tab-hessian-shapes">
@@ -545,8 +639,8 @@
           <cell>saddle point</cell>
         </row>
         <row>
-          <cell>degenerate</cell>
-          <cell>the quadratic part is not enough</cell>
+          <cell>determinant zero (degenerate)</cell>
+          <cell>decided by higher-order terms</cell>
         </row>
       </tabular>
     </table>
@@ -554,7 +648,7 @@
     <p>
       The pattern is now visible: matrices describe the best linear part, and symmetric matrices
       describe the first curved part. The next step is to make the phrase
-      <q>best linear part</q> precise. That phrase will become the multivariable derivative.
+      <q>best linear part</q> precise. It will become the multivariable derivative.
     </p>
     </paragraphs>
   </subsection>

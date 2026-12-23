@@ -4,15 +4,11 @@
   <title>Linear approximation as a preview of the derivative</title>
 
   <introduction>
-<p>
-    <xref ref="sec-3-quadratic-forms-and-symmetric-matrices"/> ended with the phrase
-    <em>best linear part</em>. That phrase is the reason Chapter 3 belongs in a calculus
-    book. Matrices describe what a curved function looks like when we zoom in close enough.
-  </p>
-
   <p>
-    A curve may bend. A surface may bend in many directions. But at a small enough scale,
-    the first visible piece is often linear.
+    <xref ref="sec-3-quadratic-forms-and-symmetric-matrices"/> ended with the phrase
+    <em>best linear part</em>. That phrase is the reason this chapter belongs in a calculus book. A
+    curve may bend, and a surface may bend in many directions. Zoom in far enough on a smooth one,
+    and the first thing you see is linear. Matrices describe what you see through the microscope.
   </p>
 
   </introduction>
@@ -21,16 +17,15 @@
     <title>A curved function looks linear when viewed very close</title>
 
     <p>
-      Suppose a cyclist rides along a mountain road. Let <m>t</m> be distance along the
-      road, measured in kilometers from a marker, and let
+      A cyclist rides along a mountain road. Let <m>t</m> be the distance along the road, in
+      kilometers from a marker, and let
       <md>H(t)=20+6t-\frac12 t^2</md>
-      be the altitude in meters above some reference level.
+      be the altitude in meters above some reference level. At <m>t=4</m> the altitude is
+      <m>H(4)=20+24-8=36</m> meters. What happens over the next short stretch of road?
     </p>
 
     <p>
-      At <m>t=4</m>,
-      <md>H(4)=20+24-8=36.</md>
-      Now move a small amount <m>h</m> farther along the road. The new altitude is
+      Move a small amount <m>h</m> farther. The new altitude is
       <md>
         <mrow>H(4+h) \amp= 20+6(4+h)-\frac12(4+h)^2</mrow>
         <mrow>\amp= 20+24+6h-\frac12(16+8h+h^2)</mrow>
@@ -38,18 +33,9 @@
       </md>
       So the change in altitude is
       <md>H(4+h)-H(4)=2h-\frac12h^2.</md>
+      The first term is linear in the displacement <m>h</m>, and the second is quadratic. The table
+      compares their sizes as <m>h</m> shrinks.
     </p>
-
-    <p>
-      The term
-      <md>2h</md>
-      is linear in the displacement <m>h</m>. The term
-      <md>-\frac12h^2</md>
-      is quadratic. If <m>h</m> is small, the quadratic term is much smaller than the
-      linear term.
-    </p>
-
-    <p>For example:</p>
 
     <table xml:id="c3s7-tab-zoom-values">
       <title>Linear and quadratic parts of the change in altitude.</title>
@@ -78,10 +64,10 @@
     </table>
 
     <p>
-      The closer we zoom to <m>t=4</m>, the more the change looks like
-      <md>H(4+h)-H(4)\approx 2h.</md>
-      Equivalently,
-      <md>H(4+h)\approx 36+2h.</md>
+      Each time <m>h</m> is divided by <m>10</m>, the linear part is divided by <m>10</m> and the
+      quadratic part is divided by <m>100</m>. The closer we zoom to <m>t=4</m>, the more completely
+      the linear part dominates:
+      <md>H(4+h)-H(4)\approx 2h, \qquad\text{or equivalently}\qquad H(4+h)\approx 36+2h.</md>
     </p>
 
     <figure xml:id="c3s7-fig-altitude-tangent">
@@ -112,95 +98,159 @@
     </figure>
 
     <p>
-      The line
-      <md>36+2h</md>
-      has two parts:
+      The approximating line has two parts:
       <md>\underbrace{36}_{\text{starting value}} + \underbrace{2h}_{\text{linear change}}.</md>
-      The derivative is the linear-change part:
-      <md>h\longmapsto 2h.</md>
-      In single-variable calculus, we often store this information as the number
-      <md>H'(4)=2.</md>
-      But for the multivariable story, it is better to think of the derivative as the
-      linear function
+      The derivative is the linear-change part, <m>h\longmapsto 2h</m>. Single-variable calculus
+      stores this information as the number <m>H'(4)=2</m>, a slope of <m>2</m> meters per kilometer.
+      For the multivariable story, we think of the derivative as the linear function
       <md>L(h)=2h.</md>
-    </p>
-
-    <p>
-      This small shift in viewpoint is important. In one variable, a linear function is
-      just multiplication by a number. In several variables, a linear function or linear
-      transformation may need a whole matrix.
+      In one variable the two viewpoints are the same, because a linear function of one variable is
+      multiplication by a number. In several variables, a linear function or linear transformation
+      may need a whole matrix, and the second viewpoint is the one that generalizes.
     </p>
 
     <exercise xml:id="checkpoint-3-7-zoom-looks-straight">
-      <title>Why does zooming make a curve look straight?</title>
+      <title>How far can you trust the line?</title>
       <statement>
         <p>
-          When we zoom in on a smooth graph near a point, it looks more and more like a
-          straight line. Using the split <m>H(4+h)-H(4)=2h-\frac12h^2</m>, explain in your
-          own words why the curved-looking piece fades from view faster than the straight
-          piece as <m>h</m> shrinks. What is special about the <em>size</em> of <m>h^2</m>
-          compared with <m>h</m> when <m>h</m> is tiny?
+          The cyclist uses <m>2h</m> to predict the change in altitude, and the error is
+          <m>-\frac12h^2</m>. How far ahead can the cyclist look before the size of the error exceeds
+          <m>1\%</m> of the predicted change? If the distance <m>h</m> is cut in half, what happens to
+          the prediction, and what happens to the error?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Compare the two terms at <m>h=0.01</m>: one is about <m>0.02</m>, the other about
-          <m>0.00005</m>. Think about the ratio <m>\frac{h^2}{h}=h</m> and where it goes as
-          <m>h\to0</m>.
+          To judge an error, compare it with the quantity it spoils. The prediction is linear in
+          <m>h</m> and the error is quadratic, so their ratio changes with <m>h</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write the ratio of the error size to the prediction, <m>\frac{h^2/2}{2h}</m>, and
+          simplify. Then ask for which <m>h</m> it stays below <m>0.01</m>. Distances are in
+          kilometers.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the second question, replace <m>h</m> by <m>\frac h2</m> in <m>2h</m> and in
+          <m>\frac12h^2</m>. Compare each new expression with the old one.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Put your limiting distance into <m>2h</m> and into <m>\frac12h^2</m> separately. The
+          second number should be exactly one hundredth of the first. For the halving, test the
+          values <m>h=0.2</m> and <m>h=0.1</m>.
         </p>
       </hint>
     </exercise>
+
+    <aside xml:id="c3s7-connection-koch">
+      <title>Connection: a curve that stays rough at every zoom</title>
+      <p>
+        Start with a segment of length <m>1</m>. Remove its middle third and replace it by the other
+        two sides of an equilateral triangle. Now do the same to each of the four new segments, then
+        to each of the sixteen after that, and continue forever. The limit is called the Koch curve.
+      </p>
+
+      <image xml:id="c3s7-img-koch-stages" width="88%">
+        <shortdescription>Four stages of the Koch construction: a segment, one triangular bump, then bumps on 4 and on 16 pieces.</shortdescription>
+<latex-image>
+        \begin{tikzpicture}[scale=5]
+          \draw[thick, line join=round]
+            (0.0000,0.0000) -- (1.0000,0.0000);
+          \node[below] at (0.50,-0.02) {stage \(0\)};
+          \draw[thick, line join=round]
+            (1.2500,0.0000) -- (1.5833,0.0000) -- (1.7500,0.2887) -- (1.9167,0.0000) -- (2.2500,0.0000);
+          \node[below] at (1.75,-0.02) {stage \(1\)};
+          \draw[thick, line join=round]
+            (0.0000,-0.5500) -- (0.1111,-0.5500) -- (0.1667,-0.4538) -- (0.2222,-0.5500) -- (0.3333,-0.5500) -- (0.3889,-0.4538) --
+            (0.3333,-0.3575) -- (0.4444,-0.3575) -- (0.5000,-0.2613) -- (0.5556,-0.3575) -- (0.6667,-0.3575) -- (0.6111,-0.4538) --
+            (0.6667,-0.5500) -- (0.7778,-0.5500) -- (0.8333,-0.4538) -- (0.8889,-0.5500) -- (1.0000,-0.5500);
+          \node[below] at (0.50,-0.57) {stage \(2\)};
+          \draw[thick, line join=round]
+            (1.2500,-0.5500) -- (1.2870,-0.5500) -- (1.3056,-0.5179) -- (1.3241,-0.5500) -- (1.3611,-0.5500) -- (1.3796,-0.5179) --
+            (1.3611,-0.4858) -- (1.3981,-0.4858) -- (1.4167,-0.4538) -- (1.4352,-0.4858) -- (1.4722,-0.4858) -- (1.4537,-0.5179) --
+            (1.4722,-0.5500) -- (1.5093,-0.5500) -- (1.5278,-0.5179) -- (1.5463,-0.5500) -- (1.5833,-0.5500) -- (1.6019,-0.5179) --
+            (1.5833,-0.4858) -- (1.6204,-0.4858) -- (1.6389,-0.4538) -- (1.6204,-0.4217) -- (1.5833,-0.4217) -- (1.6019,-0.3896) --
+            (1.5833,-0.3575) -- (1.6204,-0.3575) -- (1.6389,-0.3255) -- (1.6574,-0.3575) -- (1.6944,-0.3575) -- (1.7130,-0.3255) --
+            (1.6944,-0.2934) -- (1.7315,-0.2934) -- (1.7500,-0.2613) -- (1.7685,-0.2934) -- (1.8056,-0.2934) -- (1.7870,-0.3255) --
+            (1.8056,-0.3575) -- (1.8426,-0.3575) -- (1.8611,-0.3255) -- (1.8796,-0.3575) -- (1.9167,-0.3575) -- (1.8981,-0.3896) --
+            (1.9167,-0.4217) -- (1.8796,-0.4217) -- (1.8611,-0.4538) -- (1.8796,-0.4858) -- (1.9167,-0.4858) -- (1.8981,-0.5179) --
+            (1.9167,-0.5500) -- (1.9537,-0.5500) -- (1.9722,-0.5179) -- (1.9907,-0.5500) -- (2.0278,-0.5500) -- (2.0463,-0.5179) --
+            (2.0278,-0.4858) -- (2.0648,-0.4858) -- (2.0833,-0.4538) -- (2.1019,-0.4858) -- (2.1389,-0.4858) -- (2.1204,-0.5179) --
+            (2.1389,-0.5500) -- (2.1759,-0.5500) -- (2.1944,-0.5179) -- (2.2130,-0.5500) -- (2.2500,-0.5500);
+          \node[below] at (1.75,-0.57) {stage \(3\)};
+        \end{tikzpicture}
+        </latex-image>
+      </image>
+
+      <p>
+        How long is it? Each step replaces three thirds by four thirds, so it multiplies the length by
+        <m>\frac43</m>. After <m>n</m> steps the length is <m>\left(\frac43\right)^n</m>. If the
+        first segment is one meter long, then after <m>100</m> steps the length is about
+        <m>3\cdot10^{12}</m> meters, which is three billion kilometers. That is farther than the
+        distance from the Sun to Uranus, folded into a picture one meter wide. The lengths grow
+        without bound.
+      </p>
+      <p>
+        Now zoom in at the left end. The left third of the curve is an exact copy of the whole curve
+        at one third of the size. Magnify by <m>3</m>, and the same picture returns. Magnify by
+        <m>3^n</m>, and it returns again. The microscope never finds a straight piece.
+      </p>
+      <p>
+        We can prove that there is no tangent line at the left end. Place that end at the origin and
+        the other end at <m>(1,0)</m>. The first step makes corners at
+        <m>\left(\frac13,0\right)</m> and <m>\left(\frac12,\frac{\sqrt3}6\right)</m>, and every
+        corner stays on the curve through all later steps. Seen from the origin, the first lies in the direction <m>0^\circ</m>. The second lies in the
+        direction <m>30^\circ</m>, since <m>\frac{\sqrt3/6}{1/2}=\frac1{\sqrt3}</m>. By
+        self-similarity, the curve also contains both points shrunk by <m>3</m>, by <m>9</m>, by
+        <m>27</m>, and so on. However close to the origin we look, there are points of the curve in
+        both directions, so the curve never settles on one line.
+      </p>
+      <p>
+        The altitude graph of this section behaves in the opposite way. Its bend is
+        <m>\frac12h^2</m>, and magnification flattens it. Calculus is the study of functions that
+        pass this microscope test.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c3s7-subsec-derivative-best-linear-map">
     <title>The derivative as the best linear map</title>
 
     <p>
-      Now imagine a gently curved roof. Near one support beam, choose coordinates so that
-      the beam is at the origin. Suppose the height of the roof is
+      Now imagine a gently curved roof. Choose coordinates so that one support beam is at the origin,
+      and suppose the height of the roof is
       <md>f(x,y)=12+3x-2y+\frac14x^2-\frac12xy+\frac18y^2.</md>
-      At the origin,
-      <md>f(0,0)=12.</md>
-      For a small displacement
-      <md>(h,k),</md>
-      we have
+      At the origin the height is <m>f(0,0)=12</m>. After a small displacement <m>(h,k)</m> it is
       <md>
         <mrow>f(h,k) \amp= 12+3h-2k+\frac14h^2-\frac12hk+\frac18k^2</mrow>
         <mrow>\amp= 12+\underbrace{(3h-2k)}_{\text{linear part}} + \underbrace{\left(\frac14h^2-\frac12hk+\frac18k^2\right)}_{\text{quadratic error}}.</mrow>
       </md>
       So near the origin,
-      <md>f(h,k)\approx 12+3h-2k.</md>
-      The tangent plane preview is
-      <md>z=12+3x-2y.</md>
+      <md>f(h,k)\approx 12+3h-2k,</md>
+      and the plane <m>z=12+3x-2y</m> is a first glimpse of a tangent plane.
     </p>
 
     <p>
-      But the derivative is not the whole affine expression
-      <md>12+3h-2k.</md>
-      The derivative is only the linear change:
+      The affine expression <m>12+3h-2k</m> has a constant part and a linear part. The derivative is
+      the linear part, the rule that predicts the change:
       <md>L(h,k)=3h-2k.</md>
-      In the language of Chapter 3,
-      <md>L:\mathbb R^2\to\mathbb R</md>
-      is a linear function. By <xref ref="sec-3-linear-functions-r-n-r"/>, it is a dot
-      product:
+      It is a linear function <m>L:\mathbb R^2\to\mathbb R</m>, and by
+      <xref ref="sec-3-linear-functions-r-n-r"/> it is a dot product with a fixed vector:
       <md>L(h,k)=(3,-2)\cdot(h,k).</md>
-    </p>
-
-    <p>
-      Using the component-reading forms from Chapter 2, we can also write the same linear
-      function as
-      <md>L=3\,dx-2\,dy.</md>
-      This means
-      <md>L(h,k)=3\,dx(h,k)-2\,dy(h,k)=3h-2k.</md>
-      Later, this linear function will be called the <term>differential</term> of
-      <m>f</m> at the origin, and we will write
-      <md>df=3\,dx-2\,dy</md>
-      at that point.
-    </p>
-
-    <p>For now, the main idea is this:</p>
-
-    <p>
+      The component-reading forms from Chapter 2 give one more way to write it:
+      <md>L=3\,dx-2\,dy, \qquad\text{meaning}\qquad L(h,k)=3\,dx(h,k)-2\,dy(h,k)=3h-2k.</md>
+      Later this linear function will be called the <term>differential</term> of <m>f</m> at the
+      origin, and we will write <m>df=3\,dx-2\,dy</m> at that point. The main idea is the same in
+      every notation:
       <md>\boxed{\text{A derivative is the best linear rule for predicting small changes.}}</md>
     </p>
 
@@ -208,37 +258,72 @@
       <title>Best linear approximation, preview</title>
       <statement>
         <p>
-          Let
-          <md>F:\mathbb R^n\to\mathbb R^m</md>
-          be a function, and let <m>\mathbf a\in\mathbb R^n</m>. A linear map
-          <md>L:\mathbb R^n\to\mathbb R^m</md>
-          is the <term>best linear approximation</term> to <m>F</m> at <m>\mathbf a</m> if
+          Let <m>F:\mathbb R^n\to\mathbb R^m</m> be a function, and let
+          <m>\mathbf a\in\mathbb R^n</m>. A linear map <m>L:\mathbb R^n\to\mathbb R^m</m> is the
+          <term>best linear approximation</term> to <m>F</m> at <m>\mathbf a</m> if
           <md>F(\mathbf a+\mathbf h) = F(\mathbf a)+L(\mathbf h)+\text{error}</md>
           and the error becomes small compared with <m>\|\mathbf h\|</m> as
-          <md>\mathbf h\to\mathbf 0.</md>
-          In symbols,
+          <m>\mathbf h\to\mathbf 0</m>. In symbols,
           <md>\frac{\|\text{error}\|}{\|\mathbf h\|}\to0.</md>
         </p>
         <p>
-          When such an <m>L</m> exists, it is called the <term>derivative</term> of
-          <m>F</m> at <m>\mathbf a</m>, and is written
-          <md>DF(\mathbf a).</md>
+          When such an <m>L</m> exists, it is called the <term>derivative</term> of <m>F</m> at
+          <m>\mathbf a</m>, and is written <m>DF(\mathbf a)</m>.
         </p>
       </statement>
     </definition>
 
     <p>
-      The phrase <q>small compared with <m>\|\mathbf h\|</m></q> is the important part. It says the error is smaller than first-order size.
+      The phrase <q>small compared with <m>\|\mathbf h\|</m></q> carries the weight of the
+      definition. The error must shrink faster than the displacement itself, as <m>h^2</m> shrinks
+      faster than <m>h</m>.
     </p>
+
+    <exercise xml:id="checkpoint-3-7-spot-linear-part">
+      <title>Find the derivative in the expansion</title>
+      <statement>
+        <p>
+          Let <m>f(x,y)=(x+1)(y+3)</m>. Expand <m>f(h,k)</m> near the origin. Which expression is the
+          derivative of <m>f</m> at the origin?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>3+3h+k</m></p></statement>
+          <feedback><p>This is the affine approximation to the value of <m>f</m>. The derivative predicts the change, so remove the starting value <m>f(0,0)=3</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>3h+k+hk</m></p></statement>
+          <feedback><p>This is the exact change <m>f(h,k)-f(0,0)</m>. The product <m>hk</m> is quadratic, and it belongs to the error.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>3h+k</m></p></statement>
+          <feedback><p>This is the linear part of the change. It equals <m>(3,1)\cdot(h,k)</m>.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The derivative at the origin is the linear rule that predicts the change
+          <m>f(h,k)-f(0,0)</m>. It leaves an error that is small compared with <m>\|(h,k)\|</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Multiply out <m>(h+1)(k+3)</m> and sort the terms: constant, first degree, second
+          degree. Decide which group is the starting value, which predicts the change, and which
+          is the error.
+        </p>
+      </hint>
+    </exercise>
 
     <theorem xml:id="c3s7-thm-best-linear-part-unique">
       <title>The best linear part is unique</title>
       <statement>
         <p>
-          If a function
-          <md>F:\mathbb R^n\to\mathbb R^m</md>
-          has a best linear approximation at <m>\mathbf a</m>, then that linear
-          approximation is unique.
+          If a function <m>F:\mathbb R^n\to\mathbb R^m</m> has a best linear approximation at
+          <m>\mathbf a</m>, then that linear approximation is unique.
         </p>
       </statement>
       <proof>
@@ -247,60 +332,68 @@
           <md>F(\mathbf a+\mathbf h) = F(\mathbf a)+L(\mathbf h)+\mathbf r_L(\mathbf h)</md>
           and
           <md>F(\mathbf a+\mathbf h) = F(\mathbf a)+M(\mathbf h)+\mathbf r_M(\mathbf h),</md>
-          where both errors are small compared with <m>\|\mathbf h\|</m>.
+          where both errors are small compared with <m>\|\mathbf h\|</m>. Subtract the two equations:
+          <md>(L-M)(\mathbf h)=\mathbf r_M(\mathbf h)-\mathbf r_L(\mathbf h).</md>
         </p>
         <p>
-          Subtract the two equations:
-          <md>(L-M)(\mathbf h)=\mathbf r_M(\mathbf h)-\mathbf r_L(\mathbf h).</md>
-          Now choose any unit vector <m>\mathbf u</m>, and set
-          <md>\mathbf h=t\mathbf u.</md>
-          Because <m>L-M</m> is linear,
+          Now choose any unit vector <m>\mathbf u</m>, and set <m>\mathbf h=t\mathbf u</m>. Because
+          <m>L-M</m> is linear,
           <md>(L-M)(t\mathbf u)=t(L-M)(\mathbf u).</md>
-          Dividing by <m>|t|</m>, the left side has size
-          <md>\|(L-M)(\mathbf u)\|.</md>
-          The right side tends to <m>0</m>, because both errors are small compared with
-          <m>\|\mathbf h\|=|t|</m>. Therefore
+          After dividing by <m>|t|</m>, the left side has size <m>\|(L-M)(\mathbf u)\|</m>, the same
+          for every <m>t</m>. The right side tends to <m>0</m>, because both errors are small compared
+          with <m>\|\mathbf h\|=|t|</m>. Therefore
           <md>(L-M)(\mathbf u)=\mathbf 0.</md>
-          This holds for every unit vector <m>\mathbf u</m>, so
-          <md>L=M.</md>
+          This holds for every unit vector <m>\mathbf u</m>, so <m>L=M</m>.
         </p>
       </proof>
     </theorem>
 
     <p>
-      The condition on the error is necessary. If we only required the error to go to
-      zero, the zero function
-      <md>F(h)=0</md>
-      would have many <q>linear approximations</q> at the origin. For example,
-      <md>L(h)=0</md>
-      and
-      <md>M(h)=7h</md>
-      would both give errors that go to zero as <m>h\to0</m>. But <m>M</m> is not a
-      first-order approximation to the zero function, because its error
-      <md>-7h</md>
-      is the same size as <m>h</m>, not smaller.
-    </p>
-
-    <p>
-      The derivative captures all first-order change.
+      The strict condition on the error is what makes the theorem true. Suppose we asked only for the
+      error to go to zero. Then the zero function <m>F(h)=0</m> would accept both <m>L(h)=0</m> and
+      <m>M(h)=7h</m> at the origin, because both errors go to zero with <m>h</m>. The error of
+      <m>M</m> is <m>-7h</m>, and its ratio to <m>|h|</m> has size <m>7</m> at every scale. The
+      condition rejects <m>M</m> and keeps <m>L</m>.
     </p>
 
     <exercise xml:id="checkpoint-3-7-why-best-not-merely-linear">
-      <title>Best, or merely linear?</title>
+      <title>Three candidates, one winner</title>
       <statement>
         <p>
-          Many linear maps <m>L</m> can sit near a function and produce an error that goes
-          to zero as <m>\mathbf h\to\mathbf 0</m>. Yet only one of them is called the
-          derivative. What extra demand does <q>best</q> place on the error that ordinary
-          smallness does not, and why does that demand single out a <em>unique</em> linear
-          map?
+          The cyclist's altitude satisfies <m>H(4+h)-H(4)=2h-\frac12h^2</m>. Three linear rules are
+          proposed for predicting this change: <m>2h</m>, <m>2.1h</m>, and <m>0</m>. For each rule,
+          compute the error at <m>h=0.1</m> and at <m>h=0.01</m>, and then the ratio of the error to
+          <m>h</m>. Which errors go to zero? Which ratios go to zero?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Re-read the phrase <q>small compared with <m>\|\mathbf h\|</m></q>. For the map
-          <m>M(h)=7h</m> on the zero function, the error has the same size as <m>h</m>, not
-          smaller. Which comparison is the strict one?
+          The best linear rule leaves an error that is small compared with <m>h</m>. So look at
+          two things for each rule: the error itself, and the error divided by <m>h</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The error is the true change minus the predicted change. Write it as a formula in
+          <m>h</m> for each rule. For the rule <m>2.1h</m> it is <m>-0.1h-\frac12h^2</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Divide each of the three error formulas by <m>h</m>. Look for a term that no longer
+          contains <m>h</m>, and ask what is left of the ratio as <m>h\to0</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          At each <m>h</m>, the ratios of two rules should differ by the difference of their
+          slopes. The ratios for <m>2h</m> and <m>2.1h</m> differ by <m>0.1</m>, and the ratios
+          for <m>2h</m> and <m>0</m> differ by <m>2</m>, both at <m>h=0.1</m> and at
+          <m>h=0.01</m>.
         </p>
       </hint>
     </exercise>
@@ -309,40 +402,27 @@
       <title>A cone has no best linear part at its tip</title>
       <statement>
         <p>
-          Consider
-          <md>c(x,y)=\sqrt{x^2+y^2}.</md>
-          This is the height of a cone whose tip is at the origin.
+          The function <m>c(x,y)=\sqrt{x^2+y^2}</m> is the height of a cone whose tip is at the
+          origin. It is continuous there, because <m>c(x,y)\to0</m> as <m>(x,y)\to(0,0)</m>. Does it
+          have a best linear approximation at the tip?
         </p>
         <p>
-          The function is continuous at the origin:
-          <md>c(x,y)\to0 \qquad\text{as}\qquad (x,y)\to(0,0).</md>
-          But it has no best linear approximation there.
+          Look along the <m>x</m>-axis, where <m>c(h,0)=|h|</m>. A linear approximation <m>L</m> would
+          give <m>L(h,0)=ah</m> for some number <m>a</m>. For <m>h&gt;0</m>, matching
+          <m>|h|=h</m> to first order requires <m>a=1</m>. For <m>h&lt;0</m>, matching
+          <m>|h|=-h</m> requires <m>a=-1</m>. One number cannot do both, so the cone has no best
+          linear approximation at its tip.
         </p>
         <p>
-          To see why, restrict to the <m>x</m>-axis. Along points <m>(h,0)</m>,
-          <md>c(h,0)=|h|.</md>
-          If <m>c</m> had a linear approximation <m>L</m> at the origin, then along the
-          <m>x</m>-axis it would look like
-          <md>L(h,0)=ah</md>
-          for some number <m>a</m>.
-        </p>
-        <p>
-          For <m>h&gt;0</m>, the approximation to <m>|h|</m> would force
-          <md>a=1.</md>
-          For <m>h&lt;0</m>, it would force
-          <md>a=-1.</md>
-          No single number <m>a</m> can do both.
-        </p>
-        <p>
-          The cone is continuous, but its tip has a corner. When we zoom in, the corner remains a corner; it never becomes
-          a plane.
+          The microscope shows the same thing. Magnifying the cone about its tip gives the same cone,
+          since <m>c(th,tk)=t\,c(h,k)</m> for <m>t&gt;0</m>. The corner stays a corner at every scale.
         </p>
       </statement>
     </example>
 
     <p>
-      This is the first warning for multivariable derivatives. A function can be
-      continuous and still fail to have a linear part.
+      Continuity keeps a graph in one piece. Having a linear part asks for more: the graph must also
+      flatten under magnification.
     </p>
   </subsection>
 
@@ -350,59 +430,37 @@
     <title>Why matrices appear in multivariable differentiation</title>
 
     <p>
-      Scalar-valued functions produce one linear function as their derivative.
-      Vector-valued functions produce a linear transformation, and therefore a matrix.
-    </p>
-
-    <p>
-      Consider the nonlinear transformation
-      <md>F:\mathbb R^2\to\mathbb R^2</md>
-      given by
-      <md>F(s,t)= \bigl(2s+t+s^2,\;s-3t+st\bigr).</md>
-      We study it near the point
-      <md>(1,2).</md>
-      Write a nearby input as
-      <md>(s,t)=(1+h,2+k).</md>
-      Then
+      A scalar-valued function has a linear function as its derivative. A vector-valued function has a
+      linear transformation, and therefore a matrix. Consider the nonlinear transformation
+      <m>F:\mathbb R^2\to\mathbb R^2</m>,
+      <md>F(s,t)= \bigl(2s+t+s^2,\;s-3t+st\bigr),</md>
+      near the point <m>(1,2)</m>. Write a nearby input as <m>(s,t)=(1+h,2+k)</m> and expand:
       <md>
         <mrow>F(1+h,2+k) \amp= \bigl(2(1+h)+(2+k)+(1+h)^2,\; (1+h)-3(2+k)+(1+h)(2+k)\bigr)</mrow>
         <mrow>\amp= \bigl(5+4h+k+h^2,\;-3+3h-2k+hk\bigr).</mrow>
       </md>
-      So
-      <md>F(1+h,2+k) = (5,-3) + (4h+k,\;3h-2k) + (h^2,hk).</md>
-      The first term is the starting output:
-      <md>F(1,2)=(5,-3).</md>
-      The second term is linear in <m>(h,k)</m>:
-      <md>(h,k)\longmapsto (4h+k,\;3h-2k).</md>
-      The last term is quadratic error:
-      <md>(h^2,hk).</md>
+      Sort the terms by degree:
+      <md>F(1+h,2+k) = \underbrace{(5,-3)}_{F(1,2)} + \underbrace{(4h+k,\;3h-2k)}_{\text{linear part}} + \underbrace{(h^2,hk)}_{\text{quadratic error}}.</md>
     </p>
 
     <p>
-      The derivative is therefore the linear transformation
-      <md>DF(1,2)(h,k)=(4h+k,\;3h-2k).</md>
-      Its matrix is
-      <md>\boxed{ DF(1,2)= \begin{pmatrix} 4&amp;1\\ 3&amp;-2 \end{pmatrix}. }</md>
-    </p>
-
-    <p>
-      This matrix has the same two readings as every matrix from
-      <xref ref="sec-3-linear-transformations-r-n-r-m"/>.
-    </p>
-
-    <p>
-      The rows are the linear functions that give the output coordinates:
-      <md>4h+k, \qquad 3h-2k.</md>
-      The columns are the images of the basic small input directions:
+      The derivative is the linear transformation
+      <md>DF(1,2)(h,k)=(4h+k,\;3h-2k),</md>
+      and its matrix is
+      <md>\boxed{ DF(1,2)= \begin{pmatrix} 4\amp1\\ 3\amp-2 \end{pmatrix}. }</md>
+      This matrix has the two readings of every matrix
+      (<xref ref="sec-3-linear-transformations-r-n-r-m"/>). The rows are the linear functions that give
+      the output coordinates, <m>4h+k</m> and <m>3h-2k</m>. The columns are the images of the basic
+      input directions:
       <md>\begin{pmatrix}4\\3\end{pmatrix}, \qquad \begin{pmatrix}1\\-2\end{pmatrix}.</md>
-    </p>
-
-    <p>
-      A tiny square with edge vectors <m>\varepsilon\mathbf e_1</m> and <m>\varepsilon\mathbf e_2</m>, based at <m>(1,2)</m>, has image edges approximately <m>\varepsilon(4,3)</m> and <m>\varepsilon(1,-2)</m>. The figure shows the unit directions and their images under the derivative; the small scale factor multiplies both columns.
+      A tiny square based at <m>(1,2)</m>, with edge vectors <m>\varepsilon\mathbf e_1</m> and
+      <m>\varepsilon\mathbf e_2</m>, has image edges approximately <m>\varepsilon(4,3)</m> and
+      <m>\varepsilon(1,-2)</m>. The figure shows the unit directions and their images under the
+      derivative. The small scale factor multiplies both columns.
     </p>
 
     <figure xml:id="c3s7-fig-input-square-output-parallelogram">
-      <caption>A derivative matrix tells what a nonlinear map does to tiny displacements, to first order.</caption>
+      <caption>To first order, the matrix <m>DF(1,2)</m> sends the unit input directions to its columns <m>(4,3)</m> and <m>(1,-2)</m>.</caption>
       <image width="80%">
         <shortdescription>A derivative matrix tells what a nonlinear map does to tiny displacements, to first order.</shortdescription>
 <latex-image>
@@ -441,70 +499,101 @@
 
     <p>
       The determinant of this derivative matrix is
-      <md>\det \begin{pmatrix} 4&amp;1\\ 3&amp;-2 \end{pmatrix} = 4(-2)-1(3) = -11.</md>
-      This means that, near <m>(1,2)</m>, the map reverses orientation and multiplies
-      small areas by about
-      <md>11.</md>
-      The word <em>about</em> matters because <m>F</m> is nonlinear. Larger regions bend
-      and distort. But smaller and smaller regions behave more and more like the
-      derivative matrix.
+      <md>\det \begin{pmatrix} 4\amp1\\ 3\amp-2 \end{pmatrix} = 4(-2)-1(3) = -11.</md>
+      So near <m>(1,2)</m> the map reverses orientation and multiplies small areas by about
+      <m>11</m>. A square of side <m>0.01</m>, with area <m>0.0001</m>, has an image of area about
+      <m>0.0011</m>. The word <em>about</em> is needed because <m>F</m> is nonlinear and bends its
+      grid lines slightly. The smaller the square, the more closely its image matches the
+      parallelogram of the derivative matrix.
     </p>
 
     <exercise xml:id="checkpoint-3-7-why-derivative-is-a-matrix">
-      <title>Why a matrix, and not a number?</title>
+      <title>Predict with a matrix</title>
       <statement>
         <p>
-          For a map <m>F:\mathbb R^n\to\mathbb R^m</m>, the derivative at a point turns out
-          to be a matrix rather than a single number. Thinking about what the derivative
-          must <em>do</em> to a small input displacement <m>(h,k)</m>, explain why one
-          number could not carry enough information, and why an <m>m\times n</m> array is
-          exactly the right size.
+          For the map <m>F</m> above, use <m>F(1,2)=(5,-3)</m> and the matrix <m>DF(1,2)</m> to
+          predict <m>F(1.1,2.2)</m>. Then compute <m>F(1.1,2.2)</m> exactly and compare. How many
+          numbers would the derivative of a map <m>\mathbb R^3\to\mathbb R^2</m> contain?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The derivative is a linear map from <m>\mathbb R^n</m> to <m>\mathbb R^m</m>. How
-          many numbers does it take to record where each of the <m>n</m> basic input
-          directions lands in <m>\mathbb R^m</m>?
+          The matrix <m>DF(1,2)</m> turns a small displacement of the input into a predicted
+          change of the output. The predicted value is the starting value plus this change.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The displacement is <m>(h,k)=(0.1,0.2)</m>. Multiply it by <m>DF(1,2)</m> and add the
+          result to <m>(5,-3)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the exact value, put <m>s=1.1</m> and <m>t=2.2</m> into
+          <m>F(s,t)=(2s+t+s^2,\;s-3t+st)</m>. For the last question, the matrix has one column
+          for each input coordinate and one row for each output coordinate.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The exact value minus your prediction should equal the quadratic error <m>(h^2,hk)</m>
+          from the expansion of <m>F</m>.
         </p>
       </hint>
     </exercise>
 
     <p>
-      This is where the determinant from
-      <xref ref="sec-3-determinants-of-linear-transformations"/> becomes a calculus
-      object. A determinant no longer measures only the area scaling of a fixed linear
-      machine. It will measure the local area scaling of a nonlinear transformation.
+      Here the determinant of <xref ref="sec-3-determinants-of-linear-transformations"/> becomes a
+      calculus object. For a fixed linear machine it measures one area factor for the whole plane. For
+      a nonlinear transformation it will measure the area factor near each point.
     </p>
   </subsection>
 
   <subsection xml:id="c3s7-subsec-curves-simplest">
     <title>Curves are the simplest moving linear approximations</title>
 
-    <p>The same idea appears in its simplest form when the input is one-dimensional.</p>
-
     <p>
-      A curve in space is a function
-      <md>\mathbf r:\mathbb R\to\mathbb R^3.</md>
-      The input is time <m>t</m>. The output is a point in space:
+      The same idea takes its simplest form when the input is one-dimensional. A curve in space is a
+      function <m>\mathbf r:\mathbb R\to\mathbb R^3</m>. The input is time <m>t</m>, and the output is
+      a point in space,
       <md>\mathbf r(t)=(x(t),y(t),z(t)).</md>
       Near a time <m>t=a</m>, the best linear approximation has the form
       <md>\mathbf r(a+h)\approx \mathbf r(a)+h\mathbf v.</md>
-      The vector
-      <md>\mathbf v</md>
-      is the velocity. It is the derivative of the curve at that instant.
+      The vector <m>\mathbf v</m> is the velocity, the derivative of the curve at that instant.
     </p>
 
+    <example xml:id="c3s7-ex-curve-linear-part">
+      <title>Reading a velocity from an expansion</title>
+      <statement>
+        <p>
+          A particle moves along <m>\mathbf r(t)=(t,\;t^2,\;2-t)</m>. What is its best linear motion
+          near <m>t=1</m>? Expand at <m>t=1+h</m> and sort by powers of <m>h</m>:
+          <md>
+            <mrow>\mathbf r(1+h)\amp=(1+h,\;1+2h+h^2,\;1-h)</mrow>
+            <mrow>\amp=(1,1,1)+h(1,2,-1)+(0,h^2,0).</mrow>
+          </md>
+          The particle passes through <m>(1,1,1)</m> with velocity <m>\mathbf v=(1,2,-1)</m>. The
+          error <m>(0,h^2,0)</m> has length <m>h^2</m>, which is small compared with <m>|h|</m>. For a
+          short time the particle nearly follows the line <m>(1,1,1)+h(1,2,-1)</m> from Chapter 1.
+        </p>
+      </statement>
+    </example>
+
     <p>
-      So the old single-variable derivative reappears as a linear map
-      <md>h\longmapsto h\mathbf v</md>
-      from <m>\mathbb R</m> to <m>\mathbb R^3</m>. Its matrix is a <m>3\times1</m> column:
+      So the single-variable derivative reappears as a linear map <m>h\longmapsto h\mathbf v</m> from
+      <m>\mathbb R</m> to <m>\mathbb R^3</m>. Its matrix is a <m>3\times1</m> column:
       <md>\begin{pmatrix} v_1\\ v_2\\ v_3 \end{pmatrix}.</md>
+      Chapter 5 studies this motion in detail.
     </p>
 
     <p>
-      This is a good place to pause. Chapter 3 has built the linear machines that calculus
-      will use under a microscope:
+      Chapter 3 has built the linear machines that calculus will use under a microscope. The table
+      lists where each one will be needed.
     </p>
 
     <table xml:id="c3s7-tab-objects-linear-ideas">
@@ -534,11 +623,10 @@
     </table>
 
     <p>
-      But before we begin differentiating functions of several variables, we need a better
-      supply of geometric objects to differentiate and integrate over. A curve is a moving
-      point. A surface is a moving curve. A polar grid bends the coordinate lines before
-      calculus even begins. The next chapter builds that geometry first, so that when the
-      derivative finally arrives, it has something real to act on.
+      Before differentiating functions of several variables, we need a supply of geometric objects to
+      differentiate and to integrate over. A curve is a moving point. A surface is a moving curve. A
+      polar grid bends the coordinate lines themselves. The next chapter builds that geometry, so that
+      the derivative will have something real to act on.
     </p>
   </subsection>
 </section>

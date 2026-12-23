@@ -7,6 +7,10 @@
   <subsection xml:id="appG-plot-standard-imports">
     <title>Standard imports</title>
 
+    <p>
+      Every plotting recipe uses these two lines:
+    </p>
+
     <program language="python">
       <code>import numpy as np
 import matplotlib.pyplot as plt</code>
@@ -33,9 +37,8 @@ import matplotlib.pyplot as plt</code>
     <title>Grid for a function of two variables</title>
 
     <p>
-      For
-      <md>z=f(x,y),</md>
-      make arrays of <m>x</m>- and <m>y</m>-values:
+      To plot <m>z=f(x,y)</m> over <m>[a,b]\times[c,d]</m>, first make arrays holding the
+      coordinates of the grid points:
     </p>
 
     <program language="python">
@@ -46,12 +49,18 @@ Z = f(X, Y)</code>
     </program>
 
     <p>
-      Here <m>X</m>, <m>Y</m>, and <m>Z</m> are arrays. The function <m>f</m> must accept arrays.
+      Here <c>X</c>, <c>Y</c>, and <c>Z</c> are arrays of the same shape. The function <c>f</c> must
+      accept arrays, so build it from NumPy functions such as <c>np.sin</c>. Rows of <c>Z</c>
+      correspond to values of <m>y</m>, and columns to values of <m>x</m>.
     </p>
   </subsection>
 
   <subsection xml:id="appG-plot-surface-plot">
     <title>Surface plot</title>
+
+    <p>
+      Use a surface plot to see the overall shape of a graph:
+    </p>
 
     <program language="python">
       <code>fig = plt.figure()
@@ -69,6 +78,11 @@ plt.show()</code>
   <subsection xml:id="appG-plot-wireframe-plot">
     <title>Wireframe plot</title>
 
+    <p>
+      A wireframe draws the grid curves alone, so you can see through the surface to the parts
+      behind it:
+    </p>
+
     <program language="python">
       <code>fig = plt.figure()
 ax = fig.add_subplot(projection="3d")
@@ -79,7 +93,7 @@ plt.show()</code>
     </program>
 
     <p>
-      A wireframe is often easier to read than a solid surface.
+      The curves are the traces <m>x=\text{constant}</m> and <m>y=\text{constant}</m>.
     </p>
   </subsection>
 
@@ -87,8 +101,8 @@ plt.show()</code>
     <title>Contour plot</title>
 
     <p>
-      A contour plot shows level curves:
-      <md>f(x,y)=c.</md>
+      A contour plot shows the level curves <m>f(x,y)=c</m>. Use it to read slopes: closely spaced
+      curves, for equally spaced levels, mark steep places.
     </p>
 
     <program language="python">
@@ -100,7 +114,7 @@ plt.show()</code>
     </program>
 
     <p>
-      Filled contour plot: <c>contourf</c>
+      The command <c>contourf</c> fills the bands between levels with color:
     </p>
 
     <program language="python">
@@ -115,9 +129,7 @@ plt.show()</code>
     <title>Implicit curves</title>
 
     <p>
-      To plot
-      <md>F(x,y)=0,</md>
-      plot the zero contour:
+      To plot the curve <m>F(x,y)=0</m>, draw one contour of <m>F</m>, at level zero:
     </p>
 
     <program language="python">
@@ -128,9 +140,7 @@ plt.show()</code>
     </program>
 
     <p>
-      To plot
-      <md>F(x,y)=c,</md>
-      use:
+      For <m>F(x,y)=c</m>, change the level:
     </p>
 
     <program language="python">
@@ -140,40 +150,57 @@ plt.show()</code>
 
   <subsection xml:id="appG-plot-common-examples">
     <title>Common examples</title>
-
     <p>
-      Plane:
-      <md>z=ax+by+c.</md>
+      These functions make good first tests, because you know what the picture should show.
     </p>
 
-    <p>
-      Bowl:
-      <md>z=x^2+y^2.</md>
-    </p>
-
-    <p>
-      Saddle:
-      <md>z=x^2-y^2.</md>
-    </p>
-
-    <p>
-      Hill:
-      <md>z=e^{-(x^2+y^2)}.</md>
-    </p>
-
-    <p>
-      Radial wave:
-      <md>z=\sin\sqrt{x^2+y^2}.</md>
-    </p>
+    <table xml:id="appG-plot-tab-common-examples">
+      <title>Test functions for a plotting recipe.</title>
+      <tabular>
+        <col width="16%"/>
+        <col width="31%"/>
+        <col width="42%"/>
+        <row header="yes" bottom="minor">
+          <cell>Surface</cell>
+          <cell>Function</cell>
+          <cell><p>Level curves</p></cell>
+        </row>
+        <row>
+          <cell>plane</cell>
+          <cell><m>z=ax+by+c</m></cell>
+          <cell><p>parallel lines, for <m>(a,b)\ne(0,0)</m></p></cell>
+        </row>
+        <row>
+          <cell>bowl</cell>
+          <cell><m>z=x^2+y^2</m></cell>
+          <cell><p>circles, closer together farther out</p></cell>
+        </row>
+        <row>
+          <cell>saddle</cell>
+          <cell><m>z=x^2-y^2</m></cell>
+          <cell><p>hyperbolas, and two crossing lines at level <m>0</m></p></cell>
+        </row>
+        <row>
+          <cell>hill</cell>
+          <cell><m>z=e^{-(x^2+y^2)}</m></cell>
+          <cell><p>circles for levels between <m>0</m> and <m>1</m></p></cell>
+        </row>
+        <row>
+          <cell>radial wave</cell>
+          <cell><m>z=\sin\sqrt{x^2+y^2}</m></cell>
+          <cell><p>families of circles that repeat every <m>2\pi</m> in radius</p></cell>
+        </row>
+      </tabular>
+    </table>
   </subsection>
 
   <subsection xml:id="appG-plot-parametrized-surface">
     <title>Plotting a parametrized surface</title>
 
     <p>
-      For
+      For a surface
       <md>\mathbf r(u,v)=(x(u,v),y(u,v),z(u,v)),</md>
-      use a parameter grid:
+      place the grid in the parameter region and compute three coordinate arrays:
     </p>
 
     <program language="python">
@@ -196,7 +223,9 @@ plt.show()</code>
     <title>Cylinder</title>
 
     <p>
-      <md>\mathbf r(\theta,z)=(R\cos\theta,R\sin\theta,z).</md>
+      For the cylinder of radius <m>R</m>, use
+      <md>\mathbf r(\theta,z)=(R\cos\theta,R\sin\theta,z)</md>
+      and draw it on new three-dimensional axes:
     </p>
 
     <program language="python">
@@ -207,7 +236,10 @@ Theta, Z = np.meshgrid(theta, z)
 X = R*np.cos(Theta)
 Y = R*np.sin(Theta)
 
-ax.plot_surface(X, Y, Z)</code>
+fig = plt.figure()
+ax = fig.add_subplot(projection="3d")
+ax.plot_surface(X, Y, Z)
+plt.show()</code>
     </program>
   </subsection>
 
@@ -215,9 +247,10 @@ ax.plot_surface(X, Y, Z)</code>
     <title>Sphere</title>
 
     <p>
+      For the sphere of radius <m>R</m>, use
       <md>\mathbf r(\phi,\theta)
 =
-(R\sin\phi\cos\theta,\ R\sin\phi\sin\theta,\ R\cos\phi).</md>
+(R\sin\phi\cos\theta,\ R\sin\phi\sin\theta,\ R\cos\phi):</md>
     </p>
 
     <program language="python">
@@ -229,7 +262,10 @@ X = R*np.sin(Phi)*np.cos(Theta)
 Y = R*np.sin(Phi)*np.sin(Theta)
 Z = R*np.cos(Phi)
 
-ax.plot_surface(X, Y, Z)</code>
+fig = plt.figure()
+ax = fig.add_subplot(projection="3d")
+ax.plot_surface(X, Y, Z)
+plt.show()</code>
     </program>
   </subsection>
 
@@ -245,7 +281,7 @@ ax.plot_surface(X, Y, Z)</code>
         </row>
         <row>
           <cell>2.</cell>
-          <cell>Use enough grid points to avoid jagged artifacts.</cell>
+          <cell>Use enough grid points to make curves look smooth.</cell>
         </row>
         <row>
           <cell>3.</cell>
@@ -253,32 +289,38 @@ ax.plot_surface(X, Y, Z)</code>
         </row>
         <row>
           <cell>4.</cell>
-          <cell>Label axes.</cell>
+          <cell>Label the axes.</cell>
         </row>
         <row>
           <cell>5.</cell>
-          <cell>Check whether the plot hides singularities or holes.</cell>
+          <cell>Mark singularities and holes, which a plot can hide.</cell>
         </row>
       </tabular>
     </table>
   </subsection>
 
   <subsection xml:id="appG-plot-common-warnings">
-    <title>Common warnings</title>
+    <title>Points to check</title>
 
-    <warning xml:id="appG-plot-warning-sampling">
+    <note xml:id="appG-plot-warning-sampling">
       <p>
-        A computer plot samples the function on a finite grid.
+        A computer plot samples the function at finitely many points and joins the samples.
+        <ul>
+          <li><p>
+            Check the grid. A coarse grid can step over a narrow ridge and draw a smooth surface.
+            Double the number of points and compare the two pictures.
+          </p></li>
+          <li><p>
+            Check the levels. A contour appears when its level lies within the range of the
+            plotted values.
+          </p></li>
+          <li><p>
+            Check the scale. A three-dimensional plot stretches each axis to fill the frame, so
+            slopes and angles can look distorted. Set the axis ratio with
+            <c>ax.set_box_aspect</c>.
+          </p></li>
+        </ul>
       </p>
-      <p>
-        A surface may look smooth because the grid is too coarse.
-      </p>
-      <p>
-        A contour may disappear if the requested level is outside the range of plotted values.
-      </p>
-      <p>
-        A <m>3</m>-D plot may distort scale unless the axes are adjusted.
-      </p>
-    </warning>
+    </note>
   </subsection>
 </section>

@@ -4,19 +4,15 @@
   <title>The matrix chain rule</title>
 
   <introduction>
-<p>
-    <xref ref="sec-8-the-chain-rule-along-a-curve"/> followed one moving point through one
-    scalar field:
-    <md>t\longmapsto \mathbf r(t)\longmapsto f(\mathbf r(t)).</md>
-    Now the input can have several variables, and the output can have several components.
-    One map may feed another:
-    <md>\mathbf u\longmapsto G(\mathbf u)\longmapsto F(G(\mathbf u)).</md>
-    The chain rule says: linearize the first map, linearize the second map, then compose
-    the two linear maps.
-  </p>
-
-  <p>In coordinates, that means multiply the two Jacobian matrices.</p>
-
+    <p>
+      <xref ref="sec-8-the-chain-rule-along-a-curve"/> followed one moving point through one
+      scalar field. Now let the input have several variables and the output have several
+      components, so that one map feeds another:
+      <md>\mathbf u\longmapsto G(\mathbf u)\longmapsto F(G(\mathbf u)).</md>
+      The chain rule says: linearize the first map, linearize the second map, then compose the two
+      linear maps. In coordinates, composing linear maps means multiplying their Jacobian
+      matrices.
+    </p>
   </introduction>
 
   <subsection xml:id="c8s2-subsec-composing-transformations">
@@ -28,16 +24,13 @@
       <md>G(u,v)=(u+2v,\;u^2-v).</md>
       A second map sends floor coordinates to screen coordinates:
       <md>F(x,y)=(x^2+y,\;x-y^2).</md>
-      The combined map is
-      <md>H(u,v)=F(G(u,v)).</md>
+      The combined map is <m>H(u,v)=F(G(u,v))</m>. If the controls move slightly away from
+      <m>(u,v)=(1,1)</m>, how does the point on the screen move?
     </p>
 
     <p>
-      Take the control point
-      <md>(u,v)=(1,1).</md>
-      First,
-      <md>G(1,1)=(3,0).</md>
-      The Jacobian of <m>G</m> is
+      Follow a small control displacement through one map at a time. The control point goes to
+      the floor point <m>G(1,1)=(3,0)</m>. The Jacobian of <m>G</m> is
       <md>
         J_G(u,v)
         =
@@ -45,9 +38,7 @@
             1 \amp 2\\
             2u \amp -1
         \end{pmatrix},
-      </md>
-      so
-      <md>
+        \qquad
         J_G(1,1)
         =
         \begin{pmatrix}
@@ -55,24 +46,17 @@
             2 \amp -1
         \end{pmatrix}.
       </md>
-      This matrix sends a small control displacement
-      <md>\begin{pmatrix}\Delta u\\ \Delta v\end{pmatrix}</md>
-      to the first-order physical displacement
-      <md>\begin{pmatrix}\Delta x\\ \Delta y\end{pmatrix}.</md>
-    </p>
-
-    <p>
-      The Jacobian of <m>F</m> is
+      This matrix sends a small control displacement <m>(\Delta u,\Delta v)</m> to the predicted
+      floor displacement <m>(\Delta x,\Delta y)</m>. The second map receives that displacement at
+      the floor point <m>(3,0)</m>, so its Jacobian is needed there:
       <md>
         J_F(x,y)
         =
         \begin{pmatrix}
             2x \amp 1\\
             1 \amp -2y
-        \end{pmatrix}.
-      </md>
-      At the intermediate point <m>(3,0)</m>,
-      <md>
+        \end{pmatrix},
+        \qquad
         J_F(3,0)
         =
         \begin{pmatrix}
@@ -83,11 +67,8 @@
     </p>
 
     <p>
-      So the control displacement first passes through
-      <md>J_G(1,1),</md>
-      and then through
-      <md>J_F(3,0).</md>
-      The combined linear map is
+      The control displacement passes first through <m>J_G(1,1)</m> and then through
+      <m>J_F(3,0)</m>. The combined linear map is
       <md>
       \boxed{
           J_F(3,0)J_G(1,1)
@@ -107,34 +88,24 @@
           \end{pmatrix}.
       }
       </md>
+      According to this matrix, a small increase in <m>u</m> alone moves the screen point by
+      about <m>8</m> units to the right and <m>1</m> unit up for each unit of <m>u</m>.
     </p>
 
     <p>
-      Let us check this by composing first and differentiating afterward. Since
-      <md>x=u+2v,\qquad y=u^2-v,</md>
-      we get
+      Check this by composing first and differentiating afterward. Since
+      <m>x=u+2v</m> and <m>y=u^2-v</m>,
       <md>
         <mrow>H(u,v) \amp= F(u+2v,u^2-v)</mrow>
         <mrow>\amp= \left( (u+2v)^2+(u^2-v),\; (u+2v)-(u^2-v)^2 \right).</mrow>
       </md>
-      Thus
-      <md>H_1(u,v)=2u^2+4uv+4v^2-v,</md>
-      so
-      <md>(H_1)_u=4u+4v,\qquad (H_1)_v=4u+8v-1.</md>
-      At <m>(1,1)</m>,
-      <md>(H_1)_u=8,\qquad (H_1)_v=11.</md>
-    </p>
-
-    <p>
-      For the second component,
-      <md>H_2(u,v)=u+2v-(u^2-v)^2.</md>
-      Therefore
-      <md>(H_2)_u=1-2(u^2-v)(2u),</md>
-      and
-      <md>(H_2)_v=2+2(u^2-v).</md>
-      At <m>(1,1)</m>, the factor <m>u^2-v</m> is <m>0</m>, so
-      <md>(H_2)_u=1,\qquad (H_2)_v=2.</md>
-      Hence
+      The first component is <m>H_1(u,v)=2u^2+4uv+4v^2-v</m>, so
+      <md>(H_1)_u=4u+4v,\qquad (H_1)_v=4u+8v-1,</md>
+      and at <m>(1,1)</m> these equal <m>8</m> and <m>11</m>. The second component is
+      <m>H_2(u,v)=u+2v-(u^2-v)^2</m>, so
+      <md>(H_2)_u=1-2(u^2-v)(2u),\qquad (H_2)_v=2+2(u^2-v).</md>
+      At <m>(1,1)</m> the factor <m>u^2-v</m> is <m>0</m>, so these equal <m>1</m> and
+      <m>2</m>. Hence
       <md>
         J_H(1,1)
         =
@@ -143,27 +114,72 @@
             1 \amp 2
         \end{pmatrix},
       </md>
-      which matches the matrix product.
+      which matches the matrix product. The product needed two small matrices of numbers. The
+      direct route needed the full formula for <m>H</m>.
     </p>
+
+    <exercise xml:id="checkpoint-8-2-predict-the-screen">
+      <title>Predict the screen, then check it</title>
+      <statement>
+        <p>
+          The controls move from <m>(1,1)</m> to <m>(1.01,\,1.02)</m>. Use <m>J_H(1,1)</m> to
+          predict how far the screen point moves. Then compute the actual movement
+          <m>H(1.01,1.02)-H(1,1)</m> and find the error in the first component. About how large
+          would that error be for a step half as long?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The matrix <m>J_H(1,1)</m> is the linear approximation of <m>H</m> at <m>(1,1)</m>: it
+          turns a small displacement of the controls into a predicted displacement on the
+          screen. The part it leaves out is of second order in the step.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Multiply <m>J_H(1,1)=\begin{pmatrix}8\amp11\\1\amp2\end{pmatrix}</m> by the column
+          with entries <m>0.01</m> and <m>0.02</m>. For the actual movement, compute the floor
+          point <m>G(1.01,1.02)</m> before you apply <m>F</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The floor point is <m>(3.05,\,0.0001)</m>, and <m>H(1,1)=F(3,0)=(9,3)</m>. Compare the
+          exact change of <m>x^2+y</m> with your prediction. For the half step, ask what happens
+          to a square such as <m>(\Delta u)^2</m> when <m>\Delta u</m> is halved.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Test your estimate for the half step by a direct computation at the controls
+          <m>(1.005,\,1.01)</m>, where the floor point is <m>(3.025,\,0.000025)</m>. The error
+          in the first component should be close to the number you predicted.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c8s2-subsec-multiplying-jacobian-matrices">
     <title>Multiplying Jacobian matrices</title>
 
-    <p>The example gives the rule.</p>
+    <p>
+      The example contains the general rule. The derivative of the outer map is evaluated at the
+      intermediate point, and it multiplies the derivative of the inner map from the left.
+    </p>
 
     <theorem xml:id="c8s2-thm-matrix-chain-rule">
       <title>Matrix chain rule</title>
       <statement>
         <p>
-          Let
-          <md>G:D\subseteq\mathbb R^n\to\mathbb R^m</md>
-          be differentiable at <m>\mathbf p</m>, and let
-          <md>F:E\subseteq\mathbb R^m\to\mathbb R^k</md>
-          be differentiable at <m>G(\mathbf p)</m>. Suppose <m>G(D)\subseteq E</m>, so the
-          composition
-          <md>F\circ G</md>
-          is defined. Then <m>F\circ G</m> is differentiable at <m>\mathbf p</m>, and
+          Let <m>G:D\subseteq\mathbb R^n\to\mathbb R^m</m> be differentiable at
+          <m>\mathbf p</m>, and let <m>F:E\subseteq\mathbb R^m\to\mathbb R^k</m> be
+          differentiable at <m>G(\mathbf p)</m>. Suppose <m>G(D)\subseteq E</m>, so that the
+          composition <m>F\circ G</m> is defined. Then <m>F\circ G</m> is differentiable at
+          <m>\mathbf p</m>, and
           <md>
           \boxed{
               D(F\circ G)(\mathbf p)
@@ -183,15 +199,15 @@
       </statement>
       <proof>
         <p>
-          Let
-          <md>\mathbf q=G(\mathbf p).</md>
-          Since <m>G</m> is differentiable at <m>\mathbf p</m>,
+          The argument follows the proof for curves in
+          <xref ref="sec-8-the-chain-rule-along-a-curve"/>, with a displacement vector
+          <m>\mathbf h</m> in place of the time step. Let <m>\mathbf q=G(\mathbf p)</m>. Since
+          <m>G</m> is differentiable at <m>\mathbf p</m>,
           <md>G(\mathbf p+\mathbf h)=G(\mathbf p)+DG(\mathbf p)\mathbf h+\mathbf e(\mathbf h),</md>
           where
           <md>\frac{\|\mathbf e(\mathbf h)\|}{\|\mathbf h\|}\to0.</md>
-          Set
-          <md>\mathbf k(\mathbf h)=G(\mathbf p+\mathbf h)-G(\mathbf p).</md>
-          Then
+          The displacement of the intermediate point,
+          <m>\mathbf k(\mathbf h)=G(\mathbf p+\mathbf h)-G(\mathbf p)</m>, is therefore
           <md>\mathbf k(\mathbf h)=DG(\mathbf p)\mathbf h+\mathbf e(\mathbf h),</md>
           so <m>\mathbf k(\mathbf h)\to\mathbf 0</m> as <m>\mathbf h\to\mathbf 0</m>.
         </p>
@@ -205,61 +221,136 @@
             <mrow>F(G(\mathbf p+\mathbf h)) \amp= F(G(\mathbf p)) + DF(\mathbf q)\bigl(DG(\mathbf p)\mathbf h+\mathbf e(\mathbf h)\bigr) + \mathbf r(\mathbf k(\mathbf h))</mrow>
             <mrow>\amp= F(G(\mathbf p)) + \bigl(DF(\mathbf q)\circ DG(\mathbf p)\bigr)\mathbf h + DF(\mathbf q)\mathbf e(\mathbf h) + \mathbf r(\mathbf k(\mathbf h)).</mrow>
           </md>
-          To justify the two remainder estimates, a fixed matrix <m>A=(a_{ij})</m> satisfies <m>\|A\mathbf v\|\le C_A\|\mathbf v\|</m>, where <m>C_A=(\sum_{i,j}a_{ij}^2)^{1/2}</m>; apply Cauchy<ndash/>Schwarz to each row and add squares. Consequently <m>\|\mathbf k(\mathbf h)\|/\|\mathbf h\|</m> stays bounded, and <m>\|DF(\mathbf q)\mathbf e(\mathbf h)\|/\|\mathbf h\|\to0</m>. When <m>\mathbf k\ne\mathbf0</m>,
+        </p>
+        <p>
+          It remains to show that the last two terms are smaller than first order in
+          <m>\mathbf h</m>. A fixed matrix <m>A=(a_{ij})</m> satisfies
+          <m>\|A\mathbf v\|\le C_A\|\mathbf v\|</m>, where
+          <m>C_A=(\sum_{i,j}a_{ij}^2)^{1/2}</m>; to see this, apply the Cauchy-Schwarz inequality
+          to each row and add the squares. Consequently
+          <m>\|\mathbf k(\mathbf h)\|/\|\mathbf h\|</m> stays bounded, and
+          <m>\|DF(\mathbf q)\mathbf e(\mathbf h)\|/\|\mathbf h\|\to0</m>. When
+          <m>\mathbf k\ne\mathbf0</m>,
           <md>\frac{\|\mathbf r(\mathbf k(\mathbf h))\|}{\|\mathbf h\|}=\frac{\|\mathbf r(\mathbf k(\mathbf h))\|}{\|\mathbf k(\mathbf h)\|}\frac{\|\mathbf k(\mathbf h)\|}{\|\mathbf h\|}\to0.</md>
-          When <m>\mathbf k=\mathbf0</m> the remainder is zero. Thus both terms are smaller than first order in <m>\mathbf h</m>. Therefore the
-          total derivative of the composition is
-          <md>DF(\mathbf q)\circ DG(\mathbf p).</md>
-          The matrix of a composition of linear maps is the product of their matrices, in the
-          same order:
+          When <m>\mathbf k=\mathbf0</m> the remainder is zero. Therefore the total derivative of
+          the composition is <m>DF(\mathbf q)\circ DG(\mathbf p)</m>. The matrix of a composition
+          of linear maps is the product of their matrices in the same order, which is
           <md>J_F(G(\mathbf p))J_G(\mathbf p).</md>
         </p>
       </proof>
     </theorem>
 
     <p>
-      The sizes explain the order. If
-      <md>G:\mathbb R^n\to\mathbb R^m,</md>
-      then
-      <md>J_G(\mathbf p)</md>
-      is an <m>m\times n</m> matrix. If
-      <md>F:\mathbb R^m\to\mathbb R^k,</md>
-      then
-      <md>J_F(G(\mathbf p))</md>
-      is a <m>k\times m</m> matrix. The product
-      <md>J_F(G(\mathbf p))J_G(\mathbf p)</md>
-      is a <m>k\times n</m> matrix, exactly the size needed for
-      <md>F\circ G:\mathbb R^n\to\mathbb R^k.</md>
+      The sizes of the matrices record the order. If <m>G:\mathbb R^n\to\mathbb R^m</m>, then
+      <m>J_G(\mathbf p)</m> is an <m>m\times n</m> matrix. If
+      <m>F:\mathbb R^m\to\mathbb R^k</m>, then <m>J_F(G(\mathbf p))</m> is a
+      <m>k\times m</m> matrix. The product
+      <md>\underbrace{J_F(G(\mathbf p))}_{k\times m}\;\underbrace{J_G(\mathbf p)}_{m\times n}</md>
+      is a <m>k\times n</m> matrix, which is the size needed for
+      <m>F\circ G:\mathbb R^n\to\mathbb R^k</m>. The inner sizes match because the output of
+      <m>G</m> is the input of <m>F</m>.
     </p>
 
     <exercise xml:id="checkpoint-8-2-why-matrix-product">
-      <title>Why does composing maps become matrix multiplication?</title>
+      <title>Send one displacement through both matrices</title>
       <statement>
         <p>
-          The chain rule says <q>linearize each map, then compose the linearizations.</q>
-          Each linearization is a linear map, recorded as a Jacobian matrix. Explain why
-          composing the two linear maps shows up as the matrix <em>product</em>
-          <m>J_F\,J_G</m> rather than a sum, and why the outer Jacobian <m>J_F</m> must sit
-          on the <em>left</em> of the inner Jacobian <m>J_G</m>.
+          A map <m>G:\mathbb R^2\to\mathbb R^3</m> and a function
+          <m>F:\mathbb R^3\to\mathbb R</m> have
+          <md>
+            J_G(\mathbf p)=\begin{pmatrix} 1 \amp 0\\ 2 \amp 1\\ 0 \amp 3 \end{pmatrix},
+            \qquad
+            J_F(G(\mathbf p))=\begin{pmatrix} 1 \amp -2 \amp 4 \end{pmatrix}.
+          </md>
+          Send the displacement <m>\mathbf h=(0.1,\,0.2)</m> through <m>G</m> and then through
+          <m>F</m>, to first order. Next find <m>J_{F\circ G}(\mathbf p)</m> and apply it to
+          <m>\mathbf h</m> directly. What happens if you try to form the product in the other
+          order?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Think about what happens to a displacement step by step: it passes through
-          <m>J_G</m> first, and the result of that step is what <m>J_F</m> acts on next.
-          Which matrix touches the displacement first, and where does the matrix that acts
-          <em>last</em> have to be written so the sizes line up?
+          A matrix acts on the vector written to its right. The displacement <m>\mathbf h</m>
+          meets one of the two maps first, and the output of that map becomes the input of the
+          other.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>J_G(\mathbf p)\mathbf h</m>, a vector with three components. Then let the
+          row <m>J_F(G(\mathbf p))</m> act on that vector. The result is a single number.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          A <m>1\times3</m> row times a <m>3\times2</m> matrix is a row with two entries.
+          Compute it, then apply it to <m>\mathbf h</m>. For the other order, write the two
+          sizes side by side and compare the inner numbers.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The two routes should give the same number. For a test of the product itself, send
+          <m>(1,0)</m> and then <m>(0,1)</m> through <m>G</m> and <m>F</m> one at a time: the
+          two results should be the two entries of your row.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-8-2-pick-the-product">
+      <title>Pick the right product</title>
+      <statement>
+        <p>
+          Two differentiable maps of the plane satisfy <m>G(2,0)=(1,5)</m> and
+          <m>F(1,5)=(7,3)</m>. Which product equals <m>J_{F\circ G}(2,0)</m>?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>J_F(2,0)\,J_G(2,0)</m></p></statement>
+          <feedback><p>The outer map never receives the point <m>(2,0)</m>. By the time <m>F</m> acts, the point has moved to <m>G(2,0)</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>J_G(2,0)\,J_F(1,5)</m></p></statement>
+          <feedback><p>Both matrices are evaluated at the right points, and the order is reversed. The matrix on the right acts first, and <m>G</m> comes first.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>J_F(7,3)\,J_G(1,5)</m></p></statement>
+          <feedback><p>These are the output points of the two maps. A derivative is evaluated at the input point of its map.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>J_F(1,5)\,J_G(2,0)</m></p></statement>
+          <feedback><p>Each Jacobian is evaluated where its own map receives the point, and the map that acts first stands on the right.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A Jacobian matrix is evaluated at the point that its own map receives. Which point
+          does <m>G</m> receive here, and which point does <m>F</m> receive?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Follow the point: <m>(2,0)</m> goes into <m>G</m>, and the result goes into <m>F</m>.
+          Then follow a small displacement, written as a column to the right of the product. The
+          matrix it meets first must belong to the map that acts first.
         </p>
       </hint>
     </exercise>
 
     <p>
-      If the outer function is not differentiable, the matrix product built from partial
-      derivatives can give the wrong answer.
+      Both maps in the theorem are required to be differentiable. As in the previous section, two
+      small examples show what each requirement contributes.
     </p>
 
     <example xml:id="c8s2-ex-outer-not-differentiable">
-      <title>When the outer derivative does not exist</title>
+      <title>Testing the outer map: a row of partial derivatives that is not a derivative</title>
       <statement>
         <p>
           Use the function
@@ -270,50 +361,35 @@
             0, \amp (x,y)=(0,0),
             \end{cases}
           </md>
-          from <xref ref="sec-8-the-chain-rule-along-a-curve"/>. It has
-          <md>Q_x(0,0)=0,\qquad Q_y(0,0)=0,</md>
-          but it is not differentiable at the origin.
+          from <xref ref="sec-8-the-chain-rule-along-a-curve"/>. Both of its partial derivatives at
+          the origin are <m>0</m>, and it is not differentiable there.
         </p>
         <p>
-          Let
-          <md>G(t)=(t,t).</md>
-          Then
-          <md>(Q\circ G)(t)=Q(t,t)=\frac{t}{2}</md>
-          for <m>t\ne0</m>, with value <m>0</m> at <m>t=0</m>. So
+          Let <m>G(t)=(t,t)</m>. Then <m>(Q\circ G)(t)=\frac t2</m> for every <m>t</m>, so
           <md>(Q\circ G)'(0)=\frac12.</md>
-          If we tried to use the row
-          <md>
-            \begin{pmatrix}Q_x(0,0)\amp Q_y(0,0)\end{pmatrix}
-            =
-            \begin{pmatrix}0\amp 0\end{pmatrix}
-          </md>
-          as if it were the derivative of <m>Q</m>, then the matrix product would predict
+          Suppose we use the row of partial derivatives as if it were the derivative of
+          <m>Q</m>. The matrix product predicts
           <md>
             \begin{pmatrix}0\amp 0\end{pmatrix}
             \begin{pmatrix}1\\1\end{pmatrix}
             =
-            0.
+            0,
           </md>
-          Again the answer is wrong. The matrix chain rule uses total derivatives, not lists of
-          partials that happen to exist.
+          which is wrong. The matrix product computes the derivative of a composition when each
+          matrix represents a total derivative.
         </p>
       </statement>
     </example>
 
-    <p>If the inner map is not differentiable, the composition may also fail to be differentiable.</p>
-
     <example xml:id="c8s2-ex-inner-corner">
-      <title>When the inner map has a corner</title>
+      <title>Testing the inner map: a corner passes through</title>
       <statement>
         <p>
-          Let
-          <md>G(t)=|t|</md>
-          and let
-          <md>F(x)=x.</md>
-          The outer function is as smooth as possible. But
+          Let <m>G(t)=|t|</m> and <m>F(x)=x</m>. The outer function is linear, and
           <md>(F\circ G)(t)=|t|,</md>
-          which is not differentiable at <m>0</m>. The inner map has no derivative there, so
-          there is no linear part for the outer derivative to receive.
+          which is not differentiable at <m>0</m>. The inner map has no derivative there, so the
+          outer derivative has no linear part to act on, and the corner passes through to the
+          composition.
         </p>
       </statement>
     </example>
@@ -322,22 +398,19 @@
   <subsection xml:id="c8s2-subsec-tree-and-dependency-diagrams">
     <title>Tree diagrams and dependency diagrams</title>
 
-    <p>For scalar outputs, the matrix chain rule becomes the familiar sum-over-paths formula.</p>
-
     <p>
-      Suppose
-      <md>w=f(x,y),</md>
-      where
-      <md>x=x(u,v),\qquad y=y(u,v).</md>
-      Then <m>w</m> depends on <m>u</m> and <m>v</m> through the intermediate variables
-      <m>x</m> and <m>y</m>.
+      For a scalar output, the matrix chain rule can be read from a diagram. Suppose
+      <m>w=f(x,y)</m>, where <m>x=x(u,v)</m> and <m>y=y(u,v)</m>. Then <m>w</m> depends on
+      <m>u</m> and <m>v</m> through the intermediate variables <m>x</m> and <m>y</m>. Draw an
+      arrow from each variable to the variables that use it, and label the arrow with the
+      corresponding partial derivative.
     </p>
 
     <figure xml:id="c8s2-fig-dependency-diagram">
       <caption>Each path from an input variable to <m>w</m> contributes one product of
       derivatives.</caption>
       <image width="60%">
-        <shortdescription>Each path from an input variable to w contributes one product of derivatives.</shortdescription>
+        <shortdescription>Inputs u and v, intermediate variables x and y, and output w, joined by six arrows with their partial derivatives.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=1.0, &gt;=stealth]
             \node (u) at (0,1.2) {\(u\)};
@@ -359,53 +432,78 @@
     </figure>
 
     <p>
-      To find <m>w_u</m>, add the products along all paths from <m>u</m> to <m>w</m>:
+      To find <m>w_u</m>, multiply the derivatives along each path from <m>u</m> to <m>w</m>, and
+      add the results over all such paths:
       <md>
       \boxed{
           w_u=f_xx_u+f_yy_u.
       }
       </md>
-      To find <m>w_v</m>, add the products along all paths from <m>v</m> to <m>w</m>:
+      The same rule for the paths from <m>v</m> to <m>w</m> gives
       <md>
       \boxed{
           w_v=f_xx_v+f_yy_v.
       }
       </md>
+      Derivatives multiply along a path because the output change of one arrow is the input
+      change of the next. Paths add because a change in <m>u</m> reaches <m>w</m> through
+      <m>x</m> and through <m>y</m> at the same time.
     </p>
 
     <exercise xml:id="checkpoint-8-2-tree-which-terms-to-add">
-      <title>What does the dependency tree tell you to add?</title>
+      <title>Draw the tree when one arrow skips a level</title>
       <statement>
         <p>
-          Look at the dependency diagram for <m>w</m>. Without computing anything, explain how
-          you read off the formula for <m>w_u</m> directly from the picture: which features of
-          the diagram become the individual products, and which feature tells you that you must
-          <em>add</em> those products together rather than keep them separate.
+          Let <m>w=f(x,y,u)</m>, where <m>x=x(u,v)</m> and <m>y=y(v)</m>. Notice that <m>u</m>
+          appears inside <m>x</m> and also directly in <m>f</m>. Draw the dependency diagram and
+          write formulas for <m>w_u</m> and <m>w_v</m>. Evaluate them when
+          <m>f_x=2</m>, <m>f_y=-1</m>, <m>f_u=5</m>, <m>x_u=3</m>, <m>x_v=1</m>, and
+          <m>y'(v)=4</m>.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Trace every route that leads from <m>u</m> all the way to <m>w</m>. Each arrow you
-          walk along carries one derivative. Ask yourself: what does a single complete path
-          contribute, and why do <em>several</em> paths from the same input get summed?
+          Each path of arrows from an input to <m>w</m> contributes one product of derivatives,
+          and the paths add. A variable that appears directly in <m>f</m> has its own arrow into
+          <m>w</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Draw three arrows into <m>w</m>, from <m>x</m>, from <m>y</m>, and from <m>u</m>, and
+          label them <m>f_x</m>, <m>f_y</m>, <m>f_u</m>. Then draw the arrows into <m>x</m> and
+          into <m>y</m> from the variables they depend on.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          List the paths that start at <m>u</m> and the paths that start at <m>v</m>. There are
+          two of each. A path made of a single arrow contributes the label of that arrow alone.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Test your formulas on <m>f(x,y,u)=xy+u</m> with <m>x=uv</m> and <m>y=v</m>.
+          Substituting first gives <m>w=uv^2+u</m>. Its derivatives, found directly, should
+          agree with what your formulas give.
         </p>
       </hint>
     </exercise>
 
     <p>
-      These two formulas are one matrix product. The Jacobian of
-      <md>f:\mathbb R^2\to\mathbb R</md>
-      is the row matrix
+      The two path formulas are one matrix product. The Jacobian of
+      <m>f:\mathbb R^2\to\mathbb R</m> is a row, and the Jacobian of
+      <m>G(u,v)=(x(u,v),y(u,v))</m> is a square matrix:
       <md>
         J_f(x,y)=
         \begin{pmatrix}
             f_x \amp f_y
-        \end{pmatrix}.
-      </md>
-      The Jacobian of
-      <md>G(u,v)=(x(u,v),y(u,v))</md>
-      is
-      <md>
+        \end{pmatrix},
+        \qquad
         J_G(u,v)
         =
         \begin{pmatrix}
@@ -431,85 +529,108 @@
             f_xx_v+f_yy_v
         \end{pmatrix}.
       </md>
+      The row-times-column sum in matrix multiplication runs over the intermediate variables,
+      which is the sum over paths.
     </p>
 
     <example xml:id="c8s2-ex-dependency-diagram">
-      <title>A dependency diagram calculation</title>
+      <title>Reading two derivatives from a dependency diagram</title>
       <statement>
         <p>
-          Let
-          <md>w=x^2+xy,</md>
-          where
-          <md>x=u+v^2,\qquad y=uv.</md>
-          Find <m>w_u</m> and <m>w_v</m> at
-          <md>(u,v)=(2,1).</md>
+          Let <m>w=x^2+xy</m>, where <m>x=u+v^2</m> and <m>y=uv</m>. Which input has the stronger
+          effect on <m>w</m> at <m>(u,v)=(2,1)</m>?
         </p>
         <p>
-          First compute the intermediate values:
-          <md>x(2,1)=2+1=3,\qquad y(2,1)=2.</md>
-          The partial derivatives of <m>w</m> are
-          <md>w_x=2x+y,\qquad w_y=x.</md>
-          At <m>(x,y)=(3,2)</m>,
-          <md>w_x=8,\qquad w_y=3.</md>
-        </p>
-        <p>
-          The derivatives of the intermediate variables are
-          <md>x_u=1,\qquad x_v=2v,</md>
-          and
-          <md>y_u=v,\qquad y_v=u.</md>
-          At <m>(u,v)=(2,1)</m>,
-          <md>x_u=1,\qquad x_v=2,\qquad y_u=1,\qquad y_v=2.</md>
-          Thus
+          Label the arrows of the diagram with numbers. The intermediate values are
+          <m>x=2+1=3</m> and <m>y=2</m>. The arrows into <m>w</m> carry
+          <md>w_x=2x+y=8,\qquad w_y=x=3.</md>
+          The arrows into <m>x</m> and <m>y</m> carry
+          <md>x_u=1,\qquad x_v=2v=2,\qquad y_u=v=1,\qquad y_v=u=2.</md>
+          Add the products along the paths:
           <md>
-            <mrow>w_u \amp= w_xx_u+w_yy_u</mrow>
-            <mrow>\amp= 8(1)+3(1)</mrow>
-            <mrow>\amp= 11,</mrow>
+            <mrow>w_u \amp= w_xx_u+w_yy_u= 8(1)+3(1)= 11,</mrow>
+            <mrow>w_v \amp= w_xx_v+w_yy_v= 8(2)+3(2)= 22.</mrow>
           </md>
-          and
-          <md>
-            <mrow>w_v \amp= w_xx_v+w_yy_v</mrow>
-            <mrow>\amp= 8(2)+3(2)</mrow>
-            <mrow>\amp= 22.</mrow>
-          </md>
+          Near this point, <m>w</m> is twice as sensitive to <m>v</m> as to <m>u</m>.
         </p>
       </statement>
     </example>
+
+    <example xml:id="c8s2-ex-rotated-axes">
+      <title>Turning the axes leaves the steepness unchanged</title>
+      <statement>
+        <p>
+          Two surveyors study the same hill. The second one uses axes turned by an angle
+          <m>\alpha</m>, so that
+          <md>x=u\cos\alpha-v\sin\alpha,\qquad y=u\sin\alpha+v\cos\alpha.</md>
+          If the first surveyor's height function is <m>f(x,y)</m> and the second one's is
+          <m>w(u,v)</m>, do they agree about the steepest slope?
+        </p>
+        <p>
+          The chain rule gives the second surveyor's slopes:
+          <md>
+            <mrow>w_u \amp= f_x\cos\alpha+f_y\sin\alpha,</mrow>
+            <mrow>w_v \amp= -f_x\sin\alpha+f_y\cos\alpha.</mrow>
+          </md>
+          Square and add. The mixed terms <m>\pm2f_xf_y\cos\alpha\sin\alpha</m> cancel, and
+          <m>\cos^2\alpha+\sin^2\alpha=1</m> leaves
+          <md>w_u^2+w_v^2=f_x^2+f_y^2.</md>
+          Each surveyor measures different coordinate slopes, and both find the same length for
+          the gradient. The steepest slope belongs to the hill, and every choice of perpendicular
+          axes reports it correctly.
+        </p>
+      </statement>
+    </example>
+
+    <aside xml:id="c8s2-connection-backpropagation">
+      <title>Connection: how a neural network learns</title>
+      <p>
+        A neural network is a long composition of simple maps with adjustable numbers called
+        weights. Training compares the output with a known answer and changes each weight so that
+        the error shrinks. For that, the computer needs the derivative of one number, the error,
+        with respect to every weight.
+      </p>
+      <p>
+        Here is a network with two layers and two weights <m>a</m> and <m>b</m>. The input is
+        <m>x=2</m> and the desired answer is <m>1</m>:
+        <md>s=ax,\qquad h=\max(0,s),\qquad y=bh,\qquad E=(y-1)^2.</md>
+        The function <m>\max(0,s)</m> passes positive signals and blocks negative ones. Start with
+        <m>a=3</m> and <m>b=0.5</m>. Then
+        <m>s=6</m>, <m>h=6</m>, <m>y=3</m>, and <m>E=4</m>.
+      </p>
+      <p>
+        Now walk backward along the dependency diagram, from the error toward the weights:
+        <md>
+          <mrow>\frac{\partial E}{\partial y} \amp= 2(y-1)=4,\qquad\amp \frac{\partial E}{\partial b} \amp= 4\cdot h=24,</mrow>
+          <mrow>\frac{\partial E}{\partial s} \amp= 4\cdot b\cdot1=2,\qquad\amp \frac{\partial E}{\partial a} \amp= 2\cdot x=4.</mrow>
+        </md>
+        The factor <m>1</m> is the slope of <m>\max(0,s)</m> at <m>s=6</m>. The number <m>4</m>
+        found first is reused for everything that lies before it. Step against
+        the derivatives, scaled by <m>0.01</m>: the weights become <m>b=0.26</m> and
+        <m>a=2.96</m>, the output becomes about <m>1.54</m>, and the error drops from <m>4</m> to
+        about <m>0.29</m>.
+      </p>
+      <p>
+        In a real network each layer is a map between spaces of large dimension, and the derivative
+        of the error is a product
+        <md>(\text{row})\,J_n\,J_{n-1}\cdots J_2\,J_1.</md>
+        Matrix multiplication can be grouped in any way, and the grouping decides the cost. For
+        <m>1000\times1000</m> matrices, starting from the row on the left costs
+        <m>1000^2</m> multiplications per layer, one million. Multiplying matrix by matrix from
+        the right costs <m>1000^3</m> per layer, one billion. Working backward from the error is
+        called backpropagation, and this saving makes the training of networks with billions of
+        weights possible.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c8s2-subsec-linearize-then-compose">
     <title>The chain rule as <q>linearize, then compose</q></title>
 
     <p>
-      The matrix formula can look like a bookkeeping rule:
-      <md>J_{F\circ G}=J_FJ_G.</md>
-      But the meaning is more geometric.
-    </p>
-
-    <exercise xml:id="checkpoint-8-2-why-replace-by-linearizations">
-      <title>Why may you replace each map by its linear part?</title>
-      <statement>
-        <p>
-          To track a small displacement through <m>F\circ G</m>, we replace <m>G</m> by its
-          best linear approximation, replace <m>F</m> by <em>its</em> best linear
-          approximation, and then compose those two linear pieces. Explain why this swap does
-          not corrupt the answer: why are the leftover, nonlinear errors safe to ignore when
-          we only care about the first-order behavior at the point?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Recall what <q>best linear approximation</q> guarantees about the size of the error:
-          it shrinks faster than <m>\|\Delta\mathbf u\|</m> itself. Track an error from the
-          inner map as it is carried through the outer map, and ask whether it stays smaller
-          than first order in the original displacement.
-        </p>
-      </hint>
-    </exercise>
-
-    <p>
-      A small input displacement
-      <md>\Delta\mathbf u</md>
-      first passes through the best linear approximation to <m>G</m>:
+      The formula <m>J_{F\circ G}=J_FJ_G</m> describes what happens to a small arrow. A small
+      input displacement <m>\Delta\mathbf u</m> first passes through the best linear approximation
+      to <m>G</m>:
       <md>\Delta\mathbf x\approx J_G(\mathbf p)\Delta\mathbf u.</md>
       Then that output displacement passes through the best linear approximation to <m>F</m>:
       <md>\Delta\mathbf z\approx J_F(G(\mathbf p))\Delta\mathbf x.</md>
@@ -526,7 +647,7 @@
     <figure xml:id="c8s2-fig-linearize-compose">
       <caption>The derivative of a composition is the composition of the derivatives.</caption>
       <image width="70%">
-        <shortdescription>The derivative of a composition is the composition of the derivatives.</shortdescription>
+        <shortdescription>Arrows from u to x and from x to z, with a curved arrow from u to z that carries the product of the Jacobians.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=1.0, &gt;=stealth]
             \node (du) at (0,0) {\(\Delta\mathbf u\)};
@@ -546,16 +667,57 @@
       </image>
     </figure>
 
+    <exercise xml:id="checkpoint-8-2-why-replace-by-linearizations">
+      <title>Follow the error through both maps</title>
+      <statement>
+        <p>
+          Let <m>g(u)=u+u^2</m> and <m>f(x)=3x+x^2</m>, both near <m>0</m>. Their linear parts at
+          <m>0</m> are <m>u</m> and <m>3x</m>. Expand <m>f(g(u))</m> completely. Which terms come
+          from the linear parts alone, and what is the lowest power of <m>u</m> among the leftover
+          terms? Conclude what <m>(f\circ g)'(0)</m> is.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Near <m>0</m> each function is its linear part plus an error made of higher powers.
+          The derivative at <m>0</m> sees only what survives after you divide by <m>u</m> and
+          let <m>u\to0</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write <m>f(g(u))=3(u+u^2)+(u+u^2)^2</m>, multiply out the square, and collect powers
+          of <m>u</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Compose the two linear parts by themselves, <m>u</m> first and then <m>3x</m>, and
+          find that term in your expansion. Everything else is error. What is the highest power
+          of <m>u</m> that you can factor out of the error?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          At <m>u=1</m> we have <m>g(1)=2</m> and <m>f(2)=10</m>, so the coefficients of your
+          expansion should add to <m>10</m>. Your derivative should also agree with the
+          single-variable chain rule, <m>f'(g(0))\,g'(0)</m>.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
-      There is a cleaner notation hiding inside the matrix multiplication. If
-      <md>x=x(u,v)\qquad\text{and}\qquad y=y(u,v),</md>
-      then their differentials are
+      Differentials give a compact way to write the same multiplication. If
+      <m>x=x(u,v)</m> and <m>y=y(u,v)</m>, then
       <md>dx=x_u\,du+x_v\,dv,\qquad dy=y_u\,du+y_v\,dv.</md>
-      Substituting these into
-      <md>df=f_x\,dx+f_y\,dy</md>
-      produces the same chain rule formulas. This substitution introduces the pullback idea for differential forms, and it will
-      become one of the quiet engines behind line integrals, surface integrals, and the
-      integral theorems later in the book.
+      Substituting these into <m>df=f_x\,dx+f_y\,dy</m> and collecting <m>du</m> and <m>dv</m>
+      produces the two path formulas. This substitution is the idea of a pullback, which the next
+      section introduces. It will drive the computation of line integrals, surface integrals, and
+      the integral theorems later in the book.
     </p>
   </subsection>
 </section>

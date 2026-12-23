@@ -5,10 +5,8 @@
 
   <introduction>
 <p>
-    At the end of the last section, something surprising happened. When we multiplied two
-    pure imaginary quaternions, the answer did not usually stay pure imaginary. It split
-    into two pieces:
-    <md>\text{a real part} \qquad\text{and}\qquad \text{a pure imaginary vector part}.</md>
+    At the end of the last section, the product of two vectors split into two pieces, a real number
+    and a vector. This section finds a formula for each piece and discovers what the pieces measure.
   </p>
 
   </introduction>
@@ -17,7 +15,7 @@
     <title>Multiplying two pure imaginary quaternions</title>
 
     <p>
-      Start with two simple vectors in the plane, but write them as pure imaginary
+      Take two vectors in the plane, <m>(2,1)</m> and <m>(1,3)</m>, and write them as pure imaginary
       quaternions:
       <md>U=2i+j, \qquad V=i+3j.</md>
       Their product is
@@ -27,30 +25,22 @@
         <mrow>\amp=-2+6k-k-3</mrow>
         <mrow>\amp=-5+5k.</mrow>
       </md>
-      The product has two parts:
-      <md>-5 \qquad\text{and}\qquad 5k.</md>
     </p>
 
     <p>
-      The real part is
-      <md>-5=-(2\cdot 1+1\cdot 3).</md>
-      The vector part is
-      <md>5k=(2\cdot3-1\cdot1)k.</md>
-    </p>
-
-    <p>
-      So quaternion multiplication has found two different measurements at once. The number
-      <md>2\cdot1+1\cdot3=5</md>
-      measures how much the two vectors are aligned together in the same direction (it also  
-       accounts for their magnitudes). The number
-      <md>2\cdot3-1\cdot1=5</md>
-      measures the signed area of the parallelogram they make in the <m>xy</m>-plane.
+      Look at where the two parts come from. The real part collects the products of matching
+      components, and the vector part collects the mixed ones:
+      <md>-5=-(2\cdot 1+1\cdot 3),\qquad 5k=(2\cdot3-1\cdot1)k.</md>
+      We met both expressions in the plane in <xref ref="sec-2-complex-numbers-as-a-warm-up"/>. The
+      number <m>2\cdot1+1\cdot3=5</m> measures how much the two vectors point in the same direction,
+      taking their lengths into account. The number <m>2\cdot3-1\cdot1=5</m> is the signed area of the
+      parallelogram they make in the <m>xy</m>-plane.
     </p>
 
     <figure xml:id="c2s3-fig-signed-area-parallelogram">
       <caption>The vector part <m>5k</m> records the signed area of the parallelogram.</caption>
       <image width="60%">
-        <shortdescription>The vector part 5k records the signed area of the parallelogram.</shortdescription>
+        <shortdescription>The parallelogram with sides (2,1) and (1,3) and far corner (3,4) on a square grid, labeled signed area equals 5.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.75, &gt;=stealth]
             \draw[-&gt;] (-0.5,0) -- (5.5,0) node[right] {\(x\)};
@@ -63,8 +53,8 @@
             \coordinate (V) at (1,3);
             \coordinate (UV) at (3,4);
 
-            \draw[-&gt;, very thick] (O) -- (U) node[midway, below right] {\((2,1)\)};
-            \draw[-&gt;, very thick] (O) -- (V) node[midway, left] {\((1,3)\)};
+            \draw[-&gt;, very thick] (O) -- (U) node[right] {\((2,1)\)};
+            \draw[-&gt;, very thick] (O) -- (V) node[above] {\((1,3)\)};
 
             \draw[thick, dashed] (U) -- (UV);
             \draw[thick, dashed] (V) -- (UV);
@@ -75,7 +65,7 @@
             \fill (V) circle (2pt);
             \fill (UV) circle (2pt);
 
-            \node at (3.7,2.1) {\(\text{signed area}=5\)};
+            \node[right] at (2.6,2.1) {\(\text{signed area}=5\)};
             \node[below left] at (O) {\(0\)};
         \end{tikzpicture}
         </latex-image>
@@ -83,47 +73,40 @@
     </figure>
 
     <p>
-      The direction <m>k</m> matters. The parallelogram lies in the <m>xy</m>-plane, so its
-      oriented area points perpendicular to that plane. The order <m>(2,1)</m> then
-      <m>(1,3)</m> gives the positive <m>k</m>-direction.
-    </p>
-
-    <p>
-      If we reverse the order, the real part stays the same, but the vector part changes sign:
+      The direction <m>k</m> carries information as well. The parallelogram lies in the
+      <m>xy</m>-plane, and <m>k</m> is perpendicular to that plane. The turn from <m>(2,1)</m> to
+      <m>(1,3)</m> is counterclockwise, and the product points along <m>+k</m>. Reversing the order
+      keeps the real part and changes the sign of the vector part:
       <md>
         <mrow>VU \amp=(i+3j)(2i+j)</mrow>
         <mrow>\amp=2i^2+ij+6ji+3j^2</mrow>
         <mrow>\amp=-2+k-6k-3</mrow>
         <mrow>\amp=-5-5k.</mrow>
       </md>
-      The same two arrows make the same area, but the opposite orientation.
+      The same two arrows make the same area. Taken in the opposite order, they give it the opposite
+      orientation.
     </p>
-
-    <p>This is exactly the kind of behavior an oriented area should have.</p>
   </subsection>
 
   <subsection xml:id="c2s3-subsec-the-general-product">
     <title>The general product</title>
 
-    <p>Now do the same multiplication without choosing numbers.</p>
-
     <p>
-      Let
+      Now carry out the same multiplication for two arbitrary vectors. Let
       <md>\mathbf u=(u_1,u_2,u_3), \qquad \mathbf v=(v_1,v_2,v_3),</md>
       and write the corresponding pure imaginary quaternions as
       <md>U=u_1i+u_2j+u_3k, \qquad V=v_1i+v_2j+v_3k.</md>
-      Expanding <m>UV</m> gives
+      Expanding <m>UV</m> gives nine terms:
       <md>
         <mrow>UV \amp=(u_1i+u_2j+u_3k)(v_1i+v_2j+v_3k)</mrow>
         <mrow>\amp=u_1v_1i^2+u_1v_2ij+u_1v_3ik</mrow>
         <mrow>\amp\qquad +u_2v_1ji+u_2v_2j^2+u_2v_3jk</mrow>
         <mrow>\amp\qquad +u_3v_1ki+u_3v_2kj+u_3v_3k^2.</mrow>
       </md>
-      Using
-      <md>i^2=j^2=k^2=-1,</md>
-      and
+      The three squares produce real numbers, since <m>i^2=j^2=k^2=-1</m>. The six mixed terms produce
+      vectors, since
       <md>ij=k,\quad jk=i,\quad ki=j,</md>
-      while reversing order changes the sign, we get
+      and reversing the order changes the sign. Collecting terms,
       <md>
         <mrow>\boxed{\begin{aligned}
         UV
@@ -133,11 +116,7 @@
         \amp\qquad +(u_1v_2-u_2v_1)k.
         \end{aligned}}</mrow>
       </md>
-    </p>
-
-    <p>
-      This formula is long, but it has a simple structure:
-      <md>UV = \text{scalar part} + \text{vector part}.</md>
+      The first line is a number and the other three lines form a vector.
     </p>
 
     <definition xml:id="c2s3-def-scalar-part-vector-part">
@@ -159,9 +138,8 @@
       <md>\operatorname{Scal}(UV)=-(u_1v_1+u_2v_2+u_3v_3),</md>
       and the vector part is
       <md>\operatorname{Vec}(UV) = (u_2v_3-u_3v_2)i +(u_3v_1-u_1v_3)j +(u_1v_2-u_2v_1)k.</md>
+      These two expressions run through the whole book, so they receive names.
     </p>
-
-    <p>The two expressions are important enough to receive their own names.</p>
 
     <definition xml:id="c2s3-def-dot-cross-from-quaternions">
       <title>Dot product and cross product from quaternions</title>
@@ -178,7 +156,7 @@
     </definition>
 
     <p>
-      With these names, the quaternion product becomes beautifully short:
+      With these names, the nine terms fit into one short line:
       <md>\boxed{ UV= -\mathbf u\cdot\mathbf v+\mathbf u\times\mathbf v. }</md>
     </p>
 
@@ -192,17 +170,15 @@
           <md>\mathbf u=(u_1,u_2,u_3), \qquad \mathbf v=(v_1,v_2,v_3).</md>
           Then
           <md>UV= -\mathbf u\cdot\mathbf v+\mathbf u\times\mathbf v.</md>
-          The scalar part of <m>UV</m> is
-          <md>-\mathbf u\cdot\mathbf v,</md>
-          and the vector part of <m>UV</m> is
-          <md>\mathbf u\times\mathbf v.</md>
+          The scalar part of <m>UV</m> is <m>-\mathbf u\cdot\mathbf v</m>, and the vector part of
+          <m>UV</m> is <m>\mathbf u\times\mathbf v</m>.
         </p>
       </statement>
     </theorem>
 
     <proof>
       <p>
-        This is exactly the expansion above. The real terms are
+        This is the expansion above. The real terms are
         <md>-u_1v_1-u_2v_2-u_3v_3 = -\mathbf u\cdot\mathbf v.</md>
         The <m>i</m>, <m>j</m>, and <m>k</m> terms are
         <md>(u_2v_3-u_3v_2)i,</md>
@@ -214,86 +190,77 @@
     </proof>
 
     <p>
-      The hypothesis that <m>U</m> and <m>V</m> are <em>pure imaginary</em> matters. If real
-      parts are present, new terms appear.
-    </p>
-
-    <p>
-      For example, let
+      The theorem requires <m>U</m> and <m>V</m> to be pure imaginary. When a real part is present, it
+      multiplies the other factor and contributes new terms. For example, let
       <md>q=1+i, \qquad r=j.</md>
       Then
       <md>qr=(1+i)j=j+ij=j+k.</md>
-      But if we only used the vector parts <m>i</m> and <m>j</m>, the formula would give
+      The vector parts alone, <m>i</m> and <m>j</m>, would give
       <md>-\mathbf i\cdot\mathbf j+\mathbf i\times\mathbf j=k.</md>
-      It misses the extra <m>j</m>, which came from the real part <m>1</m> multiplying
-      <m>j</m>. So the clean split
-      <md>UV=-\mathbf u\cdot\mathbf v+\mathbf u\times\mathbf v</md>
-      belongs to products of pure imaginary quaternions.
+      The additional <m>j</m> comes from the real part <m>1</m> multiplying <m>j</m>.
     </p>
+
+    <exercise xml:id="checkpoint-2-3-real-parts-join">
+      <title>When real parts join the product</title>
+      <statement>
+        <p>What is <m>(2+i)(3+j)</m>?</p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>k</m></p></statement>
+          <feedback><p>This is the product of the vector parts <m>i</m> and <m>j</m>. The real parts <m>2</m> and <m>3</m> also multiply everything they meet.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>6+k</m></p></statement>
+          <feedback><p>This multiplies real part by real part and vector part by vector part. The mixed products <m>2\cdot j</m> and <m>i\cdot3</m> are also present.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>6+3i+2j+k</m></p></statement>
+          <feedback><p>All four products appear: <m>2\cdot3</m>, <m>2\cdot j</m>, <m>i\cdot3</m>, and <m>ij=k</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>6+3i+2j-k</m></p></statement>
+          <feedback><p>The last term should be <m>ij=k</m>. The order <m>ji</m> would give <m>-k</m>, and here <m>i</m> stands on the left.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each factor is a sum of a real number and a unit, so the distributive law produces
+          four products. Real numbers commute with every unit.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write down the four products, with the term from <m>2+i</m> on the left in each. Only
+          one of them multiplies two different units, and the table gives its value.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c2s3-subsec-scalar-part-dot-product">
     <title>The scalar part and the dot product</title>
 
-    <p>The scalar part is easiest to feel when two vectors point in the same direction.</p>
-
     <p>
-      Let
-      <md>U=3i+4j, \qquad V=6i+8j.</md>
-      These represent
-      <md>\mathbf u=(3,4,0), \qquad \mathbf v=(6,8,0).</md>
-      The second vector is twice the first:
-      <md>\mathbf v=2\mathbf u.</md>
-      Their dot product is
+      To see what the scalar part measures, compare a vector with one that points the same way and with
+      one that is perpendicular to it. Let
+      <md>\mathbf u=(3,4,0), \qquad \mathbf v=(6,8,0),</md>
+      so <m>\mathbf v=2\mathbf u</m>. Their dot product is
       <md>\mathbf u\cdot\mathbf v = 3\cdot6+4\cdot8+0\cdot0 = 18+32 = 50.</md>
-      The scalar part of <m>UV</m> is therefore
-      <md>-50.</md>
+      It is positive and equals the product of the two lengths, <m>5\cdot10=50</m>. The next section
+      shows that this is the largest value possible for vectors of these lengths.
     </p>
 
     <p>
-      The minus sign comes from the fact that
-      <md>i^2=j^2=k^2=-1.</md>
-      When a direction multiplies itself, it contributes a negative real number.
-    </p>
-
-    <p>
-      This is why we define
-      <md>\mathbf u\cdot\mathbf v</md>
-      as the <em>negative</em> of the scalar part of <m>UV</m>. The dot product is positive
-      when vectors point together.
-    </p>
-
-    <exercise xml:id="checkpoint-2-3-scalar-part-dot">
-      <title>Why does the scalar part carry the dot product?</title>
-      <statement>
-        <p>
-          When you multiply two pure imaginary quaternions, the scalar part of the product
-          turns out to be <m>-\mathbf u\cdot\mathbf v</m>. Without computing anything,
-          can you explain where that minus sign comes from, and why a quantity built from a
-          <em>product</em> of directions ends up measuring how much the two vectors point the
-          same way?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Think about what happens when a single direction multiplies itself. What is
-          <m>i^2</m>, <m>j^2</m>, or <m>k^2</m>? Those self-products are exactly the terms
-          that survive in the scalar part when <m>\mathbf u</m> and <m>\mathbf v</m> line up.
-        </p>
-      </hint>
-    </exercise>
-
-    <p>
-      Now compare that with a perpendicular vector:
-      <md>W=-4i+3j.</md>
-      Then
-      <md>\mathbf u=(3,4,0), \qquad \mathbf w=(-4,3,0),</md>
-      and
+      Now take
+      <md>\mathbf u=(3,4,0), \qquad \mathbf w=(-4,3,0).</md>
+      The vector <m>\mathbf w</m> is <m>\mathbf u</m> turned by a quarter turn, and
       <md>\mathbf u\cdot\mathbf w = 3(-4)+4(3)+0 = -12+12 = 0.</md>
-      So the scalar part of <m>UW</m> is zero.
+      Between these two cases the dot product takes intermediate values. It measures agreement in
+      direction.
     </p>
-
-    <p>The dot product measures directional agreement:</p>
 
     <table xml:id="c2s3-tab-dot-product-sign">
       <title>What the sign of the dot product means.</title>
@@ -303,57 +270,78 @@
         <row><cell><m>\mathbf u\cdot\mathbf v&lt;0</m></cell><cell>the vectors point somewhat against each other</cell></row>
       </tabular>
     </table>
+
+    <p>
+      The scalar part of the quaternion product has the opposite sign: for <m>U=3i+4j</m> and
+      <m>V=6i+8j</m> it is <m>-50</m>. The reason is that <m>i^2=j^2=k^2=-1</m>. When a direction
+      multiplies itself, it contributes a negative number. The dot product is defined as the
+      <em>negative</em> of the scalar part so that it comes out positive when vectors point together.
+    </p>
+
+    <exercise xml:id="checkpoint-2-3-scalar-part-dot">
+      <title>Rank the agreement</title>
+      <statement>
+        <p>
+          Let <m>\mathbf u=(3,4,0)</m>. The four vectors
+          <md>\mathbf a=(-3,-4,0),\qquad \mathbf b=(4,3,0),\qquad \mathbf c=(3,4,0),\qquad \mathbf d=(4,-3,0)</md>
+          all have length <m>5</m>. Predict from a sketch the order of the dot products
+          <m>\mathbf u\cdot\mathbf a</m>, <m>\mathbf u\cdot\mathbf b</m>, <m>\mathbf u\cdot\mathbf c</m>,
+          <m>\mathbf u\cdot\mathbf d</m> from smallest to largest. Then compute them. What is the scalar
+          part of the quaternion product <m>UC</m>, where <m>C=3i+4j</m>?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The dot product measures agreement in direction, taking lengths into account. Here all
+          lengths are equal, so the order depends on the directions alone.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Sketch <m>\mathbf u</m> together with the four vectors. Look for the vector pointing
+          with <m>\mathbf u</m>, the one pointing against it, and the one at a right angle to
+          it. Where does the remaining vector belong?
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Multiply matching components and add. For the last question, use
+          <m>\operatorname{Scal}(UC)=-\mathbf u\cdot\mathbf c</m> and watch the sign.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The computed values should rise in the order you predicted, and none should be larger
+          in size than the product of the two lengths. Since <m>C=U</m>, the squaring theorem
+          gives <m>UC</m> a second way.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c2s3-subsec-vector-part-cross-product">
     <title>The vector part and the cross product</title>
 
-    <p>The vector part remembers orientation.</p>
-
     <p>
-      The basic quaternion products give
-      <md>ij=k, \qquad ji=-k.</md>
-      So
+      The vector part records orientation. The basic products <m>ij=k</m> and <m>ji=-k</m> say
       <md>\mathbf i\times\mathbf j=\mathbf k, \qquad \mathbf j\times\mathbf i=-\mathbf k.</md>
-      This is the seed of the right-hand rule. The ordered pair <m>i,j</m> points toward
-      <m>k</m>. Reverse the order, and the direction reverses.
+      This is the source of the right-hand rule. The ordered pair <m>\mathbf i,\mathbf j</m> points
+      toward <m>\mathbf k</m>, and the pair in reverse order points the opposite way.
     </p>
 
-    <exercise xml:id="checkpoint-2-3-vector-part-cross">
-      <title>Why does the vector part carry the cross product?</title>
-      <statement>
-        <p>
-          The vector part of <m>UV</m> is <m>\mathbf u\times\mathbf v</m>, and swapping the
-          order of the two quaternions flips its sign. Why is it natural that the
-          <em>vector</em> part of a product should reverse direction when you reverse the
-          order, while the scalar part does not? What feature of an oriented area is the
-          quaternion product faithfully recording?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Compare <m>ij=k</m> with <m>ji=-k</m>. Picture the parallelogram spanned by the two
-          vectors and ask what should happen to its orientation when you trace its edges in
-          the opposite order.
-        </p>
-      </hint>
-    </exercise>
-
     <example xml:id="c2s3-ex-three-dimensional-product">
-      <title>A three-dimensional product</title>
+      <title>Two answers from one three-dimensional product</title>
       <statement>
         <p>
           Let
-          <md>U=2i-j+3k, \qquad V=i+4j+2k.</md>
-          The corresponding vectors are
-          <md>\mathbf u=(2,-1,3), \qquad \mathbf v=(1,4,2).</md>
-          Their dot product is
-          <md>\mathbf u\cdot\mathbf v = 2\cdot1+(-1)\cdot4+3\cdot2 = 2-4+6 = 4.</md>
-          So the scalar part of <m>UV</m> is
-          <md>-4.</md>
-        </p>
-        <p>
-          The cross product is
+          <md>U=2i-j+3k, \qquad V=i+4j+2k,</md>
+          so the vectors are <m>\mathbf u=(2,-1,3)</m> and <m>\mathbf v=(1,4,2)</m>. The dot product is
+          <md>\mathbf u\cdot\mathbf v = 2\cdot1+(-1)\cdot4+3\cdot2 = 2-4+6 = 4,</md>
+          so the scalar part of <m>UV</m> is <m>-4</m>. The cross product is
           <md>
             <mrow>\mathbf u\times\mathbf v \amp= ((-1)(2)-3(4))i +(3(1)-2(2))j +(2(4)-(-1)(1))k</mrow>
             <mrow>\amp= (-2-12)i+(3-4)j+(8+1)k</mrow>
@@ -361,46 +349,72 @@
           </md>
           Therefore
           <md>UV=-4-14i-j+9k.</md>
+          The number <m>4</m> says that the vectors point somewhat together. The vector
+          <m>(-14,-1,9)</m> describes the parallelogram they span, as we will see in
+          <xref ref="sec-2-the-cross-product"/>.
         </p>
       </statement>
     </example>
 
-    <p>
-      This product has packed two answers into one line:
-      <md>\text{directional agreement} \qquad \text{and} \qquad \text{oriented area}.</md>
-      The dot product is the scalar measurement. The cross product is the vector measurement.
-    </p>
+    <exercise xml:id="checkpoint-2-3-vector-part-cross">
+      <title>Decode a product</title>
+      <statement>
+        <p>
+          Two pure imaginary quaternions <m>U</m> and <m>V</m> are kept secret. Their product is
+          <md>UV=2-3i+j+5k.</md>
+          From this line alone, find <m>\mathbf u\cdot\mathbf v</m>,
+          <m>\mathbf u\times\mathbf v</m>, <m>\mathbf v\times\mathbf u</m>, and the product
+          <m>VU</m>. Is the angle between <m>\mathbf u</m> and <m>\mathbf v</m> acute or obtuse?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          One product of pure imaginary quaternions holds two answers. Its scalar part belongs
+          to the dot product, and its vector part belongs to the cross product.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Match the given line with <m>UV=-\mathbf u\cdot\mathbf v+\mathbf u\times\mathbf v</m>,
+          scalar part with scalar part and vector part with vector part. Watch the minus sign in
+          front of the dot product.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          When the factors trade places, the dot product stays the same and the cross product
+          changes sign. Build <m>VU</m> from these two facts. For the angle, look at the sign of
+          the dot product.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Add <m>UV</m> and your <m>VU</m>. The terms with <m>i</m>, <m>j</m>, <m>k</m> should
+          cancel, and the sum should be <m>-2\,\mathbf u\cdot\mathbf v</m>. Compare your
+          conclusion about the angle with the table of signs in this section.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c2s3-subsec-symmetric-antisymmetric-parts">
     <title>Symmetric and antisymmetric parts of multiplication</title>
 
     <p>
-      Quaternion multiplication is not commutative:
-      <md>UV\neq VU</md>
-      in general. But if we add and subtract <m>UV</m> and <m>VU</m>, the two pieces separate
-      cleanly.
-    </p>
-
-    <p>
-      For the example
+      The two products <m>UV</m> and <m>VU</m> share a scalar part and have opposite vector parts.
+      Adding and subtracting them therefore separates the two pieces. For
       <md>U=2i+j, \qquad V=i+3j,</md>
       we found
-      <md>UV=-5+5k,</md>
-      and
-      <md>VU=-5-5k.</md>
-      Adding gives
-      <md>UV+VU=-10.</md>
-      Subtracting gives
-      <md>UV-VU=10k.</md>
-      So
-      <md>\frac{UV+VU}{2}=-5,</md>
-      and
-      <md>\frac{UV-VU}{2}=5k.</md>
-      The average keeps the scalar part. The half-difference keeps the vector part.
+      <md>UV=-5+5k \qquad\text{and}\qquad VU=-5-5k.</md>
+      Adding gives <m>UV+VU=-10</m>, and subtracting gives <m>UV-VU=10k</m>. So
+      <md>\frac{UV+VU}{2}=-5 \qquad\text{and}\qquad \frac{UV-VU}{2}=5k.</md>
+      The average keeps the scalar part, and half the difference keeps the vector part. The same
+      separation works for every pair of vectors.
     </p>
-
-    <p>This always happens.</p>
 
     <theorem xml:id="c2s3-thm-symmetric-antisymmetric-parts">
       <title>Symmetric and antisymmetric parts</title>
@@ -421,7 +435,9 @@
         <md>UV=-\mathbf u\cdot\mathbf v+\mathbf u\times\mathbf v.</md>
         If we reverse the order, the dot product stays the same:
         <md>\mathbf v\cdot\mathbf u=\mathbf u\cdot\mathbf v.</md>
-        But the cross product changes sign:
+        The cross product changes sign, because exchanging <m>\mathbf u</m> and <m>\mathbf v</m> in each
+        component <m>u_2v_3-u_3v_2</m>, <m>u_3v_1-u_1v_3</m>, <m>u_1v_2-u_2v_1</m> reverses the
+        subtraction:
         <md>\mathbf v\times\mathbf u=-(\mathbf u\times\mathbf v).</md>
         Therefore
         <md>VU=-\mathbf u\cdot\mathbf v-\mathbf u\times\mathbf v.</md>
@@ -434,83 +450,110 @@
     </proof>
 
     <p>
-      The words <term>symmetric</term> and <term>antisymmetric</term> describe what happens
-      when we swap the two inputs.
-    </p>
-
-    <p>
-      The dot product is symmetric:
+      The words <term>symmetric</term> and <term>antisymmetric</term> describe what happens when we swap
+      the two inputs. The dot product is symmetric:
       <md>\mathbf u\cdot\mathbf v=\mathbf v\cdot\mathbf u.</md>
       The cross product is antisymmetric:
       <md>\mathbf u\times\mathbf v=-(\mathbf v\times\mathbf u).</md>
-    </p>
-
-    <p>
-      This sign change is the same sign change we saw in oriented area:
-      <md>\text{area}(\mathbf u,\mathbf v) = -\text{area}(\mathbf v,\mathbf u).</md>
-      That idea will return later in a more flexible form as the wedge product.
+      The sign change is the one we saw in oriented area,
+      <md>\text{area}(\mathbf u,\mathbf v) = -\text{area}(\mathbf v,\mathbf u),</md>
+      and it returns in a more flexible form as the wedge product.
     </p>
 
     <exercise xml:id="checkpoint-2-3-symmetric-antisymmetric">
-      <title>What do the two halves of a product measure?</title>
+      <title>Commute, anticommute, or neither</title>
       <statement>
         <p>
-          Any product <m>UV</m> can be split into a symmetric piece
-          <m>\tfrac{1}{2}(UV+VU)</m> and an antisymmetric piece
-          <m>\tfrac{1}{2}(UV-VU)</m>. In plain words, what does each half measure about the
-          relationship between <m>\mathbf u</m> and <m>\mathbf v</m>, and why does it make
-          sense that the symmetric half ignores order while the antisymmetric half depends on
-          it?
+          Let <m>\mathbf u=(1,2,0)</m>. For each of the vectors
+          <md>(3,6,0),\qquad (2,-1,0),\qquad (1,1,0)</md>
+          in the role of <m>\mathbf v</m>, decide whether <m>UV=VU</m>, or <m>UV=-VU</m>, or neither.
+          What geometric relation between two nonzero vectors makes them commute? Which one makes them
+          anticommute?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          One half survives a swap unchanged; the other flips sign. Match each half to a
-          quantity you have already met in this section, and ask which of those quantities
-          cares about which vector comes first.
+          The products <m>UV</m> and <m>VU</m> share one part and have opposite versions of the
+          other. So each of the two relations holds when one particular part is zero.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\mathbf u\cdot\mathbf v</m> and <m>\mathbf u\times\mathbf v</m> for each of
+          the three vectors. All of them lie in the <m>xy</m>-plane, so only the
+          <m>k</m>-component of the cross product needs work.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          By the theorem, <m>UV=VU</m> exactly when <m>\mathbf u\times\mathbf v=\mathbf 0</m>,
+          and <m>UV=-VU</m> exactly when <m>\mathbf u\cdot\mathbf v=0</m>. Sort the three
+          vectors with your numbers. Then sketch each pair and describe what you see.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Confirm your three decisions directly. For <m>U=i+2j</m> and each <m>V</m>, expand
+          <m>UV</m> and <m>VU</m> with the multiplication table and compare the two results.
         </p>
       </hint>
     </exercise>
+
+    <aside xml:id="c2s3-connection-four-squares">
+      <title>Connection: lengths multiply, and sums of four squares appear</title>
+      <p>
+        For complex numbers, <m>|zw|=|z||w|</m>. Do lengths multiply for quaternions as well? For two
+        vectors the answer takes two lines. Multiply <m>UV</m> by <m>VU</m> and regroup:
+        <md>(UV)(VU)=U\,V^2\,U=-\|\mathbf v\|^2\,U^2=\|\mathbf u\|^2\|\mathbf v\|^2.</md>
+        We used the squaring theorem twice. Now compute the same product another way. Write
+        <m>s=\mathbf u\cdot\mathbf v</m> and let <m>W</m> be the cross product
+        <m>\mathbf u\times\mathbf v</m> as a quaternion. Then <m>UV=-s+W</m> and <m>VU=-s-W</m>, so
+        <md>(-s+W)(-s-W)=s^2-W^2=s^2+\|\mathbf u\times\mathbf v\|^2.</md>
+        Comparing the two results gives
+        <md>(\mathbf u\cdot\mathbf v)^2+\|\mathbf u\times\mathbf v\|^2=\|\mathbf u\|^2\|\mathbf v\|^2.</md>
+        The left side is the sum of the squares of all four components of <m>UV</m>. The right side is
+        the product of the squared lengths. Lengths multiply.
+      </p>
+      <p>
+        Try it with whole numbers. Take <m>\mathbf u=(1,1,1)</m> and <m>\mathbf v=(1,2,0)</m>, whose
+        squared lengths are <m>3</m> and <m>5</m>. The dot product is <m>3</m> and the cross product is
+        <m>(-2,1,1)</m>, so
+        <md>15=3\cdot5=3^2+2^2+1^2+1^2.</md>
+        The same rule holds for quaternions with real parts, by a similar argument that uses the
+        conjugates of <xref ref="sec-2-discovery-project-quaternions-and-rotations"/>. So the product of
+        two sums of four squares is again a sum of four squares. This is Euler's four-square identity,
+        the larger relative of the rule in
+        <xref ref="c2s1-connection-sums-of-two-squares" text="title"/>.
+      </p>
+      <p>
+        The identity helps to answer an old question: which whole numbers are sums of four squares? For
+        example, <m>7=2^2+1^2+1^2+1^2</m> and <m>15=3^2+2^2+1^2+1^2</m>. Lagrange proved in 1770 that
+        every positive whole number is one, if <m>0^2</m> is allowed. We quote his theorem without proof.
+        The identity shows why it is enough to settle the prime numbers, since every other whole number
+        greater than <m>1</m> is a product of primes.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c2s3-subsec-better-than-memorized-determinant">
-    <title>What this explains better than a memorized determinant</title>
+    <title>One product, two measurements</title>
 
     <p>
-      Many calculus books introduce the dot product by a formula and the cross product by a
-      determinant. Those formulas are useful, and we will use them. But by themselves they can
-      feel like two unrelated tricks.
-    </p>
-
-    <p>Quaternion multiplication tells a more coherent story.</p>
-
-    <p>
-      Multiplying two pure imaginary quaternions gives
+      Many calculus books introduce the dot product by one formula and the cross product by another.
+      Quaternion multiplication shows that the two formulas belong together:
       <md>UV=-\mathbf u\cdot\mathbf v+\mathbf u\times\mathbf v.</md>
-      One product splits into two geometric measurements.
+      The scalar part measures how much the two vectors point in the same direction. Agreement is mutual,
+      so the dot product is symmetric. The vector part measures the oriented area they create. An
+      orientation depends on which edge comes first, so the cross product is antisymmetric.
     </p>
 
     <p>
-      The scalar part measures how much the two vectors point in the same direction. The vector
-      part measures the oriented area they create.
-    </p>
-
-    <p>
-      That explains why the dot product is symmetric:
-      <md>\mathbf u\cdot\mathbf v=\mathbf v\cdot\mathbf u.</md>
-      Pointing together does not depend on order.
-    </p>
-
-    <p>
-      It also explains why the cross product is antisymmetric:
-      <md>\mathbf u\times\mathbf v=-(\mathbf v\times\mathbf u).</md>
-      Oriented area does depend on order.
-    </p>
-
-    <p>
-      The dot product deserves its own closer look. It has no direction, but it controls
-      length, angle, perpendicularity, projection, and work. Before following the vector part
-      into areas and normal directions, we should understand this scalar measurement well.
+      Each part now deserves its own section. We begin with the dot product. It is a single number, and
+      it controls length, angle, perpendicularity, projection, and work.
     </p>
   </subsection>
 </section>

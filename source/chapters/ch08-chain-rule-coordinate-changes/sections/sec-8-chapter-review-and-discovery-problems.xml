@@ -5,37 +5,31 @@
 
   <introduction>
     <p>
-      Chapter 8 began with one moving point passing through one scalar field:
-      <md>t\longmapsto \mathbf r(t)\longmapsto f(\mathbf r(t)).</md>
-      It ended with implicit surfaces and local coordinates. The same idea was underneath
-      all of it:
-      <md>\text{first-order changes pass through linear maps.}</md>
+      Chapter 8 began with one moving point passing through one scalar field,
+      <md>t\longmapsto \mathbf r(t)\longmapsto f(\mathbf r(t)),</md>
+      and ended with implicit surfaces and local coordinates. One idea runs through all of it:
+      first-order changes pass through linear maps, and composing maps composes those linear
+      maps.
     </p>
     <p>
-      Sometimes the linear map was a row vector:
-      <md>df=f_x\,dx+f_y\,dy.</md>
-      Sometimes it was a matrix:
-      <md>J_{F\circ G}=J_FJ_G.</md>
-      Sometimes it was an inverse matrix:
-      <md>J_{F^{-1}}=\bigl(J_F\bigr)^{-1}.</md>
-      Sometimes it was hidden inside an implicit equation:
-      <md>dF=0.</md>
-    </p>
-    <p>
-      This review is meant to make those pieces feel like one machine.
+      The linear map appeared in several forms. For a scalar field it was a row,
+      <m>df=f_x\,dx+f_y\,dy</m>. For a composition it was a product of matrices,
+      <m>J_{F\circ G}=J_FJ_G</m>. For an inverse it was an inverse matrix,
+      <m>J_{F^{-1}}=\bigl(J_F\bigr)^{-1}</m>. For an implicit equation it was the condition
+      <m>dF=0</m>. This review collects the forms and practices moving between them.
     </p>
   </introduction>
 
   <subsection xml:id="c8s7-chapter-in-one-picture">
     <title>The chapter in one picture</title>
     <p>
-      The chain rule is a statement about small changes. A small input change goes through
-      one linear approximation, then another.
+      The chain rule is a statement about small changes. A small input change goes through one
+      linear approximation, and the result goes through the next.
     </p>
     <figure xml:id="c8s7-fig-composition-diagram">
       <caption>The derivative of a composition is the composition of the derivatives.</caption>
       <image width="80%">
-        <shortdescription>The derivative of a composition is the composition of the derivatives.</shortdescription>
+        <shortdescription>Arrows from u to x and from x to z, with a curved arrow from u to z that carries the derivative of the composition.</shortdescription>
 <latex-image>
 \begin{tikzpicture}[scale=1.0, &gt;=stealth]
     \node (du) at (0,0) {\(\Delta\mathbf u\)};
@@ -73,11 +67,12 @@
       <md>G^*(dx\wedge dy)=d(x(u,v))\wedge d(y(u,v)).</md>
       Both factors on the right measure input vectors, and the wedge algebra from
       <xref ref="c2s7-def-wedge-linear-measurements"/> applies. This is a local algebraic
-      definition; integration of the resulting form comes later in Chapter 12.
+      definition. Integration of the resulting form comes in
+      <xref ref="ch12-change-of-variables"/>.
     </p>
 
     <table xml:id="c8s7-tbl-one-machine">
-      <title>The chapter as one machine.</title>
+      <title>Six forms of the same first-order idea.</title>
       <tabular>
         <row header="yes" bottom="medium">
           <cell>Situation</cell>
@@ -119,7 +114,7 @@
   </subsection>
 
   <subsection xml:id="c8s7-worked-thermometer">
-    <title>Worked review example: a moving thermometer</title>
+    <title>Worked review example: a moving probe</title>
     <p>
       Let
       <md>S(x,y,z)=12+xz-y^2</md>
@@ -128,28 +123,23 @@
       Find the rate of change of salinity seen by the probe at <m>t=0</m>.
     </p>
     <p>
-      The probe starts at
-      <md>\mathbf r(0)=(1,2,3).</md>
-      Its velocity is
-      <md>\mathbf r'(t)=(1,-2t,3e^t),</md>
-      so
-      <md>\mathbf r'(0)=(1,0,3).</md>
-      The gradient of <m>S</m> is
-      <md>\nabla S(x,y,z)=(z,-2y,x).</md>
-      At the starting point,
-      <md>\nabla S(1,2,3)=(3,-4,1).</md>
-      Therefore
+      The rate needs a position, a velocity, and a gradient. The probe starts at
+      <m>\mathbf r(0)=(1,2,3)</m>. Its velocity is <m>\mathbf r'(t)=(1,-2t,3e^t)</m>, so
+      <m>\mathbf r'(0)=(1,0,3)</m>. The gradient is <m>\nabla S(x,y,z)=(z,-2y,x)</m>, and at the
+      starting point <m>\nabla S(1,2,3)=(3,-4,1)</m>. Therefore
       <md>
         <mrow>\frac{d}{dt}S(\mathbf r(t))\bigg|_{t=0} \amp= \nabla S(1,2,3)\cdot\mathbf r'(0)</mrow>
         <mrow>\amp= (3,-4,1)\cdot(1,0,3)</mrow>
         <mrow>\amp= 6.</mrow>
       </md>
-      The probe sees salinity increasing at rate <m>6</m> salinity units per second.
+      The probe sees salinity increasing at <m>6</m> salinity units per second.
     </p>
     <p>
-      The calculation can also be read as
+      In the language of differentials, <m>dS_{\mathbf r(0)}</m> takes in the velocity vector and
+      returns the observed rate:
       <md>dS_{\mathbf r(0)}\bigl(\mathbf r'(0)\bigr)=6.</md>
-      The differential <m>dS</m> eats the velocity vector and returns the observed rate.
+      Although <m>S</m> falls steeply in the <m>y</m>-direction, the slope <m>-4</m> has no effect
+      at this instant, because the probe has zero velocity in that direction.
     </p>
   </subsection>
 
@@ -157,28 +147,15 @@
     <title>Worked review example: a matrix chain rule calculation</title>
     <p>
       Let
-      <md>G(u,v)=(u^2+v,\;e^u-v),</md>
-      and let
-      <md>F(x,y)=(xy,\;x+y^2).</md>
-      Set
-      <md>H=F\circ G.</md>
-      Find
-      <md>J_H(0,1)</md>
-      without expanding <m>H</m>.
+      <md>G(u,v)=(u^2+v,\;e^u-v) \qquad\text{and}\qquad F(x,y)=(xy,\;x+y^2),</md>
+      and set <m>H=F\circ G</m>. Find <m>J_H(0,1)</m> without expanding <m>H</m>.
     </p>
     <p>
-      First compute the intermediate point:
-      <md>G(0,1)=(1,0).</md>
-      The Jacobian matrix of <m>G</m> is
-      <md>J_G(u,v)=\begin{pmatrix} 2u \amp 1\\ e^u \amp -1 \end{pmatrix},</md>
-      so
-      <md>J_G(0,1)=\begin{pmatrix} 0 \amp 1\\ 1 \amp -1 \end{pmatrix}.</md>
-    </p>
-    <p>
+      The outer Jacobian is evaluated at the intermediate point, so find that first:
+      <m>G(0,1)=(1,0)</m>. The Jacobian matrix of <m>G</m> is
+      <md>J_G(u,v)=\begin{pmatrix} 2u \amp 1\\ e^u \amp -1 \end{pmatrix}, \qquad J_G(0,1)=\begin{pmatrix} 0 \amp 1\\ 1 \amp -1 \end{pmatrix}.</md>
       The Jacobian matrix of <m>F</m> is
-      <md>J_F(x,y)=\begin{pmatrix} y \amp x\\ 1 \amp 2y \end{pmatrix}.</md>
-      At <m>(x,y)=(1,0)</m>,
-      <md>J_F(1,0)=\begin{pmatrix} 0 \amp 1\\ 1 \amp 0 \end{pmatrix}.</md>
+      <md>J_F(x,y)=\begin{pmatrix} y \amp x\\ 1 \amp 2y \end{pmatrix}, \qquad J_F(1,0)=\begin{pmatrix} 0 \amp 1\\ 1 \amp 0 \end{pmatrix}.</md>
       Therefore
       <md>
         <mrow>J_H(0,1) \amp= J_F(G(0,1))J_G(0,1)</mrow>
@@ -187,8 +164,11 @@
       </md>
     </p>
     <p>
-      The order matters. A small <m>(u,v)</m>-change first passes through <m>G</m>, and only
-      then through <m>F</m>. That is why the matrix for <m>G</m> stands on the right.
+      A small change of <m>(u,v)</m> passes first through <m>G</m> and then through <m>F</m>,
+      so the matrix for <m>G</m> stands on the right, next to the input. The reversed product
+      would be
+      <md>\begin{pmatrix} 0 \amp 1\\ 1 \amp -1 \end{pmatrix}\begin{pmatrix} 0 \amp 1\\ 1 \amp 0 \end{pmatrix}=\begin{pmatrix} 1 \amp 0\\ -1 \amp 1 \end{pmatrix},</md>
+      a different matrix.
     </p>
   </subsection>
 
@@ -197,14 +177,13 @@
     <p>
       Let a coordinate change be given by
       <md>x=s^2-t,\qquad y=s+t^2.</md>
-      Find the local signed area factor.
+      Find the local signed area factor, and decide where the inverse function theorem applies.
     </p>
     <p>
-      Differentiate:
-      <md>dx=2s\,ds-dt,</md>
-      and
-      <md>dy=ds+2t\,dt.</md>
-      Then
+      Differentiate each coordinate:
+      <md>dx=2s\,ds-dt, \qquad dy=ds+2t\,dt.</md>
+      Then multiply, using <m>ds\wedge ds=dt\wedge dt=0</m> and
+      <m>dt\wedge ds=-ds\wedge dt</m>:
       <md>
         <mrow>dx\wedge dy \amp= (2s\,ds-dt)\wedge(ds+2t\,dt)</mrow>
         <mrow>\amp= 4st\,ds\wedge dt-dt\wedge ds</mrow>
@@ -213,22 +192,13 @@
       </md>
       Thus
       <md>\boxed{\frac{\partial(x,y)}{\partial(s,t)}=4st+1.}</md>
-    </p>
-    <p>
-      At points where
-      <md>4st+1\ne0,</md>
-      the coordinate change does not collapse tiny areas. The inverse function theorem says
-      that the map has a local inverse there.
-    </p>
-    <p>
-      At points where
-      <md>4st+1=0,</md>
-      tiny signed area is collapsed to first order. The theorem no longer promises a local
-      inverse.
-    </p>
-    <p>
-      The same number comes from the determinant:
+      The determinant gives the same number:
       <md>\det\begin{pmatrix} x_s \amp x_t\\ y_s \amp y_t \end{pmatrix}=\det\begin{pmatrix} 2s \amp -1\\ 1 \amp 2t \end{pmatrix}=4st+1.</md>
+    </p>
+    <p>
+      Where <m>4st+1\ne0</m>, tiny areas keep a nonzero size, and the inverse function theorem
+      gives a local inverse. Where <m>4st+1=0</m>, on the hyperbola <m>st=-\frac14</m>, tiny
+      signed area is collapsed to first order, and the theorem makes no promise.
     </p>
   </subsection>
 
@@ -237,39 +207,24 @@
     <p>
       Consider the surface
       <md>F(x,y,z)=x^2+yz+z^2-3=0.</md>
-      The point
-      <md>(1,1,1)</md>
-      lies on the surface because
-      <md>1+1+1-3=0.</md>
-      Can the surface be solved near this point as
-      <md>z=g(x,y)?</md>
-      If so, find <m>g_x(1,1)</m>, <m>g_y(1,1)</m>, and the tangent plane.
+      The point <m>(1,1,1)</m> lies on it because <m>1+1+1-3=0</m>. Can the surface be written
+      near this point as <m>z=g(x,y)</m>? If so, find <m>g_x(1,1)</m>, <m>g_y(1,1)</m>, and the
+      tangent plane.
     </p>
     <p>
       Compute
       <md>F_x=2x,\qquad F_y=z,\qquad F_z=y+2z.</md>
-      At <m>(1,1,1)</m>,
-      <md>F_z(1,1,1)=3\ne0.</md>
-      So the implicit function theorem says that the surface can be solved locally as
-      <md>z=g(x,y).</md>
-      The partial derivatives are
-      <md>g_x=-\frac{F_x}{F_z},\qquad g_y=-\frac{F_y}{F_z}.</md>
-      Therefore
-      <md>g_x(1,1)=-\frac23,\qquad g_y(1,1)=-\frac13.</md>
+      At <m>(1,1,1)</m> these equal <m>2</m>, <m>1</m>, and <m>3</m>. Since
+      <m>F_z(1,1,1)=3\ne0</m>, the implicit function theorem says that the surface can be solved
+      locally as <m>z=g(x,y)</m>, with
+      <md>g_x(1,1)=-\frac{F_x}{F_z}=-\frac23,\qquad g_y(1,1)=-\frac{F_y}{F_z}=-\frac13.</md>
     </p>
     <p>
-      The tangent plane is
-      <md>F_x(1,1,1)(x-1)+F_y(1,1,1)(y-1)+F_z(1,1,1)(z-1)=0.</md>
-      So
-      <md>\boxed{2(x-1)+(y-1)+3(z-1)=0.}</md>
-    </p>
-    <p>
-      The same answer comes from
-      <md>dF=0.</md>
-      At the point,
-      <md>dF=2\,dx+dy+3\,dz.</md>
-      A first-order motion tangent to the surface must satisfy
+      A first-order motion tangent to the surface satisfies <m>dF=0</m>, which at this point reads
       <md>2\,dx+dy+3\,dz=0.</md>
+      Replace <m>(dx,dy,dz)</m> by the displacement <m>(x-1,y-1,z-1)</m> to get the tangent plane:
+      <md>\boxed{2(x-1)+(y-1)+3(z-1)=0.}</md>
+      Solving it for <m>z</m> returns the slopes <m>-\frac23</m> and <m>-\frac13</m>.
     </p>
   </subsection>
 
@@ -278,7 +233,10 @@
 
     <exercise xml:id="c8s7-cc-partial-vs-total">
       <statement>
-        <p>What is the difference between a partial derivative and a total derivative?</p>
+        <p>
+          What information does a partial derivative at a point give, and what additional
+          information does the total derivative give?
+        </p>
       </statement>
     </exercise>
 
@@ -287,7 +245,7 @@
         <p>
           In the formula
           <md>\frac{d}{dt}f(\mathbf r(t))=\nabla f(\mathbf r(t))\cdot\mathbf r'(t),</md>
-          where is the gradient evaluated?
+          at which point is the gradient evaluated? What is the role of the second factor?
         </p>
       </statement>
     </exercise>
@@ -295,10 +253,9 @@
     <exercise xml:id="c8s7-cc-order-matters">
       <statement>
         <p>
-          Why is
-          <md>J_{F\circ G}=J_FJ_G</md>
-          not the same as
-          <md>J_GJ_F?</md>
+          Let <m>G:\mathbb R^2\to\mathbb R^3</m> and <m>F:\mathbb R^3\to\mathbb R^2</m>. Give the
+          sizes of <m>J_F</m>, <m>J_G</m>, <m>J_FJ_G</m>, and <m>J_GJ_F</m>. Which product is the
+          derivative of <m>F\circ G</m>, and why?
         </p>
       </statement>
     </exercise>
@@ -306,9 +263,8 @@
     <exercise xml:id="c8s7-cc-dx-meaning">
       <statement>
         <p>
-          What does the formula
-          <md>dx=x_u\,du+x_v\,dv</md>
-          mean geometrically?
+          The formula <m>dx=x_u\,du+x_v\,dv</m> takes in a displacement. In which plane does that
+          displacement live, and what does the resulting number measure?
         </p>
       </statement>
     </exercise>
@@ -316,11 +272,8 @@
     <exercise xml:id="c8s7-cc-pullback-substitute">
       <statement>
         <p>
-          When we pull back a <m>1</m>-form
-          <md>\omega=P(x,y)\,dx+Q(x,y)\,dy</md>
-          by a map
-          <md>G(u,v)=(x(u,v),y(u,v)),</md>
-          what must be substituted?
+          A <m>1</m>-form <m>\omega=P(x,y)\,dx+Q(x,y)\,dy</m> is pulled back by a map
+          <m>G(u,v)=(x(u,v),y(u,v))</m>. List the four substitutions that must be made.
         </p>
       </statement>
     </exercise>
@@ -328,25 +281,26 @@
     <exercise xml:id="c8s7-cc-rate-per-radian">
       <statement>
         <p>
-          In polar coordinates, why is
-          <md>F_\theta</md>
-          a rate per radian rather than a rate per meter?
+          In polar coordinates, what are the units of <m>F_\theta</m> if <m>f</m> is a temperature
+          and distances are in meters? What must be done to turn it into a rate per meter?
         </p>
       </statement>
     </exercise>
 
     <exercise xml:id="c8s7-cc-jacobian-determinant">
       <statement>
-        <p>What does the Jacobian determinant measure locally?</p>
+        <p>
+          What do the size and the sign of the Jacobian determinant tell you about a map near a
+          point?
+        </p>
       </statement>
     </exercise>
 
     <exercise xml:id="c8s7-cc-local-vs-global">
       <statement>
         <p>
-          Why does
-          <md>\det J_F(\mathbf p)\ne0</md>
-          give only a local inverse, not necessarily a global inverse?
+          The condition <m>\det J_F(\mathbf p)\ne0</m> gives a local inverse. What additional
+          information about <m>F</m> would you need to conclude that a global inverse exists?
         </p>
       </statement>
     </exercise>
@@ -354,11 +308,8 @@
     <exercise xml:id="c8s7-cc-which-variable">
       <statement>
         <p>
-          If
-          <md>F(x,y)=0</md>
-          and
-          <md>F_y(a,b)\ne0,</md>
-          which variable can be solved for near <m>(a,b)</m>?
+          If <m>F</m> has continuous first partial derivatives, <m>F(a,b)=0</m>, and
+          <m>F_y(a,b)\ne0</m>, which variable can be solved for near <m>(a,b)</m>?
         </p>
       </statement>
     </exercise>
@@ -366,11 +317,9 @@
     <exercise xml:id="c8s7-cc-zx-zy-formulas">
       <statement>
         <p>
-          If
-          <md>F(x,y,z)=0</md>
-          and
-          <md>F_z(a,b,c)\ne0,</md>
-          what are the formulas for <m>z_x</m> and <m>z_y</m>?
+          If <m>F</m> has continuous first partial derivatives, <m>F(a,b,c)=0</m>, and
+          <m>F_z(a,b,c)\ne0</m>, what are the formulas for <m>z_x</m> and <m>z_y</m>? Where does
+          the minus sign come from?
         </p>
       </statement>
     </exercise>
@@ -378,9 +327,8 @@
     <exercise xml:id="c8s7-cc-dF-zero-meaning">
       <statement>
         <p>
-          What does the equation
-          <md>dF=0</md>
-          say about first-order motions along the constraint <m>F=0</m>?
+          What does the equation <m>dF=0</m> say about first-order motions along the constraint
+          <m>F=0</m>?
         </p>
       </statement>
     </exercise>
@@ -388,8 +336,8 @@
     <exercise xml:id="c8s7-cc-nonzero-not-injective">
       <statement>
         <p>
-          Give an example of a map whose Jacobian determinant is nonzero everywhere but
-          which is not one-to-one globally.
+          Give an example of a map whose Jacobian determinant is nonzero everywhere and which sends
+          two different points to the same output.
         </p>
       </statement>
     </exercise>
@@ -412,11 +360,8 @@
     <exercise xml:id="c8s7-sk-field-along-curve-2">
       <statement>
         <p>
-          Let
-          <md>T(x,y,z)=xy+z^2-xz,</md>
-          and
-          <md>\mathbf r(t)=(e^t,1-t,2+t^2).</md>
-          Find the rate of change of <m>T</m> along <m>\mathbf r</m> at <m>t=0</m>.
+          Let <m>T(x,y,z)=xy+z^2-xz</m>, and <m>\mathbf r(t)=(e^t,1-t,2+t^2)</m>. Find the
+          rate of change of <m>T</m> along <m>\mathbf r</m> at <m>t=0</m>.
         </p>
       </statement>
     </exercise>
@@ -424,11 +369,9 @@
     <exercise xml:id="c8s7-sk-gradient-velocity">
       <statement>
         <p>
-          A differentiable field <m>f(x,y,z)</m> has
-          <md>\nabla f(2,1,0)=(4,-1,3).</md>
-          A particle passes through <m>(2,1,0)</m> with velocity
-          <md>(1,2,-2).</md>
-          Find the rate at which the particle sees <m>f</m> change.
+          A differentiable field <m>f(x,y,z)</m> has <m>\nabla f(2,1,0)=(4,-1,3)</m>. A
+          particle passes through <m>(2,1,0)</m> with velocity <m>(1,2,-2)</m>. Find the
+          rate at which the particle sees <m>f</m> change.
         </p>
       </statement>
     </exercise>
@@ -436,10 +379,8 @@
     <exercise xml:id="c8s7-sk-chain-zu-zv">
       <statement>
         <p>
-          Let
-          <md>z=f(x,y),\qquad x=u^2+v,\qquad y=u-v^2.</md>
-          Write formulas for
-          <md>z_u\qquad\text{and}\qquad z_v.</md>
+          Let <m>z=f(x,y)</m>, where <m>x=u^2+v</m> and <m>y=u-v^2</m>. Write formulas for
+          <m>z_u</m> and <m>z_v</m> in terms of <m>f_x</m> and <m>f_y</m>.
         </p>
       </statement>
     </exercise>
@@ -447,12 +388,9 @@
     <exercise xml:id="c8s7-sk-chain-wu-wv">
       <statement>
         <p>
-          Let
-          <md>w=f(x,y,z),</md>
-          where
-          <md>x=uv,\qquad y=u+v,\qquad z=u^2-v^2.</md>
-          Write formulas for
-          <md>w_u\qquad\text{and}\qquad w_v.</md>
+          Let <m>w=f(x,y,z)</m>, where <m>x=uv</m>, <m>y=u+v</m>, and <m>z=u^2-v^2</m>.
+          Draw the dependency diagram, and write formulas for <m>w_u</m> and <m>w_v</m> in
+          terms of <m>f_x</m>, <m>f_y</m>, and <m>f_z</m>.
         </p>
       </statement>
     </exercise>
@@ -460,13 +398,8 @@
     <exercise xml:id="c8s7-sk-matrix-chain-2d">
       <statement>
         <p>
-          Let
-          <md>G(u,v)=(u+v,\;uv),</md>
-          and
-          <md>F(x,y)=(x^2+y,\;xy).</md>
-          Find
-          <md>J_{F\circ G}(1,2)</md>
-          using the matrix chain rule.
+          Let <m>G(u,v)=(u+v,\;uv)</m>, and <m>F(x,y)=(x^2+y,\;xy)</m>. Find
+          <m>J_{F\circ G}(1,2)</m> using the matrix chain rule.
         </p>
       </statement>
     </exercise>
@@ -474,12 +407,8 @@
     <exercise xml:id="c8s7-sk-row-matrix-chain">
       <statement>
         <p>
-          Let
-          <md>G(s,t)=(s^2+t,\;s-t^2,\;st),</md>
-          and
-          <md>F(x,y,z)=x+y^2-z.</md>
-          Find the row matrix
-          <md>J_{F\circ G}(1,1).</md>
+          Let <m>G(s,t)=(s^2+t,\;s-t^2,\;st)</m>, and <m>F(x,y,z)=x+y^2-z</m>. Find the row
+          matrix <m>J_{F\circ G}(1,1)</m>.
         </p>
       </statement>
     </exercise>
@@ -487,10 +416,8 @@
     <exercise xml:id="c8s7-sk-differentials-du-dv">
       <statement>
         <p>
-          Let
-          <md>u=x^2+y,\qquad v=x-y^2.</md>
-          Find
-          <md>du\qquad\text{and}\qquad dv.</md>
+          Let <m>u=x^2+y</m> and <m>v=x-y^2</m>. Find <m>du</m> and <m>dv</m>. At the point
+          <m>(1,1)</m>, which steps <m>(dx,dy)</m> leave <m>u</m> unchanged to first order?
         </p>
       </statement>
     </exercise>
@@ -498,10 +425,8 @@
     <exercise xml:id="c8s7-sk-differential-composition">
       <statement>
         <p>
-          Let
-          <md>f(x,y)=e^{xy}.</md>
-          Use differentials to compute <m>d(f\circ G)</m>, where
-          <md>G(u,v)=(u+v,\;u-v).</md>
+          Let <m>f(x,y)=e^{xy}</m>. Use differentials to compute <m>d(f\circ G)</m>, where
+          <m>G(u,v)=(u+v,\;u-v)</m>.
         </p>
       </statement>
     </exercise>
@@ -509,10 +434,8 @@
     <exercise xml:id="c8s7-sk-pullback-1form">
       <statement>
         <p>
-          Pull back the <m>1</m>-form
-          <md>\omega=x\,dy-y\,dx</md>
-          by the map
-          <md>x=u^2,\qquad y=v^2.</md>
+          Pull back the <m>1</m>-form <m>\omega=x\,dy-y\,dx</m> by the map <m>x=u^2</m> and
+          <m>y=v^2</m>.
         </p>
       </statement>
     </exercise>
@@ -520,10 +443,7 @@
     <exercise xml:id="c8s7-sk-pullback-area-form">
       <statement>
         <p>
-          Pull back the area form
-          <md>dx\wedge dy</md>
-          under
-          <md>x=u+v,\qquad y=u^2-v.</md>
+          Pull back the area form <m>dx\wedge dy</m> under <m>x=u+v</m> and <m>y=u^2-v</m>.
           Where does the map collapse signed area to first order?
         </p>
       </statement>
@@ -532,14 +452,8 @@
     <exercise xml:id="c8s7-sk-polar-derivatives">
       <statement>
         <p>
-          In polar coordinates,
-          <md>x=r\cos\theta,\qquad y=r\sin\theta.</md>
-          Let
-          <md>f(x,y)=x^2-3y.</md>
-          Find
-          <md>F_r\qquad\text{and}\qquad F_\theta</md>
-          for
-          <md>F(r,\theta)=f(r\cos\theta,r\sin\theta).</md>
+          Let <m>f(x,y)=x^2-3y</m>, and let <m>F(r,\theta)=f(r\cos\theta,r\sin\theta)</m>
+          be the same field in polar coordinates. Find <m>F_r</m> and <m>F_\theta</m>.
         </p>
       </statement>
     </exercise>
@@ -547,10 +461,8 @@
     <exercise xml:id="c8s7-sk-polar-tangential-rate">
       <statement>
         <p>
-          Let
-          <md>f(x,y)=xy.</md>
-          Write <m>f</m> in polar coordinates and find the tangential rate per meter at
-          <md>r=2,\qquad \theta=\frac{\pi}{4}.</md>
+          Let <m>f(x,y)=xy</m>. Write <m>f</m> in polar coordinates and find the tangential
+          rate per meter at <m>r=2</m> and <m>\theta=\frac{\pi}{4}</m>.
         </p>
       </statement>
     </exercise>
@@ -558,12 +470,8 @@
     <exercise xml:id="c8s7-sk-cylindrical-derivatives">
       <statement>
         <p>
-          In cylindrical coordinates, write
-          <md>p(x,y,z)=x^2+y^2-z</md>
-          as a function
-          <md>P(r,\theta,z).</md>
-          Find
-          <md>P_r,\qquad P_\theta,\qquad P_z.</md>
+          In cylindrical coordinates, write <m>p(x,y,z)=x^2+y^2-z</m> as a function
+          <m>P(r,\theta,z)</m>. Find <m>P_r</m>, <m>P_\theta</m>, and <m>P_z</m>.
         </p>
       </statement>
     </exercise>
@@ -574,8 +482,9 @@
           In spherical coordinates,
           <md>x=\rho\sin\phi\cos\theta,\qquad y=\rho\sin\phi\sin\theta,\qquad z=\rho\cos\phi.</md>
           Write
-          <md>x^2+y^2+z^2</md>
-          in spherical coordinates, and explain why its <m>\theta</m>- and <m>\phi</m>-derivatives vanish.
+          <m>x^2+y^2+z^2</m>
+          in spherical coordinates. Which two of its partial derivatives with respect to
+          <m>\rho</m>, <m>\theta</m>, and <m>\phi</m> vanish, and why?
         </p>
       </statement>
     </exercise>
@@ -583,11 +492,8 @@
     <exercise xml:id="c8s7-sk-det-jacobian-1">
       <statement>
         <p>
-          Let
-          <md>F(u,v)=(u+v^2,\;v-u^2).</md>
-          Find
-          <md>\det J_F(u,v).</md>
-          At which points does the inverse function theorem guarantee a local inverse?
+          Let <m>F(u,v)=(u+v^2,\;v-u^2)</m>. Find <m>\det J_F(u,v)</m>. At which points
+          does the inverse function theorem guarantee a local inverse?
         </p>
       </statement>
     </exercise>
@@ -595,12 +501,9 @@
     <exercise xml:id="c8s7-sk-det-jacobian-exp">
       <statement>
         <p>
-          Let
-          <md>F(u,v)=(e^u\cos v,e^u\sin v).</md>
-          Find
-          <md>\det J_F(u,v).</md>
-          Explain why <m>F</m> has local inverses everywhere but no global inverse on all of
-          <m>\mathbb R^2</m>.
+          Let <m>F(u,v)=(e^u\cos v,e^u\sin v)</m>. Find <m>\det J_F(u,v)</m>. Explain why
+          <m>F</m> has a local inverse near every point, and why no single inverse serves
+          all of <m>\mathbb R^2</m>.
         </p>
       </statement>
     </exercise>
@@ -609,11 +512,11 @@
       <statement>
         <p>
           Suppose
-          <md>F(1,2)=(4,5)</md>
+          <m>F(1,2)=(4,5)</m>
           and
           <md>J_F(1,2)=\begin{pmatrix} 2 \amp 1\\ 1 \amp 1 \end{pmatrix}.</md>
           If <m>G=F^{-1}</m> locally near <m>(4,5)</m>, find
-          <md>J_G(4,5).</md>
+          <m>J_G(4,5)</m>.
         </p>
       </statement>
     </exercise>
@@ -621,11 +524,8 @@
     <exercise xml:id="c8s7-sk-implicit-curve-1">
       <statement>
         <p>
-          Let
-          <md>F(x,y)=x^3+y^3-6xy.</md>
-          At the point <m>(3,3)</m>, can the curve <m>F(x,y)=0</m> be solved locally as
-          <md>y=g(x)?</md>
-          If so, find <m>g'(3)</m>.
+          Let <m>F(x,y)=x^3+y^3-6xy</m>. At the point <m>(3,3)</m>, can the curve
+          <m>F(x,y)=0</m> be solved locally as <m>y=g(x)</m>? If so, find <m>g'(3)</m>.
         </p>
       </statement>
     </exercise>
@@ -633,10 +533,9 @@
     <exercise xml:id="c8s7-sk-implicit-curve-fail">
       <statement>
         <p>
-          Let
-          <md>F(x,y)=x^2-y^2.</md>
-          At <m>(0,0)</m>, can the equation <m>F(x,y)=0</m> be solved locally as one function
-          <m>y=g(x)</m>? Explain.
+          Let <m>F(x,y)=x^2-y^2</m>. At <m>(0,0)</m>, can the equation <m>F(x,y)=0</m> be
+          solved locally as one function <m>y=g(x)</m>? Sketch the curve near the origin
+          and explain.
         </p>
       </statement>
     </exercise>
@@ -644,11 +543,8 @@
     <exercise xml:id="c8s7-sk-implicit-sphere">
       <statement>
         <p>
-          Let
-          <md>F(x,y,z)=x^2+y^2+z^2-9.</md>
-          Find where the sphere can be solved locally as
-          <md>z=g(x,y).</md>
-          At such points, find <m>z_x</m> and <m>z_y</m>.
+          Let <m>F(x,y,z)=x^2+y^2+z^2-9</m>. Find where the sphere can be solved locally as
+          <m>z=g(x,y)</m>. At such points, find <m>z_x</m> and <m>z_y</m>.
         </p>
       </statement>
     </exercise>
@@ -656,47 +552,34 @@
     <exercise xml:id="c8s7-sk-implicit-surface-2">
       <statement>
         <p>
-          Let
-          <md>F(x,y,z)=x+y+z+xyz-4.</md>
-          At <m>(1,1,1)</m>, solve locally for <m>z=g(x,y)</m> and find
-          <md>g_x(1,1),\qquad g_y(1,1).</md>
+          Let <m>F(x,y,z)=x+y+z+xyz-4</m>. At <m>(1,1,1)</m>, solve locally for
+          <m>z=g(x,y)</m> and find <m>g_x(1,1)</m> and <m>g_y(1,1)</m>.
         </p>
       </statement>
     </exercise>
 
     <exercise xml:id="c8s7-sk-tangent-plane">
       <statement>
-        <p>
-          Find the tangent plane to
-          <md>x^2+2y^2+3z^2=12</md>
-          at
-          <md>(1,2,1).</md>
-        </p>
+        <p>Find the tangent plane to <m>x^2+2y^2+3z^2=12</m> at <m>(1,2,1)</m>.</p>
       </statement>
     </exercise>
 
     <exercise xml:id="c8s7-sk-system-solvable">
       <statement>
         <p>
-          Let
-          <md>F(x,y,u,v)=x+u^2+v-3,</md>
-          and
-          <md>G(x,y,u,v)=y+u-v^2-1.</md>
-          At
-          <md>(x,y,u,v)=(1,1,1,1),</md>
-          show that the system
-          <md>F=0,\qquad G=0</md>
-          can be solved locally for <m>u</m> and <m>v</m> as functions of <m>x</m> and <m>y</m>.
+          Let <m>F(x,y,u,v)=x+u^2+v-3</m>, and <m>G(x,y,u,v)=y+u-v^2-1</m>. At
+          <m>(x,y,u,v)=(1,1,1,1)</m>, show that the system <m>F=0</m>, <m>G=0</m> can be
+          solved locally for <m>u</m> and <m>v</m> as functions of <m>x</m> and <m>y</m>.
         </p>
       </statement>
       <hint>
         <p>
           Apply the inverse function theorem to
-          <m>\Phi(x,y,u,v)=(x,y,F(x,y,u,v),G(x,y,u,v))</m>.
-          Expanding the <m>4\times4</m> determinant along its first two rows leaves
-          <m>\det\begin{pmatrix}F_u\amp F_v\\G_u\amp G_v\end{pmatrix}</m>.
-          Show this is nonzero at the given point. In the local inverse, set the last
-          two output coordinates to zero to obtain <m>u(x,y)</m> and <m>v(x,y)</m>.
+          <m>\Phi(x,y,u,v)=(x,y,F(x,y,u,v),G(x,y,u,v))</m>. Expanding the <m>4\times4</m>
+          determinant along its first two rows leaves
+          <m>\det\begin{pmatrix}F_u\amp F_v\\G_u\amp G_v\end{pmatrix}</m>. Show this is
+          nonzero at the given point. In the local inverse, set the last two output
+          coordinates to zero to obtain <m>u(x,y)</m> and <m>v(x,y)</m>.
         </p>
       </hint>
     </exercise>
@@ -704,9 +587,10 @@
     <exercise xml:id="c8s7-sk-system-partials">
       <statement>
         <p>
-          For the system in the previous problem, find
-          <md>\frac{\partial u}{\partial x}\qquad\text{and}\qquad\frac{\partial v}{\partial x}</md>
-          at <m>(x,y)=(1,1)</m>.
+          For the system in the previous problem, find <m>\frac{\partial u}{\partial x}</m>
+          and <m>\frac{\partial v}{\partial x}</m> at <m>(x,y)=(1,1)</m>. Differentiate
+          both equations with respect to <m>x</m>, and solve the resulting pair of linear
+          equations.
         </p>
       </statement>
     </exercise>
@@ -714,8 +598,9 @@
     <exercise xml:id="c8s7-sk-partials-not-differentiable">
       <statement>
         <p>
-          Give an example of a function whose partial derivatives exist at a point but which
-          is not differentiable there. Explain why the chain rule cannot be trusted at that point.
+          Give an example of a function whose partial derivatives exist at a point and
+          which is not differentiable there. Find a straight path through the point along
+          which the chain rule formula with those partial derivatives gives the wrong rate.
         </p>
       </statement>
     </exercise>
@@ -724,24 +609,20 @@
   <subsection xml:id="c8s7-discovery-project">
     <title>Discovery project: local invertibility of a nonlinear map</title>
     <introduction>
-<p>
-      A rubber sheet is marked with coordinates <m>(u,v)</m>. A machine sends each marked
-      point to a new point
-      <md>F(u,v)=(x,y)</md>
-      according to
-      <md>\boxed{x=u+v^2,\qquad y=v+u^2.}</md>
-      This map is close to the identity near the origin, but it folds near another point.
-    </p>
-    <p>
-      The goal of the project is to locate the fold and connect it to the Jacobian determinant.
-    </p>
-
+      <p>
+        A rubber sheet is marked with coordinates <m>(u,v)</m>. A machine sends each marked
+        point to a new point <m>F(u,v)=(x,y)</m> according to
+        <md>\boxed{x=u+v^2,\qquad y=v+u^2.}</md>
+        Near the origin the map is close to the identity. Farther out, the sheet folds over
+        itself. The goal of the project is to locate the crease with the Jacobian determinant and
+        to see what the map does there.
+      </p>
     </introduction>
 
     <subsubsection xml:id="c8s7-discovery-part1">
       <title>Part 1. The first-order test</title>
       <p>
-        Compute the Jacobian matrix:
+        Compute the Jacobian matrix
         <md>J_F(u,v)=\begin{pmatrix} x_u \amp x_v\\ y_u \amp y_v \end{pmatrix}.</md>
         Show that
         <md>\boxed{J_F(u,v)=\begin{pmatrix} 1 \amp 2v\\ 2u \amp 1 \end{pmatrix}}</md>
@@ -750,9 +631,8 @@
       </p>
       <p>
         The inverse function theorem says that <m>F</m> has a local inverse at every point where
-        <md>1-4uv\ne0.</md>
-        So the only possible trouble occurs on the hyperbola
-        <md>uv=\frac14.</md>
+        <m>1-4uv\ne0</m>. The remaining points form the hyperbola <m>uv=\frac14</m>, and they need
+        a closer look.
       </p>
       <figure xml:id="c8s7-fig-fold-curve">
         <caption>The curve <m>uv=\frac14</m> is where the linear approximation collapses area.</caption>
@@ -782,13 +662,10 @@
     <subsubsection xml:id="c8s7-discovery-part2">
       <title>Part 2. The wedge-product version</title>
       <p>
-        Use
-        <md>x=u+v^2,\qquad y=v+u^2</md>
-        to compute
-        <md>dx\qquad\text{and}\qquad dy.</md>
-        Then show that
+        Compute <m>dx</m> and <m>dy</m> from <m>x=u+v^2</m> and <m>y=v+u^2</m>. Then show that
         <md>\boxed{dx\wedge dy=(1-4uv)\,du\wedge dv.}</md>
-        The determinant is the coefficient that tells how signed area forms transform.
+        The determinant is the coefficient that tells how signed area forms transform. In which
+        region of the <m>(u,v)</m>-plane does the map reverse orientation?
       </p>
     </subsubsection>
 
@@ -797,58 +674,53 @@
       <p>
         At the origin,
         <md>J_F(0,0)=\begin{pmatrix} 1 \amp 0\\ 0 \amp 1 \end{pmatrix}.</md>
-        So near the origin,
-        <md>F(u,v)</md>
-        looks like the identity map.
-      </p>
-      <p>
-        The inverse function theorem gives a local inverse near
-        <md>F(0,0)=(0,0).</md>
-        To first order,
+        So near the origin <m>F</m> looks like the identity map. The inverse function theorem gives
+        a local inverse near <m>F(0,0)=(0,0)</m>, and to first order
         <md>u\approx x,\qquad v\approx y.</md>
       </p>
       <p>
-        A better second-order approximation can be guessed from the equations
-        <md>x=u+v^2,\qquad y=v+u^2.</md>
-        Since near the origin <m>u\approx x</m> and <m>v\approx y</m>, substitute those first guesses
-        into the squared terms:
+        The equations themselves suggest a better, second-order approximation. Write them as
+        <m>u=x-v^2</m> and <m>v=y-u^2</m>, and substitute the first guesses
+        <m>u\approx x</m> and <m>v\approx y</m> into the squared terms:
         <md>u\approx x-y^2,\qquad v\approx y-x^2.</md>
-        Check this approximation by substituting
-        <md>u=x-y^2,\qquad v=y-x^2</md>
-        back into <m>F</m>, and keep only terms up to second degree.
+        Check this approximation by substituting <m>u=x-y^2</m> and <m>v=y-x^2</m> back into
+        <m>F</m> and keeping terms up to second degree. Then test it with numbers: which controls
+        <m>(u,v)</m> does it predict for the output <m>(0.1,\,0.2)</m>, and how close does
+        <m>F</m> of that prediction come to the target?
       </p>
     </subsubsection>
 
     <subsubsection xml:id="c8s7-discovery-part4">
-      <title>Part 4. The fold at <m>\left(\frac12,\frac12\right)</m></title>
+      <title>Part 4. The crease at <m>\left(\frac12,\frac12\right)</m></title>
       <p>
-        At
-        <md>\left(\frac12,\frac12\right),</md>
-        the Jacobian matrix is
+        At <m>\left(\frac12,\frac12\right)</m>, the Jacobian matrix is
         <md>J_F\left(\frac12,\frac12\right)=\begin{pmatrix} 1 \amp 1\\ 1 \amp 1 \end{pmatrix}.</md>
-        This matrix sends
-        <md>(1,-1)</md>
-        to
-        <md>(0,0).</md>
-        So, to first order, motion in the direction <m>(1,-1)</m> is invisible.
+        This matrix sends <m>(1,-1)</m> to <m>(0,0)</m>. So, to first order, motion in the
+        direction <m>(1,-1)</m> is invisible in the output.
       </p>
       <p>
-        Now look at this line through the point:
-        <md>(u,v)=\left(\frac12+s,\frac12-s\right).</md>
-        Compute:
+        To see what the full map does, follow the line through the point in that direction,
+        <md>(u,v)=\left(\frac12+s,\frac12-s\right),</md>
+        and compute:
         <md>
           <mrow>F\left(\frac12+s,\frac12-s\right) \amp= \left(\frac12+s+\left(\frac12-s\right)^2,\;\frac12-s+\left(\frac12+s\right)^2\right)</mrow>
           <mrow>\amp= \left(\frac34+s^2,\;\frac34+s^2\right).</mrow>
         </md>
-        The same formula holds for <m>-s</m>:
+        Replacing <m>s</m> by <m>-s</m> gives the same output:
         <md>F\left(\frac12+s,\frac12-s\right)=F\left(\frac12-s,\frac12+s\right).</md>
-        So every tiny neighborhood of
-        <md>\left(\frac12,\frac12\right)</md>
-        contains two different points that map to the same output. There is no local inverse
-        there.
+        So every neighborhood of <m>\left(\frac12,\frac12\right)</m>, however small, contains two
+        different points that map to the same output. There is no local inverse there.
       </p>
       <p>
-        This is the nonlinear fold that the zero determinant was warning us about.
+        Now look at the crease as a whole. Parametrize the branch of the hyperbola with
+        <m>u&gt;0</m> by <m>\left(u,\frac1{4u}\right)</m>, and find the path that <m>F</m> makes of
+        it:
+        <md>\mathbf c(u)=\left(u+\frac1{16u^2},\;\frac1{4u}+u^2\right).</md>
+        Show that <m>\mathbf c'(u)=\mathbf0</m> at <m>u=\frac12</m> and at no other
+        <m>u&gt;0</m>. Plot the path. It comes to a sharp point, called a cusp, at
+        <m>\left(\frac34,\frac34\right)</m>. The special feature of
+        <m>\left(\frac12,\frac12\right)</m> is that the invisible direction <m>(1,-1)</m> is also
+        the direction of the crease itself.
       </p>
     </subsubsection>
 
@@ -865,20 +737,21 @@
         <li>
           <p>
             The wedge-product computation
-            <md>dx\wedge dy=(1-4uv)\,du\wedge dv.</md>
+            <md>dx\wedge dy=(1-4uv)\,du\wedge dv,</md>
+            and the region where orientation is reversed.
           </p>
         </li>
         <li>
           <p>
-            A drawing of the curve
-            <md>uv=\frac14</md>
-            in the <m>(u,v)</m>-plane.
+            A drawing of the curve <m>uv=\frac14</m> in the <m>(u,v)</m>-plane, and a drawing of
+            the image of its branch with <m>u&gt;0</m> in the <m>(x,y)</m>-plane, with the cusp
+            marked.
           </p>
         </li>
         <li>
           <p>
-            A paragraph explaining why the inverse function theorem applies away from that
-            curve.
+            A paragraph explaining why the inverse function theorem applies away from the
+            hyperbola, with the numerical test from Part 3.
           </p>
         </li>
         <li>
@@ -890,8 +763,8 @@
         </li>
         <li>
           <p>
-            A short explanation of how the determinant, the area form, and the visible fold are
-            three views of the same event.
+            A short explanation of how the determinant, the area form, and the visible crease
+            describe the same event.
           </p>
         </li>
       </ol>
@@ -900,30 +773,25 @@
   </subsection>
 
   <conclusion>
-    <p><alert>Where first-order motion goes silent.</alert></p>
+    <p><alert>Where first-order change vanishes.</alert></p>
     <p>
       The chapter kept asking what a function does to first-order changes. A curve feeds a
-      velocity into a differential. A coordinate change feeds one area form into another. An
-      implicit surface keeps only the motions that satisfy
-      <md>dF=0.</md>
+      velocity into a differential. A coordinate change turns one area form into another. An
+      implicit surface keeps the motions that satisfy <m>dF=0</m>.
     </p>
     <p>
-      Now imagine a new question. A hiker stands on a hill and wants the highest nearby
-      point. If every tiny step in some direction changes the height to first order, then one of
-      those steps must improve the height. So at an interior maximum or minimum, something
-      strange has to happen:
-      <md>df</md>
-      must vanish on every possible first-order motion.
-    </p>
-    <p>
-      For a free point in the plane, that becomes
+      The next chapter turns the question around. A hiker stands on a hill and wants the highest
+      nearby point. If a step in some direction changes the height to first order, then that step
+      or the opposite one goes up. So at an interior maximum or minimum of a differentiable
+      function, <m>df</m> must vanish on every first-order motion. For a free point in the plane,
+      this says
       <md>\nabla f=\mathbf 0.</md>
-      For a point constrained to a curve or surface, only some motions are allowed, and the
-      same sentence becomes more subtle. The steepest direction may point off the constraint
-      entirely.
     </p>
     <p>
-      Optimization begins by identifying points where all allowed first-order changes vanish.
+      For a point constrained to a curve or surface, only some motions are allowed, and the
+      steepest direction may point off the constraint entirely. The condition then applies to the
+      allowed motions, which are the ones with <m>dF=0</m>. Optimization begins by finding the
+      points where all allowed first-order changes vanish.
     </p>
   </conclusion>
 </section>

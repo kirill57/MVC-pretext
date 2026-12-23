@@ -13,8 +13,8 @@
       =
       \iiint_E s\,dV.
     </md>
-    This equation counts a whole region. To turn it into a differential equation, we use
-    the divergence theorem to move the boundary flux into the interior.
+    This equation keeps the accounts of a whole region. To turn it into a differential equation at
+    each point, we use the divergence theorem to move the boundary flux into the interior.
   </p>
 
   </introduction>
@@ -23,22 +23,20 @@
     <title>From a box balance to a local equation</title>
 
     <p>
-      Return to the box
-      <md>E=[0,3]\times[0,1]\times[0,1]</md>
-      from <xref ref="sec-19-balance-laws-from-flux"/>. There we used
+      Return to the box <m>E=[0,3]\times[0,1]\times[0,1]</m> from
+      <xref ref="sec-19-balance-laws-from-flux"/>, with
       <md>
         \rho(x,y,z,t)=10-t,
         \qquad
-        \mathbf J(x,y,z,t)=(x,0,0).
+        \mathbf J(x,y,z,t)=(x,0,0),
       </md>
-      There was no source:
-      <md>s=0.</md>
+      and no source, <m>s=0</m>. The whole box lost <m>3</m> grams per second. What is happening at a
+      single point inside it?
     </p>
 
     <p>
-      Compute the two local terms:
-      <md>\rho_t=-1,</md>
-      and
+      Compute the two local quantities. The density changes at rate <m>\rho_t=-1</m>, and the flux
+      spreads at the rate
       <md>
         \nabla\cdot\mathbf J
         =
@@ -50,16 +48,11 @@
         =
         1.
       </md>
-      So
+      The two numbers cancel:
       <md>\boxed{\rho_t+\nabla\cdot\mathbf J=0.}</md>
-    </p>
-
-    <p>
-      The local balance explains why the global balance
-      <md>A'(t)=-3</md>
-      holds. Inside every tiny box, the density decreases at rate <m>1</m>,
-      while the outward spreading of the flux contributes divergence <m>1</m>. The two effects
-      balance locally.
+      Everywhere in the window, each cubic meter exports <m>1</m> gram per second, so its density
+      falls at <m>1</m> gram per cubic meter per second. The window has volume <m>3</m> cubic meters,
+      and the local balances add up to the global one, <m>A'(t)=-3</m>.
     </p>
 
     <p>
@@ -71,8 +64,8 @@
 
     <figure xml:id="c19s2-fig-local-continuity">
       <caption>
-        The local continuity equation with no sources or sinks. If more material leaves a tiny neighborhood than enters
-        it (<m>\nabla \cdot \mathbf{J} \gt 0</m>), the local density must drop
+        The local continuity equation with no sources or sinks. If more material leaves a tiny
+        neighborhood than enters it (<m>\nabla \cdot \mathbf{J} \gt 0</m>), the local density drops
         (<m>\rho_t \lt 0</m>) to balance the loss.
        (Interactive: drag to rotate, scroll to zoom.)</caption>
       <image width="70%">
@@ -108,10 +101,58 @@
         </asymptote>
       </image>
     </figure>
+
+    <exercise xml:id="checkpoint-19-2-find-the-source">
+      <title>Map the sources and sinks</title>
+      <statement>
+        <p>
+          In a tank, a chemical has density <m>\rho(x,y,z,t)=10+4t</m> and flux density
+          <m>\mathbf J=(x^2,-3y,z)</m>. Use the local law to find the source rate
+          <m>s(x,y,z)</m>. Where in the tank is the chemical being created, and where is it being
+          destroyed?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The local law <m>\rho_t+\nabla\cdot\mathbf J=s</m> says that whatever piles up at a
+          point, plus whatever spreads out from it, is supplied by the source there.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\rho_t</m> and <m>\nabla\cdot\mathbf J</m> separately, then add them. Each
+          component of <m>\mathbf J</m> depends on its own variable alone.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Your source depends on <m>x</m> alone. Find the plane where it is zero, and test the
+          sign of <m>s</m> at one point on each side of that plane.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Use the integral law on the unit cube <m>[0,1]^3</m>. Its stored amount grows at
+          <m>\rho_t</m> times the volume, and the flux comes from the faces <m>x=1</m>,
+          <m>y=1</m>, <m>z=1</m>. Growth plus outward flux should equal the integral of your
+          <m>s</m> over the cube.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c19s2-deriving-the-local-balance-law">
     <title>Deriving the local balance law</title>
+
+    <p>
+      The derivation has two steps. First move the time derivative inside the volume integral. Then
+      turn the boundary flux into a volume integral. After that, every term is an integral over the
+      same region <m>E</m>. The first step needs a theorem.
+    </p>
 
     <theorem xml:id="c19s2-thm-fixed-region-derivative">
       <title>Differentiating over a fixed region</title>
@@ -123,14 +164,15 @@
         For a plane region the same statement uses double integrals and <m>dA</m>.
         The region must be fixed; a moving boundary contributes additional terms.</p></statement>
     </theorem>
-    <p>We supply the uniform-control fact used here: a continuous function on a
-      closed bounded set is uniformly continuous, so one input-distance bound works
-      throughout the set. <xref ref="appF-ex-uniform-continuity"/> offers an optional
-      proof. Apply it to <m>\rho_t</m>, and use the one-variable Mean Value Theorem
-      with the spatial point fixed, just as in <xref ref="c13s6-lem-parameter-integral"/>.
-      The error in the differentiated integral is bounded by
-      <m>\operatorname{Volume}(E)</m> times the common difference-quotient error
-      (or by area in the plane). This argument proves the stated differentiation rule.</p>
+    <p>
+      The proof rests on uniform control. A continuous function on a closed bounded set is uniformly
+      continuous, so one input-distance bound works throughout the set;
+      <xref ref="appF-ex-uniform-continuity"/> offers an optional proof. Apply this fact to
+      <m>\rho_t</m>, and use the one-variable Mean Value Theorem with the spatial point fixed, as in
+      <xref ref="c13s6-lem-parameter-integral"/>. The error in the differentiated integral is
+      bounded by <m>\operatorname{Volume}(E)</m> times the common difference-quotient error (or by
+      area in the plane), and that error tends to zero.
+    </p>
     <p>With <m>\mathbf J</m> continuously differentiable in space,
       the divergence theorem gives
       <md>
@@ -162,27 +204,48 @@
 
     <p>
       If this holds for every small solid region <m>E</m>, and the integrand is continuous,
-      then the integrand must be zero everywhere:
+      then the integrand is zero everywhere:
       <md>\boxed{\rho_t+\nabla\cdot\mathbf J-s=0.}</md>
-      Thus
-      <md>\boxed{\rho_t+\nabla\cdot\mathbf J=s.}</md>
+      The words <q>every small region</q> carry the argument, as the next checkpoint shows.
     </p>
 
     <exercise xml:id="checkpoint-19-2-every-region">
-      <title>Why <q>every region</q>?</title>
+      <title>Balanced books, hidden leak</title>
       <statement>
         <p>
-          The argument concludes that the integrand vanishes only because
-          <md>\iiint_E(\rho_t+\nabla\cdot\mathbf J-s)\,dV=0</md>
-          holds for <em>every</em> small region <m>E</m>, not just one. In your own words, why
-          would knowing this for a single fixed region not be enough to pin down the integrand at
-          a point?
+          Suppose that in the box <m>E=[0,2]\times[0,1]\times[0,1]</m> the local imbalance
+          <m>g=\rho_t+\nabla\cdot\mathbf J-s</m> equals <m>1-x</m>. Show that
+          <m>\iiint_E g\,dV=0</m>, so the books of the whole box balance. Then find a smaller box
+          whose books fail to balance, and compute the discrepancy.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Picture the integrand being positive in one corner of <m>E</m> and negative in another.
-          What can the regions you are allowed to choose do that a single fixed region cannot?
+          An integral can be zero because positive and negative parts cancel. In which part of
+          the box is <m>1-x</m> positive, and in which part is it negative?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Since <m>g</m> depends on <m>x</m> alone and the box has length <m>1</m> in <m>y</m>
+          and in <m>z</m>, the integral over <m>E</m> is <m>\int_0^2(1-x)\,dx</m>. Sketch the
+          line <m>1-x</m> over <m>0\le x\le2</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Choose a smaller box on which <m>g</m> keeps one sign. Cutting <m>E</m> at the plane
+          where <m>g=0</m> gives two such boxes. Integrate <m>g</m> over one of them.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Integrate <m>g</m> over the part of <m>E</m> outside your small box. Your discrepancy
+          and this second integral should add to zero.
         </p>
       </hint>
     </exercise>
@@ -200,7 +263,8 @@
             =
             \iiint_E s\,dV
           </md>
-          holds for every fixed solid region <m>E</m> inside that space. Then
+          holds, at each time, for every fixed solid region <m>E</m> that lies inside the space-time
+          region at that time. Then
           <md>\boxed{\rho_t+\nabla\cdot\mathbf J=s.}</md>
           If <m>s=0</m>, then
           <md>\boxed{\rho_t+\nabla\cdot\mathbf J=0.}</md>
@@ -209,22 +273,20 @@
     </theorem>
 
     <proof>
-      <p>The proof is the calculation above, with one final observation.</p>
       <p>
-        Let
-        <md>g=\rho_t+\nabla\cdot\mathbf J-s.</md>
-        The integral balance law and the divergence theorem imply
+        Let <m>g=\rho_t+\nabla\cdot\mathbf J-s</m>. By the calculation above, the integral balance law
+        and the divergence theorem give
         <md>\iiint_E g\,dV=0</md>
-        for every fixed solid region <m>E</m>.
+        for every fixed solid region <m>E</m>. It remains to show that <m>g</m> is zero at each point.
       </p>
       <p>
         If <m>g(\mathbf p)\gt 0</m> at some point <m>\mathbf p</m>, then by continuity <m>g</m>
         is still positive in a small box around <m>\mathbf p</m>. The integral over that box
-        would be positive, not zero. Similarly, <m>g(\mathbf p)\lt 0</m> would give a small box
-        with negative integral.
+        would be positive, which contradicts the balance law on that box. Similarly,
+        <m>g(\mathbf p)\lt 0</m> would give a small box with negative integral.
       </p>
       <p>
-        So <m>g</m> must be zero at every point:
+        So <m>g</m> is zero at every point:
         <md>\rho_t+\nabla\cdot\mathbf J-s=0.</md>
       </p>
     </proof>
@@ -233,22 +295,20 @@
   <subsection xml:id="c19s2-why-the-hypotheses-matter">
     <title>Why the hypotheses matter</title>
 
-    <p>Two small warnings prevent a common mistake.</p>
-
-    <p>First, an integral over one region being zero does not force the integrand to be zero.</p>
-
     <p>
-      For example,
-      <md>\int_{-1}^{1} x\,dx=0,</md>
-      but
-      <md>x</md>
-      is certainly not the zero function. The positive and negative parts cancel. That is why
-      the theorem needs the balance law to hold for every small region, not merely for one large
-      symmetric region.
+      The proof used two hypotheses: the balance holds on every region, and the integrand is
+      continuous. Each one closes a gap through which a nonzero <m>g</m> could slip.
     </p>
 
     <p>
-      Second, continuity matters if we want a pointwise equation. Define
+      The first gap is cancellation. For example,
+      <md>\int_{-1}^{1} x\,dx=0,</md>
+      while the function <m>x</m> is nonzero except at one point. The positive and negative parts
+      cancel over a symmetric interval. Testing every small region exposes them.
+    </p>
+
+    <p>
+      The second gap is a spike too thin for volume to see. Define
       <md>
         g(x,y,z)=
         \begin{cases}
@@ -256,15 +316,17 @@
         0, &amp; \text{otherwise}.
         \end{cases}
       </md>
-      Then the ordinary triple integral of <m>g</m> over any solid region is <m>0</m>, but
-      <md>g(0,0,0)=1.</md>
-      A single point is invisible to volume integration.
+      The ordinary triple integral of <m>g</m> over any solid region is <m>0</m>, although
+      <m>g(0,0,0)=1</m>. A single point is invisible to volume integration. Continuity rules out this
+      kind of hidden spike, because a continuous function that is positive at a point is positive in a
+      whole neighborhood of it.
     </p>
 
     <p>
-      Continuity rules out this kind of hidden spike. In more advanced courses, weak or
-      distributional versions of conservation laws handle discontinuities such as shocks. In
-      this book, the smooth case is the right first model.
+      Nature does produce discontinuities, such as the shock wave ahead of a supersonic aircraft.
+      There the integral balance law still holds and is taken as the basic statement, and more
+      advanced courses extract from it a separate rule for the jump. Throughout this book the fields
+      are smooth.
     </p>
   </subsection>
 
@@ -272,31 +334,23 @@
     <title>The continuity equation for moving material</title>
 
     <p>
-      For a conserved quantity with no source,
-      <md>s=0,</md>
-      the local law is
+      For a conserved quantity with no source, <m>s=0</m>, the local law is
       <md>\boxed{\rho_t+\nabla\cdot\mathbf J=0.}</md>
-      If the material moves with velocity field
-      <md>\mathbf v,</md>
-      then
-      <md>\mathbf J=\rho\mathbf v.</md>
-      So the conservation law becomes
+      If the material moves with velocity field <m>\mathbf v</m>, then the flux density is
+      <m>\mathbf J=\rho\mathbf v</m>, and the conservation law becomes
       <md>\boxed{\rho_t+\nabla\cdot(\rho\mathbf v)=0.}</md>
+      This is called the <term>continuity equation</term>.
     </p>
-
-    <p>This is called the <term>continuity equation</term>.</p>
 
     <definition xml:id="c19s2-def-continuity-equation">
       <title>Continuity equation</title>
       <statement>
         <p>
           Let <m>\rho(x,y,z,t)</m> be a density transported by a velocity field
-          <md>\mathbf v(x,y,z,t).</md>
+          <m>\mathbf v(x,y,z,t)</m>.
           If the quantity is conserved and has no sources or sinks, then
           <md>\boxed{\rho_t+\nabla\cdot(\rho\mathbf v)=0.}</md>
-          In coordinates, if
-          <md>\mathbf v=(v_1,v_2,v_3),</md>
-          then
+          In coordinates, if <m>\mathbf v=(v_1,v_2,v_3)</m>, then
           <md>\boxed{\rho_t+(\rho v_1)_x+(\rho v_2)_y+(\rho v_3)_z=0.}</md>
         </p>
       </statement>
@@ -305,10 +359,7 @@
     <p>
       In the plane, the same equation is
       <md>\boxed{\rho_t+(\rho v_1)_x+(\rho v_2)_y=0.}</md>
-    </p>
-
-    <p>
-      The equation says:
+      Read aloud, it says
       <md>
         \boxed{
         \text{time change of density}
@@ -325,24 +376,19 @@
     <title>A density profile moving down a pipe</title>
 
     <p>
-      In a long narrow pipe, suppose the velocity is constant:
-      <md>v=2.</md>
-      The continuity equation in one spatial dimension becomes
-      <md>\rho_t+(\rho v)_x=0,</md>
-      so
-      <md>\rho_t+(2\rho)_x=0.</md>
-      Since <m>2</m> is constant,
+      Water moves through a long narrow pipe at the constant velocity <m>v=2</m> meters per second,
+      carrying a patch of dye. What does conservation predict for the dye? The continuity equation in
+      one spatial dimension is <m>\rho_t+(\rho v)_x=0</m>, and since <m>v=2</m> is constant,
       <md>\boxed{\rho_t+2\rho_x=0.}</md>
     </p>
 
     <p>
-      Let <m>f</m> be any differentiable one-variable function, and define
+      We expect the patch to ride along unchanged. After <m>t</m> seconds it has moved
+      <m>2t</m> meters, so the density at <m>x</m> should be the density that started at
+      <m>x-2t</m>. Test this guess. Let <m>f</m> be any differentiable one-variable function, and
+      define
       <md>\rho(x,t)=f(x-2t).</md>
-      Then
-      <md>\rho_t=-2f'(x-2t),</md>
-      and
-      <md>\rho_x=f'(x-2t).</md>
-      Therefore
+      By the chain rule, <m>\rho_t=-2f'(x-2t)</m> and <m>\rho_x=f'(x-2t)</m>. Therefore
       <md>
         \rho_t+2\rho_x
         =
@@ -350,12 +396,8 @@
         =
         0.
       </md>
-    </p>
-
-    <p>
-      So every density profile of the form
-      <md>f(x-2t)</md>
-      solves the equation. The shape moves to the right at speed <m>2</m>, without changing.
+      Every density profile of the form <m>f(x-2t)</m> solves the equation. The shape moves to the
+      right at speed <m>2</m> and keeps its form.
     </p>
 
     <figure xml:id="c19s2-fig-density-profile-pipe">
@@ -383,19 +425,111 @@
     </figure>
 
     <p>
-      A fixed sensor at one <m>x</m>-value may see the density rise and fall as the profile
-      passes. But a tiny observer moving with speed <m>2</m> sees the same density value stay
-      with it.
+      A fixed sensor at one <m>x</m>-value sees the density rise and fall as the profile passes. A
+      tiny observer moving with speed <m>2</m> stays beside the same dye and reads the same density
+      the whole way.
     </p>
+
+    <exercise xml:id="checkpoint-19-2-bump-arrival">
+      <title>When does the peak arrive?</title>
+      <statement>
+        <p>
+          Dye in the pipe has density <m>\rho(x,t)=3+e^{-(x-2t)^2}</m>, with <m>x</m> in meters and
+          <m>t</m> in seconds. A sensor is fixed at <m>x=10</m>. When does it record its highest
+          reading, and what is that reading? What is <m>\rho_t</m> at the sensor at that moment?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The density has the form <m>f(x-2t)</m>, a fixed shape that travels to the right. The
+          sensor stays at <m>x=10</m> and records the shape as it passes. Where does this shape
+          have its peak?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The exponential is largest when its exponent is zero. Set <m>x=10</m> in <m>x-2t=0</m>
+          and solve for <m>t</m>. Then evaluate <m>\rho</m> at the sensor at that time.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For <m>\rho_t</m>, hold <m>x</m> fixed and use the chain rule: the exponential is
+          multiplied by the <m>t</m>-derivative of <m>-(x-2t)^2</m>. Evaluate the product at the
+          moment you found.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Compute the sensor reading <m>0.1</m> seconds before your time and <m>0.1</m> seconds
+          after it. The two should be equal, and both should be a little lower than your highest
+          reading. Your value of <m>\rho_t</m> should fit this picture.
+        </p>
+      </hint>
+    </exercise>
+
+    <aside xml:id="c19s2-connection-traffic">
+      <title>Connection: traffic jams travel backward</title>
+      <p>
+        Every car on a one-lane road moves forward, yet a jam on that road creeps backward, toward
+        the drivers who are about to join it. The continuity equation explains how.
+      </p>
+      <p>
+        Let <m>\rho(x,t)</m> be the number of cars per kilometer. Between exits, cars are conserved,
+        so <m>\rho_t+(\rho v)_x=0</m>. Drivers slow down when the road fills up. The simplest model
+        makes the speed fall along a straight line, from <m>100</m> kilometers per hour on an empty
+        road to <m>0</m> when <m>120</m> cars fill each kilometer:
+        <md>v(\rho)=100\left(1-\frac{\rho}{120}\right),
+          \qquad
+          q(\rho)=\rho\,v(\rho)=100\left(\rho-\frac{\rho^2}{120}\right).</md>
+        Here <m>q</m> is the flow, in cars per hour. By the chain rule, conservation becomes
+        <md>\rho_t+q'(\rho)\,\rho_x=0,
+          \qquad
+          q'(\rho)=100\left(1-\frac{\rho}{60}\right).</md>
+      </p>
+      <p>
+        Suppose traffic is nearly uniform, with density close to <m>\rho_0</m>. Then
+        <m>q'(\rho)</m> is close to the constant <m>c=q'(\rho_0)</m>, and the equation is close to
+        <m>\rho_t+c\rho_x=0</m>. This is the pipe equation with <m>2</m> replaced by <m>c</m>. A small
+        bunching of cars therefore travels as <m>f(x-ct)</m>, at speed <m>c</m>.
+      </p>
+      <tabular halign="center">
+        <col width="18%"/>
+        <col width="22%"/>
+        <col width="22%"/>
+        <col width="23%"/>
+        <row header="yes" bottom="medium">
+          <cell><p>Cars per km</p></cell><cell><p>Speed of the cars</p></cell><cell><p>Flow</p></cell><cell><p>Speed of a disturbance</p></cell>
+        </row>
+        <row><cell><p><m>30</m></p></cell><cell><p><m>75</m> km/h</p></cell><cell><p><m>2250</m> cars/h</p></cell><cell><p><m>50</m> km/h</p></cell></row>
+        <row><cell><p><m>60</m></p></cell><cell><p><m>50</m> km/h</p></cell><cell><p><m>3000</m> cars/h</p></cell><cell><p><m>0</m> km/h</p></cell></row>
+        <row><cell><p><m>90</m></p></cell><cell><p><m>25</m> km/h</p></cell><cell><p><m>2250</m> cars/h</p></cell><cell><p><m>-50</m> km/h</p></cell></row>
+      </tabular>
+      <p>
+        In light traffic a disturbance moves forward, more slowly than the cars. At <m>60</m> cars per
+        kilometer the road carries its greatest flow, and a disturbance stands still. In heavier
+        traffic the sign turns negative: each driver goes forward at <m>25</m> kilometers per hour
+        while the wave of brake lights runs backward through the line of cars. Real jams drift
+        backward more slowly than this straight-line model predicts, with the same sign and for the
+        same reason. The density of cars and the pattern in that density are two different things, and
+        each has its own velocity.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c19s2-expansion-compression-and-the-material-derivative">
     <title>Expansion, compression, and the material derivative</title>
 
     <p>
-      The compact equation
+      In the pipe, the moving observer saw a constant density because the flow carried the dye
+      rigidly. When the flow itself expands or squeezes, that observer sees a change. To separate the
+      two effects, start from the compact equation
       <md>\rho_t+\nabla\cdot(\rho\mathbf v)=0</md>
-      has another useful form. Expand the divergence using the product rule:
+      and expand the divergence using the product rule:
       <md>
         \nabla\cdot(\rho\mathbf v)
         =
@@ -408,7 +542,10 @@
     </p>
 
     <p>
-      The first two terms are grouped together:
+      The first two terms belong together. Along a path <m>\mathbf r(t)</m> that moves with the flow,
+      <m>\mathbf r'(t)=\mathbf v</m>, and the chain rule gives
+      <md>\frac{d}{dt}\rho(\mathbf r(t),t)=\rho_t+\mathbf v\cdot\nabla\rho.</md>
+      This combination has its own name and symbol:
       <md>
         \boxed{
         \frac{D\rho}{Dt}
@@ -416,36 +553,49 @@
         \rho_t+\mathbf v\cdot\nabla\rho.
         }
       </md>
-      This is the <term>material derivative</term>. It measures how <m>\rho</m> changes for an
+      It is the <term>material derivative</term>, the rate at which <m>\rho</m> changes for an
       observer moving with the flow.
     </p>
 
     <exercise xml:id="checkpoint-19-2-two-observers">
-      <title>Whose clock reads the change?</title>
+      <title>The riverbank and the boat</title>
       <statement>
         <p>
-          The split <m>\rho_t+\mathbf v\cdot\nabla\rho+\rho\,\nabla\cdot\mathbf v=0</m>
-          separates two kinds of density change. One is felt by an observer drifting along with
-          the flow; the other comes from the flow squeezing or stretching space itself. Which term
-          belongs to which observer, and what does it mean for <m>\dfrac{D\rho}{Dt}</m> to be
-          zero even while <m>\rho_t\neq 0</m>?
+          The silt in a straight river has density <m>\rho(x,t)=200+4x-12t</m> grams per cubic meter,
+          where <m>x</m> is in meters and <m>t</m> in seconds, on a stretch and time interval where
+          this is positive. The water moves with velocity <m>\mathbf v=(3,0,0)</m> meters per second.
+          At what rate does a sensor on the riverbank see the density change? At what rate does an
+          observer in a drifting boat see it change?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          A fixed sensor and a particle riding the current can disagree. The material derivative
-          reports the riding particle's view; ask what stays constant for that particle.
+          The two observers measure two different derivatives. The sensor holds <m>x</m> fixed.
+          The boat moves with the water, so its <m>x</m> changes while time passes.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The bank sensor measures <m>\rho_t</m>. The boat measures the material derivative
+          <m>\rho_t+\mathbf v\cdot\nabla\rho</m>. Here <m>\nabla\rho=(4,0,0)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Follow the boat directly. If it starts at <m>x_0</m>, it is at <m>x=x_0+3t</m> at time
+          <m>t</m>. Substitute this into <m>\rho(x,t)</m> and differentiate the resulting
+          function of <m>t</m>. The result should match your rate for the boat.
         </p>
       </hint>
     </exercise>
 
     <p>
-      So the continuity equation can be written as
-      <md>\boxed{\frac{D\rho}{Dt}+\rho\,\nabla\cdot\mathbf v=0.}</md>
-    </p>
-
-    <p>
-      This separates two effects:
+      With this notation the continuity equation becomes
+      <md>\boxed{\frac{D\rho}{Dt}+\rho\,\nabla\cdot\mathbf v=0,}</md>
+      and it separates two effects:
       <md>
         \begin{array}{c|l}
         \text{Term} &amp; \text{Meaning} \\ \hline
@@ -459,21 +609,21 @@
       <title>Expansion lowers a uniform density</title>
       <statement>
         <p>
-          In the plane, take
-          <md>\mathbf v(x,y)=(x,y).</md>
-          This field pushes points away from the origin. Its divergence is
-          <md>\nabla\cdot\mathbf v=1+1=2.</md>
+          Powder lies evenly on a stretching rubber sheet whose points move with velocity
+          <m>\mathbf v(x,y)=(x,y)</m>, away from the origin. How does its density per unit area change?
         </p>
         <p>
-          Suppose the density is uniform in space:
-          <md>\rho(x,y,t)=a(t).</md>
-          Then
-          <md>\nabla\rho=\mathbf 0,</md>
-          and the continuity equation becomes
+          The divergence is
+          <md>\nabla\cdot\mathbf v=1+1=2.</md>
+          Suppose the density is uniform in space, <m>\rho(x,y,t)=a(t)</m>. Then
+          <m>\nabla\rho=\mathbf 0</m>, and the continuity equation becomes
           <md>a'(t)+2a(t)=0.</md>
           Hence
           <md>\boxed{a(t)=Ce^{-2t}.}</md>
-          The material is conserved, but the flow expands area, so the density decreases.
+          The powder is conserved while the sheet expands, so the density decreases. We can check this
+          directly. A point starting at <m>(x_0,y_0)</m> moves along
+          <m>(x_0e^t,y_0e^t)</m>, so every area is multiplied by <m>e^{2t}</m>. Density times area
+          stays constant.
         </p>
       </statement>
     </example>
@@ -482,23 +632,23 @@
       <title>Compression raises a uniform density</title>
       <statement>
         <p>
-          Now take
-          <md>\mathbf v(x,y)=(-x,-y).</md>
-          Then
+          Reverse the flow: take <m>\mathbf v(x,y)=(-x,-y)</m>, which pulls every point toward the
+          origin. Then
           <md>\nabla\cdot\mathbf v=-1-1=-2.</md>
-          For a spatially uniform density
-          <md>\rho(x,y,t)=a(t),</md>
-          the continuity equation gives
+          For a spatially uniform density <m>\rho(x,y,t)=a(t)</m>, the continuity equation gives
           <md>a'(t)-2a(t)=0.</md>
           Therefore
           <md>\boxed{a(t)=Ce^{2t}.}</md>
-          The flow compresses material toward the origin, so density rises.
+          The flow compresses material toward the origin, so density rises. In one second it grows by
+          the factor <m>e^2\approx7.4</m>, and areas shrink by the same factor.
         </p>
       </statement>
     </example>
 
     <p>
-      Divergence measures the local fractional rate of volume expansion or compression.
+      Divergence measures the local fractional rate of volume expansion or compression. In the first
+      example <m>\nabla\cdot\mathbf v=2</m> per second, so at each instant a small area grows at a
+      rate equal to twice its current size per second.
     </p>
   </subsection>
 
@@ -506,38 +656,15 @@
     <title>Incompressible flow and divergence-free fields</title>
 
     <p>
-      A flow is called <term>incompressible</term> when tiny moving blobs keep the same volume
-      in space, or the same area in the plane.
-    </p>
-
-    <p>
-      For a smooth velocity field, incompressibility is expressed by
+      Water in a glass can swirl and slosh, and each drop keeps its volume. A flow is called
+      <term>incompressible</term> when moving blobs keep the same volume in space, or the same area in
+      the plane. For a smooth velocity field, incompressibility is expressed by
       <md>\boxed{\nabla\cdot\mathbf v=0.}</md>
       A vector field with zero divergence is called <term>divergence-free</term>.
     </p>
 
-    <exercise xml:id="checkpoint-19-2-divergence-free-still-moves">
-      <title>Still, yet not still?</title>
-      <statement>
-        <p>
-          It is tempting to read <m>\nabla\cdot\mathbf v=0</m> as <q>nothing is moving.</q> Yet
-          a rotating or shearing flow can be vigorously in motion and still be divergence-free.
-          What, precisely, is the quantity that incompressibility holds fixed, and why does that
-          leave so much freedom for the flow to swirl and stir?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Watch a tiny blob carried by the flow. Divergence reports one specific thing about that
-          blob. Its shape and orientation are not on that list.
-        </p>
-      </hint>
-    </exercise>
-
     <p>
-      If
-      <md>\nabla\cdot\mathbf v=0,</md>
-      then the continuity equation becomes
+      If <m>\nabla\cdot\mathbf v=0</m>, then the continuity equation becomes
       <md>\boxed{\rho_t+\mathbf v\cdot\nabla\rho=0.}</md>
       Equivalently,
       <md>\boxed{\frac{D\rho}{Dt}=0.}</md>
@@ -562,11 +689,9 @@
             =
             0.
           </md>
-          So the flow is incompressible.
-        </p>
-        <p>
-          A small blob rotates around the origin. Its shape may turn, but to first order its
-          area does not grow or shrink.
+          So the flow is incompressible. It turns the whole plane like a record on a turntable, once
+          every <m>2\pi</m> units of time. A small blob circles the origin, turning as it goes, and its
+          area stays the same.
         </p>
       </statement>
     </example>
@@ -587,11 +712,9 @@
             =
             0.
           </md>
-          This flow is also incompressible.
-        </p>
-        <p>
-          Horizontal speed depends on height. A small square is sheared into a slanted
-          parallelogram. Its shape changes, but its area does not.
+          This flow is also incompressible. Horizontal speed depends on height, so a small square is
+          sheared into a slanted parallelogram. The base and the height stay the same, and so does the
+          area.
         </p>
         <figure xml:id="c19s2-fig-shear-flow">
           <caption>
@@ -626,21 +749,59 @@
     </example>
 
     <p>
-      Divergence-free motion can still rotate, shear, fold, and stir. It preserves local volume.
+      Divergence-free motion can rotate, shear, fold, and stir. The one thing it holds fixed is local
+      volume.
     </p>
+
+    <exercise xml:id="checkpoint-19-2-divergence-free-still-moves">
+      <title>Which flow keeps every blob's area?</title>
+      <statement>
+        <p>
+          All four plane flows below are in vigorous motion. Which one is incompressible?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>\mathbf v=(2x,y)</m></p></statement>
+          <feedback><p>The divergence is <m>2+1=3</m>. This flow stretches in both directions, so areas grow.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>\mathbf v=(3x,-3y)</m></p></statement>
+          <feedback><p>The divergence is <m>3-3=0</m>. The stretching in <m>x</m> is matched by squeezing in <m>y</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\mathbf v=(-x,-y)</m></p></statement>
+          <feedback><p>The divergence is <m>-2</m>. Everything is drawn toward the origin, so areas shrink.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\mathbf v=(x^2,0)</m></p></statement>
+          <feedback><p>All the motion is horizontal, as in a shear. The divergence is <m>2x</m>, because the horizontal speed changes along the direction of motion, so blobs stretch or shrink as they move.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A flow keeps the area of every blob when stretching in one direction is balanced by
+          squeezing in the other. The divergence adds the two stretching rates.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Add the <m>x</m>-derivative of the first component to the <m>y</m>-derivative of the
+          second. For each flow, ask whether the sum is zero at every point of the plane.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c19s2-the-forms-version-of-the-continuity-equation">
     <title>The forms version of the continuity equation</title>
 
-    <p>The forms language displays this balance directly.</p>
-
     <p>
       In space, the stored density is the <m>3</m>-form
-      <md>\rho\,dx\wedge dy\wedge dz.</md>
-      The flux density
-      <md>\mathbf J=(J_1,J_2,J_3)</md>
-      has flux <m>2</m>-form
+      <m>\rho\,dx\wedge dy\wedge dz</m>.
+      The flux density <m>\mathbf J=(J_1,J_2,J_3)</m> has flux <m>2</m>-form
       <md>
         \Phi_{\mathbf J}
         =
@@ -657,7 +818,7 @@
         (\nabla\cdot\mathbf J)\,dx\wedge dy\wedge dz.
       </md>
       The local balance law
-      <md>\rho_t+\nabla\cdot\mathbf J=s</md>
+      <m>\rho_t+\nabla\cdot\mathbf J=s</m>
       is therefore the form equation
       <md>
         \boxed{
@@ -669,10 +830,7 @@
         s\,dx\wedge dy\wedge dz.
         }
       </md>
-    </p>
-
-    <p>
-      When <m>s=0</m>,
+      Every term is a <m>3</m>-form, ready to be integrated over a solid. When <m>s=0</m>,
       <md>
         \boxed{
         \frac{\partial}{\partial t}
@@ -683,10 +841,7 @@
         0.
         }
       </md>
-    </p>
-
-    <p>
-      This is the same conservation sentence again:
+      The conservation sentence reads
       <md>
         \boxed{
         \text{time-change of stored amount}
@@ -699,12 +854,11 @@
     </p>
 
     <p>
-      The continuity equation gives the shape of a conservation law, but it does not yet tell us
-      what the flux <m>\mathbf J</m> should be. That choice comes from physics. Heat flows from
-      hot to cold, so its flux is tied to the gradient of temperature. Waves carry tension and
-      acceleration. Equilibrium removes time and leaves a condition with no sources. Different
-      stories will now begin producing equations with the same skeleton: heat, wave, and Laplace
-      equations.
+      The continuity equation gives the shape of a conservation law and leaves one blank to fill: the
+      flux <m>\mathbf J</m>. Physics supplies it. Heat flows from hot to cold, so its flux is tied to
+      the gradient of temperature. A stretched string obeys Newton's law, with tension in the role of
+      flux. In equilibrium the time derivative drops out. Filling the blank in these ways produces the
+      heat, wave, and Laplace equations.
     </p>
   </subsection>
 </section>

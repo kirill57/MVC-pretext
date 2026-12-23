@@ -1,60 +1,45 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Converted from multivariable_calculus/chapters/ch15-surfaces-flux-curl-divergence.tex, Section 8.
      Status: CONVERTED. --><section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec-15-warning-examples">
-  <title>Warning examples</title>
+  <title>Testing the hypotheses</title>
 
   <introduction>
 <p>
     The two integral theorems in this chapter are easy to state:
     <md>\int_{\partial S}\omega=\int_S d\omega, \qquad \int_{\partial E}\Phi=\int_E d\Phi.</md>
-    Their hypotheses are where many mistakes happen. A surface may have no consistent
-    normal direction. A field may be undefined at one hidden point. A boundary may be
-    walked the wrong way. A region may have an inner boundary that should not be
-    ignored.
+    Each one rests on four hypotheses: the surface has a consistent normal direction, the field is
+    defined throughout the region, the boundary is walked in the matching direction, and every piece of
+    the boundary is counted. This section tests the hypotheses one at a time. In each case we remove one
+    of them, compute what happens, and see what the hypothesis was protecting.
   </p>
-
-  <p>Each warning below is a small failure of one of those hidden assumptions.</p>
 
   </introduction>
 
   <subsection xml:id="c15s8-nonorientable-surface">
-    <title>A nonorientable surface and why flux is not globally defined</title>
+    <title>A one-sided surface: where signed flux needs an orientation</title>
 
     <p>
-      A flux integral needs a chosen side:
-      <md>\iint_S \mathbf F\cdot\widehat{\mathbf n}\,dS.</md>
-      That means <m>S</m> must have a continuous unit normal vector field
-      <md>\widehat{\mathbf n}</md>
-      on the whole surface.
+      A flux integral <m>\iint_S \mathbf F\cdot\widehat{\mathbf n}\,dS</m> needs a chosen side, which means
+      a continuous unit normal field <m>\widehat{\mathbf n}</m> on the whole surface. A sphere has an
+      inside and an outside. So does the side of a cylinder. A disk has a top and a bottom. A Möbius strip
+      has only one side.
     </p>
-
-    <p>
-      A sphere has two sides, inside and outside. A cylinder has two sides, inside and
-      outside. A disk has two sides, up and down.
-    </p>
-
-    <p>A Möbius strip does not.</p>
 
     <p>
       One parametrization of a Möbius strip is
       <md>\mathbf r(u,v)= \left( \left(2+v\cos\frac u2\right)\cos u,\, \left(2+v\cos\frac u2\right)\sin u,\, v\sin\frac u2 \right),</md>
       where
       <md>0\le u\le2\pi, \qquad -\frac12\le v\le \frac12.</md>
-      The point at <m>u=0</m> with parameter <m>v</m> is identified with the point at
-      <m>u=2\pi</m> with parameter <m>-v</m>. That twist is the whole issue.
-    </p>
-
-    <p>
-      If you choose a normal vector at one point and slide it continuously around the
-      center of the strip, it returns to the same physical point pointing the opposite
-      way. The surface has only one side.
+      The point at <m>u=0</m> with parameter <m>v</m> is the same point of space as the one at
+      <m>u=2\pi</m> with parameter <m>-v</m>. The ends of the parameter rectangle are glued with a half
+      twist.
     </p>
 
     <figure xml:id="c15s8-fig-mobius-rectangle">
       <caption>The Möbius strip is made by identifying opposite ends with a twist. A
       normal direction reverses after one trip around the strip.</caption>
       <image width="60%">
-        <shortdescription>The Möbius strip is made by identifying opposite ends with a twist. A normal direction reverses after one trip around...</shortdescription>
+        <shortdescription>A rectangle whose left and right ends carry arrows in opposite directions, to be glued with a half twist.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.85, &gt;=stealth]
           \draw[thick, fill=gray!10] (0,0) rectangle (5,1.8);
@@ -76,67 +61,121 @@
     </figure>
 
     <p>
-      A scalar surface integral still makes sense:
-      <md>\iint_S f\,dS.</md>
-      Area has no sign, so it does not need a side.
+      Follow the normal along the center line <m>v=0</m>. There
+      <md>
+        <mrow>\mathbf r_u \amp= (-2\sin u,\;2\cos u,\;0),</mrow>
+        <mrow>\mathbf r_v \amp= \left(\cos\tfrac u2\cos u,\;\cos\tfrac u2\sin u,\;\sin\tfrac u2\right),</mrow>
+        <mrow>\mathbf r_u\times\mathbf r_v \amp= 2\left(\sin\tfrac u2\cos u,\;\sin\tfrac u2\sin u,\;-\cos\tfrac u2\right).</mrow>
+      </md>
+      This normal varies continuously and always has length <m>2</m>. At <m>u=0</m> it is
+      <m>(0,0,-2)</m>, and at <m>u=2\pi</m> it is <m>(0,0,2)</m>. Both values belong to the same point of
+      the strip, <m>(2,0,0)</m>. After one trip around the strip, the normal has reversed.
     </p>
 
     <p>
-      But flux is signed. It asks whether the field crosses the positive side or the
-      negative side. On a Möbius strip there is no globally consistent positive side.
-      So a global flux integral
-      <md>\iint_S \mathbf F\cdot\widehat{\mathbf n}\,dS</md>
-      is not defined.
+      A scalar surface integral <m>\iint_S f\,dS</m> makes sense on the strip, because area has no sign and
+      needs no side. Flux is signed: it asks whether the field crosses toward the positive side or away
+      from it. The Möbius strip has no globally consistent positive side, so the global flux integral
+      <m>\iint_S \mathbf F\cdot\widehat{\mathbf n}\,dS</m> is undefined.
     </p>
 
-    <p>The obstruction is the lack of a global surface orientation.</p>
     <exercise xml:id="checkpoint-15-8-mobius-area-vs-flux">
-      <title>Why does area survive but flux does not?</title>
+      <title>Which quantities survive the twist?</title>
       <statement>
         <p>
-          On a Möbius strip the scalar surface integral <m>\iint_S f\,dS</m> is
-          perfectly well defined, yet the flux integral
-          <m>\iint_S \mathbf F\cdot\widehat{\mathbf n}\,dS</m> is not. What feature of
-          flux, which area simply does not have, is the one that fails on a one-sided
-          surface?
+          A Möbius strip <m>S</m> is made of thin sheet metal and stands in a steady wind
+          <m>\mathbf F</m>. Which of these quantities are well defined?
+        </p>
+        <p>
+          <ol>
+            <li><p>The area of <m>S</m></p></li>
+            <li><p>The mass of <m>S</m>, for a density <m>\rho</m> in kilograms per square meter</p></li>
+            <li><p>The flux of <m>\mathbf F</m> through <m>S</m></p></li>
+            <li><p>The flux of <m>\mathbf F</m> through the strip after we cut it open along the segment <m>u=0</m> and choose a normal at one point</p></li>
+          </ol>
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Think about what each integral asks at a point. Does measuring a little patch of
-          area require you to know which way the patch faces?
+          The Möbius strip has no continuous choice of normal on the whole strip. Which of these
+          quantities ask for a normal, and which use area alone?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write the integrand of each quantity, and replace <m>\widehat{\mathbf n}</m> by
+          <m>-\widehat{\mathbf n}</m> in it. An integrand that stays the same needs no
+          orientation.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the fourth quantity, picture the strip after the cut as its parameter rectangle,
+          bent and twisted in space, with two separate ends. Start with a normal at one end and
+          carry it to the other. Does the arrow ever return to a point where another arrow has
+          already been chosen?
         </p>
       </hint>
     </exercise>
+
+    <aside xml:id="c15s8-connection-mobius-scissors">
+      <title>Connection: predict what the scissors will do</title>
+      <p>
+        Make a Möbius strip from a long paper strip of length <m>L</m>: give one end a half twist and tape
+        it to the other. Before cutting anything, use <xref ref="c15s8-fig-mobius-rectangle"/> to answer
+        three questions. The only rule is that a point leaving the right end at height <m>v</m> enters the
+        left end at height <m>-v</m>.
+      </p>
+      <p>
+        <em>How many edges does it have?</em> Follow the top edge. At the right end it continues as the
+        bottom edge, and after a second lap it returns to its start. The strip has one edge, of length
+        <m>2L</m>.
+      </p>
+      <p>
+        <em>What happens if we cut along the center line?</em> The upper half leaves the right end and
+        continues as the lower half. The two halves are therefore still one piece: a single band of length
+        <m>2L</m> and half the width. One trip around the new band is two laps of the old strip, so a normal
+        vector is reversed twice and comes back unchanged. The new band has two sides.
+      </p>
+      <p>
+        <em>What if we cut one third of the way in from the edge?</em> The cut starts in the upper part,
+        returns after a lap in the lower part, and closes up after two laps. It separates the middle third
+        from the two outer thirds. The middle third is glued to itself with a half twist, so it is a
+        Möbius strip of length <m>L</m>. The outer thirds join into one two-sided band of length
+        <m>2L</m>.
+      </p>
+      <p>
+        Now take paper and scissors and check the predictions. The last cut holds a surprise that the
+        rectangle does not show: the two pieces come apart linked, like two rings of a chain. The rectangle
+        describes the surface itself, and the linking belongs to the way the surface sits in space.
+        Engineers have used the one-sided strip too. A conveyor belt with a half twist wears evenly over its
+        whole surface.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c15s8-hidden-singularity">
-    <title>A field with nonzero flux because of a hidden singularity</title>
+    <title>A hidden singularity: where the field must be defined</title>
 
     <p>
       The divergence theorem says
-      <md>\iint_{\partial E}\mathbf F\cdot\widehat{\mathbf n}\,dS = \iiint_E \nabla\cdot\mathbf F\,dV.</md>
-      But the field must be defined and differentiable throughout the solid <m>E</m>, not
-      only on its boundary.
+      <md>\iint_{\partial E}\mathbf F\cdot\widehat{\mathbf n}\,dS = \iiint_E \nabla\cdot\mathbf F\,dV,</md>
+      for a field with continuous first partial derivatives throughout the solid <m>E</m>. Checking the
+      field on the boundary alone leaves room for a surprise inside.
     </p>
 
     <p>
       Consider again
-      <md>\mathbf G(x,y,z) = \frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}.</md>
-      Away from the origin,
-      <md>\nabla\cdot\mathbf G=0.</md>
-      Now take the sphere <m>S_a</m> of radius <m>a</m>, oriented outward. On the sphere,
-      <md>\widehat{\mathbf n}=\frac{(x,y,z)}{a},</md>
+      <md>\mathbf G(x,y,z) = \frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}},</md>
+      with <m>\nabla\cdot\mathbf G=0</m> away from the origin. On the sphere <m>S_a</m> of radius
+      <m>a</m>, oriented outward, <m>\widehat{\mathbf n}=\frac{(x,y,z)}{a}</m> and
+      <m>\mathbf G=\frac{(x,y,z)}{a^3}</m>. As in
+      <xref ref="sec-15-divergence-and-the-divergence-theorem"/>,
+      <md>\mathbf G\cdot\widehat{\mathbf n} = \frac{x^2+y^2+z^2}{a^4} = \frac1{a^2},</md>
       and
-      <md>\mathbf G=\frac{(x,y,z)}{a^3}.</md>
-      Therefore
-      <md>
-        <mrow>\mathbf G\cdot\widehat{\mathbf n} \amp= \frac{(x,y,z)}{a^3}\cdot\frac{(x,y,z)}{a}</mrow>
-        <mrow>\amp= \frac{x^2+y^2+z^2}{a^4}</mrow>
-        <mrow>\amp= \frac{a^2}{a^4}</mrow>
-        <mrow>\amp= \frac1{a^2}.</mrow>
-      </md>
-      Thus
       <md>
         <mrow>\iint_{S_a}\mathbf G\cdot\widehat{\mathbf n}\,dS \amp= \frac1{a^2}\cdot 4\pi a^2</mrow>
         <mrow>\amp= 4\pi.</mrow>
@@ -144,70 +183,91 @@
     </p>
 
     <p>
-      It would be tempting to say:
-      <md>\nabla\cdot\mathbf G=0, \qquad \text{so the flux should be }0.</md>
-      The origin is inside the sphere, and the field is not defined
-      there.
+      The field looks source-free on the sphere and at every point where the divergence formula applies,
+      and still <m>4\pi</m> units flow out. The origin, where <m>\mathbf G</m> is undefined, lies inside
+      the sphere and acts as a source. The flux through the boundary has detected a point that the
+      divergence formula cannot see.
     </p>
 
-    <p>
-      The missing point behaves like a source. The divergence calculation sees zero
-      everywhere it is allowed to look, but the flux through the sphere reveals that
-      something has been hidden inside.
-    </p>
     <exercise xml:id="checkpoint-15-8-hidden-singularity">
-      <title>Which hypothesis did the origin break?</title>
+      <title>Find the false step</title>
       <statement>
         <p>
-          Someone argues: since <m>\nabla\cdot\mathbf G=0</m> everywhere we computed it,
-          the divergence theorem forces the flux to be <m>0</m>, so the value <m>4\pi</m>
-          must be an arithmetic slip. Which exact hypothesis of the divergence theorem does
-          this argument quietly assume, and where in <m>E</m> does that hypothesis fail?
+          Let <m>S</m> be the sphere of radius <m>2</m> centered at the origin. Here is an argument that the
+          flux of <m>\mathbf G</m> through <m>S</m> is zero:
+        </p>
+        <p>
+          <ol>
+            <li><p>The sphere <m>S</m> is the outward oriented boundary of the ball <m>E</m> of radius <m>2</m>.</p></li>
+            <li><p>At every point where <m>\mathbf G</m> is defined, <m>\nabla\cdot\mathbf G=0</m>.</p></li>
+            <li><p>The divergence theorem on <m>E</m> gives <m>\iint_S\mathbf G\cdot\widehat{\mathbf n}\,dS=\iiint_E0\,dV=0</m>.</p></li>
+          </ol>
+        </p>
+        <p>
+          Which step is false, and which hypothesis does it violate? Then find the flux of <m>\mathbf G</m>
+          through the sphere of radius <m>1</m> centered at <m>(3,0,0)</m>.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The theorem asks for something to be true <em>throughout</em> the solid, not just
-          on the boundary. Look at the single point the sphere encloses.
+          The divergence theorem looks at the whole solid, including points far from its
+          surface. Where is <m>\mathbf G=\frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}</m> undefined?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Take the three steps one at a time and ask of each what it claims and what it needs.
+          For each of the two spheres, describe the solid ball that it bounds and find out
+          whether the origin belongs to it.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the second sphere, compare the distance from the origin to the center
+          <m>(3,0,0)</m> with the radius <m>1</m>. Then ask whether the divergence theorem may
+          be used on this ball, and what it gives.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          This section computed the flux through every sphere centered at the origin directly,
+          and your false step should explain why the argument misses that value. For the second
+          sphere, find the sign of <m>\mathbf G\cdot\widehat{\mathbf n}</m> at <m>(2,0,0)</m>
+          and at <m>(4,0,0)</m>. Your flux should fit what these signs say about flow in and
+          flow out.
         </p>
       </hint>
     </exercise>
   </subsection>
 
   <subsection xml:id="c15s8-incompatible-orientations">
-    <title>Stokes' theorem with incompatible orientations</title>
+    <title>Matching orientations in Stokes' theorem</title>
 
     <p>
       Stokes' theorem needs the orientation of the surface and the orientation of its
-      boundary to match.
-    </p>
-
-    <p>
-      Let
-      <md>\mathbf F(x,y,z)=\left(-\frac y2,\frac x2,0\right).</md>
-      Then
-      <md>\nabla\times\mathbf F=(0,0,1).</md>
-      Let <m>D</m> be the unit disk in the plane <m>z=0</m>, oriented upward. Then
+      boundary to match. Let
+      <m>\mathbf F(x,y,z)=\left(-\frac y2,\frac x2,0\right)</m>, with
+      <m>\nabla\times\mathbf F=(0,0,1)</m>, and
+      let <m>D</m> be the unit disk in the plane <m>z=0</m>, oriented upward. Then
       <md>
         <mrow>\iint_D(\nabla\times\mathbf F)\cdot\widehat{\mathbf n}\,dS \amp= \iint_D(0,0,1)\cdot(0,0,1)\,dS</mrow>
         <mrow>\amp= \pi.</mrow>
       </md>
-    </p>
-
-    <p>
       The upward orientation gives the boundary circle the counterclockwise orientation as
-      seen from above. With that direction,
-      <md>\oint_{\partial D}\mathbf F\cdot d\mathbf r=\pi.</md>
+      seen from above, and with that direction <m>\oint_{\partial D}\mathbf F\cdot d\mathbf r=\pi</m>.
     </p>
 
     <p>
-      But now walk around the same circle clockwise. A convenient parametrization is
-      <md>\mathbf r(t)=(\cos t,-\sin t,0), \qquad 0\le t\le2\pi.</md>
+      Now walk around the same circle clockwise, with
+      <m>\mathbf r(t)=(\cos t,-\sin t,0)</m>, <m>0\le t\le2\pi</m>.
       Then
-      <md>\mathbf r'(t)=(-\sin t,-\cos t,0),</md>
-      and
-      <md>\mathbf F(\mathbf r(t)) = \left(\frac{\sin t}{2},\frac{\cos t}{2},0\right).</md>
-      So
+      <md>\mathbf r'(t)=(-\sin t,-\cos t,0)\qquad\text{and}\qquad
+      \mathbf F(\mathbf r(t)) = \left(\frac{\sin t}{2},\frac{\cos t}{2},0\right),</md>
+      so
       <md>
         <mrow>\oint_C\mathbf F\cdot d\mathbf r \amp= \int_0^{2\pi} \left(\frac{\sin t}{2},\frac{\cos t}{2},0\right) \cdot (-\sin t,-\cos t,0) \,dt</mrow>
         <mrow>\amp= -\frac12\int_0^{2\pi}1\,dt</mrow>
@@ -216,52 +276,70 @@
     </p>
 
     <p>
-      The line integral is now
-      <md>-\pi,</md>
-      but the upward surface integral is still
-      <md>\pi.</md>
-      There is no contradiction. The clockwise boundary is not compatible with the upward
-      normal. It would be compatible with the downward normal.
+      The line integral is now <m>-\pi</m>, and the upward surface integral is still <m>\pi</m>. Stokes'
+      theorem makes no claim about this pair, because the clockwise circle is the compatible boundary of
+      the disk with the downward normal. When two sides of the theorem differ by exactly a sign, check the
+      orientations first.
     </p>
 
-    <p>The clockwise boundary is incompatible with the chosen upward normal.</p>
     <exercise xml:id="checkpoint-15-8-orientation-match">
-      <title>No contradiction, but why not?</title>
+      <title>Repair the sign</title>
       <statement>
         <p>
-          Here the surface integral gave <m>\pi</m> while the boundary integral gave
-          <m>-\pi</m>, and yet we insist Stokes' theorem is unharmed. What unstated
-          compatibility condition between the surface's normal and the boundary's direction
-          had to hold for the two numbers to be required to agree?
+          In the computation above the surface integral is <m>\pi</m> and the line integral is
+          <m>-\pi</m>.
+        </p>
+        <p>
+          <ol>
+            <li><p>Describe two different repairs, each changing one choice, that make the two sides equal. Give the common value in each case.</p></li>
+            <li><p>What happens if we make both changes at once?</p></li>
+          </ol>
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Ask which boundary direction the <em>upward</em> normal actually pairs with. The
-          clockwise loop is the boundary of which orientation?
+          Stokes' theorem ties two choices together: the normal of the disk and the direction of
+          travel along the circle. In the computation above, these two choices do not fit each
+          other.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Decide which side of the equation each choice controls. Then change one choice at a
+          time and see what happens to that side.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Make a table with two rows for the normal, up and down, and two columns for the walk,
+          counterclockwise and clockwise. In each of the four boxes write the surface integral
+          and the line integral, and mark the boxes where they agree.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Point your right thumb along the normal in each box of the table. The curled fingers
+          should show the direction of travel exactly in the boxes that you marked.
         </p>
       </hint>
     </exercise>
   </subsection>
 
   <subsection xml:id="c15s8-inner-boundary">
-    <title>The divergence theorem on a region with an inner boundary</title>
+    <title>Counting every boundary piece: a region with a hole</title>
 
     <p>
-      A region with a hole has more than one boundary piece. The divergence theorem counts
-      all of them.
-    </p>
-
-    <p>
-      Let <m>E</m> be the spherical shell
+      A region with a hole has more than one boundary piece, and the divergence theorem counts
+      all of them. Let <m>E</m> be the spherical shell
       <md>b\le r\le a, \qquad 0\lt b\lt a,</md>
-      where
-      <md>r=\sqrt{x^2+y^2+z^2}.</md>
-      Its boundary has two pieces:
-      <md>S_a:\ r=a, \qquad S_b:\ r=b.</md>
-      The outward normal on the outer sphere <m>S_a</m> points away from the origin. The
-      outward normal on the inner sphere <m>S_b</m>, for the shell, points toward the
-      origin.
+      where <m>r=\sqrt{x^2+y^2+z^2}</m>. Its boundary consists of the outer sphere <m>S_a</m>, where
+      <m>r=a</m>, and the inner sphere <m>S_b</m>, where <m>r=b</m>. On <m>S_a</m> the outward normal points
+      away from the origin. On <m>S_b</m> the outward normal, for the shell, points toward the
+      origin, because outward means out of the material.
     </p>
 
     <figure xml:id="c15s8-fig-shell-outward-normals">
@@ -289,10 +367,7 @@
     </figure>
 
     <p>
-      Take the field
-      <md>\mathbf F(x,y,z)=(x,y,z).</md>
-      Then
-      <md>\nabla\cdot\mathbf F=3.</md>
+      Take <m>\mathbf F(x,y,z)=(x,y,z)</m>, with <m>\nabla\cdot\mathbf F=3</m>.
       The divergence theorem gives
       <md>
         <mrow>\iint_{\partial E}\mathbf F\cdot\widehat{\mathbf n}\,dS \amp= \iiint_E 3\,dV</mrow>
@@ -301,23 +376,13 @@
       </md>
     </p>
 
-    <p>Now check the boundary pieces.</p>
-
     <p>
-      On <m>S_a</m>,
-      <md>\widehat{\mathbf n}=\frac{(x,y,z)}{a},</md>
-      so
-      <md>\mathbf F\cdot\widehat{\mathbf n}=a.</md>
-      Thus
+      Now check the boundary pieces. On <m>S_a</m>, <m>\widehat{\mathbf n}=\frac{(x,y,z)}{a}</m> and
+      <m>\mathbf F\cdot\widehat{\mathbf n}=a</m>, so
       <md>\iint_{S_a}\mathbf F\cdot\widehat{\mathbf n}\,dS = a\cdot4\pi a^2 = 4\pi a^3.</md>
-    </p>
-
-    <p>
-      On the inner sphere <m>S_b</m>, the outward normal for the shell is
-      <md>-\frac{(x,y,z)}{b}.</md>
-      So
-      <md>\mathbf F\cdot\widehat{\mathbf n} = (x,y,z)\cdot\left(-\frac{(x,y,z)}{b}\right) = -b.</md>
-      Thus
+      On <m>S_b</m>, the outward normal for the shell is <m>-\frac{(x,y,z)}{b}</m>, so
+      <md>\mathbf F\cdot\widehat{\mathbf n} = (x,y,z)\cdot\left(-\frac{(x,y,z)}{b}\right) = -b</md>
+      and
       <md>\iint_{S_b}\mathbf F\cdot\widehat{\mathbf n}\,dS = -b\cdot4\pi b^2 = -4\pi b^3.</md>
       Adding both pieces gives
       <md>4\pi a^3-4\pi b^3 = 4\pi(a^3-b^3),</md>
@@ -325,53 +390,95 @@
     </p>
 
     <p>
-      If we forget the inner boundary, we get
-      <md>4\pi a^3,</md>
-      which is wrong. A hole has a boundary, and its outward direction is the one that
-      points out of the material region, not out of the hole's center.
+      The outer sphere alone gives <m>4\pi a^3</m>, the answer for the full ball. The inner sphere
+      subtracts <m>4\pi b^3</m>, which is the contribution of the hole.
     </p>
+
+    <exercise xml:id="checkpoint-15-8-inner-sphere">
+      <title>The wall of the hole</title>
+      <statement>
+        <p>
+          Let <m>E</m> be the shell <m>1\le r\le2</m>, with its outward orientation, and let
+          <m>\mathbf G=\frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}</m>. What does the inner sphere <m>r=1</m>
+          contribute to the flux through <m>\partial E</m>?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>4\pi</m></p></statement>
+          <feedback><p>This uses the normal that points away from the origin. On the inner sphere, that direction points into the material of <m>E</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>0</m></p></statement>
+          <feedback><p>Zero is the total over both spheres. The inner sphere alone has nonzero flux.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>-1</m></p></statement>
+          <feedback><p>This is the value of <m>\mathbf G\cdot\widehat{\mathbf n}</m> at each point. Multiply by the area of the sphere.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>-4\pi</m></p></statement>
+          <feedback><p>The outward normal of the shell points toward the origin there, against the field. The integrand is <m>-1</m> and the area is <m>4\pi</m>.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The outward normal of a solid points out of its material. The shell is the material
+          here. Standing on the inner sphere, which way is out?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          On <m>r=1</m> the field is <m>\mathbf G=(x,y,z)</m>. Write the outward unit normal of
+          the shell at such a point, take the dot product with <m>\mathbf G</m>, and multiply
+          the constant result by the area of the sphere.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c15s8-common-pattern">
-    <title>The common pattern in the warnings</title>
+    <title>Four checks before using an integral theorem</title>
 
-    <p>The warnings all say the same thing in different clothes.</p>
+    <p>
+      The four examples turn into a short routine. Before applying Stokes' theorem or the divergence
+      theorem, go through this list.
+    </p>
 
     <table xml:id="c15s8-tab-warning-pattern">
-      <title>The four warnings and what each one breaks.</title>
+      <title>Four checks and what each one secures.</title>
       <tabular>
+        <col width="48%"/>
+        <col width="45%"/>
         <row header="yes" bottom="medium">
-          <cell>Mistake</cell>
-          <cell>What breaks</cell>
+          <cell><p>Check</p></cell>
+          <cell><p>What it secures</p></cell>
         </row>
         <row>
-          <cell>Surface is not orientable</cell>
-          <cell>no global signed flux</cell>
+          <cell><p>The surface has a continuous unit normal on each smooth piece, matched across shared edges</p></cell>
+          <cell><p>signed flux has a meaning on the whole surface</p></cell>
         </row>
         <row>
-          <cell>Field has a hidden singularity</cell>
-          <cell>the theorem cannot see inside</cell>
+          <cell><p>The field is smooth throughout the region</p></cell>
+          <cell><p>the derivative integral includes every source</p></cell>
         </row>
         <row>
-          <cell>Boundary orientation is incompatible</cell>
-          <cell>the sign reverses</cell>
+          <cell><p>The boundary direction matches the normal</p></cell>
+          <cell><p>both sides of the equation have the same sign</p></cell>
         </row>
         <row>
-          <cell>Inner boundary is ignored</cell>
-          <cell>part of <m>\partial E</m> is missing</cell>
+          <cell><p>Every boundary component is included</p></cell>
+          <cell><p>the boundary integral covers all of <m>\partial S</m> or <m>\partial E</m></p></cell>
         </row>
       </tabular>
     </table>
 
     <p>
-      The formulas are powerful because they are precise. They are also unforgiving for
-      the same reason.
-    </p>
-
-    <p>
-      Now we can step back and put the chapter in one place: surface area, flux, curl,
-      divergence, and the three-dimensional versions of the Fundamental Theorem of
-      Calculus.
+      Many computations that seem to contradict a theorem are resolved by one line of this table. The next
+      section puts the whole chapter in one place: surface area, flux, curl, divergence, and the
+      three-dimensional versions of the Fundamental Theorem of Calculus.
     </p>
   </subsection>
 </section>

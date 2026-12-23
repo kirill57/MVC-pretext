@@ -50,9 +50,8 @@
   <subsection xml:id="appC-ops-addition">
     <title>Addition</title>
 
-    <p>Matrices can be added only when they have the same size.</p>
-
     <p>
+      Matrices of the same size add entry by entry:
       <md>
         \boxed{
         (A+B)_{ij}=a_{ij}+b_{ij}.
@@ -65,6 +64,7 @@
     <title>Scalar multiplication</title>
 
     <p>
+      A scalar multiplies every entry:
       <md>
         \boxed{
         (cA)_{ij}=c\,a_{ij}.
@@ -86,7 +86,7 @@
     </p>
 
     <p>
-      The <m>i</m>th component is
+      The <m>i</m>th component is row <m>i</m> of <m>A</m> dotted with <m>\mathbf x</m>:
       <md>
         \boxed{
         (A\mathbf x)_i
@@ -97,7 +97,7 @@
     </p>
 
     <p>
-      Equivalently,
+      The same product read by columns is a linear combination:
       <md>
         \boxed{
         A\mathbf x
@@ -122,7 +122,8 @@
     </p>
 
     <p>
-      The entry in row <m>i</m>, column <m>j</m> is
+      The entry in row <m>i</m>, column <m>j</m> is row <m>i</m> of <m>A</m> dotted with column
+      <m>j</m> of <m>B</m>:
       <md>
         \boxed{
         (AB)_{ij}
@@ -133,13 +134,50 @@
     </p>
 
     <p>
-      Matrix multiplication means composition of linear maps:
+      Multiplying matrices composes linear maps. The factor next to <m>\mathbf x</m> acts
+      first:
       <md>
         \boxed{
         A(B\mathbf x)=(AB)\mathbf x.
         }
       </md>
     </p>
+
+    <exercise xml:id="checkpoint-appC-which-products-exist">
+      <title>Self-check: which products exist?</title>
+      <statement>
+        <p>
+          Let <m>A</m> be <m>2\times3</m>, let <m>B</m> be <m>3\times2</m>, and let <m>C</m> be
+          <m>2\times2</m>. Give the size of each product that exists:
+          <m>AB</m>, <m>BA</m>, <m>AC</m>, <m>CA</m>, <m>A^TA</m>.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each entry of a product is a row of the left factor dotted with a column of the right
+          factor. That works when the rows of the left factor are as long as the columns of the
+          right factor.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write the two sizes side by side in the order of the product, for example
+          <m>(2\times3)(3\times2)</m> for <m>AB</m>. The inner numbers must match, and the outer
+          numbers give the size. For <m>A^T</m>, exchange the two numbers of <m>A</m> first.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          A <m>p\times q</m> matrix takes in vectors with <m>q</m> components and returns
+          vectors with <m>p</m> components. Read each product as two maps in a row, right factor
+          first, and compare with your list. The product <m>A^TA</m> equals its own transpose,
+          so its size should be square.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="appC-ops-identity-matrix">
@@ -161,7 +199,7 @@
     </p>
 
     <p>
-      It satisfies
+      It leaves every vector unchanged:
       <md>
         \boxed{
         I_n\mathbf x=\mathbf x.
@@ -206,9 +244,8 @@
   <subsection xml:id="appC-ops-transpose">
     <title>Transpose</title>
 
-    <p>The transpose of <m>A</m> is <m>A^T</m>. Rows become columns.</p>
-
     <p>
+      The transpose <m>A^T</m> turns the rows of <m>A</m> into columns:
       <md>
         \boxed{
         (A^T)_{ij}=a_{ji}.
@@ -217,27 +254,14 @@
     </p>
 
     <p>
-      Rules:
+      When the sizes match, transposes satisfy
       <md>
-        \boxed{
-        (A+B)^T=A^T+B^T
-        }
+        <mrow>\boxed{(A+B)^T=A^T+B^T}</mrow>
+        <mrow>\boxed{(cA)^T=cA^T}</mrow>
+        <mrow>\boxed{(AB)^T=B^T A^T}</mrow>
+        <mrow>\boxed{(A^T)^T=A.}</mrow>
       </md>
-      <md>
-        \boxed{
-        (cA)^T=cA^T
-        }
-      </md>
-      <md>
-        \boxed{
-        (AB)^T=B^T A^T
-        }
-      </md>
-      <md>
-        \boxed{
-        (A^T)^T=A.
-        }
-      </md>
+      The transpose of a product reverses the order of the factors.
     </p>
   </subsection>
 
@@ -253,28 +277,32 @@
       </md>
     </p>
 
-    <p>Symmetric matrices are especially important for Hessians and quadratic forms.</p>
+    <p>
+      The entries mirror across the main diagonal. Hessian matrices of <m>C^2</m> functions are
+      symmetric, and every quadratic form has a symmetric matrix.
+    </p>
   </subsection>
 
   <subsection xml:id="appC-ops-common-warnings">
-    <title>Common warnings</title>
+    <title>Points to check</title>
 
-    <warning xml:id="appC-ops-warning-noncommutative">
+    <note xml:id="appC-ops-warning-noncommutative">
       <p>
-        Matrix multiplication is usually not commutative:
-        <md>
-          \boxed{
-          AB\ne BA
-          \quad\text{in general}.
-          }
-        </md>
+        <ul>
+          <li><p>
+            Check the sizes first. The product <m>AB</m> requires as many columns in <m>A</m> as
+            rows in <m>B</m>.
+          </p></li>
+          <li><p>
+            Check each order separately. The product <m>AB</m> may exist while <m>BA</m> is
+            undefined, and when both exist they may have different sizes.
+          </p></li>
+          <li><p>
+            Keep the order you were given. Matrix multiplication is usually not commutative:
+            <md>\boxed{AB\ne BA\quad\text{in general}.}</md>
+          </p></li>
+        </ul>
       </p>
-
-      <p>The product <m>AB</m> may exist even when <m>BA</m> does not.</p>
-
-      <p>If both <m>AB</m> and <m>BA</m> exist, they may have different sizes.</p>
-
-      <p>Always check dimensions before multiplying.</p>
-    </warning>
+    </note>
   </subsection>
 </section>

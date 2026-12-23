@@ -5,11 +5,12 @@
 
   <introduction>
 <p>
-    The determinant gave us signed area and signed volume. The sign records orientation. When we swapped two directions, the parallelogram stayed the
-    same, but its orientation reversed:
+    Determinants gave us signed area and signed volume, with a sign that reverses whenever two directions are
+    swapped:
     <md>\det[\mathbf u\ \mathbf v]=-\det[\mathbf v\ \mathbf u].</md>
-    Now we give that sign-changing behavior a name. It is the first step toward
-    differential forms.
+    In this section we give that behavior a name, show that it determines area almost completely, and build a
+    product around it. This is the first step toward differential forms, the objects that we will integrate over
+    curves, surfaces, and solids.
   </p>
 
   </introduction>
@@ -18,32 +19,19 @@
     <title>Area as a bilinear alternating measurement</title>
 
     <p>
-      A carpenter lays a small slanted tile on the floor. One side of the tile follows the
-      vector
-      <md>\mathbf u=(3,1),</md>
-      and the adjacent side follows
-      <md>\mathbf v=(1,2).</md>
-      The signed area of the parallelogram is
+      A carpenter lays a small slanted tile on the floor. One side of the tile follows the vector
+      <m>\mathbf u=(3,1)</m>, and the adjacent side follows <m>\mathbf v=(1,2)</m>. The signed area of the tile is
       <md>\det[\mathbf u\ \mathbf v]=\begin{vmatrix}3&amp;1\\1&amp;2\end{vmatrix}=3\cdot2-1\cdot1=5.</md>
-    </p>
-
-    <p>
-      The tile has ordinary area <m>5</m>. It also has positive orientation because the
-      ordered pair
-      <md>\mathbf u,\mathbf v</md>
-      turns counterclockwise.
-    </p>
-
-    <p>
-      If we walk around the same tile in the opposite order, the signed area becomes
+      The turn from <m>\mathbf u</m> to <m>\mathbf v</m> is counterclockwise, so the sign is positive. Listing the
+      sides in the opposite order gives
       <md>\det[\mathbf v\ \mathbf u]=\begin{vmatrix}1&amp;3\\2&amp;1\end{vmatrix}=1\cdot1-2\cdot3=-5.</md>
-      The tile did not shrink. Only the orientation changed.
+      The tile keeps its size, and its orientation reverses.
     </p>
 
     <figure xml:id="c2s7-fig-signed-area-orientation">
       <caption>The same parallelogram has opposite signed area when the order is reversed.</caption>
       <image width="80%">
-        <shortdescription>The same parallelogram has opposite signed area when the order is reversed.</shortdescription>
+        <shortdescription>Two copies of one parallelogram, labeled plus five for the order u, v and minus five for the order v, u.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.75, &gt;=stealth]
             \begin{scope}
@@ -55,8 +43,8 @@
                 \coordinate (UV) at (4,3);
 
                 \draw[fill=gray!12] (O) -- (U) -- (UV) -- (V) -- cycle;
-                \draw[-&gt;, very thick] (O) -- (U) node[midway, below] {\(\mathbf u\)};
-                \draw[-&gt;, very thick] (O) -- (V) node[midway, left] {\(\mathbf v\)};
+                \draw[-&gt;, very thick] (O) -- (U) node[right] {\(\mathbf u\)};
+                \draw[-&gt;, very thick] (O) -- (V) node[above] {\(\mathbf v\)};
                 \draw[thick, dashed] (U) -- (UV);
                 \draw[thick, dashed] (V) -- (UV);
                 \node at (2.35,1.65) {\(+5\)};
@@ -72,8 +60,8 @@
                 \coordinate (UV) at (4,3);
 
                 \draw[fill=gray!12] (O) -- (V) -- (UV) -- (U) -- cycle;
-                \draw[-&gt;, very thick] (O) -- (V) node[midway, left] {\(\mathbf v\)};
-                \draw[-&gt;, very thick] (O) -- (U) node[midway, below] {\(\mathbf u\)};
+                \draw[-&gt;, very thick] (O) -- (V) node[above] {\(\mathbf v\)};
+                \draw[-&gt;, very thick] (O) -- (U) node[right] {\(\mathbf u\)};
                 \draw[thick, dashed] (U) -- (UV);
                 \draw[thick, dashed] (V) -- (UV);
                 \node at (2.35,1.65) {\(-5\)};
@@ -85,42 +73,18 @@
     </figure>
 
     <p>
-      The determinant also behaves linearly in each input. For example, split
-      <md>\mathbf u=(3,1)</md>
-      into
-      <md>\mathbf u=(3,0)+(0,1).</md>
-      Then
+      The determinant is also linear in each input. To see this for our tile, split its first side into a
+      horizontal and a vertical step, <m>\mathbf u=(3,0)+(0,1)</m>. Then
       <md>
         <mrow>\det[(3,1)\ \mathbf v]\amp=\det[(3,0)\ \mathbf v]+\det[(0,1)\ \mathbf v].</mrow>
       </md>
       With <m>\mathbf v=(1,2)</m>, this says
       <md>5=\begin{vmatrix}3&amp;1\\0&amp;2\end{vmatrix}+\begin{vmatrix}0&amp;1\\1&amp;2\end{vmatrix}=6+(-1).</md>
-      So signed area is additive in the first vector. It is also additive in the second
-      vector. Stretch one side by a factor of <m>c</m>, and the signed area is stretched by
-      the same factor.
+      The negative piece makes the sum come out right: the step <m>(0,1)</m> followed by <m>\mathbf v</m> turns
+      clockwise, so its area is subtracted. Signed area is additive in the second vector as well, and stretching
+      one side by a factor <m>c</m> multiplies the signed area by <m>c</m>. These two properties, linearity in
+      each input and a sign change under swapping, deserve names.
     </p>
-
-    <p>This is the pattern.</p>
-
-    <exercise xml:id="checkpoint-2-7-alternating-forces-zero">
-      <title>Why do repeated vector inputs give zero?</title>
-      <statement>
-        <p>
-          The word <term>alternating</term> means that swapping the two inputs reverses the
-          sign: <m>B(\mathbf v,\mathbf u)=-B(\mathbf u,\mathbf v)</m>. Think about what
-          this says geometrically for a parallelogram's signed area, and then explain why
-          feeding the <em>same</em> vector into both slots of this real-valued measurement must
-          give zero.
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Put <m>\mathbf u=\mathbf v</m> into the swap rule. You get
-          <m>B(\mathbf u,\mathbf u)=-B(\mathbf u,\mathbf u)</m>. What is the only number
-          equal to its own negative? Geometrically, a vector and itself span no area.
-        </p>
-      </hint>
-    </exercise>
 
     <definition xml:id="c2s7-def-bilinear-alternating">
       <title>Bilinear and alternating</title>
@@ -142,8 +106,12 @@
     </definition>
 
     <p>
-      The determinant in the plane is bilinear and alternating:
-      <md>\det[\mathbf u\ \mathbf v]=u_1v_2-u_2v_1.</md>
+      The last line follows from the swap rule: with <m>\mathbf v=\mathbf u</m>, it says that the number
+      <m>B(\mathbf u,\mathbf u)</m> equals its own negative, and only <m>0</m> does. Geometrically, a vector and
+      itself span no area. The determinant in the plane,
+      <md>\det[\mathbf u\ \mathbf v]=u_1v_2-u_2v_1,</md>
+      is bilinear and alternating. Are there other such measurements in the plane? The next theorem says that
+      there is essentially one.
     </p>
 
     <theorem xml:id="c2s7-thm-planar-alternating-bilinear">
@@ -186,95 +154,163 @@
       </proof>
     </theorem>
 
-    <p>The two hypotheses are real hypotheses.</p>
+    <p>
+      The constant <m>c</m> is the value assigned to the unit square, so choosing a unit of area fixes the whole
+      measurement. The theorem also explains where the determinant formula comes from. It is the only formula that
+      is linear in each side, changes sign under a swap, and gives the unit square the value <m>1</m>.
+    </p>
 
     <p>
-      First, bilinearity matters. Define
+      Each hypothesis carries part of the argument. For bilinearity, consider the cube of the area,
       <md>B(\mathbf u,\mathbf v)=(u_1v_2-u_2v_1)^3.</md>
-      Swapping <m>\mathbf u</m> and <m>\mathbf v</m> changes the sign, so this function is
-      alternating. But it is not bilinear. For example,
-      <md>B(\mathbf e_1,\mathbf e_2)=1,</md>
-      while
-      <md>B(2\mathbf e_1,\mathbf e_2)=8.</md>
-      A bilinear function would have given <m>2</m>, not <m>8</m>. So this is not a constant
-      multiple of signed area.
+      Swapping <m>\mathbf u</m> and <m>\mathbf v</m> changes its sign, so this function is alternating. However,
+      <md>B(\mathbf e_1,\mathbf e_2)=1\qquad\text{and}\qquad B(2\mathbf e_1,\mathbf e_2)=8,</md>
+      while a bilinear function would give <m>2</m> in the second case. For the alternating property, consider the
+      dot product <m>D(\mathbf u,\mathbf v)=\mathbf u\cdot\mathbf v</m>. It is bilinear, and
+      <m>D(\mathbf e_1,\mathbf e_1)=1</m>, where an alternating measurement gives <m>0</m>. The dot product measures
+      alignment. For vectors of given lengths, it is largest in size exactly where the area vanishes.
     </p>
 
-    <p>
-      Second, alternating matters. The dot product
-      <md>D(\mathbf u,\mathbf v)=\mathbf u\cdot\mathbf v</md>
-      is bilinear, but it is not alternating. Indeed,
-      <md>D(\mathbf e_1,\mathbf e_1)=1,</md>
-      while an alternating measurement must give
-      <md>B(\mathbf e_1,\mathbf e_1)=0.</md>
-      The dot product measures alignment, not oriented area.
-    </p>
+    <exercise xml:id="checkpoint-2-7-alternating-forces-zero">
+      <title>One value determines everything</title>
+      <statement>
+        <p>
+          Suppose <m>B</m> is a bilinear alternating measurement in the plane with
+          <m>B(\mathbf e_1,\mathbf e_2)=4</m>. Find
+          <md>B(\mathbf e_2,\mathbf e_1),\qquad B(\mathbf u,\mathbf u),\qquad B(\mathbf u,\mathbf v)</md>
+          for <m>\mathbf u=(3,1)</m> and <m>\mathbf v=(1,2)</m>.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          One value fixes a bilinear alternating measurement in the plane. The swap rule and
+          linearity carry the value on <m>(\mathbf e_1,\mathbf e_2)</m> to every other pair.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          For <m>B(\mathbf e_2,\mathbf e_1)</m>, apply the swap rule. For
+          <m>B(\mathbf u,\mathbf u)</m>, swap the two equal inputs and compare the value before
+          and after.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Expand <m>B(3\mathbf e_1+\mathbf e_2,\ \mathbf e_1+2\mathbf e_2)</m> into four terms,
+          with the coefficients in front. Two of the terms have equal inputs, and the other two
+          use the values you already know.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          By the theorem, <m>B(\mathbf u,\mathbf v)</m> is the constant
+          <m>B(\mathbf e_1,\mathbf e_2)</m> times the signed area <m>u_1v_2-u_2v_1</m>. Compute
+          it this way and compare.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-2-7-spot-the-area">
+      <title>Which one measures area?</title>
+      <statement>
+        <p>
+          Which of these functions of <m>\mathbf u=(u_1,u_2)</m> and <m>\mathbf v=(v_1,v_2)</m> is bilinear and
+          alternating?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>u_1v_2+u_2v_1</m></p></statement>
+          <feedback><p>This function is bilinear, and swapping the inputs leaves it unchanged. It gives <m>B(\mathbf u,\mathbf u)=2u_1u_2</m>, which is usually nonzero.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>|u_1v_2-u_2v_1|</m></p></statement>
+          <feedback><p>This is ordinary area. A swap leaves it unchanged, and replacing <m>\mathbf u</m> by <m>-\mathbf u</m> leaves it unchanged too, so it is neither alternating nor linear.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>3u_2v_1-3u_1v_2</m></p></statement>
+          <feedback><p>This is <m>-3</m> times signed area. Each term contains one component of each vector, and a swap changes the sign.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>u_1u_2-v_1v_2</m></p></statement>
+          <feedback><p>A swap changes the sign, but doubling <m>\mathbf u</m> turns <m>u_1u_2</m> into <m>4u_1u_2</m>, so the function is not linear in <m>\mathbf u</m>.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          An alternating function changes its sign when the two vectors trade places. A bilinear
+          function doubles when one of the vectors is doubled. The formula you want passes both
+          tests.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          In each formula, exchange the letters <m>u</m> and <m>v</m> and compare with the
+          original. Then replace <m>u_1,u_2</m> by <m>2u_1,2u_2</m> and also by
+          <m>-u_1,-u_2</m>, and see what happens to the value.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c2s7-subsec-coordinate-measurements">
     <title>The coordinate measurements <m>dx</m>, <m>dy</m>, and <m>dz</m></title>
 
     <p>
-      The determinant formula
-      <md>u_1v_2-u_2v_1</md>
-      has two parts. It uses the <m>x</m>-component of one vector and the <m>y</m>-component
-      of the other, then subtracts the same measurement with the roles reversed.
-    </p>
-
-    <p>
-      To name those component measurements, we write
+      The determinant formula <m>u_1v_2-u_2v_1</m> uses the <m>x</m>-component of one vector and the
+      <m>y</m>-component of the other, and then subtracts the same measurement with the roles reversed. To name
+      these component measurements, we write
       <md>dx(a,b)=a,\qquad dy(a,b)=b.</md>
-      So <m>dx</m> reads the <m>x</m>-component of a vector, and <m>dy</m> reads the
-      <m>y</m>-component.
-    </p>
-
-    <p>
-      For example, if
-      <md>\mathbf u=(3,1),\qquad \mathbf v=(1,2),</md>
-      then
-      <md>dx(\mathbf u)=3,\qquad dy(\mathbf u)=1,</md>
-      and
-      <md>dx(\mathbf v)=1,\qquad dy(\mathbf v)=2.</md>
-    </p>
-
-    <p>
-      These are the first examples of <term>1-forms</term>: objects that take one vector and
-      return one number. Later, a 1-form like
-      <md>P\,dx+Q\,dy</md>
-      will be the kind of object we integrate along a curve. For now, <m>dx</m> and
-      <m>dy</m> are simply coordinate-measuring devices.
-    </p>
-
-    <p>
-      In space we also have
+      So <m>dx</m> reads the <m>x</m>-component of a vector, and <m>dy</m> reads the <m>y</m>-component. For
+      <m>\mathbf u=(3,1)</m> and <m>\mathbf v=(1,2)</m>,
+      <md>dx(\mathbf u)=3,\qquad dy(\mathbf u)=1,\qquad dx(\mathbf v)=1,\qquad dy(\mathbf v)=2.</md>
+      In space there is a third measurement,
       <md>dz(a,b,c)=c.</md>
     </p>
+
+    <p>
+      These are the first examples of <term>1-forms</term>: objects that take one vector, return one number, and
+      do so linearly. New 1-forms arise by combining the basic ones with coefficients.
+    </p>
+
+    <example xml:id="c2s7-ex-work-is-a-one-form">
+      <title>Work is measured by a 1-form</title>
+      <statement>
+        <p>
+          A constant force <m>\mathbf F=(6,8)</m> acts on a moving object. For a displacement
+          <m>\mathbf d=(a,b)</m>, the work is <m>\mathbf F\cdot\mathbf d=6a+8b</m>. In the new notation, the work
+          is the value of the 1-form
+          <md>6\,dx+8\,dy</md>
+          on the displacement. For <m>\mathbf d=(3,4)</m>,
+          <md>(6\,dx+8\,dy)(\mathbf d)=6\cdot3+8\cdot4=50,</md>
+          the same number we found for the sled in <xref ref="sec-2-the-dot-product"/>. The force has become a
+          measuring device waiting for a displacement. When the force changes from point to point and the path
+          bends, the expression <m>P\,dx+Q\,dy</m> will measure the work over each tiny step, and adding these
+          measurements will give an integral along the curve.
+        </p>
+      </statement>
+    </example>
   </subsection>
 
   <subsection xml:id="c2s7-subsec-why-dxdy-not-multiplication">
-    <title>Why <m>dx\,dy</m> should not mean ordinary multiplication</title>
+    <title>From <m>dx</m> and <m>dy</m> to an area measurement</title>
 
     <p>
-      A parallelogram has two side vectors. So an area measurement must take two vector
-      inputs, not one.
-    </p>
-
-    <p>
-      If
-      <md>\mathbf u=(3,1),\qquad \mathbf v=(1,2),</md>
-      then ordinary multiplication might tempt us to write
-      <md>dx(\mathbf u)\,dy(\mathbf v)=3\cdot2=6.</md>
-      But the signed area is not <m>6</m>. It is
-      <md>3\cdot2-1\cdot1=5.</md>
-      The missing piece is the swapped product:
+      A parallelogram has two side vectors, so an area measurement takes two inputs. Take again
+      <m>\mathbf u=(3,1)</m> and <m>\mathbf v=(1,2)</m>, with signed area <m>5</m>. The ordinary product
+      <md>dx(\mathbf u)\,dy(\mathbf v)=3\cdot2=6</md>
+      is close, and too large by the product with the roles reversed,
       <md>dy(\mathbf u)\,dx(\mathbf v)=1\cdot1=1.</md>
       Signed area is the difference:
-      <md>dx(\mathbf u)\,dy(\mathbf v)-dy(\mathbf u)\,dx(\mathbf v).</md>
+      <md>dx(\mathbf u)\,dy(\mathbf v)-dy(\mathbf u)\,dx(\mathbf v)=6-1=5.</md>
+      This difference has its own symbol.
     </p>
-
-    <p>This difference is important enough to get its own symbol.</p>
-
-
 
     <definition xml:id="c2s7-def-wedge-product-dx-dy">
       <title>The wedge product <m>dx\wedge dy</m></title>
@@ -316,45 +352,62 @@
     </p>
 
     <p>
-      So
-      <md>dx\wedge dy</md>
-      is an alternating area measurement. The symbol <m>\wedge</m> encodes the rule:
-      <md>\text{measure the ordered area, and subtract the swapped order.}</md>
-    </p>
-
-    <p>
-      The sign rule is immediate:
-      <md>\boxed{dx\wedge dy=-dy\wedge dx.}</md>
-      Also,
+      For the coordinate measurements, the rules read
+      <md>\boxed{dx\wedge dy=-dy\wedge dx}</md>
+      and
       <md>\boxed{dx\wedge dx=0,\qquad dy\wedge dy=0.}</md>
-      For a repeated coordinate measurement, the two products cancel for every pair of vectors.
+      With these rules and the distributive law, any wedge product can be simplified as in ordinary algebra, as long
+      as we keep track of the order. For instance,
+      <md>(dx+2\,dy)\wedge(3\,dx+dy)=dx\wedge dy+6\,dy\wedge dx=-5\,dx\wedge dy,</md>
+      since the terms with <m>dx\wedge dx</m> and <m>dy\wedge dy</m> vanish.
     </p>
 
     <exercise xml:id="checkpoint-2-7-wedge-not-multiplication">
-      <title>Why isn't <m>dx\wedge dy</m> ordinary multiplication?</title>
+      <title>Compute with wedges</title>
       <statement>
         <p>
-          Ordinary multiplication is commutative: <m>ab=ba</m>. But the definition gives
-          <m>dx\wedge dy=-dy\wedge dx</m>. Using the idea that <m>dx\wedge dy</m> measures
-          the <em>signed</em> area of the parallelogram built from two ordered vectors,
-          explain in your own words why reversing the order of <m>dx</m> and <m>dy</m> should
-          flip the sign rather than leave it unchanged.
+          Let <m>\mathbf u=(4,1)</m> and <m>\mathbf v=(2,3)</m>. Evaluate
+          <m>(dx\wedge dy)(\mathbf u,\mathbf v)</m> and <m>(dy\wedge dx)(\mathbf u,\mathbf v)</m>. Then simplify
+          <m>(2\,dx+3\,dy)\wedge(dx-dy)</m> to a multiple of <m>dx\wedge dy</m>, and find its value on
+          <m>(\mathbf u,\mathbf v)</m>.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Evaluate both <m>dx\wedge dy</m> and <m>dy\wedge dx</m> on the same ordered pair
-          <m>(\mathbf u,\mathbf v)</m>. Their two scalar products occur with opposite signs.
-          Compare this with the effect of swapping the vector inputs.
+          The form <m>dx\wedge dy</m> returns the signed area <m>u_1v_2-u_2v_1</m>. Wedges of
+          combinations expand by the distributive law, and the order of the two factors matters.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Evaluate the signed area for <m>\mathbf u=(4,1)</m> and <m>\mathbf v=(2,3)</m>. Then
+          expand <m>(2\,dx+3\,dy)\wedge(dx-dy)</m> into four wedges, with the first factor on
+          the left in each.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The wedges <m>dx\wedge dx</m> and <m>dy\wedge dy</m> vanish. Use
+          <m>dy\wedge dx=-dx\wedge dy</m> to join the other two into one multiple of
+          <m>dx\wedge dy</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Set <m>\alpha=2\,dx+3\,dy</m> and <m>\beta=dx-dy</m>, and compute
+          <m>\alpha(\mathbf u)\beta(\mathbf v)-\alpha(\mathbf v)\beta(\mathbf u)</m> from the
+          four numbers. The result should agree with your last value.
         </p>
       </hint>
     </exercise>
 
     <p>
-      This is why the notation <m>dx\,dy</m> is too quiet when orientation matters. In
-      ordinary double integrals, <m>dA</m> often means unsigned little area. But the form
-      <md>dx\wedge dy</md>
-      remembers orientation. Reversing the order reverses the sign.
+      In ordinary double integrals, <m>dx\,dy</m> and <m>dA</m> stand for a small area without a sign. The form
+      <m>dx\wedge dy</m> remembers the orientation as well, and reversing the order reverses the sign.
     </p>
   </subsection>
 
@@ -362,32 +415,21 @@
     <title>Coordinate shadows in space</title>
 
     <p>
-      A parallelogram in space casts shadows onto the coordinate planes. Each shadow has a
-      signed area.
-    </p>
-
-    <p>
-      Let
+      A parallelogram in space casts shadows onto the coordinate planes, and each shadow has a signed area. Let
       <md>\mathbf u=(2,1,3),\qquad \mathbf v=(1,4,0).</md>
-      The signed area of the shadow on the <m>xy</m>-plane is
+      The shadow on the <m>xy</m>-plane forgets the <m>z</m>-components. Its signed area is
       <md>
         <mrow>(dx\wedge dy)(\mathbf u,\mathbf v)\amp=\begin{vmatrix}2&amp;1\\1&amp;4\end{vmatrix}</mrow>
         <mrow>\amp=2\cdot4-1\cdot1</mrow>
         <mrow>\amp=7.</mrow>
       </md>
-    </p>
-
-    <p>
-      The signed area of the shadow on the <m>yz</m>-plane is
+      The shadow on the <m>yz</m>-plane has signed area
       <md>
         <mrow>(dy\wedge dz)(\mathbf u,\mathbf v)\amp=\begin{vmatrix}1&amp;4\\3&amp;0\end{vmatrix}</mrow>
         <mrow>\amp=1\cdot0-3\cdot4</mrow>
-        <mrow>\amp=-12.</mrow>
+        <mrow>\amp=-12,</mrow>
       </md>
-    </p>
-
-    <p>
-      The signed area of the shadow on the <m>zx</m>-plane is
+      and the shadow on the <m>zx</m>-plane has signed area
       <md>
         <mrow>(dz\wedge dx)(\mathbf u,\mathbf v)\amp=\begin{vmatrix}3&amp;0\\2&amp;1\end{vmatrix}</mrow>
         <mrow>\amp=3\cdot1-2\cdot0</mrow>
@@ -460,35 +502,73 @@
         <mrow>\amp=(1\cdot0-3\cdot4,\;3\cdot1-2\cdot0,\;2\cdot4-1\cdot1)</mrow>
         <mrow>\amp=(-12,3,7).</mrow>
       </md>
-      So the cross product has been secretly collecting the three signed shadow areas:
-      <md>\boxed{\mathbf u\times\mathbf v=\bigl((dy\wedge dz)(\mathbf u,\mathbf v),\,(dz\wedge dx)(\mathbf u,\mathbf v),\,(dx\wedge dy)(\mathbf u,\mathbf v)\bigr).}</md>
+      Its components are the three signed shadow areas:
+      <md>\boxed{\begin{aligned}
+        \mathbf u\times\mathbf v=\bigl(&amp;(dy\wedge dz)(\mathbf u,\mathbf v),\\
+        &amp;(dz\wedge dx)(\mathbf u,\mathbf v),\\
+        &amp;(dx\wedge dy)(\mathbf u,\mathbf v)\bigr).
+      \end{aligned}}</md>
+      The length of this vector is the area of the tilted parallelogram itself. It equals
+      <m>\sqrt{144+9+49}=\sqrt{202}</m>, about <m>14.2</m>, which exceeds each of the shadows, as it should.
     </p>
 
     <p>
-      This is a beautiful fact. The cross product packages three coordinate area
-      measurements into one vector. But the area measurements themselves are the wedge
-      products.
+      The cross product packages three area measurements into one vector, and the wedge products are the
+      measurements themselves. In four dimensions there are six coordinate planes, so an oriented area has six
+      shadows and needs six numbers. The wedge product handles them all, while a vector in
+      <m>\mathbb R^4</m> has room for four. In three dimensions the two counts agree, and the cross product exists
+      because of this agreement.
     </p>
 
-    <p>
-      That is why the wedge product survives in every dimension, while the cross product is
-      special to three dimensions.
-    </p>
+    <exercise xml:id="checkpoint-2-7-three-shadows">
+      <title>Recover an area from its shadows</title>
+      <statement>
+        <p>
+          Let <m>\mathbf u=(1,0,2)</m> and <m>\mathbf v=(0,3,1)</m>. Evaluate
+          <m>dx\wedge dy</m>, <m>dy\wedge dz</m>, and <m>dz\wedge dx</m> on <m>(\mathbf u,\mathbf v)</m>. Use
+          the three values to write down <m>\mathbf u\times\mathbf v</m> and the area of the parallelogram
+          spanned by <m>\mathbf u</m> and <m>\mathbf v</m>.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each of the three forms forgets one coordinate and returns the signed area of a
+          shadow. Together the three shadows are the components of one vector.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Each value is a <m>2\times2</m> determinant. For <m>dz\wedge dx</m>, the
+          <m>z</m>-components come first:
+          <m>dz(\mathbf u)\,dx(\mathbf v)-dx(\mathbf u)\,dz(\mathbf v)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Place the three values in the order <m>yz</m>, <m>zx</m>, <m>xy</m> to form
+          <m>\mathbf u\times\mathbf v</m>. The area of the parallelogram is the length of this
+          vector.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Your vector should have dot product zero with <m>(1,0,2)</m> and with <m>(0,3,1)</m>.
+          The area should be larger than the size of each single shadow.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c2s7-subsec-signed-volume">
     <title>Signed volume as <m>dx\wedge dy\wedge dz</m></title>
 
-    <p>The same idea works for volume.</p>
-
     <p>
-      A signed volume measurement takes three vectors. It is linear in each input and
-      changes sign whenever two inputs are swapped.
-    </p>
-
-    <p>
-      The basic signed volume measurement in space is
-      <md>dx\wedge dy\wedge dz.</md>
+      The same idea works for volume. A signed volume measurement takes three vectors, is linear in each input, and
+      changes sign whenever two inputs are swapped. The basic one in space is <m>dx\wedge dy\wedge dz</m>.
     </p>
 
     <definition xml:id="c2s7-def-volume-form-dx-dy-dz">
@@ -511,71 +591,119 @@
       Then
       <md>
         <mrow>(dx\wedge dy\wedge dz)(\mathbf u,\mathbf v,\mathbf w)\amp=\begin{vmatrix}1&amp;0&amp;2\\2&amp;1&amp;0\\0&amp;3&amp;1\end{vmatrix}</mrow>
+        <mrow>\amp=1(1\cdot1-3\cdot0)-0+2(2\cdot3-0\cdot1)</mrow>
         <mrow>\amp=13.</mrow>
       </md>
-      So the ordered triple spans signed volume <m>13</m>.
+      The ordered triple spans signed volume <m>13</m>. If we swap the first two vectors, the sign flips:
+      <md>(dx\wedge dy\wedge dz)(\mathbf v,\mathbf u,\mathbf w)=-13.</md>
+      The box is the same, and its orientation is reversed. A second swap restores the sign, so the sign counts
+      swaps: plus for an even number, minus for an odd number.
     </p>
 
-    <p>
-      If we swap the first two vectors, the sign flips:
-      <md>(dx\wedge dy\wedge dz)(\mathbf v,\mathbf u,\mathbf w)=-13.</md>
-      Again, the box is the same. The orientation is not.
-    </p>
+    <aside xml:id="c2s7-connection-fifteen-puzzle">
+      <title>Connection: the puzzle that a minus sign makes impossible</title>
+      <p>
+        The fifteen puzzle is a square tray with fifteen numbered tiles and one empty place. A move slides a
+        neighboring tile into the empty place. In 1880 the puzzle was a craze in America and Europe. The hardest
+        challenge began with this position, in which <m>14</m> and <m>15</m> are exchanged:
+      </p>
+      <tabular halign="center" top="minor" bottom="minor" left="minor" right="minor">
+        <row><cell><m>1</m></cell><cell><m>2</m></cell><cell><m>3</m></cell><cell><m>4</m></cell></row>
+        <row><cell><m>5</m></cell><cell><m>6</m></cell><cell><m>7</m></cell><cell><m>8</m></cell></row>
+        <row><cell><m>9</m></cell><cell><m>10</m></cell><cell><m>11</m></cell><cell><m>12</m></cell></row>
+        <row><cell><m>13</m></cell><cell><m>15</m></cell><cell><m>14</m></cell><cell></cell></row>
+      </tabular>
+      <p>
+        The task was to slide the tiles into the usual order, with the empty place back in the corner. The puzzle
+        maker Sam Loyd later offered a prize of <m>1000</m> dollars for a solution. His money was safe, and the
+        reason is the sign rule of this section.
+      </p>
+      <p>
+        Treat the empty place as a sixteenth tile, and imagine the sixteen tiles as the inputs of an alternating
+        measurement, like the vectors in a determinant. Every move swaps the empty tile with a neighbor, so every
+        move changes the sign. Now color the tray like a chessboard. Every move also carries the empty place to a
+        square of the other color. To return to its corner, the empty place must make an even number of moves, and
+        an even number of sign changes leaves the sign as it was.
+      </p>
+      <p>
+        The required solution differs from the starting position by a single swap, <m>14</m> with <m>15</m>, so
+        its sign is opposite. An even number of moves can never produce it. With the empty place in the corner,
+        half of all arrangements have the wrong sign and are out of reach. The other half, more than
+        <m>650</m> billion positions, can all be reached by sliding.
+      </p>
+      <p>
+        We proved an impossibility without examining a single sequence of moves. We found a quantity that every move
+        changes in a predictable way, and compared its values at the start and at the end.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c2s7-subsec-forms-future-integrands">
     <title>Forms as future integrands</title>
 
     <p>
-      The word <term>form</term> may sound abstract, but at this stage it means something
-      very concrete.
-    </p>
-
-    <p>
-      A 1-form measures a vector:
-      <md>dx,\qquad dy,\qquad P\,dx+Q\,dy.</md>
-      Later, 1-forms will be integrated along curves.
-    </p>
-
-    <p>
-      A 2-form measures oriented area:
-      <md>dx\wedge dy,\qquad dy\wedge dz,\qquad dz\wedge dx.</md>
-      Later, 2-forms will be integrated over surfaces and regions.
-    </p>
-
-    <p>
-      A 3-form measures oriented volume:
-      <md>dx\wedge dy\wedge dz.</md>
-      Later, 3-forms will be integrated over solids.
+      The word <term>form</term> may sound abstract. At this stage it means a measuring device with a fixed number
+      of slots for vectors, linear in each slot and alternating.
+      <ul>
+        <li><p>A 1-form measures a vector. Examples are <m>dx</m>, <m>dy</m>, and <m>P\,dx+Q\,dy</m>. We will
+        integrate 1-forms along curves.</p></li>
+        <li><p>A 2-form measures oriented area. Examples are <m>dx\wedge dy</m>, <m>dy\wedge dz</m>, and
+        <m>dz\wedge dx</m>. We will integrate 2-forms over surfaces and regions.</p></li>
+        <li><p>A 3-form measures oriented volume. The example is <m>dx\wedge dy\wedge dz</m>. We will integrate
+        3-forms over solids.</p></li>
+      </ul>
+      The pattern is that the number of vector slots matches the dimension of the object we integrate over. A tiny
+      piece of a curve is described by one vector, a tiny piece of a surface by two, and a tiny piece of a solid by
+      three.
     </p>
 
     <exercise xml:id="checkpoint-2-7-why-alternating-for-integration">
-      <title>Why does an ordered pair carry a sign?</title>
+      <title>Weigh a tile with a 2-form</title>
       <statement>
         <p>
-          The vectors <m>\mathbf u=(3,1)</m> and <m>\mathbf v=(1,2)</m> span a parallelogram.
-          Evaluate <m>(dx\wedge dy)(\mathbf u,\mathbf v)</m> and
-          <m>(dx\wedge dy)(\mathbf v,\mathbf u)</m>. Explain why reversing the ordered
-          pair changes signed area but leaves ordinary area unchanged.
+          A sheet of metal weighs <m>5</m> grams per unit of area, so the 2-form <m>5\,dx\wedge dy</m> measures
+          signed weight. A tile cut from the sheet has sides <m>\mathbf u=(3,1)</m> and <m>\mathbf v=(1,2)</m>.
+          Evaluate the form on <m>(\mathbf u,\mathbf v)</m> and on <m>(\mathbf v,\mathbf u)</m>. Which value is the
+          weight of the tile? Where in single-variable calculus have you seen an integral change sign when an order
+          was reversed?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Use <m>u_1v_2-u_2v_1</m>, then interchange <m>\mathbf u</m> and <m>\mathbf v</m>.
-          Ordinary area is the absolute value of the signed result.
+          The form multiplies the signed area of the tile by the weight of one square unit. A
+          signed area depends on the order of the sides, while a weight belongs to the tile
+          alone.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>(dx\wedge dy)(\mathbf u,\mathbf v)=u_1v_2-u_2v_1</m> and multiply by
+          <m>5</m>. Then exchange the two vectors.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the last question, look at the limits in <m>\int_a^b f(x)\,dx</m>. What happens to
+          the value when the two limits trade places?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The two values of the form should have equal size and opposite signs, and a weight has
+          to be positive. For the integral, try <m>f(x)=1</m> with the limits <m>0</m> and
+          <m>2</m> in both orders.
         </p>
       </hint>
     </exercise>
 
     <p>
-      The wedge product keeps track of oriented geometry:
-      <md>\text{length, area, volume, and the signs that come from order.}</md>
-    </p>
-
-    <p>
-      This chapter began with Hamilton trying to multiply directions. It ends with scalar measurements of oriented area and volume. Before these forms become integrals, one more piece of machinery has to
-      arrive. We need rules that move every vector in a grid at once. Those rules are linear
-      maps, and their bookkeeping devices are matrices.
+      This chapter began with Hamilton trying to multiply directions, and it ends with measurements of oriented area
+      and volume. Before these forms become integrals, we need rules that move every vector in a grid at once. Those
+      rules are linear maps, and matrices keep their records.
     </p>
   </subsection>
 </section>
