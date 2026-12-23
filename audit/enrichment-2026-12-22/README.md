@@ -90,8 +90,8 @@ Errors and gaps in the earlier text:
 ## How the mathematics was checked
 
 1. Each chapter was revised with its new numbers computed in SymPy or plain Python.
-2. Seven separate reviewers, who had no part in the revision, then read every chapter and appendix. They recomputed the longer examples, solutions, and answer keys, and followed the proofs. They found no wrong final number, sign, or answer key in the revised text. They did find overstated sentences, missing hypotheses, and unclear phrases, and these were repaired.
-3. The reviewers' copies left out figures and asides. The 107 connection asides were read separately, with their main numbers recomputed. The seven older asides received small changes of wording only.
+2. Seven separate review passes, made independently of the revision, then covered every chapter and appendix. They recomputed the longer examples, solutions, and answer keys, and followed the proofs. They found no wrong final number, sign, or answer key in the revised text. They did find overstated sentences, missing hypotheses, and unclear phrases, and these were repaired.
+3. The copies used in these passes left out figures and asides. The 107 connection asides were read separately, with their main numbers recomputed. The seven older asides received small changes of wording only.
 4. The hints were written from the solutions by separate agents, who computed the intermediate values and most of the "Check" tests with SymPy. About 100 checkpoints were then read a second time together with their solutions, and no error was found in that sample.
 5. All recipes in Appendix G except the five one-line reminders in its summary were run with NumPy 2.3.2, SciPy 1.16.2, Matplotlib 3.10.5, and SymPy 1.14.
 6. New and changed figures were compiled and viewed. Labels that touched other lines were moved.
@@ -102,7 +102,7 @@ Six groups of historical claims were compared with web sources: Richer's clock, 
 
 | Check | Result |
 | --- | --- |
-| PreTeXt schema validation | no messages |
+| `pretext validate` with PreTeXt 2.57.0 | no errors; the markup of the 116 multiple choice checkpoints and one interactive figure is listed as experimental, so the build log shows a schema warning |
 | `tools/check_prerequisites.py` | 226 active files, 195 sections, 4,118 identifiers, 474 references, 0 structural errors |
 | Web build with PreTeXt 2.57.0 | built without errors |
 | `tools/check_html_links.py` | 265 pages, 416,975 references checked, 0 failures |
