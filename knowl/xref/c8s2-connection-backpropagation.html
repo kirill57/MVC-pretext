@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<aside class="aside aside-like"><h2 class="heading">
+<span class="type">Aside<span class="colon heading-divison-mark heading-divison-mark__colon">:</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Connection: how a neural network learns.</span>
+</h2>
+<div class="para">A neural network is a long composition of simple maps with adjustable numbers called weights. Training compares the output with a known answer and changes each weight so that the error shrinks. For that, the computer needs the derivative of one number, the error, with respect to every weight.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#c8s2-connection-backpropagation-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Here is a network with two layers and two weights <span class="process-math">\(a\)</span> and <span class="process-math">\(b\text{.}\)</span> The input is <span class="process-math">\(x=2\)</span> and the desired answer is <span class="process-math">\(1\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+s=ax,\qquad h=\max(0,s),\qquad y=bh,\qquad E=(y-1)^2.
+\end{equation*}
+</div>
+<div class="para">The function <span class="process-math">\(\max(0,s)\)</span> passes positive signals and blocks negative ones. Start with <span class="process-math">\(a=3\)</span> and <span class="process-math">\(b=0.5\text{.}\)</span> Then <span class="process-math">\(s=6\text{,}\)</span> <span class="process-math">\(h=6\text{,}\)</span> <span class="process-math">\(y=3\text{,}\)</span> and <span class="process-math">\(E=4\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#c8s2-connection-backpropagation-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Now walk backward along the dependency diagram, from the error toward the weights:</div>
+<div class="displaymath process-math">
+\begin{align*}
+\frac{\partial E}{\partial y} \amp= 2(y-1)=4,\qquad\amp \frac{\partial E}{\partial b} \amp= 4\cdot h=24,\\
+\frac{\partial E}{\partial s} \amp= 4\cdot b\cdot1=2,\qquad\amp \frac{\partial E}{\partial a} \amp= 2\cdot x=4.
+\end{align*}
+</div>
+<div class="para">The factor <span class="process-math">\(1\)</span> is the slope of <span class="process-math">\(\max(0,s)\)</span> at <span class="process-math">\(s=6\text{.}\)</span> The number <span class="process-math">\(4\)</span> found first is reused for everything that lies before it. Step against the derivatives, scaled by <span class="process-math">\(0.01\text{:}\)</span> the weights become <span class="process-math">\(b=0.26\)</span> and <span class="process-math">\(a=2.96\text{,}\)</span> the output becomes about <span class="process-math">\(1.54\text{,}\)</span> and the error drops from <span class="process-math">\(4\)</span> to about <span class="process-math">\(0.29\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#c8s2-connection-backpropagation-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">In a real network each layer is a map between spaces of large dimension, and the derivative of the error is a product</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(\text{row})\,J_n\,J_{n-1}\cdots J_2\,J_1.
+\end{equation*}
+</div>
+<div class="para">Matrix multiplication can be grouped in any way, and the grouping decides the cost. For <span class="process-math">\(1000\times1000\)</span> matrices, starting from the row on the left costs <span class="process-math">\(1000^2\)</span> multiplications per layer, one million. Multiplying matrix by matrix from the right costs <span class="process-math">\(1000^3\)</span> per layer, one billion. Working backward from the error is called backpropagation, and this saving makes the training of networks with billions of weights possible.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#c8s2-connection-backpropagation-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</aside><span class="incontext"><a class="internal" href="sec-8-the-matrix-chain-rule.html#c8s2-connection-backpropagation">In Context</a></span>
+</body>
+</html>
