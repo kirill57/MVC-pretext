@@ -4,21 +4,19 @@
   <title>Inverse functions</title>
 
   <introduction>
-<p>
-    <xref ref="sec-8-coordinate-changes"/> ended with a sharp clue. A coordinate map behaves
-    locally as a differentiable change of coordinates when its first partial derivatives are continuous and its Jacobian determinant is nonzero. A zero determinant means that this test gives no conclusion about one-to-one behavior. Polar coordinates gave the simplest example:
-    <md>x=r\cos\theta,\qquad y=r\sin\theta,</md>
-    with
-    <md>\frac{\partial(x,y)}{\partial(r,\theta)}=r.</md>
-    Away from the origin, the map behaves locally like a reversible change of coordinates. At
-    the origin, all angles collapse to the same point.
-  </p>
+    <p>
+      <xref ref="sec-8-coordinate-changes"/> ended with a pattern. The polar map
+      <m>(r,\theta)\mapsto(r\cos\theta,r\sin\theta)</m> has Jacobian determinant <m>r</m>. Away
+      from the origin the determinant is nonzero, and the map behaves locally like a reversible
+      change of coordinates. At the origin the determinant is zero, and all angles collapse to one
+      point.
+    </p>
 
-  <p>
-    That raises the question this section answers:
-    <md>\text{When can we solve locally for the inputs from the outputs?}</md>
-  </p>
-
+    <p>
+      This section answers the question behind the pattern: when can we solve locally for the
+      inputs from the outputs? If the first partial derivatives are continuous, a nonzero Jacobian
+      determinant is enough. Where the determinant is zero, the map needs a closer look.
+    </p>
   </introduction>
 
   <subsection xml:id="c8s5-solving-locally">
@@ -26,19 +24,16 @@
 
     <p>
       A tracking camera sees the position of a small robot on a floor. The robot's internal
-      coordinates are <m>(u,v)</m>, but the camera reports the floor coordinates <m>(x,y)</m>.
+      coordinates are <m>(u,v)</m>, and the camera reports the floor coordinates <m>(x,y)</m>.
       Suppose the conversion is
       <md>F(u,v)=(x,y)=(e^u\cos v,\ e^u\sin v).</md>
-      This is a polar-type map. The coordinate <m>u</m> controls distance from the origin,
-      since
-      <md>\sqrt{x^2+y^2}=e^u,</md>
-      and <m>v</m> controls angle.
+      This is polar coordinates with a logarithmic radius. The coordinate <m>u</m> controls the
+      distance from the origin, since <m>\sqrt{x^2+y^2}=e^u</m>, and <m>v</m> is the angle. The
+      camera reports <m>(x,y)=(\sqrt3,1)</m>. What are the internal coordinates?
     </p>
 
     <p>
-      Take
-      <md>(u,v)=\left(\ln 2,\frac{\pi}{6}\right).</md>
-      Then
+      One answer is <m>(u,v)=\left(\ln 2,\frac{\pi}{6}\right)</m>, because
       <md>
         F\left(\ln 2,\frac{\pi}{6}\right)
         =
@@ -46,46 +41,32 @@
         =
         (\sqrt3,1).
       </md>
-      If the camera reports
-      <md>(x,y)=(\sqrt3,1),</md>
-      then the internal coordinates near this point are
-      <md>u=\ln\sqrt{x^2+y^2},</md>
-      and
-      <md>v=\Arg(x+iy),</md>
-      where <m>\Arg</m> is chosen as the angle branch near <m>\pi/6</m>. So near
-      <md>(\sqrt3,1),</md>
-      we can recover
-      <md>(u,v)</md>
-      from
-      <md>(x,y).</md>
+      The internal coordinates of nearby floor points are given by
+      <md>u=\ln\sqrt{x^2+y^2}, \qquad v=\Arg(x+iy),</md>
+      where <m>\Arg</m> is the angle of the point, chosen near <m>\frac{\pi}{6}</m>. So near
+      <m>(\sqrt3,1)</m> we can recover <m>(u,v)</m> from <m>(x,y)</m>.
     </p>
 
     <p>
-      But there is an immediate catch:
+      On the whole <m>(u,v)</m>-plane the answer is ambiguous, because
       <md>F(u,v+2\pi)=F(u,v).</md>
-      So <m>F</m> is not one-to-one on the whole <m>(u,v)</m>-plane. The same floor point has
-      many angle names. Still, if we zoom in near
-      <md>\left(\ln2,\frac{\pi}{6}\right),</md>
-      there is no ambiguity. Nearby outputs come from one nearby input.
+      The same floor point has infinitely many angle names, spaced <m>2\pi</m> apart. If we know
+      that the robot's coordinates are close to <m>\left(\ln2,\frac{\pi}{6}\right)</m>, only one
+      of these names qualifies, and the ambiguity disappears. An inverse that works in such a
+      small region is called a local inverse. The definition uses the word
+      <term>neighborhood</term> for these small regions: a neighborhood of a point is a set that
+      contains the point and that contains, around each of its own points, some open ball.
     </p>
-
-    <p>That is what <term>local inverse</term> means.</p>
 
     <definition xml:id="c8s5-def-local-inverse">
       <title>Local inverse</title>
       <statement>
         <p>
-          Let
-          <md>F:D\subseteq\mathbb R^n\to\mathbb R^n</md>
-          and let
-          <md>\mathbf p\in D.</md>
+          Let <m>F:D\subseteq\mathbb R^n\to\mathbb R^n</m> and let <m>\mathbf p\in D</m>.
           A function <m>G</m> is a <term>local inverse</term> of <m>F</m> near <m>\mathbf p</m>
           if there are neighborhoods <m>U</m> of <m>\mathbf p</m> and <m>V</m> of
-          <m>F(\mathbf p)</m> such that
-          <md>F:U\to V</md>
-          is one-to-one and onto, and
-          <md>G:V\to U</md>
-          satisfies
+          <m>F(\mathbf p)</m> such that <m>F:U\to V</m> is one-to-one and onto, and
+          <m>G:V\to U</m> satisfies
           <md>G(F(\mathbf x))=\mathbf x \quad\text{for all }\mathbf x\in U,</md>
           and
           <md>F(G(\mathbf y))=\mathbf y \quad\text{for all }\mathbf y\in V.</md>
@@ -94,66 +75,128 @@
     </definition>
 
     <p>
-      The word <em>local</em> matters. A map can have a local inverse near each point and
-      still fail to have one global inverse.
+      The word <em>local</em> matters. A map can have a local inverse near every point and still
+      send distant points to the same output, so that no single inverse works everywhere.
     </p>
+
+    <exercise xml:id="checkpoint-8-5-local-not-global">
+      <title>All the names of one point</title>
+      <statement>
+        <p>
+          For the map <m>F(u,v)=(e^u\cos v,\,e^u\sin v)</m>, find every input <m>(u,v)</m> with
+          <m>F(u,v)=(0,2)</m>. How far apart are neighboring solutions? Among horizontal strips
+          <m>c\le v\lt c+h</m>, what is the largest height <m>h</m> for which <m>F</m> is
+          one-to-one on the strip?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The inputs are polar information about the output point: <m>e^u</m> is its distance
+          from the origin, and <m>v</m> is its angle. A point has one distance. How many values
+          of the angle describe it?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Find the length and the direction of <m>(0,2)</m>. Set <m>e^u</m> equal to the length
+          and solve for <m>u</m>. Then list all angles <m>v</m> that point in the direction of
+          <m>(0,2)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Two inputs have the same output exactly when they have the same <m>u</m> and their
+          angles describe the same direction. How tall can a strip be before it contains two
+          such inputs? The strip includes its lower edge and leaves out its upper edge.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Substitute two of your inputs, one of them with negative <m>v</m>, back into <m>F</m>:
+          each should give <m>(0,2)</m>. A strip of your height that begins at one solution
+          should contain exactly one solution, and any taller strip that begins there should
+          contain a second one.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c8s5-derivative-of-inverse">
     <title>The derivative of an inverse transformation</title>
 
-    <p>The chain rule determines the derivative of a differentiable local inverse.</p>
-
     <p>
-      Let
-      <md>\mathbf q=F(\mathbf p),</md>
-      and suppose <m>F</m> is differentiable at <m>\mathbf p</m> and its local inverse
-      <md>G=F^{-1}</md>
-      is differentiable at <m>\mathbf q</m>. Then
-      <md>G(F(\mathbf x))=\mathbf x.</md>
-      Differentiate both sides at <m>\mathbf p</m>:
-      <md>D(G\circ F)(\mathbf p)=D I(\mathbf p).</md>
-      The matrix chain rule gives
-      <md>DG(F(\mathbf p))\,DF(\mathbf p)=I.</md>
-      Since <m>F(\mathbf p)=\mathbf q</m>, this says
+      Suppose <m>F</m> is differentiable at <m>\mathbf p</m>, and its local inverse
+      <m>G=F^{-1}</m> is differentiable at <m>\mathbf q=F(\mathbf p)</m>. The chain rule then
+      determines the derivative of <m>G</m>, even when we have no formula for <m>G</m>. Start from
+      <md>G(F(\mathbf x))=\mathbf x</md>
+      and differentiate both sides at <m>\mathbf p</m>. The right side is the identity map, whose
+      derivative is the identity matrix <m>I</m>. The matrix chain rule gives the left side:
       <md>DG(\mathbf q)\,DF(\mathbf p)=I.</md>
       Therefore
       <md>\boxed{DG(\mathbf q)=\bigl(DF(\mathbf p)\bigr)^{-1}.}</md>
       In Jacobian notation,
       <md>\boxed{J_{F^{-1}}(F(\mathbf p))=\bigl(J_F(\mathbf p)\bigr)^{-1}.}</md>
-    </p>
-
-    <p>
-      This is the multivariable version of the single-variable inverse rule:
+      This is the multivariable version of the single-variable rule
       <md>(f^{-1})'(f(a))=\frac{1}{f'(a)}.</md>
-      A reciprocal becomes an inverse matrix.
+      The reciprocal of a number becomes the inverse of a matrix.
     </p>
 
     <exercise xml:id="checkpoint-8-5-why-inverse-matrix">
-      <title>Why an inverse matrix, not a reciprocal?</title>
+      <title>Correct the inverse, then use it</title>
       <statement>
         <p>
-          In one variable, the inverse rule turns <m>f'(a)</m> into the reciprocal
-          <m>1/f'(a)</m>. In several variables, the derivative of <m>G=F^{-1}</m> is the
-          <em>inverse matrix</em> <m>\bigl(DF(\mathbf p)\bigr)^{-1}</m>, not some matrix of
-          reciprocals. Why must it be the matrix inverse?
+          At a point <m>\mathbf p</m> a map has
+          <m>J_F(\mathbf p)=\begin{pmatrix} 2 \amp 1\\ 3 \amp 2 \end{pmatrix}</m>. A student
+          proposes
+          <md>J_{F^{-1}}(F(\mathbf p))=\begin{pmatrix} \frac12 \amp 1\\[1mm] \frac13 \amp \frac12 \end{pmatrix}.</md>
+          Test the proposal by multiplying the two matrices, and give the correct answer. Then use
+          it: about how should the inputs <m>(u,v)</m> change so that the output moves by
+          <m>(0.01,\,0)</m>?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Differentiate <m>G(F(\mathbf x))=\mathbf x</m> and read off what the chain rule
-          says <m>DG</m> times <m>DF</m> has to equal. Which matrix undoes another matrix?
+          A map followed by its inverse changes nothing, so the product of the two Jacobian
+          matrices must be the identity matrix <m>I</m>. This gives a test for any proposed
+          inverse.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Multiply the student's matrix by <m>J_F(\mathbf p)</m> and compare the product with
+          <m>I</m>. For the correct inverse of a <m>2\times2</m> matrix, exchange the diagonal
+          entries, change the signs of the other two, and divide by the determinant.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The inverse Jacobian takes in a change of the output and returns the change of the
+          input. Apply it to the column with entries <m>0.01</m> and <m>0</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Your inverse times <m>J_F(\mathbf p)</m> should be <m>I</m> in all four entries. Then
+          send your input change through <m>J_F(\mathbf p)</m>: it should come out as
+          <m>(0.01,\,0)</m>.
         </p>
       </hint>
     </exercise>
 
     <example xml:id="c8s5-ex-inverse-derivative-log-polar">
-      <title>The inverse derivative for logarithmic polar coordinates</title>
+      <title>Checking the rule on logarithmic polar coordinates</title>
       <statement>
         <p>
-          Return to
-          <md>F(u,v)=(e^u\cos v,\ e^u\sin v).</md>
-          Its Jacobian matrix is
+          The map <m>F(u,v)=(e^u\cos v,\ e^u\sin v)</m> has an explicit local inverse, so we can
+          compute the derivative of the inverse in two ways. For the first way, invert the matrix
           <md>
             J_F(u,v)
             =
@@ -162,20 +205,16 @@
                 e^u\sin v &amp; e^u\cos v
             \end{pmatrix}.
           </md>
-          At
-          <md>\mathbf p=\left(\ln2,\frac{\pi}{6}\right),</md>
-          this becomes
+          At <m>\mathbf p=\left(\ln2,\frac{\pi}{6}\right)</m> this becomes
           <md>
             J_F(\mathbf p)
             =
             \begin{pmatrix}
                 \sqrt3 &amp; -1\\
                 1 &amp; \sqrt3
-            \end{pmatrix}.
+            \end{pmatrix},
           </md>
-          Its determinant is
-          <md>3+1=4.</md>
-          So the inverse derivative is
+          with determinant <m>3+1=4</m>. So
           <md>
             \bigl(J_F(\mathbf p)\bigr)^{-1}
             =
@@ -187,18 +226,12 @@
           </md>
         </p>
         <p>
-          We can check this from the explicit local inverse. Near
-          <md>\mathbf q=(\sqrt3,1),</md>
-          the inverse is
-          <md>u=\frac12\ln(x^2+y^2), \qquad v=\Arg(x+iy).</md>
-          The differential of <m>u</m> is
-          <md>du=\frac{x\,dx+y\,dy}{x^2+y^2}.</md>
-          The differential of the angle is
-          <md>dv=\frac{-y\,dx+x\,dy}{x^2+y^2}.</md>
-          At <m>(x,y)=(\sqrt3,1)</m>, where <m>x^2+y^2=4</m>, we get
-          <md>du=\frac{\sqrt3}{4}\,dx+\frac14\,dy,</md>
-          and
-          <md>dv=-\frac14\,dx+\frac{\sqrt3}{4}\,dy.</md>
+          For the second way, differentiate the inverse. Near <m>\mathbf q=(\sqrt3,1)</m> it is
+          <md>u=\frac12\ln(x^2+y^2), \qquad v=\Arg(x+iy),</md>
+          with differentials
+          <md>du=\frac{x\,dx+y\,dy}{x^2+y^2}, \qquad dv=\frac{-y\,dx+x\,dy}{x^2+y^2}.</md>
+          At <m>(x,y)=(\sqrt3,1)</m>, where <m>x^2+y^2=4</m>, these become
+          <md>du=\frac{\sqrt3}{4}\,dx+\frac14\,dy, \qquad dv=-\frac14\,dx+\frac{\sqrt3}{4}\,dy.</md>
           Thus
           <md>
             J_{F^{-1}}(\mathbf q)
@@ -208,17 +241,19 @@
                 -1/4 &amp; \sqrt3/4
             \end{pmatrix},
           </md>
-          which is exactly
-          <md>\bigl(J_F(\mathbf p)\bigr)^{-1}.</md>
+          which equals <m>\bigl(J_F(\mathbf p)\bigr)^{-1}</m>.
         </p>
       </statement>
     </example>
 
     <p>
-      The determinant <m>4</m> had a geometric meaning. Near <m>\mathbf p</m>, the map
-      <m>F</m> multiplies small signed areas by about <m>4</m>. The inverse must divide those
-      areas by about <m>4</m>. That is why the determinant of the inverse matrix is
-      <md>\frac14.</md>
+      The determinant has a geometric meaning here. Near <m>\mathbf p</m> the map <m>F</m>
+      multiplies small signed areas by about <m>4</m>. The inverse must undo this, so it
+      multiplies them by about <m>\frac14</m>, which is the determinant of the inverse matrix. In
+      general,
+      <md>\det J_{F^{-1}}(F(\mathbf p))=\frac1{\det J_F(\mathbf p)}.</md>
+      This formula already shows that a differentiable inverse requires
+      <m>\det J_F(\mathbf p)\ne0</m>.
     </p>
   </subsection>
 
@@ -226,101 +261,116 @@
     <title>The inverse function theorem, stated geometrically</title>
 
     <p>
-      The example suggests the general rule. If the best linear approximation to a map is
-      invertible, then the nonlinear map itself should be invertible after we zoom in enough.
+      The example suggests a general principle. If the best linear approximation to a map is
+      invertible, then the nonlinear map itself should be invertible after we zoom in enough. The
+      theorem confirms this for maps with continuous partial derivatives.
     </p>
 
     <theorem xml:id="c8s5-thm-inverse-function">
       <title>Inverse function theorem</title>
       <statement>
         <p>
-          Let
-          <md>F:D\subseteq\mathbb R^n\to\mathbb R^n</md>
-          have continuous first partial derivatives near <m>\mathbf p</m>. Suppose
+          Let <m>F:D\subseteq\mathbb R^n\to\mathbb R^n</m> have continuous first partial
+          derivatives near <m>\mathbf p</m>. Suppose
           <md>\det J_F(\mathbf p)\ne0.</md>
           Then <m>F</m> has a local inverse near <m>\mathbf p</m>.
         </p>
         <p>
           More precisely, there are neighborhoods <m>U</m> of <m>\mathbf p</m> and <m>V</m> of
-          <md>F(\mathbf p)</md>
-          such that
-          <md>F:U\to V</md>
-          is one-to-one and onto, and the inverse
-          <md>F^{-1}:V\to U</md>
-          has continuous first partial derivatives. Its derivative is
+          <m>F(\mathbf p)</m> such that <m>F:U\to V</m> is one-to-one and onto, and the inverse
+          <m>F^{-1}:V\to U</m> has continuous first partial derivatives. Its derivative is
           <md>\boxed{J_{F^{-1}}(F(\mathbf p))=\bigl(J_F(\mathbf p)\bigr)^{-1}.}</md>
         </p>
       </statement>
     </theorem>
 
     <paragraphs>
-        <title>Geometric explanation</title>
-        <p>
-          Near <m>\mathbf p</m>, the map <m>F</m> is well approximated by its linear part:
-          <md>F(\mathbf p+\mathbf h) \approx F(\mathbf p)+J_F(\mathbf p)\mathbf h.</md>
-          The matrix
-          <md>J_F(\mathbf p)</md>
-          is invertible because its determinant is nonzero. The linear approximation sends
-          small balls to ellipsoidal regions.
-        </p>
-        <p>
-          The continuity of the first partial derivatives says that, after zooming in far
-          enough, the nonlinear map stays close to this invertible linear map. A small
-          nonlinear bend cannot destroy local reversibility if the linear part is already
-          reversible.
-        </p>
-        <p>
-          The derivative formula for the inverse follows from differentiating
-          <md>F^{-1}(F(\mathbf x))=\mathbf x</md>
-          and using the matrix chain rule.
-        </p>
+      <title>Geometric explanation</title>
+      <p>
+        We use this theorem without a full proof. The idea is visible in the linear approximation.
+        Near <m>\mathbf p</m>,
+        <md>F(\mathbf p+\mathbf h) \approx F(\mathbf p)+J_F(\mathbf p)\mathbf h.</md>
+        The matrix <m>J_F(\mathbf p)</m> is invertible because its determinant is nonzero. It
+        sends small balls to solid ellipsoids, and it keeps different directions apart.
+      </p>
+      <p>
+        The continuity of the first partial derivatives says that, after zooming in far
+        enough, the nonlinear map stays close to this invertible linear map throughout a
+        neighborhood. The linear part separates two nearby inputs by a definite proportion of
+        their distance, and the small nonlinear bend is too weak to bring them back together. The
+        derivative formula follows from differentiating
+        <m>F^{-1}(F(\mathbf x))=\mathbf x</m> with the matrix chain rule, as above.
+      </p>
     </paragraphs>
 
     <p>
-      The theorem is local. It does not say that <m>F</m> is one-to-one on its whole domain.
-      The logarithmic polar map already showed why:
-      <md>F(u,v)=(e^u\cos v,e^u\sin v)</md>
-      has
+      The conclusion is local. The logarithmic polar map has
       <md>\det J_F(u,v)=e^{2u}\ne0</md>
-      everywhere, but
-      <md>F(u,v+2\pi)=F(u,v).</md>
-      The derivative never collapses a small piece, but the whole plane still wraps around the
-      punctured plane again and again.
+      everywhere, so it has a local inverse near every point. Still,
+      <m>F(u,v+2\pi)=F(u,v)</m>: each small piece of the <m>(u,v)</m>-plane is mapped faithfully,
+      while the whole plane wraps around the punctured plane again and again. The determinant at
+      <m>\mathbf p</m> describes the map near <m>\mathbf p</m>, and it has no information about
+      inputs far away.
     </p>
 
-    <exercise xml:id="checkpoint-8-5-local-not-global">
-      <title>Local guarantee, global gap?</title>
+    <exercise xml:id="checkpoint-8-5-three-inputs">
+      <title>Three inputs, three local inverses</title>
       <statement>
         <p>
-          A nonzero Jacobian determinant at <m>\mathbf p</m> promises a local inverse near
-          <m>\mathbf p</m>, yet it says nothing about a single inverse on the whole domain.
-          Why does the same hypothesis give you reversibility up close but not everywhere?
+          Let <m>F(u,v)=(u^3-3u,\;v)</m>. Find all inputs with <m>F(u,v)=(0,0)</m>. At each of
+          them, decide whether the inverse function theorem gives a local inverse, and find the
+          rate <m>\frac{\partial u}{\partial x}</m> of that local inverse at <m>(0,0)</m>. At which
+          inputs does the theorem fail to apply?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The determinant lives at one point and controls only a small neighborhood. Picture
-          the log-polar map: locally tidy, yet <m>F(u,v+2\pi)=F(u,v)</m> reuses outputs far
-          apart. What can a purely local condition never see?
+          The second output copies <m>v</m>, so everything happens in the cubic <m>x=u^3-3u</m>.
+          One height of this graph can be reached at several values of <m>u</m>, and near each
+          of them you can ask for a separate way back.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Solve <m>u^3-3u=0</m> by factoring out <m>u</m>, and keep every solution. The Jacobian
+          matrix is diagonal with entries <m>3u^2-3</m> and <m>1</m>. Evaluate its determinant
+          at each solution.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The inverse of a diagonal matrix is diagonal, and its entries are the reciprocals. The
+          first of them is <m>\frac{\partial u}{\partial x}</m>. For the last question, solve
+          <m>3u^2-3=0</m> and note that <m>v</m> is free.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Sketch <m>x=u^3-3u</m>. Each rate should be positive where the graph rises through
+          zero and negative where it falls. The inputs where the theorem fails to apply should
+          sit at the turning points of the graph.
         </p>
       </hint>
     </exercise>
   </subsection>
 
   <subsection xml:id="c8s5-failure-zero-jacobian">
-    <title>Failure when the Jacobian determinant is zero</title>
+    <title>When the Jacobian determinant is zero</title>
 
     <p>
-      A zero determinant means that the linear part collapses at least one direction.
+      A zero determinant means that the linear part collapses at least one direction: some nonzero
+      displacement is sent to <m>\mathbf0</m>. The simplest way for this to happen is a fold.
     </p>
 
     <example xml:id="c8s5-ex-fold-no-inverse">
-      <title>A fold has no local inverse</title>
+      <title>A fold sends two inputs to one output</title>
       <statement>
         <p>
-          Let
-          <md>F(u,v)=(u^2,v).</md>
-          Then
+          Let <m>F(u,v)=(u^2,v)</m>. Then
           <md>
             J_F(u,v)
             =
@@ -328,22 +378,17 @@
                 2u &amp; 0\\
                 0 &amp; 1
             \end{pmatrix},
+            \qquad
+            \det J_F(u,v)=2u,
           </md>
-          so
-          <md>\det J_F(u,v)=2u.</md>
-          At
-          <md>(u,v)=(0,0),</md>
-          the determinant is <m>0</m>.
+          and the determinant is <m>0</m> along the whole <m>v</m>-axis.
         </p>
         <p>
-          The map folds the plane across the <m>v</m>-axis:
-          <md>F(u,v)=F(-u,v).</md>
+          The map folds the plane across the <m>v</m>-axis, because <m>F(u,v)=F(-u,v)</m>.
           For every small positive number <m>\epsilon</m>,
-          <md>F(\epsilon,0)=(\epsilon^2,0)</md>
-          and
-          <md>F(-\epsilon,0)=(\epsilon^2,0).</md>
-          No matter how tightly we zoom in around the origin, two different nearby inputs
-          produce the same output. So there is no local inverse at the origin.
+          <md>F(\epsilon,0)=(\epsilon^2,0)=F(-\epsilon,0).</md>
+          Every neighborhood of the origin, however small, contains two different inputs with the
+          same output. So there is no local inverse at the origin.
         </p>
       </statement>
     </example>
@@ -381,37 +426,17 @@
     </figure>
 
     <p>
-      A zero determinant does not always mean that no inverse exists. It means the theorem can
-      no longer guarantee a differentiable inverse.
+      A fold is one possibility. At other points with zero determinant an inverse exists and
+      loses its derivative. The next example is of this kind.
     </p>
 
-    <exercise xml:id="checkpoint-8-5-geometry-of-collapse">
-      <title>What collapses at a zero?</title>
-      <statement>
-        <p>
-          Where <m>\det J_F=0</m>, the best linear approximation is not invertible. Geometrically,
-          what is the linear part doing to a tiny patch around that point, and why does that make
-          recovering the inputs from the outputs hopeless to first order?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          A singular matrix sends some nonzero direction to <m>\mathbf 0</m>, so a little patch
-          gets squashed onto something lower-dimensional. If two directions land on top of each
-          other, can the output still remember which input it came from?
-        </p>
-      </hint>
-    </exercise>
-
     <example xml:id="c8s5-ex-inverse-derivative-blows-up">
-      <title>An inverse exists, but its derivative blows up</title>
+      <title>An inverse whose derivative blows up</title>
       <statement>
         <p>
-          Let
-          <md>F(u,v)=(u^3,v).</md>
-          This map is one-to-one on the whole plane. Its inverse is
+          Let <m>F(u,v)=(u^3,v)</m>. This map is one-to-one on the whole plane, with inverse
           <md>F^{-1}(x,y)=(\sqrt[3]{x},y).</md>
-          But
+          Its Jacobian matrix is
           <md>
             J_F(u,v)=
             \begin{pmatrix}
@@ -419,26 +444,115 @@
                 0 &amp; 1
             \end{pmatrix},
           </md>
-          so
-          <md>\det J_F(0,0)=0.</md>
-          The inverse is not differentiable at <m>(0,0)</m>, because
+          so <m>\det J_F(0,0)=0</m>. The derivative
           <md>\frac{d}{dx}\sqrt[3]{x} = \frac{1}{3x^{2/3}}</md>
-          blows up at <m>x=0</m>.
+          grows without bound as <m>x\to0</m>, and the inverse is not differentiable at
+          <m>(0,0)</m>. Near the origin a tiny change in the output can require a much larger
+          change in the input.
         </p>
         <p>
-          So the nonzero determinant condition is not saying merely that an inverse exists. It
-          is saying that the inverse behaves smoothly and has a linear approximation.
+          The condition <m>\det J_F(\mathbf p)\ne0</m> therefore guarantees more than an inverse.
+          It guarantees an inverse with a linear approximation of its own.
         </p>
       </statement>
     </example>
 
+    <exercise xml:id="checkpoint-8-5-geometry-of-collapse">
+      <title>Find the direction that disappears</title>
+      <statement>
+        <p>
+          Let <m>F(u,v)=(u+2v,\;2u+4v+v^2)</m>. Find <m>J_F(0,0)</m> and its determinant. Find a
+          nonzero direction that <m>J_F(0,0)</m> sends to <m>\mathbf0</m>, and describe the set of
+          all vectors <m>J_F(0,0)\mathbf h</m>. Then compute <m>F(2\epsilon,-\epsilon)</m> and
+          <m>F(-2\epsilon,\epsilon)</m>. Does <m>F</m> have a local inverse at the origin?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          When the determinant is zero, the matrix sends some nonzero direction to
+          <m>\mathbf 0</m>, and the linear part loses all information about motion in that
+          direction. Does the map <m>F</m> itself keep any trace of it?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute the four partial derivatives at <m>(0,0)</m> and compare the two rows of the
+          matrix. Then solve <m>J_F(0,0)\mathbf h=\mathbf 0</m> for <m>\mathbf h=(h_1,h_2)</m>.
+          The two rows give the same condition.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The condition is <m>h_1+2h_2=0</m>. To describe all outputs, write
+          <m>J_F(0,0)\mathbf h</m> as the number <m>h_1+2h_2</m> times a fixed vector. Then
+          compute the two values of <m>F</m> and compare them with the requirement that a local
+          inverse needs a one-to-one map.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The points <m>(2\epsilon,-\epsilon)</m> and <m>(-2\epsilon,\epsilon)</m> lie along the
+          lost direction, so the terms with a single factor <m>\epsilon</m> should cancel in
+          both components of <m>F</m>. Any term that remains should contain <m>\epsilon^2</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-8-5-zero-determinant-verdict">
+      <title>What does a zero determinant prove?</title>
+      <statement>
+        <p>
+          A map <m>F</m> of the plane has continuous first partial derivatives, and
+          <m>\det J_F(\mathbf p)=0</m>. Which conclusion is correct?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>F</m> has no local inverse near <m>\mathbf p</m>.</p></statement>
+          <feedback><p>The map <m>(u^3,v)</m> has zero determinant at the origin, and it has an inverse on the whole plane.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>If <m>F</m> has a local inverse near <m>\mathbf p</m>, that inverse is not differentiable at <m>F(\mathbf p)</m>.</p></statement>
+          <feedback><p>A differentiable inverse would satisfy <m>DG\,DF=I</m>, which forces the determinant of <m>DF</m> to be nonzero.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>F</m> is not differentiable at <m>\mathbf p</m>.</p></statement>
+          <feedback><p>Continuous first partial derivatives make <m>F</m> differentiable. Its derivative exists and collapses a direction.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>F</m> sends a whole neighborhood of <m>\mathbf p</m> to a single point.</p></statement>
+          <feedback><p>The hypothesis says that the linear part at <m>\mathbf p</m> collapses some direction. The fold <m>(u^2,v)</m> has zero determinant along its crease, and it sends two inputs to each output beside the crease.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The inverse function theorem speaks about a nonzero determinant. For a zero
+          determinant it makes no statement, so use examples: one map that breaks a claim is
+          enough to reject the claim.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Test each of the four statements at the origin on the maps <m>(u^2,v)</m> and
+          <m>(u^3,v)</m>. For each map, ask whether it is differentiable there, whether it has a
+          local inverse, and what that inverse looks like. One statement survives both tests.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
-      The theorem also asks for continuous first partial derivatives near the point. A
-      one-dimensional example shows why some smoothness is needed.
+      The theorem has a second hypothesis: the first partial derivatives are continuous near the
+      point. A one-dimensional example shows what this contributes.
     </p>
 
     <example xml:id="c8s5-ex-continuity-of-derivative">
-      <title>Why continuity of the derivative is part of the theorem</title>
+      <title>A nonzero derivative at one point, and still no local inverse</title>
       <statement>
         <p>
           Define
@@ -449,66 +563,51 @@
             0, &amp; t=0.
             \end{cases}
           </md>
-          Then
-          <md>f'(0)=1.</md>
-          So the derivative at the origin is nonzero.
+          The second term is at most <m>2t^2</m> in size, so it is invisible to first order and
+          <m>f'(0)=1</m>. The derivative at the origin is nonzero.
         </p>
         <p>
           For <m>t\ne0</m>,
           <md>f'(t)= 1+4t\sin\left(\frac1{t^2}\right) - \frac4t\cos\left(\frac1{t^2}\right).</md>
           The last term oscillates with unbounded size as <m>t\to0</m>. Thus <m>f'</m> is not
-          continuous near <m>0</m>.
+          continuous at <m>0</m>, and in every interval around <m>0</m> it takes both positive and
+          negative values.
         </p>
         <p>
-          In every interval around <m>0</m>, the derivative takes both positive and negative
-          values. A continuous one-to-one function on an interval must be monotone. A
-          differentiable monotone function cannot have derivatives of both signs throughout
-          every tiny interval. So <m>f</m> has no local inverse near <m>0</m>, even though
-          <md>f'(0)=1.</md>
-        </p>
-        <p>
-          This example shows why local invertibility needs control of the derivative throughout
-          a neighborhood, beyond its value at one point.
+          A continuous one-to-one function on an interval is monotone, and a differentiable
+          monotone function has derivatives of one sign only (zero allowed). Since <m>f'</m>
+          changes sign in every interval around <m>0</m>, the function <m>f</m> has no local
+          inverse near <m>0</m>, even though <m>f'(0)=1</m>. The value of the derivative at one
+          point describes that point. Local invertibility needs control of the derivative
+          throughout a neighborhood, which is what continuity provides.
         </p>
       </statement>
     </example>
 
-    <p>
-      The inverse function theorem is a local tool. It says that a map with a non-collapsing
-      linear part behaves like a coordinate system after enough zooming.
-    </p>
-
     <example xml:id="c8s5-ex-nonlinear-calibration">
-      <title>A nonlinear calibration map</title>
+      <title>Where can a machine be calibrated?</title>
       <statement>
         <p>
           A small machine has two control variables <m>(u,v)</m>, and its output position is
           modeled by
           <md>F(u,v)=(u+v^2,\ v+u^2).</md>
-          The Jacobian matrix is
+          An engineer wants to recover the control settings from the output position. Near which
+          settings does the theorem allow this? The Jacobian matrix and its determinant are
           <md>
             J_F(u,v)=
             \begin{pmatrix}
                 1 &amp; 2v\\
                 2u &amp; 1
-            \end{pmatrix}.
+            \end{pmatrix},
+            \qquad
+            \det J_F(u,v)=1-4uv.
           </md>
-          Its determinant is
-          <md>\det J_F(u,v)=1-4uv.</md>
+          The theorem gives a local inverse near every setting with <m>uv\ne\frac14</m>. At the
+          origin the determinant is <m>1</m>, so small outputs determine small control values.
         </p>
         <p>
-          At the origin,
-          <md>\det J_F(0,0)=1,</md>
-          so the inverse function theorem says that <m>F</m> has a local inverse near
-          <m>(0,0)</m>. Near the origin, we can recover the control values from the output
-          position.
-        </p>
-        <p>
-          At
-          <md>\left(\frac12,\frac12\right),</md>
-          the determinant is
-          <md>1-4\cdot\frac12\cdot\frac12=0.</md>
-          There the linear approximation is
+          At <m>\left(\frac12,\frac12\right)</m> the determinant is
+          <m>1-4\cdot\frac12\cdot\frac12=0</m>, and
           <md>
             J_F\left(\frac12,\frac12\right)
             =
@@ -517,25 +616,82 @@
                 1 &amp; 1
             \end{pmatrix}.
           </md>
-          This matrix sends
-          <md>(1,-1)</md>
-          to
-          <md>(0,0).</md>
-          So, to first order, one input direction is invisible in the output. The theorem
-          cannot give a local inverse there.
+          This matrix sends <m>(1,-1)</m> to <m>(0,0)</m>. If one control goes up and the other
+          goes down by the same small amount, the output stays still to first order. The theorem
+          is silent about this setting, and the discovery project in
+          <xref ref="sec-8-chapter-review-and-discovery-problems"/> shows that the controls cannot
+          be recovered there.
         </p>
       </statement>
     </example>
 
+    <aside xml:id="c8s5-connection-coffee-cup">
+      <title>Connection: the bright curve in a coffee cup</title>
+      <p>
+        When the sun or a lamp shines into a round cup from the side, a sharp bright curve with a
+        point appears on the surface of the coffee. The inverse function theorem explains it: the
+        curve is made of places where a Jacobian determinant is zero.
+      </p>
+      <p>
+        Think of light as a map that carries a sheet of evenly spread rays to a screen. Where the
+        map multiplies areas by <m>|\det J|</m>, the light is spread over <m>|\det J|</m> times the
+        area, so its brightness is proportional to
+        <md>\frac1{|\det J|}.</md>
+        For the fold <m>(x,y)\mapsto(x^2,y)</m> the determinant is <m>2x</m>, and at the image
+        point <m>(X,Y)</m>, with <m>X=x^2</m>, the brightness is proportional to
+        <m>\frac1{2\sqrt X}</m>. It grows without bound at the edge <m>X=0</m>, the image of the
+        crease.
+      </p>
+
+      <image xml:id="c8s5-img-coffee-cup" width="55%">
+        <shortdescription>Parallel rays reflect inside a circle and crowd along a bright curve whose point is halfway from center to wall.</shortdescription>
+<latex-image>
+        \begin{tikzpicture}[scale=2.6, &gt;=stealth]
+            \draw[thick] (0,0) circle (1);
+            \foreach \t in {-85,-80,...,85} {
+                \draw[gray!45, very thin] ({-cos(\t)},{sin(\t)}) -- ({cos(\t)},{sin(\t)});
+                \draw[orange!80!black, thin] ({cos(\t)},{sin(\t)}) -- ({cos(\t)-2*cos(\t)*cos(2*\t)},{sin(\t)-2*cos(\t)*sin(2*\t)});
+            }
+            \draw[blue!70!black, very thick, domain=-90:90, samples=121, smooth, variable=\t]
+                plot ({cos(\t)-0.5*cos(\t)*cos(2*\t)},{sin(\t)-0.5*cos(\t)*sin(2*\t)});
+            \fill (0,0) circle (0.02);
+            \draw[-&gt;, thick] (-1.75,0.35) -- (-1.2,0.35);
+            \draw[-&gt;, thick] (-1.75,0) -- (-1.2,0);
+            \draw[-&gt;, thick] (-1.75,-0.35) -- (-1.2,-0.35);
+            \node at (-1.5,0.6) {light};
+        \end{tikzpicture}
+        </latex-image>
+      </image>
+
+      <p>
+        Now the cup, with radius <m>1</m> and light traveling to the right. The ray that hits the
+        wall at <m>(\cos\theta,\sin\theta)</m> reflects in the direction
+        <m>(-\cos2\theta,-\sin2\theta)</m>, by the law of equal angles. After a further distance
+        <m>s</m> the light is at
+        <md>F(\theta,s)=(\cos\theta-s\cos2\theta,\;\sin\theta-s\sin2\theta).</md>
+        The four partial derivatives and the identity
+        <m>\cos2\theta\cos\theta+\sin2\theta\sin\theta=\cos\theta</m> give
+        <md>\det J_F(\theta,s)=\cos\theta-2s.</md>
+        The determinant vanishes at <m>s=\frac12\cos\theta</m>. The full chord has length
+        <m>2\cos\theta</m>, so each reflected ray touches the bright curve one quarter of the way
+        along. The middle ray, <m>\theta=0</m>, gives the sharp point: it lies at
+        <m>\left(\frac12,0\right)</m>, halfway between the center and the wall. A cup and a
+        distant lamp are enough to test this.
+      </p>
+    </aside>
+
+    <p>
+      The inverse function theorem is a local tool. A map with an invertible linear part behaves
+      like a coordinate system after enough zooming.
+    </p>
+
     <p>
       Solving an inverse problem means recovering all input coordinates from all output
-      coordinates. But many problems ask for less. A curve might be given by one equation
-      <md>F(x,y)=0,</md>
-      and we may only want to solve for <m>y</m> as a function of <m>x</m>. A surface might be
-      given by one equation
-      <md>F(x,y,z)=0,</md>
-      and we may only want to solve for <m>z</m> as a function of <m>x</m> and <m>y</m>. That
-      is not a full inverse problem. It is an implicit one.
+      coordinates. Many problems ask for less. A curve may be given by one equation
+      <m>F(x,y)=0</m>, and we want to solve for <m>y</m> as a function of <m>x</m>. A surface may
+      be given by one equation <m>F(x,y,z)=0</m>, and we want to solve for <m>z</m> as a function
+      of <m>x</m> and <m>y</m>. These are implicit problems, and the next section reduces them to
+      the theorem we now have.
     </p>
   </subsection>
 </section>

@@ -4,17 +4,16 @@
   <title>The chain rule along a curve</title>
 
   <introduction>
-<p>
-    A curve from <xref ref="ch05-vector-valued-functions"/> gives position:
-    <md>\mathbf r(t).</md>
-    A scalar field from <xref ref="ch06-functions-limits-continuity"/> gives a number at each point:
-    <md>f(x,y)\qquad\text{or}\qquad f(x,y,z).</md>
-    If a moving object passes through the field, then the object experiences the
-    single-variable function
-    <md>f(\mathbf r(t)).</md>
-    The chain rule tells us how fast that experienced value changes.
-  </p>
-
+    <p>
+      A curve from <xref ref="ch05-vector-valued-functions"/> gives a position
+      <m>\mathbf r(t)</m> at each time. A scalar field from
+      <xref ref="ch06-functions-limits-continuity"/> gives a number <m>f(x,y)</m> or
+      <m>f(x,y,z)</m> at each point. When an object moves through the field, it experiences one
+      number at each time:
+      <md>t\longmapsto \mathbf r(t)\longmapsto f(\mathbf r(t)).</md>
+      How fast does that number change? The chain rule answers with two ingredients: the gradient
+      of the field and the velocity of the object.
+    </p>
   </introduction>
 
   <subsection xml:id="c8s1-subsec-temperature-moving-path">
@@ -22,16 +21,17 @@
 
     <p>
       A small robot rolls across a greenhouse floor. Let <m>x</m> measure meters east and
-      <m>y</m> measure meters north. Suppose the floor temperature is
+      <m>y</m> measure meters north, and suppose the floor temperature in degrees Celsius is
       <md>T(x,y)=20+3x-y-\frac12x^2-\frac14y^2.</md>
-      At time <m>t</m>, the robot is at
+      At time <m>t</m>, in seconds, the robot is at
       <md>\mathbf r(t)=(1+2t,\;2-t).</md>
-      So the temperature recorded by the robot is the one-variable function
+      Its thermometer records the one-variable function
       <md>A(t)=T(\mathbf r(t))=T(1+2t,\;2-t).</md>
+      How fast is the reading changing at <m>t=0</m>?
     </p>
 
     <p>
-      We can compute <m>A'(0)</m> directly. Substitute:
+      Single-variable calculus can answer this directly. Substitute the path into the field:
       <md>A(t)=20+3(1+2t)-(2-t)-\frac12(1+2t)^2-\frac14(2-t)^2.</md>
       Differentiate:
       <md>
@@ -40,32 +40,24 @@
       </md>
       At <m>t=0</m>,
       <md>A'(0)=7-2+1=6.</md>
-      So, at that instant, the robot's thermometer reads a temperature increasing at
-      <md>6^\circ\text{C per second}.</md>
+      The thermometer reading is rising at <m>6</m> degrees Celsius per second.
     </p>
 
-    <p>Now compute the same number without expanding the whole composition.</p>
-
     <p>
-      At <m>t=0</m>, the robot is at
-      <md>\mathbf r(0)=(1,2).</md>
-      Its velocity is
-      <md>\mathbf r'(t)=(2,-1),</md>
-      so
-      <md>\mathbf r'(0)=(2,-1).</md>
-      The gradient of the temperature field is
-      <md>\nabla T(x,y)=\left(3-x,\;-1-\frac12y\right).</md>
-      At the robot's position,
-      <md>\nabla T(1,2)=(2,-2).</md>
-      The dot product with the robot's velocity gives
+      Now find the same number a second way, keeping the field and the motion separate. At
+      <m>t=0</m> the robot is at <m>\mathbf r(0)=(1,2)</m>, and its velocity is
+      <m>\mathbf r'(0)=(2,-1)</m>. The gradient of the temperature field is
+      <md>\nabla T(x,y)=\left(3-x,\;-1-\frac12y\right),</md>
+      so <m>\nabla T(1,2)=(2,-2)</m>. Take the dot product of the gradient with the velocity:
       <md>\nabla T(1,2)\cdot \mathbf r'(0)=(2,-2)\cdot(2,-1)=4+2=6.</md>
-      The same number appears.
+      The two answers agree.
     </p>
 
     <p>
-      This calculation has a plain meaning. The gradient says how the temperature changes
-      per meter of displacement. The velocity says how many meters of displacement happen
-      per second. Applying one to the other gives degrees per second.
+      The units explain why. The gradient gives the temperature change per meter of displacement
+      in each coordinate direction. The velocity gives the meters of displacement per second.
+      Their product is in degrees per second:
+      <md>\frac{\text{degrees}}{\text{meter}}\cdot\frac{\text{meters}}{\text{second}}=\frac{\text{degrees}}{\text{second}}.</md>
     </p>
   </subsection>
 
@@ -73,40 +65,61 @@
     <title>The derivative of <m>f(x(t),y(t))</m></title>
 
     <p>
-      The greenhouse computation suggests the general rule. Let
-      <md>z=f(x,y)</md>
-      and suppose
-      <md>x=x(t),\qquad y=y(t).</md>
-      Then
+      The greenhouse computation suggests a general rule. Let <m>z=f(x,y)</m>, and suppose that
+      <m>x=x(t)</m> and <m>y=y(t)</m> both depend on time, so that
       <md>z(t)=f(x(t),y(t)).</md>
       A small time change <m>dt</m> produces the small coordinate changes
       <md>dx=x'(t)\,dt,\qquad dy=y'(t)\,dt.</md>
-      The differential of <m>f</m> predicts
+      The differential of <m>f</m> turns these into a predicted change of the value:
       <md>dz=f_x\,dx+f_y\,dy.</md>
-      Substituting the changes caused by time gives
+      Substitute the coordinate changes caused by time:
       <md>dz=f_x(x(t),y(t))x'(t)\,dt+f_y(x(t),y(t))y'(t)\,dt.</md>
       Divide by <m>dt</m>:
       <md>\boxed{\frac{d}{dt}f(x(t),y(t))=f_x(x(t),y(t))x'(t)+f_y(x(t),y(t))y'(t).}</md>
-      This is the two-variable chain rule along a curve.
+      This is the two-variable chain rule along a curve. Each coordinate contributes its own
+      share of the change, and the shares add. The partial derivatives are evaluated at the
+      object's current position.
     </p>
 
     <exercise xml:id="checkpoint-8-1-adding-coordinate-contributions">
-      <title>Why a sum?</title>
+      <title>Each coordinate's share</title>
       <statement>
         <p>
-          The chain rule for <m>f(x(t),y(t))</m> <em>adds</em> two pieces:
-          <m>f_x\,x'(t)</m> and <m>f_y\,y'(t)</m>. Why should we add the
-          contribution from the changing <m>x</m> and the contribution from
-          the changing <m>y</m>, rather than, say, multiply them or keep only
-          the larger one?
+          At one instant a robot stands where <m>T_x=3</m> and <m>T_y=-2</m>, in degrees per
+          meter. It moves east at <m>4</m> meters per second and north at <m>5</m> meters per
+          second. During the next <m>0.01</m> second, about how much does its thermometer change
+          because <m>x</m> changes? Because <m>y</m> changes? Altogether? Then state the rate of
+          change in degrees per second.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Picture a single small time step <m>dt</m>. It nudges <em>both</em>
-          coordinates at once, and each nudge moves the value of <m>f</m> a
-          little. Think about how the differential <m>dz=f_x\,dx+f_y\,dy</m>
-          accumulates those independent nudges into one total change.
+          A slope in degrees per meter times a displacement in meters gives a change in degrees.
+          The motion east and the motion north happen during the same short time, and each one
+          makes its own contribution.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          In <m>0.01</m> second the robot moves <m>dx=0.04</m> meter east and <m>dy=0.05</m>
+          meter north. Multiply each displacement by the slope in its own direction, and keep
+          the sign of the slope.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The two contributions have opposite signs, so they partly cancel when you add them. To
+          turn the total change into a rate, divide it by the time it took.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Compute <m>T_x\,x'+T_y\,y'</m> directly from the four given numbers. It should equal
+          the rate that you found from the short time step.
         </p>
       </hint>
     </exercise>
@@ -119,96 +132,144 @@
           <md>p(x,y)=50+xy-2y^2,</md>
           and the sensor position is
           <md>x(t)=2+t^2,\qquad y(t)=1-t.</md>
-          Find the rate of change of pressure at <m>t=1</m>.
+          Is the pressure at the sensor rising or falling at <m>t=1</m>, and how fast?
         </p>
         <p>
-          First compute the partial derivatives:
-          <md>p_x(x,y)=y,\qquad p_y(x,y)=x-4y.</md>
-          At <m>t=1</m>,
-          <md>x(1)=3,\qquad y(1)=0.</md>
-          So
+          Collect the four numbers that the chain rule needs. The partial derivatives are
+          <m>p_x=y</m> and <m>p_y=x-4y</m>. At <m>t=1</m> the sensor is at
+          <m>(x(1),y(1))=(3,0)</m>, so
           <md>p_x(3,0)=0,\qquad p_y(3,0)=3.</md>
-          Also,
-          <md>x'(t)=2t,\qquad y'(t)=-1,</md>
-          so
-          <md>x'(1)=2,\qquad y'(1)=-1.</md>
-          Therefore
+          The coordinate velocities are <m>x'(t)=2t</m> and <m>y'(t)=-1</m>, so
+          <m>x'(1)=2</m> and <m>y'(1)=-1</m>. Therefore
           <md>
             <mrow>\frac{d}{dt}p(x(t),y(t))\bigg|_{t=1} \amp= p_x(3,0)x'(1)+p_y(3,0)y'(1)</mrow>
             <mrow>\amp= 0\cdot2+3(-1)</mrow>
             <mrow>\amp= -3.</mrow>
           </md>
-          At <m>t=1</m>, the sensor sees pressure decreasing at <m>3</m> pressure units per second.
+          The pressure is falling at <m>3</m> pressure units per second. At this instant only the
+          motion in the <m>y</m>-direction matters, because the field is level in the
+          <m>x</m>-direction at <m>(3,0)</m>.
         </p>
       </statement>
     </example>
+
+    <exercise xml:id="checkpoint-8-1-where-to-evaluate">
+      <title>Which point goes into the gradient?</title>
+      <statement>
+        <p>
+          Let <m>f(x,y)=x^2y</m> and <m>\mathbf r(t)=(1+t,\,3t)</m>. What is the derivative of
+          <m>f(\mathbf r(t))</m> at <m>t=1</m>?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>5</m></p></statement>
+          <feedback><p>This puts <m>(1,1)</m> into the partial derivatives. The number <m>t=1</m> is a time. The partial derivatives need the position at that time, <m>\mathbf r(1)</m>.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>24</m></p></statement>
+          <feedback><p>The position is <m>(2,3)</m>, the partial derivatives there are <m>12</m> and <m>4</m>, and the velocity is <m>(1,3)</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>16</m></p></statement>
+          <feedback><p>This adds the two partial derivatives at <m>(2,3)</m>. Each one must first be multiplied by the velocity of its coordinate.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>9</m></p></statement>
+          <feedback><p>This evaluates the partial derivatives at the velocity <m>(1,3)</m>. Evaluate them at the position <m>\mathbf r(1)</m>, and use the velocity as the second factor.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The partial derivatives describe the field at a place, and <m>t=1</m> is a time. Which
+          place does the object occupy at that time?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Find the position <m>\mathbf r(1)</m> and the velocity <m>\mathbf r'(1)</m>
+          separately. Put the position into <m>f_x=2xy</m> and <m>f_y=x^2</m>, then take the dot
+          product with the velocity.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c8s1-subsec-gradient-form">
     <title>Gradient form of the chain rule</title>
 
     <p>
-      The formula becomes shorter if we use vectors. Write
-      <md>\mathbf r(t)=(x(t),y(t)).</md>
-      Then
-      <md>\mathbf r'(t)=(x'(t),y'(t)).</md>
-      Also,
-      <md>\nabla f(x,y)=\bigl(f_x(x,y),f_y(x,y)\bigr).</md>
-      The chain rule becomes
+      Vectors shorten the formula. Write <m>\mathbf r(t)=(x(t),y(t))</m>, so that
+      <m>\mathbf r'(t)=(x'(t),y'(t))</m>, and recall that <m>\nabla f=(f_x,f_y)</m>. The sum
+      <m>f_x\,x'+f_y\,y'</m> multiplies matching components and adds, which is a dot product:
       <md>\boxed{\frac{d}{dt}f(\mathbf r(t))=\nabla f(\mathbf r(t))\cdot \mathbf r'(t).}</md>
+      In three variables the same pattern gives
+      <md>\boxed{\frac{d}{dt}f(x(t),y(t),z(t))=f_xx'(t)+f_yy'(t)+f_zz'(t),}</md>
+      with the partial derivatives evaluated at <m>(x(t),y(t),z(t))</m>. In vector notation this
+      is again <m>\nabla f(\mathbf r(t))\cdot \mathbf r'(t)</m>, so one formula serves the plane
+      and space.
+    </p>
+
+    <p>
+      The rule also has a version for differential forms:
+      <md>\boxed{\frac{d}{dt}f(\mathbf r(t))=df_{\mathbf r(t)}\bigl(\mathbf r'(t)\bigr).}</md>
+      Here <m>df</m> is the <m>1</m>-form <m>f_x\,dx+f_y\,dy</m> in the plane, or
+      <m>f_x\,dx+f_y\,dy+f_z\,dz</m> in space. It takes in the velocity vector and returns the
+      observed rate of change.
     </p>
 
     <exercise xml:id="checkpoint-8-1-why-a-single-dot-product">
-      <title>One dot product, two slopes?</title>
+      <title>Same path, twice the speed</title>
       <statement>
         <p>
-          The two-variable chain rule has two separate terms,
-          <m>f_x\,x'(t)+f_y\,y'(t)</m>, yet the gradient form collapses them
-          into the single dot product <m>\nabla f\cdot\mathbf r'(t)</m>. What
-          feature of the dot product lets it carry exactly the same information
-          as that sum of products?
+          A drone passes a point where the humidity gradient is <m>\nabla h=(2,5,-1)</m>, in
+          percent per meter. Its velocity is <m>\mathbf v=(3,0,4)</m>, in meters per second. Find
+          the rate at which its sensor sees the humidity change. Then answer two follow-up
+          questions. What is the rate if the drone flies the same path twice as fast? What is the
+          change in humidity per meter of path?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Write out <m>\nabla f=(f_x,f_y)</m> and <m>\mathbf r'(t)=(x'(t),y'(t))</m>
-          and recall how a dot product is defined component by component. The
-          collapse is really just a name for a pattern you already know.
+          The observed rate is one dot product of two vectors with separate jobs: the gradient
+          belongs to the place, and the velocity belongs to the drone. A faster flight along the
+          same path changes only one of them.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\nabla h\cdot\mathbf v</m>, which is in percent per second. Then find the
+          speed <m>\|\mathbf v\|</m>, the length of <m>(3,0,4)</m>, in meters per second.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In one second the drone covers <m>\|\mathbf v\|</m> meters of path. Divide the
+          humidity change during that second by this distance to get the change per meter.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Repeat the last computation for the faster drone, with its own rate and its own speed.
+          The change per meter of path describes the field along the path, so both drones should
+          give the same number.
         </p>
       </hint>
     </exercise>
-
-    <p>
-      In three variables, the same pattern gives
-      <md>\boxed{\frac{d}{dt}f(x(t),y(t),z(t))=f_xx'(t)+f_yy'(t)+f_zz'(t),}</md>
-      where the partial derivatives are evaluated at
-      <md>(x(t),y(t),z(t)).</md>
-      Equivalently,
-      <md>\boxed{\frac{d}{dt}f(\mathbf r(t))=\nabla f(\mathbf r(t))\cdot \mathbf r'(t).}</md>
-    </p>
-
-    <p>
-      There is also a differential form version:
-      <md>\boxed{\frac{d}{dt}f(\mathbf r(t))=df_{\mathbf r(t)}\bigl(\mathbf r'(t)\bigr).}</md>
-      Here <m>df</m> is the <m>1</m>-form
-      <md>df=f_x\,dx+f_y\,dy</md>
-      in the plane, or
-      <md>df=f_x\,dx+f_y\,dy+f_z\,dz</md>
-      in space. The differential <m>df</m> eats the velocity vector and returns the observed
-      rate of change.
-    </p>
 
     <theorem xml:id="c8s1-thm-chain-rule-curve">
       <title>Chain rule along a curve</title>
       <statement>
         <p>
-          Let
-          <md>f:D\subseteq\mathbb R^n\to\mathbb R</md>
-          be differentiable at the point
-          <md>\mathbf r(t_0),</md>
-          and let
-          <md>\mathbf r:I\to\mathbb R^n</md>
-          be differentiable at <m>t_0</m>, with <m>\mathbf r(t_0)\in D</m>. Then the composite
+          Let <m>f:D\subseteq\mathbb R^n\to\mathbb R</m> be differentiable at the point
+          <m>\mathbf r(t_0)</m>, and let <m>\mathbf r:I\to\mathbb R^n</m> be differentiable at
+          <m>t_0</m>, with <m>\mathbf r(t_0)\in D</m>. Then the composite
           <md>t\longmapsto f(\mathbf r(t))</md>
           is differentiable at <m>t_0</m>, and
           <md>\boxed{\frac{d}{dt}f(\mathbf r(t))\bigg|_{t=t_0}=Df(\mathbf r(t_0))\bigl(\mathbf r'(t_0)\bigr).}</md>
@@ -218,15 +279,12 @@
       </statement>
       <proof>
         <p>
-          Let
-          <md>\mathbf p=\mathbf r(t_0),\qquad \mathbf v=\mathbf r'(t_0).</md>
-          Since <m>\mathbf r</m> is differentiable at <m>t_0</m>,
-          <md>\mathbf r(t_0+h)=\mathbf p+h\mathbf v+\mathbf e(h),</md>
-          where
-          <md>\frac{\|\mathbf e(h)\|}{|h|}\to0.</md>
-          So the displacement
-          <md>\mathbf k(h)=\mathbf r(t_0+h)-\mathbf p</md>
-          satisfies
+          The plan is to write both functions as a linear part plus a small error, substitute one
+          into the other, and check that the errors vanish in the limit. Let
+          <m>\mathbf p=\mathbf r(t_0)</m> and <m>\mathbf v=\mathbf r'(t_0)</m>. Since
+          <m>\mathbf r</m> is differentiable at <m>t_0</m>,
+          <md>\mathbf r(t_0+h)=\mathbf p+h\mathbf v+\mathbf e(h),\qquad\text{where}\qquad \frac{\|\mathbf e(h)\|}{|h|}\to0.</md>
+          So the displacement <m>\mathbf k(h)=\mathbf r(t_0+h)-\mathbf p</m> satisfies
           <md>\mathbf k(h)=h\mathbf v+\mathbf e(h).</md>
         </p>
         <p>
@@ -239,6 +297,8 @@
             <mrow>f(\mathbf r(t_0+h))-f(\mathbf r(t_0)) \amp= Df(\mathbf p)(h\mathbf v+\mathbf e(h))+R(\mathbf k(h))</mrow>
             <mrow>\amp= h\,Df(\mathbf p)(\mathbf v)+Df(\mathbf p)(\mathbf e(h))+R(\mathbf k(h)).</mrow>
           </md>
+        </p>
+        <p>
           Divide by <m>h</m>. The middle term approaches <m>0</m> because <m>Df(\mathbf p)</m> is
           linear and <m>\mathbf e(h)/h\to\mathbf 0</m>. The last term also approaches <m>0</m>, because
           <m>\|\mathbf k(h)\|/|h|</m> stays bounded for small <m>h</m>. When
@@ -251,67 +311,102 @@
     </theorem>
 
     <p>
-      The hypothesis says <m>f</m> is differentiable, not merely that its partial derivatives
-      exist. <xref ref="ch07-partial-derivatives-jacobian"/> gave the reason. Here is the same
-      warning in chain-rule form.
+      The theorem has two hypotheses: the field is differentiable at the point, and the path has a
+      velocity there. The next two examples remove one hypothesis at a time and show what each of
+      them contributes. The first one uses a function met in
+      <xref ref="ch07-partial-derivatives-jacobian"/>, whose partial derivatives exist at the
+      origin while its total derivative does not.
     </p>
 
     <example xml:id="c8s1-ex-partials-not-enough">
-      <title>Why partial derivatives are not enough</title>
+      <title>What the formula predicts when the field is not differentiable</title>
       <statement>
         <p>
           Define
           <md>Q(x,y)=\begin{cases}\dfrac{x^2y}{x^2+y^2}, \amp (x,y)\ne(0,0),\\[2mm]0, \amp (x,y)=(0,0).\end{cases}</md>
-          At the origin,
-          <md>Q_x(0,0)=0,\qquad Q_y(0,0)=0.</md>
-          Now take the smooth path
-          <md>\mathbf r(t)=(t,t).</md>
-          Then
-          <md>Q(\mathbf r(t))=Q(t,t)=\frac{t^3}{2t^2}=\frac{t}{2}</md>
-          for <m>t\ne0</m>, and the same formula has limiting value <m>0</m> at <m>t=0</m>. Thus
+          The function is zero along both axes, so <m>Q_x(0,0)=0</m> and <m>Q_y(0,0)=0</m>. Walk
+          through the origin along the smooth path <m>\mathbf r(t)=(t,t)</m>. For <m>t\ne0</m>,
+          <md>Q(\mathbf r(t))=Q(t,t)=\frac{t^3}{2t^2}=\frac{t}{2},</md>
+          and at <m>t=0</m> the value is <m>0</m>, which fits the same formula. The observed rate is
           <md>\frac{d}{dt}Q(\mathbf r(t))\bigg|_{t=0}=\frac12.</md>
-          If we tried to use only the partial derivatives at the origin, we would get
+          The partial derivatives at the origin would predict
           <md>Q_x(0,0)\cdot 1+Q_y(0,0)\cdot 1=0.</md>
-          That is wrong.
+          The prediction is wrong.
         </p>
         <p>
-          The failure is exactly the one from <xref ref="ch07-partial-derivatives-jacobian"/>:
-          <m>Q</m> is not differentiable at the origin. The chain rule needs the total derivative,
-          not only two coordinate slopes.
+          The reason was found in <xref ref="ch07-partial-derivatives-jacobian"/>: <m>Q</m> is not
+          differentiable at the origin, so its two coordinate slopes do not combine into a linear
+          approximation. The chain rule uses the total derivative, which controls every direction
+          of approach.
         </p>
       </statement>
     </example>
 
-    <p>The path also has to be differentiable.</p>
-
     <example xml:id="c8s1-ex-path-velocity">
-      <title>Why the path must have a velocity</title>
+      <title>A path that turns back at a corner</title>
       <statement>
         <p>
-          Let
-          <md>f(x,y)=x</md>
-          and
-          <md>\mathbf r(t)=(|t|,0).</md>
-          The scalar field <m>f</m> is smooth, but the path has no velocity at <m>t=0</m>. The
-          composite is
+          Let <m>f(x,y)=x</m> and <m>\mathbf r(t)=(|t|,0)</m>. The object slides left along the
+          <m>x</m>-axis, reaches the origin at <m>t=0</m>, and instantly turns back. The field
+          <m>f</m> is as smooth as a function can be, and the recorded value is
           <md>f(\mathbf r(t))=|t|,</md>
           which is not differentiable at <m>0</m>.
         </p>
         <p>
-          So a smooth field cannot rescue a path that has a corner. The observer must have a
-          well-defined velocity if the observed rate is to be computed by the chain rule.
+          At <m>t=0</m> the path has a left velocity <m>(-1,0)</m> and a right velocity
+          <m>(1,0)</m>, and these disagree. The thermometer inherits the corner of the path. The
+          chain rule needs one definite velocity <m>\mathbf r'(t_0)</m> to feed into <m>df</m>.
         </p>
       </statement>
     </example>
+
+    <aside xml:id="c8s1-connection-euler-homogeneous">
+      <title>Connection: what happens to the output when everything doubles</title>
+      <p>
+        Double the sides of a rectangle and its area grows by the factor <m>2^2</m>. Double the
+        radius and the height of a cone and its volume grows by the factor <m>2^3</m>. Functions
+        with this kind of scaling obey
+        <md>f(tx,ty)=t^kf(x,y)\qquad\text{for all }t&gt;0,</md>
+        and the exponent <m>k</m> is called the degree. The chain rule finds a hidden equation in
+        this property.
+      </p>
+      <p>
+        Fix <m>(x,y)</m> and travel along the path <m>\mathbf r(t)=(tx,ty)</m>, which runs
+        straight away from the origin with constant velocity <m>(x,y)</m>. Differentiate both
+        sides of the scaling law with respect to <m>t</m>:
+        <md>x\,f_x(tx,ty)+y\,f_y(tx,ty)=k\,t^{k-1}f(x,y).</md>
+        Set <m>t=1</m>:
+        <md>x\,f_x+y\,f_y=k\,f.</md>
+        This is Euler's identity. For the area <m>f=xy</m> it says <m>xy+yx=2xy</m>. For the cone
+        volume <m>V=\frac13\pi r^2h</m> it says <m>rV_r+hV_h=2V+V=3V</m>.
+      </p>
+      <p>
+        Economists use the case <m>k=1</m>. Suppose a workshop with <m>L</m> hours of labor and
+        <m>K</m> units of equipment produces
+        <md>P(L,K)=c\,L^{a}K^{1-a},\qquad 0\lt a\lt1.</md>
+        Doubling both inputs doubles the output, so <m>k=1</m> and
+        <md>L\,P_L+K\,P_K=P.</md>
+        The number <m>P_L</m> is the extra output from one more hour of labor. Pay every hour of
+        labor <m>P_L</m> units of the product, pay every unit of equipment <m>P_K</m>, and the
+        payments use up the output exactly. Since <m>L\,P_L=aP</m>, labor receives the fraction
+        <m>a</m>: the exponent is the share.
+      </p>
+      <p>
+        Check it with <m>P=6L^{1/2}K^{1/2}</m>, <m>L=100</m>, <m>K=25</m>. The output is
+        <m>6\cdot10\cdot5=300</m>. The slopes are <m>P_L=3\sqrt{K/L}=1.5</m> and
+        <m>P_K=3\sqrt{L/K}=6</m>. Labor is paid <m>100(1.5)=150</m>, equipment is paid
+        <m>25(6)=150</m>, and the total is <m>300</m>.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c8s1-subsec-rate-moving-observer">
     <title>Rate seen by a moving observer</title>
 
     <p>
-      The formula
+      Each factor in the formula
       <md>\frac{d}{dt}f(\mathbf r(t))=\nabla f(\mathbf r(t))\cdot\mathbf r'(t)</md>
-      has a useful physical reading.
+      has its own job. One factor belongs to the field, and the other belongs to the observer.
     </p>
 
     <table xml:id="c8s1-tab-moving-observer">
@@ -325,70 +420,119 @@
     </table>
 
     <p>
-      If the observer moves across level curves, the value changes. If the observer moves
-      along a level curve, the value does not change.
+      The same field therefore gives different readings to different travelers. An observer who
+      crosses the level curves sees the value change. An observer who travels along a level curve
+      has a velocity perpendicular to the gradient, and the reading holds steady.
     </p>
 
     <exercise xml:id="checkpoint-8-1-shape-meets-velocity">
-      <title>Shape, or motion?</title>
+      <title>Steer the thermometer</title>
       <statement>
         <p>
-          A moving observer's measured rate <m>\nabla f(\mathbf r(t))\cdot\mathbf r'(t)</m>
-          depends on <em>both</em> the field's gradient and the observer's
-          velocity. Could the observer report a rate of zero even while
-          standing in a region where the field genuinely varies from point to
-          point? What about the reverse?
+          At your position the temperature gradient is <m>\nabla T=(3,4)</m>, in degrees per
+          meter, and you move at <m>10</m> meters per second. Find a velocity for which your
+          thermometer reading is momentarily steady, and a velocity for which it rises as fast as
+          possible. What is that fastest rate? Finally, what would every observer report at a
+          point where <m>\nabla T=\mathbf0</m>?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The dot product vanishes when the two vectors are perpendicular.
-          Think about what direction the observer would have to travel relative
-          to the gradient, and connect that to the level-curve idea just above.
+          The reading changes at the rate
+          <m>\nabla T\cdot\mathbf v=\|\nabla T\|\,\|\mathbf v\|\cos\alpha</m>, where
+          <m>\alpha</m> is the angle between the two vectors. Your speed is fixed, so this angle
+          is the only thing you can choose.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write <m>\mathbf v=(a,b)</m>. A steady reading requires <m>3a+4b=0</m>. Find any
+          nonzero solution first, then scale it to length <m>10</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the fastest rise, decide which angle makes <m>\cos\alpha</m> as large as possible
+          and draw <m>\mathbf v</m> at that angle to the gradient. For the last question, put
+          <m>\nabla T=\mathbf 0</m> into the dot product with an arbitrary <m>\mathbf v</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Both of your velocities should have length <m>10</m>, and the first should have dot
+          product zero with <m>(3,4)</m>. Compute the rates for <m>(10,0)</m> and <m>(0,10)</m>
+          too: your fastest rate should beat both of them.
         </p>
       </hint>
     </exercise>
 
     <example xml:id="c8s1-ex-diver-salinity">
-      <title>A diver moving through a salinity field</title>
+      <title>A probe moving through a salinity field</title>
       <statement>
         <p>
-          Let the salinity in a tank be
+          The salinity in a tank, in grams per liter, is
           <md>S(x,y,z)=10+2x-y+3z+\frac12xz,</md>
-          where <m>x,y,z</m> are measured in meters and <m>S</m> is measured in grams per liter.
-          A small diving probe moves along
-          <md>\mathbf r(t)=(1+t,\;2-t,\;3+2t).</md>
-          Find the salinity rate at <m>t=0</m>.
+          where <m>x,y,z</m> are measured in meters. A small probe moves along
+          <md>\mathbf r(t)=(1+t,\;2-t,\;3+2t),</md>
+          with <m>t</m> in seconds. How fast does its salinity reading change at <m>t=0</m>?
         </p>
         <p>
-          The probe starts at
-          <md>\mathbf r(0)=(1,2,3)</md>
-          with velocity
-          <md>\mathbf r'(0)=(1,-1,2).</md>
-          The gradient is
-          <md>\nabla S(x,y,z)=\left(2+\frac12z,\;-1,\;3+\frac12x\right).</md>
-          At <m>(1,2,3)</m>,
+          The probe starts at <m>\mathbf r(0)=(1,2,3)</m> with velocity
+          <m>\mathbf r'(0)=(1,-1,2)</m>. The gradient is
+          <md>\nabla S(x,y,z)=\left(2+\frac12z,\;-1,\;3+\frac12x\right),</md>
+          and at the starting point
           <md>\nabla S(1,2,3)=\left(\frac72,\;-1,\;\frac72\right).</md>
           Therefore
           <md>
             <mrow>\frac{d}{dt}S(\mathbf r(t))\bigg|_{t=0} \amp= \left(\frac72,-1,\frac72\right)\cdot(1,-1,2)</mrow>
             <mrow>\amp= \frac72+1+7</mrow>
-            <mrow>\amp= \frac{21}{2}.</mrow>
+            <mrow>\amp= \frac{23}{2}.</mrow>
           </md>
-          The probe sees salinity increasing at
-          <md>\frac{21}{2}</md>
-          grams per liter per second.
+          The reading rises at <m>\frac{23}{2}=11.5</m> grams per liter per second. All three
+          components of the motion carry the probe toward saltier water, and the motion in the
+          <m>z</m>-direction contributes the most.
+        </p>
+      </statement>
+    </example>
+
+    <example xml:id="c8s1-ex-train-and-warming-day">
+      <title>A train ride on a warming day</title>
+      <statement>
+        <p>
+          A train travels north at <m>80</m> kilometers per hour. Along the track the air is
+          cooler farther north, by <m>0.05</m> degree Celsius per kilometer. Meanwhile the day is
+          warming everywhere at <m>2</m> degrees per hour. Does the thermometer on the train rise
+          or fall?
+        </p>
+        <p>
+          The temperature <m>T(x,t)</m> depends on the position <m>x</m> along the track and on
+          the time <m>t</m>. Treat time as a second coordinate. The train follows the curve
+          <m>(x(t),t)</m>, whose velocity is <m>(x'(t),1)=(80,1)</m>, because time advances one
+          hour per hour. The chain rule gives
+          <md>\frac{d}{dt}T(x(t),t)=T_x\,x'(t)+T_t\cdot1=(-0.05)(80)+2=-2.</md>
+          The reading falls by <m>2</m> degrees per hour, although a thermometer standing at any
+          station rises by <m>2</m> degrees per hour.
+        </p>
+        <p>
+          The two terms have names in the study of weather and fluids. The term <m>T_t</m> is the
+          local change, seen by a thermometer at rest. The term <m>T_x\,x'(t)</m> is the change
+          caused by motion through the field. At <m>40</m> kilometers per hour the two terms
+          cancel, and the passengers see a constant temperature.
         </p>
       </statement>
     </example>
 
     <p>
-      The chain rule along a curve is already a composition of linear maps:
+      The chain rule along a curve is a composition of linear maps:
       <md>\text{time step}\longmapsto\text{position step}\longmapsto\text{field change}.</md>
-      But a curve is only a one-dimensional input. If one two-dimensional coordinate map
-      feeds into another, the same idea has to track several input directions at once. The
-      linear maps no longer appear as numbers or dot products. They appear as matrices,
-      and the chain rule becomes matrix multiplication.
+      Here the first input is a single number, time. When the input is a point in a plane, with
+      two directions to move in, the same idea has to track several input directions at once. The
+      linear maps are then recorded as matrices, and the chain rule becomes matrix
+      multiplication.
     </p>
   </subsection>
 </section>

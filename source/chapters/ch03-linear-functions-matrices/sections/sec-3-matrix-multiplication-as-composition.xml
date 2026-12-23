@@ -4,15 +4,14 @@
   <title>Matrix multiplication as composition</title>
 
   <introduction>
-<p>
-    <xref ref="sec-3-linear-transformations-r-n-r-m"/> ended with a linear transformation as a
-    machine written in coordinates. The columns of its matrix tell us where the basic input
-    directions go. But machines are rarely used alone. A camera may first rotate a picture and
-    then crop it. A robot arm may first stretch a coordinate grid and then project it onto a
-    screen. Once two linear machines are connected, we need a matrix for the combined machine.
+  <p>
+    A linear transformation is a machine, and the columns of its matrix record where the basic
+    input directions go (<xref ref="sec-3-linear-transformations-r-n-r-m"/>). Machines usually
+    work in chains. A camera program rotates a picture and then enlarges it. A robot arm stretches a
+    coordinate grid and then projects it onto a screen. When two linear machines are connected, the
+    combined machine is again linear, and we need its matrix. Matrix multiplication is the rule
+    that produces it.
   </p>
-
-  <p>That need is the real reason matrix multiplication exists.</p>
 
   </introduction>
 
@@ -20,14 +19,12 @@
     <title>Applying one linear map after another</title>
 
     <p>
-      Start with the linear transformation
-      <md>A:\mathbb R^2\to\mathbb R^2</md>
-      given by
+      Start with the linear transformation <m>A:\mathbb R^2\to\mathbb R^2</m> given by
       <md>
         A(x,y)=
         \begin{pmatrix}
-            2&amp;1\\
-            1&amp;3
+            2\amp1\\
+            1\amp3
         \end{pmatrix}
         \begin{pmatrix}x\\y\end{pmatrix}
         =
@@ -37,13 +34,12 @@
         \end{pmatrix}.
       </md>
       This machine stretches and shears the grid. Now send the result through a second machine
+      <m>B:\mathbb R^2\to\mathbb R^2</m>,
       <md>
-        B:\mathbb R^2\to\mathbb R^2,
-        \qquad
         B(X,Y)=
         \begin{pmatrix}
-            1&amp;0\\
-            2&amp;1
+            1\amp0\\
+            2\amp1
         \end{pmatrix}
         \begin{pmatrix}X\\Y\end{pmatrix}
         =
@@ -52,13 +48,12 @@
             2X+Y
         \end{pmatrix}.
       </md>
-      The capital letters <m>X,Y</m> remind us that <m>B</m> acts on the output of <m>A</m>.
+      The capital letters <m>X,Y</m> remind us that <m>B</m> acts on the output of <m>A</m>. What
+      single matrix does the work of both?
     </p>
 
     <p>
-      Let us follow one point:
-      <md>\mathbf x=(4,2).</md>
-      First apply <m>A</m>:
+      First follow one point, <m>\mathbf x=(4,2)</m>. The machine <m>A</m> sends it to
       <md>
         A(4,2)
         =
@@ -70,9 +65,9 @@
         \begin{pmatrix}
             10\\
             10
-        \end{pmatrix}.
+        \end{pmatrix},
       </md>
-      Then apply <m>B</m>:
+      and then <m>B</m> sends that output to
       <md>
         B(A(4,2))
         =
@@ -91,28 +86,25 @@
     </p>
 
     <p>
-      We can also compute the combined rule directly. Since
-      <md>A(x,y)=(2x+y,\;x+3y),</md>
-      we get
+      Now follow a general point. Since <m>A(x,y)=(2x+y,\;x+3y)</m>, we get
       <md>
         <mrow>B(A(x,y)) \amp= B(2x+y,\;x+3y)</mrow>
         <mrow>\amp= \bigl(2x+y,\;2(2x+y)+(x+3y)\bigr)</mrow>
         <mrow>\amp= (2x+y,\;5x+5y).</mrow>
       </md>
-      So the combined machine is
-      <md>(x,y)\longmapsto (2x+y,\;5x+5y).</md>
-      Its matrix is
+      The combined machine is <m>(x,y)\longmapsto (2x+y,\;5x+5y)</m>, and its matrix is
       <md>
         \begin{pmatrix}
-            2&amp;1\\
-            5&amp;5
+            2\amp1\\
+            5\amp5
         \end{pmatrix}.
       </md>
     </p>
 
     <p>
-      The columns determine this matrix. The first column is the image of
-      <m>\mathbf e_1</m> after both machines:
+      There is a faster route that skips the general point. The columns determine the matrix, so
+      it is enough to send the two basis vectors through both machines. The first column is the
+      final image of <m>\mathbf e_1</m>:
       <md>
         A\mathbf e_1=
         \begin{pmatrix}2\\1\end{pmatrix},
@@ -122,7 +114,7 @@
         =
         \begin{pmatrix}2\\5\end{pmatrix}.
       </md>
-      The second column is the image of <m>\mathbf e_2</m> after both machines:
+      The second column is the final image of <m>\mathbf e_2</m>:
       <md>
         A\mathbf e_2=
         \begin{pmatrix}1\\3\end{pmatrix},
@@ -132,26 +124,15 @@
         =
         \begin{pmatrix}1\\5\end{pmatrix}.
       </md>
-      Therefore the matrix of the combined transformation is
-      <md>
-        \begin{pmatrix}
-            2&amp;1\\
-            5&amp;5
-        \end{pmatrix}.
-      </md>
+      These are the two columns we found from the general formula.
     </p>
 
     <definition xml:id="c3s3-def-composition">
       <title>Composition</title>
       <statement>
         <p>
-          If
-          <md>S:\mathbb R^n\to\mathbb R^m</md>
-          and
-          <md>T:\mathbb R^m\to\mathbb R^p,</md>
-          then the <term>composition</term>
-          <md>T\circ S:\mathbb R^n\to\mathbb R^p</md>
-          is the function
+          If <m>S:\mathbb R^n\to\mathbb R^m</m> and <m>T:\mathbb R^m\to\mathbb R^p</m>, then the
+          <term>composition</term> <m>T\circ S:\mathbb R^n\to\mathbb R^p</m> is the function
           <md>(T\circ S)(\mathbf x)=T(S(\mathbf x)).</md>
           The map <m>S</m> acts first, and <m>T</m> acts second.
         </p>
@@ -159,27 +140,16 @@
     </definition>
 
     <p>
-      The notation is read from right to left:
-      <md>
-        T\circ S
-        \qquad
-        \text{means}
-        \qquad
-        \text{first }S,\text{ then }T.
-      </md>
+      Read the notation from right to left: <m>T\circ S</m> means first <m>S</m>, then <m>T</m>.
+      The map closest to <m>\mathbf x</m> acts first.
     </p>
 
     <theorem xml:id="c3s3-thm-composition-of-linear-is-linear">
       <title>A composition of linear transformations is linear</title>
       <statement>
         <p>
-          Let
-          <md>S:\mathbb R^n\to\mathbb R^m</md>
-          and
-          <md>T:\mathbb R^m\to\mathbb R^p</md>
-          be linear transformations. Then
-          <md>T\circ S:\mathbb R^n\to\mathbb R^p</md>
-          is linear.
+          Let <m>S:\mathbb R^n\to\mathbb R^m</m> and <m>T:\mathbb R^m\to\mathbb R^p</m> be linear
+          transformations. Then <m>T\circ S:\mathbb R^n\to\mathbb R^p</m> is linear.
         </p>
       </statement>
       <proof>
@@ -204,25 +174,21 @@
     </theorem>
 
     <p>
-      The hypotheses are doing real work. If the first map is not linear, the composition need
-      not be linear.
+      Both hypotheses are used in the proof, one for each map. When the first map bends the plane,
+      the composition can bend it too.
     </p>
 
     <example xml:id="c3s3-ex-nonlinear-first-step">
-      <title>A nonlinear first step breaks linearity</title>
+      <title>One nonlinear step bends the whole chain</title>
       <statement>
         <p>
-          Let
-          <md>S(x,y)=(x^2,y)</md>
-          and let
-          <md>T(X,Y)=(X+Y,Y).</md>
-          The second map <m>T</m> is linear, but <m>S</m> is not. The composition is
+          Let <m>S(x,y)=(x^2,y)</m> and <m>T(X,Y)=(X+Y,Y)</m>. The map <m>T</m> is linear, and
+          <m>S</m> squares its first input. Is the composition linear? It is
           <md>(T\circ S)(x,y)=T(x^2,y)=(x^2+y,y).</md>
-          This is not linear because
-          <md>(T\circ S)(2,0)=(4,0),</md>
-          but
-          <md>2(T\circ S)(1,0)=2(1,0)=(2,0).</md>
-          A single nonlinear step can bend the whole machine.
+          Test the scaling rule at <m>(1,0)</m> with the factor <m>2</m>:
+          <md>(T\circ S)(2,0)=(4,0), \qquad 2(T\circ S)(1,0)=2(1,0)=(2,0).</md>
+          The two results differ, so the composition is not linear. The linear second step passes
+          the bending of the first step along to the output.
         </p>
       </statement>
     </example>
@@ -231,28 +197,21 @@
   <subsection xml:id="c3s3-subsec-matrix-of-a-composition">
     <title>The matrix of a composition</title>
 
-    <p>The example above gives the rule.</p>
-
     <p>
-      Let <m>A</m> be an <m>m\times n</m> matrix. It represents a linear transformation
-      <md>A:\mathbb R^n\to\mathbb R^m.</md>
-      Let <m>B</m> be a <m>p\times m</m> matrix. It represents a linear transformation
-      <md>B:\mathbb R^m\to\mathbb R^p.</md>
-      Then the combined transformation is
-      <md>\mathbf x\longmapsto B(A\mathbf x).</md>
-      Its matrix is called
-      <md>BA.</md>
+      The same reasoning works for matrices of any compatible sizes. Let <m>A</m> be an
+      <m>m\times n</m> matrix, so that it represents a linear transformation
+      <m>\mathbb R^n\to\mathbb R^m</m>. Let <m>B</m> be a <m>p\times m</m> matrix, representing a
+      linear transformation <m>\mathbb R^m\to\mathbb R^p</m>. The combined transformation is
+      <md>\mathbf x\longmapsto B(A\mathbf x),</md>
+      and its matrix is called <m>BA</m>.
     </p>
 
     <p>
-      The columns of <m>BA</m> are easy to describe. If the columns of <m>A</m> are
-      <md>\mathbf a_1,\mathbf a_2,\ldots,\mathbf a_n,</md>
-      then
-      <md>A\mathbf e_j=\mathbf a_j.</md>
-      After applying <m>B</m>,
+      To find the columns of <m>BA</m>, send each basis vector through both machines. If the columns
+      of <m>A</m> are <m>\mathbf a_1,\mathbf a_2,\ldots,\mathbf a_n</m>, then
+      <m>A\mathbf e_j=\mathbf a_j</m>, and applying <m>B</m> gives
       <md>B(A\mathbf e_j)=B\mathbf a_j.</md>
-      So the <m>j</m>-th column of <m>BA</m> is
-      <md>B\mathbf a_j.</md>
+      So the <m>j</m>-th column of <m>BA</m> is <m>B\mathbf a_j</m>.
     </p>
 
     <definition xml:id="c3s3-def-matrix-multiplication">
@@ -260,19 +219,16 @@
       <statement>
         <p>
           Let <m>A</m> be an <m>m\times n</m> matrix with columns
-          <md>\mathbf a_1,\ldots,\mathbf a_n\in\mathbb R^m,</md>
-          and let <m>B</m> be a <m>p\times m</m> matrix. The product
-          <md>BA</md>
-          is the <m>p\times n</m> matrix whose columns are
-          <md>B\mathbf a_1,\;B\mathbf a_2,\;\ldots,\;B\mathbf a_n.</md>
-          Equivalently,
+          <m>\mathbf a_1,\ldots,\mathbf a_n\in\mathbb R^m</m>, and let <m>B</m> be a
+          <m>p\times m</m> matrix. The product <m>BA</m> is the <m>p\times n</m> matrix whose columns
+          are <m>B\mathbf a_1,\;B\mathbf a_2,\;\ldots,\;B\mathbf a_n</m>:
           <md>
             \boxed{
                 BA=
                 \begin{pmatrix}
-                    |&amp;|&amp;&amp;|\\
-                    B\mathbf a_1&amp;B\mathbf a_2&amp;\cdots&amp;B\mathbf a_n\\
-                    |&amp;|&amp;&amp;|
+                    |\amp|\amp\amp|\\
+                    B\mathbf a_1\amp B\mathbf a_2\amp\cdots\amp B\mathbf a_n\\
+                    |\amp|\amp\amp|
                 \end{pmatrix}.
             }
           </md>
@@ -280,28 +236,8 @@
       </statement>
     </definition>
 
-    <p>This is the cleanest meaning of matrix multiplication:</p>
-    <exercise xml:id="checkpoint-3-3-why-multiply">
-      <title>Why multiply, not add?</title>
-      <statement>
-        <p>
-          We could have invented many ways to combine two matrices, yet
-          <em>multiplication</em> is the one that records doing one map after another.
-          Why does feeding the output of <m>A</m> into <m>B</m> correspond to forming the
-          product <m>BA</m> rather than, say, <m>A+B</m>? Think about what happens to a single
-          basis vector <m>\mathbf e_j</m> as it passes through both machines.
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Track <m>\mathbf e_j</m> step by step: <m>A</m> sends it to the column
-          <m>\mathbf a_j</m>, and then <m>B</m> acts on that column. Which matrix has
-          <m>B\mathbf a_j</m> as its columns?
-        </p>
-      </hint>
-    </exercise>
-
     <p>
+      In one sentence,
       <md>
         \boxed{
             \text{matrix multiplication records composition of linear transformations.}
@@ -313,70 +249,107 @@
       <title>Multiplying two matrices by columns</title>
       <statement>
         <p>
-          Let
+          Compute <m>BA</m> for the two machines above,
           <md>
             A=
             \begin{pmatrix}
-                2&amp;1\\
-                1&amp;3
+                2\amp1\\
+                1\amp3
             \end{pmatrix},
             \qquad
             B=
             \begin{pmatrix}
-                1&amp;0\\
-                2&amp;1
+                1\amp0\\
+                2\amp1
             \end{pmatrix}.
           </md>
-          The columns of <m>A</m> are
-          <md>
-            \mathbf a_1=
-            \begin{pmatrix}2\\1\end{pmatrix},
-            \qquad
-            \mathbf a_2=
-            \begin{pmatrix}1\\3\end{pmatrix}.
-          </md>
-          Apply <m>B</m> to each:
+          The plan is to apply <m>B</m> to each column of <m>A</m>. The first column gives
           <md>
             B\mathbf a_1
             =
             \begin{pmatrix}
-                1&amp;0\\
-                2&amp;1
+                1\amp0\\
+                2\amp1
             \end{pmatrix}
             \begin{pmatrix}2\\1\end{pmatrix}
             =
             \begin{pmatrix}2\\5\end{pmatrix},
           </md>
-          and
+          and the second gives
           <md>
             B\mathbf a_2
             =
             \begin{pmatrix}
-                1&amp;0\\
-                2&amp;1
+                1\amp0\\
+                2\amp1
             \end{pmatrix}
             \begin{pmatrix}1\\3\end{pmatrix}
             =
             \begin{pmatrix}1\\5\end{pmatrix}.
           </md>
-          Therefore
+          Placing the results side by side,
           <md>
             BA=
             \begin{pmatrix}
-                2&amp;1\\
-                5&amp;5
+                2\amp1\\
+                5\amp5
             \end{pmatrix}.
           </md>
+          As a check, <m>BA</m> sends <m>(4,2)</m> to <m>(2\cdot4+2,\;5\cdot4+5\cdot2)=(10,30)</m>,
+          the same point we reached by using the machines one at a time.
         </p>
       </statement>
     </example>
 
+    <exercise xml:id="checkpoint-3-3-why-multiply">
+      <title>Test a classmate's shortcut</title>
+      <statement>
+        <p>
+          Let
+          <md>A=\begin{pmatrix}1\amp0\\1\amp1\end{pmatrix},\qquad B=\begin{pmatrix}2\amp0\\0\amp3\end{pmatrix}.</md>
+          A classmate says that doing <m>A</m> and then <m>B</m> is recorded by the sum
+          <m>A+B</m>, whose entries are the sums of matching entries. Test the claim on
+          <m>\mathbf e_1</m>: compute <m>B(A\mathbf e_1)</m> and <m>(A+B)\mathbf e_1</m>. Then write
+          down the correct matrix of the combined transformation.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          In a chain, the second machine works on the output of the first. Follow
+          <m>\mathbf e_1</m> through both machines and see whether the sum describes the same
+          trip.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The vector <m>A\mathbf e_1</m> is the first column of <m>A</m>. Feed that column into
+          <m>B</m>. For the sum, <m>(A+B)\mathbf e_1</m> is the first column of <m>A+B</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The correct matrix has the final images of <m>\mathbf e_1</m> and <m>\mathbf e_2</m>
+          as its columns. You already have the first one. Now send <m>\mathbf e_2</m> through
+          <m>A</m> and then through <m>B</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Send the vector <m>(1,2)</m> through <m>A</m> and then through <m>B</m>. Your matrix
+          should send <m>(1,2)</m> to the same result in one step.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
-      There is also a row-by-column formula. If
-      <md>A=(a_{ij})</md>
-      is <m>m\times n</m>, and
-      <md>B=(b_{ij})</md>
-      is <m>p\times m</m>, then <m>BA</m> is <m>p\times n</m>, and its <m>(i,j)</m>-entry is
+      For hand calculation there is also a row-by-column formula. If <m>A=(a_{ij})</m> is
+      <m>m\times n</m> and <m>B=(b_{ij})</m> is <m>p\times m</m>, then <m>BA</m> is
+      <m>p\times n</m>, and its <m>(i,j)</m>-entry is the dot product of row <m>i</m> of <m>B</m>
+      with column <m>j</m> of <m>A</m>:
       <md>
         \boxed{
             (BA)_{ij}
@@ -384,68 +357,142 @@
             b_{i1}a_{1j}+b_{i2}a_{2j}+\cdots+b_{im}a_{mj}.
         }
       </md>
-      This formula is useful for calculation, but the meaning is the same: first apply
-      <m>A</m>, then apply <m>B</m>.
+      The two copies of <m>m</m> must agree because the output of <m>A</m> is the input of
+      <m>B</m>.
     </p>
+
+    <example xml:id="c3s3-ex-bakery-cost">
+      <title>From orders to ingredients to cost</title>
+      <statement>
+        <p>
+          The bakery of <xref ref="c3s2-ex-bakery"/> turns an order of <m>x</m> loaves and
+          <m>y</m> cakes into a list of flour, sugar, and eggs. Flour costs <m>0.002</m> dollars per
+          gram, sugar <m>0.003</m> dollars per gram, and eggs <m>0.25</m> dollars each. What does
+          each product cost to make?
+        </p>
+        <p>
+          The recipe matrix <m>A</m> goes from <m>\mathbb R^2</m> to <m>\mathbb R^3</m>. The price
+          list is a row <m>C</m> that goes from <m>\mathbb R^3</m> to <m>\mathbb R</m>. The chain
+          from orders to dollars is the product
+          <md>
+            CA=\begin{pmatrix}0.002\amp0.003\amp0.25\end{pmatrix}
+            \begin{pmatrix}500\amp200\\10\amp150\\0\amp3\end{pmatrix}
+            =\begin{pmatrix}1.03\amp1.60\end{pmatrix}.
+          </md>
+          The first entry is <m>0.002\cdot500+0.003\cdot10+0.25\cdot0=1.03</m>, the cost of one
+          loaf in dollars. One cake costs <m>1.60</m> dollars. An order of <m>6</m> loaves and
+          <m>4</m> cakes therefore costs <m>6(1.03)+4(1.60)=12.58</m> dollars, and the shopping list
+          confirms it: <m>3800(0.002)+660(0.003)+12(0.25)=7.60+1.98+3.00=12.58</m>. The product
+          <m>CA</m> has absorbed the middle step.
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-3-3-sizes">
+      <title>Which machines connect?</title>
+      <statement>
+        <p>
+          Let <m>A</m> be a <m>2\times3</m> matrix, <m>B</m> a <m>4\times2</m> matrix, and
+          <m>C</m> a <m>3\times3</m> matrix. Exactly two of the six products
+          <m>AB</m>, <m>BA</m>, <m>AC</m>, <m>CA</m>, <m>BC</m>, <m>CB</m> are defined. Find them
+          and give their sizes.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each matrix is a machine with an input space and an output space, and the right-hand
+          factor of a product acts first. A product is defined when the second machine accepts
+          what the first one produces.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write each matrix as an arrow. An <m>m\times n</m> matrix takes <m>\mathbb R^n</m> to
+          <m>\mathbb R^m</m>, so <m>A:\mathbb R^3\to\mathbb R^2</m>. Do the same for <m>B</m>
+          and <m>C</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For each of the six products, take the arrow of the right-hand factor and compare its
+          output space with the input space of the left-hand factor. The size of a defined
+          product comes from the first input space and the last output space.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Write the two sizes side by side in the order of the product, as in
+          <m>(p\times m)(m\times n)</m>. The inner numbers must agree, and the outer numbers
+          give the size.
+        </p>
+      </hint>
+    </exercise>
+
+    <aside xml:id="c3s3-connection-counting-routes">
+      <title>Connection: counting flights by squaring a matrix</title>
+      <p>
+        An airline serves three airports. Let <m>A_{ij}</m> be the number of direct flights each day
+        from airport <m>j</m> to airport <m>i</m>, so that each column lists the departures of one
+        airport:
+        <md>A=\begin{pmatrix}0\amp2\amp1\\3\amp0\amp0\\1\amp2\amp0\end{pmatrix}.</md>
+        For instance, the first column says that airport <m>1</m> sends three flights to airport
+        <m>2</m> and one flight to airport <m>3</m>. In how many ways can a traveler go from airport
+        <m>1</m> to airport <m>3</m> with exactly two flights?
+      </p>
+      <p>
+        The stopover can be any airport <m>k</m>. There are <m>A_{k1}</m> choices for the first
+        flight and then <m>A_{3k}</m> choices for the second, so the total is
+        <md>A_{31}A_{11}+A_{32}A_{21}+A_{33}A_{31}=1\cdot0+2\cdot3+0\cdot1=6.</md>
+        This is the row-by-column formula for the <m>(3,1)</m>-entry of <m>A</m> times <m>A</m>. The
+        sum in matrix multiplication runs over the stopovers. The whole table of two-flight routes
+        is
+        <md>A^2=AA=\begin{pmatrix}7\amp2\amp0\\0\amp6\amp3\\6\amp2\amp1\end{pmatrix}.</md>
+      </p>
+      <p>
+        Airport <m>3</m> has no direct flight to airport <m>2</m>, since <m>A_{23}=0</m>, and the
+        entry <m>3</m> in the same position of <m>A^2</m> shows three ways to get there with one
+        stop. The <m>7</m> in the corner counts round trips from airport <m>1</m>. Multiplying by
+        <m>A</m> once more, <m>A^3</m> counts the routes with three flights, and so on.
+      </p>
+      <p>
+        The same table can describe any network. If <m>A_{ij}=1</m> when person <m>j</m> knows
+        person <m>i</m>, and <m>0</m> otherwise, the powers of <m>A</m> count chains of
+        introductions. The multiplication that composes geometric motions also counts paths.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c3s3-subsec-why-ordered">
     <title>Why matrix multiplication is ordered</title>
 
-    <p>The order matters because the machines are connected in order.</p>
-    <exercise xml:id="checkpoint-3-3-order-of-actions">
-      <title>Does the order of actions matter?</title>
-      <statement>
-        <p>
-          The product <m>BA</m> means <lq/>first <m>A</m>, then <m>B</m>,<rq/> while
-          <m>AB</m> means <lq/>first <m>B</m>, then <m>A</m>.<rq/> Without computing any
-          numbers, explain why we should <em>expect</em> <m>AB\neq BA</m> in general. Picture a
-          real pair of moves, like rotating a photo and cropping it: does swapping which one you
-          do first usually land you in the same place?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          You only need one example where swapping the order changes the outcome. Try a move
-          that throws information away (a projection) together with one that does not (a
-          rotation), and ask what survives.
-        </p>
-      </hint>
-    </exercise>
-
     <p>
-      Using the same two matrices,
+      The product <m>BA</m> means first <m>A</m>, then <m>B</m>. The product <m>AB</m> means first
+      <m>B</m>, then <m>A</m>. Socks then shoes and shoes then socks are different instructions, and
+      we should expect the two products to differ as well. For the machines
       <md>
         A=
         \begin{pmatrix}
-            2&amp;1\\
-            1&amp;3
+            2\amp1\\
+            1\amp3
         \end{pmatrix},
         \qquad
         B=
         \begin{pmatrix}
-            1&amp;0\\
-            2&amp;1
+            1\amp0\\
+            2\amp1
         \end{pmatrix},
-      </md>
-      we found
-      <md>
+        \qquad\text{we found}\qquad
         BA=
         \begin{pmatrix}
-            2&amp;1\\
-            5&amp;5
+            2\amp1\\
+            5\amp5
         \end{pmatrix}.
       </md>
-    </p>
-
-    <p>
-      Now reverse the order. Compute <m>AB</m>. The columns of <m>B</m> are
-      <md>
-        \begin{pmatrix}1\\2\end{pmatrix},
-        \qquad
-        \begin{pmatrix}0\\1\end{pmatrix}.
-      </md>
-      Applying <m>A</m> to them gives
+      To compute <m>AB</m>, apply <m>A</m> to the columns of <m>B</m>:
       <md>
         A\begin{pmatrix}1\\2\end{pmatrix}
         =
@@ -459,73 +506,60 @@
       <md>
         AB=
         \begin{pmatrix}
-            4&amp;1\\
-            7&amp;3
-        \end{pmatrix}.
+            4\amp1\\
+            7\amp3
+        \end{pmatrix}
+        \neq BA.
       </md>
-      Thus
-      <md>AB\neq BA.</md>
     </p>
 
     <example xml:id="c3s3-ex-two-moves-different-orders">
-      <title>Two simple moves in different orders</title>
+      <title>Rotate then project, or project then rotate</title>
       <statement>
         <p>
           Let
           <md>
             R=
             \begin{pmatrix}
-                0&amp;-1\\
-                1&amp;0
-            \end{pmatrix}
-          </md>
-          be a <m>90^\circ</m> counterclockwise rotation, and let
-          <md>
+                0\amp-1\\
+                1\amp0
+            \end{pmatrix},
+            \qquad
             P=
             \begin{pmatrix}
-                1&amp;0\\
-                0&amp;0
-            \end{pmatrix}
+                1\amp0\\
+                0\amp0
+            \end{pmatrix}.
           </md>
-          be projection onto the <m>x</m>-axis.
-        </p>
-        <p>
-          Apply them to
-          <md>\mathbf x=(1,2).</md>
+          The matrix <m>R</m> is the <m>90^\circ</m> counterclockwise rotation, and <m>P</m> is
+          projection onto the <m>x</m>-axis. Where does each order send <m>\mathbf x=(1,2)</m>?
         </p>
         <p>
           First rotate, then project:
           <md>
             R(1,2)=(-2,1),
             \qquad
-            P(R(1,2))=(-2,0).
+            PR(1,2)=P(-2,1)=(-2,0).
           </md>
-        </p>
-        <p>
           First project, then rotate:
           <md>
             P(1,2)=(1,0),
             \qquad
-            R(P(1,2))=(0,1).
+            RP(1,2)=R(1,0)=(0,1).
           </md>
         </p>
         <p>
-          The answers are different:
-          <md>
-            PR(1,2)=(-2,0),
-            \qquad
-            RP(1,2)=(0,1).
-          </md>
-          Projection throws away information. Whether we throw it away before or after rotating
-          changes the result.
+          The first answer kept the original <m>y</m>-coordinate <m>2</m>, which the rotation had
+          turned into horizontal position before the projection acted. The second answer kept the
+          original <m>x</m>-coordinate <m>1</m>. The order decides which information survives.
         </p>
       </statement>
     </example>
 
     <figure xml:id="c3s3-fig-order-matters">
-      <caption>Changing the order of two linear transformations can change the result.</caption>
+      <caption>The vector <m>(1,2)</m> ends on the <m>x</m>-axis when the rotation <m>R</m> comes first, and on the <m>y</m>-axis when the projection <m>P</m> comes first.</caption>
       <image width="80%">
-        <shortdescription>Changing the order of two linear transformations can change the result.</shortdescription>
+        <shortdescription>Two panels follow the vector (1,2). Rotating and then projecting gives (-2,0). Projecting and then rotating gives (0,1).</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.8, &gt;=stealth]
             \begin{scope}
@@ -551,38 +585,73 @@
     </figure>
 
     <p>
-      Matrix multiplication is usually not commutative:
-      <md>AB\neq BA.</md>
-      The order of multiplication records the order of the transformations.
+      Matrix multiplication is not commutative: for most pairs of square matrices,
+      <m>AB\neq BA</m>. The order of the factors records the order of the motions.
     </p>
+
+    <exercise xml:id="checkpoint-3-3-order-of-actions">
+      <title>Two mirrors from one mirror</title>
+      <statement>
+        <p>
+          Let <m>F(x,y)=(x,-y)</m> flip the plane across the <m>x</m>-axis, and let
+          <m>R(x,y)=(-y,x)</m> be the counterclockwise quarter turn. Draw an <q>L</q> on a square of
+          paper and predict whether <q>flip then turn</q> matches <q>turn then flip</q>. Then
+          compute <m>RF</m> and <m>FR</m>, and describe each product as a reflection across a line.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          You know a linear motion of the plane once you know where <m>\mathbf e_1</m> and
+          <m>\mathbf e_2</m> end. In <m>RF</m> the flip acts first, and in <m>FR</m> the turn
+          acts first.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          For <m>RF</m>, send <m>\mathbf e_1</m> and <m>\mathbf e_2</m> through <m>F</m> and
+          then through <m>R</m>. The two results are the columns. Exchange the order of the
+          steps for <m>FR</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Write each product as a rule for <m>(x,y)</m> and look for the points that stay where
+          they are. A reflection fixes exactly the points of its mirror line.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Move the point <m>(2,1)</m> with your paper square or step by step, and compare with
+          your two matrices. For each reflection, the midpoint between <m>(2,1)</m> and its
+          image should lie on the mirror line you named.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c3s3-subsec-identity-inverse">
     <title>Identity matrices and inverse matrices</title>
 
     <p>
-      Some machines do nothing. In <m>\mathbb R^2</m>, the matrix
+      The machine that leaves every vector where it is has a matrix too. Its columns are the images
+      of the basis vectors, which are the basis vectors themselves. In <m>\mathbb R^2</m> and
+      <m>\mathbb R^3</m> this gives
       <md>
         I_2=
         \begin{pmatrix}
-            1&amp;0\\
-            0&amp;1
-        \end{pmatrix}
-      </md>
-      satisfies
-      <md>
-        I_2
-        \begin{pmatrix}x\\y\end{pmatrix}
-        =
-        \begin{pmatrix}x\\y\end{pmatrix}.
-      </md>
-      In <m>\mathbb R^3</m>,
-      <md>
+            1\amp0\\
+            0\amp1
+        \end{pmatrix},
+        \qquad
         I_3=
         \begin{pmatrix}
-            1&amp;0&amp;0\\
-            0&amp;1&amp;0\\
-            0&amp;0&amp;1
+            1\amp0\amp0\\
+            0\amp1\amp0\\
+            0\amp0\amp1
         \end{pmatrix}.
       </md>
     </p>
@@ -615,12 +684,12 @@
         \qquad
         I_mA=A.
       </md>
-      The identity matrix is the matrix version of multiplying by <m>1</m>.
+      The identity matrix is the matrix version of the number <m>1</m>.
     </p>
 
     <p>
-      Some machines can be undone. If a matrix <m>A</m> transforms the grid without collapsing
-      information, there may be another matrix that reverses its effect.
+      Many machines can be undone. If <m>A</m> moves the grid and keeps different points apart, we
+      look for a second machine that carries every point back to where it started.
     </p>
 
     <definition xml:id="c3s3-def-inverse-matrix">
@@ -643,147 +712,164 @@
       <title>Undoing a linear transformation</title>
       <statement>
         <p>
-          Let
-          <md>
-            A=
-            \begin{pmatrix}
-                2&amp;1\\
-                1&amp;1
-            \end{pmatrix}
-          </md>
-          and
+          Check that
           <md>
             C=
             \begin{pmatrix}
-                1&amp;-1\\
-                -1&amp;2
+                1\amp-1\\
+                -1\amp2
+            \end{pmatrix}
+            \qquad\text{is the inverse of}\qquad
+            A=
+            \begin{pmatrix}
+                2\amp1\\
+                1\amp1
             \end{pmatrix}.
           </md>
-          Then
+          Multiply in both orders:
           <md>
             CA=
             \begin{pmatrix}
-                1&amp;-1\\
-                -1&amp;2
+                1\amp-1\\
+                -1\amp2
             \end{pmatrix}
             \begin{pmatrix}
-                2&amp;1\\
-                1&amp;1
+                2\amp1\\
+                1\amp1
             \end{pmatrix}
             =
             \begin{pmatrix}
-                1&amp;0\\
-                0&amp;1
-            \end{pmatrix}.
+                1\amp0\\
+                0\amp1
+            \end{pmatrix},
           </md>
-          Also,
+          and
           <md>
             AC=
             \begin{pmatrix}
-                2&amp;1\\
-                1&amp;1
+                2\amp1\\
+                1\amp1
             \end{pmatrix}
             \begin{pmatrix}
-                1&amp;-1\\
-                -1&amp;2
+                1\amp-1\\
+                -1\amp2
             \end{pmatrix}
             =
             \begin{pmatrix}
-                1&amp;0\\
-                0&amp;1
+                1\amp0\\
+                0\amp1
             \end{pmatrix}.
           </md>
-          So
-          <md>C=A^{-1}.</md>
+          So <m>C=A^{-1}</m>.
         </p>
         <p>
-          For instance,
-          <md>A(3,1)=(7,4).</md>
-          Applying the inverse gives
+          Watch the inverse at work on one point. The machine sends <m>(3,1)</m> to
+          <m>A(3,1)=(7,4)</m>, and
           <md>
             A^{-1}(7,4)
             =
             \begin{pmatrix}
-                1&amp;-1\\
-                -1&amp;2
+                1\amp-1\\
+                -1\amp2
             \end{pmatrix}
             \begin{pmatrix}7\\4\end{pmatrix}
             =
-            \begin{pmatrix}3\\1\end{pmatrix}.
+            \begin{pmatrix}3\\1\end{pmatrix}
           </md>
-          The inverse recovers the original input.
+          recovers the original input.
         </p>
       </statement>
     </example>
 
     <p>
-      The requirement that <m>A</m> be square is important for a two-sided inverse.
+      An inverse has to send each output back to a single input, and it has to accept every vector
+      of the output space. The next example shows how each requirement can fail.
     </p>
-    <exercise xml:id="checkpoint-3-3-geometry-of-inverse">
-      <title>What does an inverse undo?</title>
-      <statement>
-        <p>
-          Forget the formula <m>A^{-1}A=I_n</m> for a moment and think geometrically. What does
-          it mean for a linear map to <em>have</em> an inverse, in terms of how it moves the
-          grid? Why does collapsing space<mdash/>like a projection flattening the plane onto a
-          line<mdash/>make an inverse impossible?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          An inverse must send every output back to exactly one input. If two different points
-          get mapped to the same place, can any machine reliably tell them apart afterward?
-        </p>
-      </hint>
-    </exercise>
 
     <example xml:id="c3s3-ex-not-every-map-has-inverse">
-      <title>Why not every useful map has an inverse</title>
+      <title>Two ways to miss having an inverse</title>
       <statement>
         <p>
-          The projection
-          <md>
-            P:\mathbb R^3\to\mathbb R^2,
-            \qquad
-            P(x,y,z)=(x,y),
-          </md>
-          has matrix
+          <em>Information can be lost.</em> The floor plan <m>P:\mathbb R^3\to\mathbb R^2</m>,
+          <m>P(x,y,z)=(x,y)</m>, has matrix
           <md>
             P=
             \begin{pmatrix}
-                1&amp;0&amp;0\\
-                0&amp;1&amp;0
+                1\amp0\amp0\\
+                0\amp1\amp0
             \end{pmatrix}.
           </md>
-          It loses the height coordinate. For example,
-          <md>P(2,5,0)=(2,5),</md>
-          and
-          <md>P(2,5,100)=(2,5).</md>
-          No function can recover the original height from the output alone.
+          It sends <m>(2,5,0)</m> and <m>(2,5,100)</m> to the same point <m>(2,5)</m>. From the
+          output <m>(2,5)</m> alone, the original height is impossible to recover.
         </p>
         <p>
-          The inclusion
-          <md>
-            S:\mathbb R^2\to\mathbb R^3,
-            \qquad
-            S(x,y)=(x,y,0),
-          </md>
-          has the opposite problem. It does not lose information from the input, but it only
-          reaches the plane <m>z=0</m>. No inverse from all of <m>\mathbb R^3</m> back to
-          <m>\mathbb R^2</m> can undo it everywhere.
+          <em>Outputs can be out of reach.</em> The inclusion <m>S:\mathbb R^2\to\mathbb R^3</m>,
+          <m>S(x,y)=(x,y,0)</m>, keeps different inputs apart, and its outputs fill only the plane
+          <m>z=0</m>. The point <m>(2,5,100)</m> has no input to go back to.
         </p>
         <p>
-          A true two-sided inverse is a square-machine idea: same input dimension, same output
-          dimension, no information lost, and nothing unreachable.
+          A two-sided inverse needs both conditions: different inputs have different outputs, and
+          every output is reached. For linear maps this requires equal input and output dimensions,
+          which is why the definition starts with a square matrix.
         </p>
       </statement>
     </example>
+
+    <exercise xml:id="checkpoint-3-3-geometry-of-inverse">
+      <title>Undo it, or find two inputs that collide</title>
+      <statement>
+        <p>
+          For each linear map of the plane, either write a formula for its inverse or find two
+          different inputs with the same output.
+          <ol marker="(a)">
+            <li><p><m>H(x,y)=(x+2y,\;y)</m></p></li>
+            <li><p><m>K(x,y)=(x+y,\;2x+2y)</m></p></li>
+            <li><p><m>D(x,y)=\left(2x,\;\tfrac13y\right)</m></p></li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          An inverse must recover the input from the output. That is possible exactly when
+          different inputs always have different outputs, so ask of each map whether two points
+          ever land on the same place.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute the images of <m>\mathbf e_1</m> and <m>\mathbf e_2</m> under each map. If the
+          two images lie on different lines through the origin, name the output <m>(X,Y)</m> and
+          solve for <m>x</m> and <m>y</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In (a), the second coordinate gives <m>y</m> at once, and the first coordinate then
+          contains one unknown. In (b), compare the second output coordinate with the first. In
+          (c), each output coordinate contains one unknown.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          For an inverse, send <m>(3,6)</m> through the map and then through your formula. You
+          should return to <m>(3,6)</m>. For a collision, your two inputs must be different and
+          their outputs must agree in both coordinates.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c3s3-subsec-rotations-reflections-projections-shears">
     <title>Rotations, reflections, projections, and shears</title>
 
-    <p>Many familiar geometric moves are linear transformations.</p>
+    <p>
+      Four geometric moves appear again and again. Each is linear, and each can be recognized from
+      its columns, the images of <m>\mathbf e_1</m> and <m>\mathbf e_2</m>.
+    </p>
 
     <table xml:id="c3s3-tab-common-transformations">
       <title>Common linear transformations of the plane.</title>
@@ -798,22 +884,22 @@
         </row>
         <row>
           <cell>rotation by <m>\theta</m></cell>
-          <cell><m>\begin{pmatrix} \cos\theta&amp;-\sin\theta\\ \sin\theta&amp;\cos\theta \end{pmatrix}</m></cell>
+          <cell><m>\begin{pmatrix} \cos\theta\amp-\sin\theta\\ \sin\theta\amp\cos\theta \end{pmatrix}</m></cell>
           <cell><m>(x\cos\theta-y\sin\theta,\;x\sin\theta+y\cos\theta)</m></cell>
         </row>
         <row>
           <cell>reflection across the <m>x</m>-axis</cell>
-          <cell><m>\begin{pmatrix} 1&amp;0\\ 0&amp;-1 \end{pmatrix}</m></cell>
+          <cell><m>\begin{pmatrix} 1\amp0\\ 0\amp-1 \end{pmatrix}</m></cell>
           <cell><m>(x,-y)</m></cell>
         </row>
         <row>
           <cell>projection onto the <m>x</m>-axis</cell>
-          <cell><m>\begin{pmatrix} 1&amp;0\\ 0&amp;0 \end{pmatrix}</m></cell>
+          <cell><m>\begin{pmatrix} 1\amp0\\ 0\amp0 \end{pmatrix}</m></cell>
           <cell><m>(x,0)</m></cell>
         </row>
         <row>
           <cell>horizontal shear</cell>
-          <cell><m>\begin{pmatrix} 1&amp;k\\ 0&amp;1 \end{pmatrix}</m></cell>
+          <cell><m>\begin{pmatrix} 1\amp k\\ 0\amp1 \end{pmatrix}</m></cell>
           <cell><m>(x+ky,y)</m></cell>
         </row>
       </tabular>
@@ -876,72 +962,150 @@
       </interactive>
     </figure>
 
-    <p>The columns still tell the story.</p>
-
     <p>
-      For a rotation by <m>\theta</m>,
-      <md>\mathbf e_1\longmapsto(\cos\theta,\sin\theta),</md>
-      and
-      <md>\mathbf e_2\longmapsto(-\sin\theta,\cos\theta).</md>
-      These are the two rotated coordinate directions.
-    </p>
-
-    <p>
-      For a projection onto the <m>x</m>-axis,
+      Read each matrix by columns. A rotation by <m>\theta</m> sends
+      <md>
+        \mathbf e_1\longmapsto(\cos\theta,\sin\theta),
+        \qquad
+        \mathbf e_2\longmapsto(-\sin\theta,\cos\theta),
+      </md>
+      the two coordinate directions turned through the angle <m>\theta</m>. The projection onto the
+      <m>x</m>-axis sends
       <md>
         \mathbf e_1\longmapsto \mathbf e_1,
         \qquad
-        \mathbf e_2\longmapsto \mathbf 0.
+        \mathbf e_2\longmapsto \mathbf 0,
       </md>
-      The vertical direction is collapsed.
-    </p>
-
-    <p>
-      For a shear,
+      so the vertical direction collapses. A horizontal shear sends
       <md>
         \mathbf e_1\longmapsto \mathbf e_1,
         \qquad
-        \mathbf e_2\longmapsto(k,1).
+        \mathbf e_2\longmapsto(k,1),
       </md>
-      Vertical lines tilt, but horizontal lines stay horizontal.
+      so vertical lines tilt and horizontal lines stay horizontal, like a deck of cards pushed
+      sideways.
     </p>
+
+    <exercise xml:id="checkpoint-3-3-name-the-mirror">
+      <title>Find the right mirror</title>
+      <statement>
+        <p>Which matrix reflects the plane across the <m>y</m>-axis?</p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>\begin{pmatrix}1\amp0\\0\amp-1\end{pmatrix}</m></p></statement>
+          <feedback><p>This one sends <m>(x,y)</m> to <m>(x,-y)</m>. It keeps the <m>x</m>-axis fixed, so the mirror is the <m>x</m>-axis.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>\begin{pmatrix}-1\amp0\\0\amp1\end{pmatrix}</m></p></statement>
+          <feedback><p>It reverses <m>\mathbf e_1</m> and keeps <m>\mathbf e_2</m>. Points on the mirror stay fixed, and here the mirror is the <m>y</m>-axis.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\begin{pmatrix}-1\amp0\\0\amp-1\end{pmatrix}</m></p></statement>
+          <feedback><p>This one reverses both directions, <m>(x,y)\to(-x,-y)</m>. It is a rotation by <m>180^\circ</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\begin{pmatrix}0\amp1\\1\amp0\end{pmatrix}</m></p></statement>
+          <feedback><p>This one exchanges the coordinates, <m>(x,y)\to(y,x)</m>. Its mirror is the line <m>y=x</m>.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A reflection fixes every point of its mirror and reverses the direction perpendicular
+          to the mirror. Here the mirror is the <m>y</m>-axis.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          One of <m>\mathbf e_1</m>, <m>\mathbf e_2</m> lies on the mirror and the other is
+          perpendicular to it. Decide where each one goes, and write the two images as columns
+          in order.
+        </p>
+      </hint>
+    </exercise>
 
     <example xml:id="c3s3-ex-composing-rotations">
-      <title>Composing rotations</title>
+      <title>Two rotations prove the angle-addition formulas</title>
       <statement>
         <p>
-          Let <m>R_\alpha</m> be rotation by angle <m>\alpha</m>, and let <m>R_\beta</m> be
-          rotation by angle <m>\beta</m>. Rotating first by <m>\alpha</m> and then by
-          <m>\beta</m> should be the same as rotating by <m>\alpha+\beta</m>:
+          Let <m>R_\alpha</m> and <m>R_\beta</m> be the rotations by <m>\alpha</m> and
+          <m>\beta</m>. Rotating by <m>\alpha</m> and then by <m>\beta</m> is the same motion as one
+          rotation by <m>\alpha+\beta</m>, so
           <md>R_\beta R_\alpha=R_{\alpha+\beta}.</md>
-          Matrix multiplication turns this geometric fact into the angle-addition formulas:
+          Written with matrices, this geometric fact says
           <md>
             \begin{pmatrix}
-            \cos\beta&amp;-\sin\beta\\
-            \sin\beta&amp;\cos\beta
+            \cos\beta\amp-\sin\beta\\
+            \sin\beta\amp\cos\beta
             \end{pmatrix}
             \begin{pmatrix}
-            \cos\alpha&amp;-\sin\alpha\\
-            \sin\alpha&amp;\cos\alpha
+            \cos\alpha\amp-\sin\alpha\\
+            \sin\alpha\amp\cos\alpha
             \end{pmatrix}
             =
             \begin{pmatrix}
-            \cos(\alpha+\beta)&amp;-\sin(\alpha+\beta)\\
-            \sin(\alpha+\beta)&amp;\cos(\alpha+\beta)
+            \cos(\alpha+\beta)\amp-\sin(\alpha+\beta)\\
+            \sin(\alpha+\beta)\amp\cos(\alpha+\beta)
             \end{pmatrix}.
           </md>
-          Here a familiar trigonometric identity is really a statement about composing two
-          linear transformations.
+          Multiply out the first column on the left and compare it with the first column on the
+          right:
+          <md>
+            <mrow>\cos(\alpha+\beta)\amp=\cos\alpha\cos\beta-\sin\alpha\sin\beta,</mrow>
+            <mrow>\sin(\alpha+\beta)\amp=\sin\alpha\cos\beta+\cos\alpha\sin\beta.</mrow>
+          </md>
+          The two trigonometric identities say that rotations compose by adding angles. If you ever
+          forget them, multiply the matrices.
         </p>
       </statement>
     </example>
 
+    <aside xml:id="c3s3-connection-three-shears">
+      <title>Connection: rotating a picture by sliding its rows</title>
+      <p>
+        A digital picture is a grid of pixels. Rotating it is awkward, because a rotated pixel grid
+        fails to line up with the grid of the screen. Shears behave better. A horizontal shear
+        slides each row sideways as a block, and a vertical shear slides each column up or down. Can
+        a rotation be built from slides alone?
+      </p>
+      <p>
+        Use one horizontal shear twice, with one vertical shear in between:
+        <md>
+          \begin{pmatrix}1\amp a\\0\amp1\end{pmatrix}
+          \begin{pmatrix}1\amp0\\b\amp1\end{pmatrix}
+          \begin{pmatrix}1\amp a\\0\amp1\end{pmatrix}
+          =\begin{pmatrix}1+ab\amp a(2+ab)\\b\amp1+ab\end{pmatrix}.
+        </md>
+        We want this to be the rotation by <m>t</m>. The lower left entry requires
+        <m>b=\sin t</m>, and the diagonal requires <m>1+a\sin t=\cos t</m>. Hence
+        <md>a=-\frac{1-\cos t}{\sin t}=-\tan\frac t2.</md>
+        The last entry then takes care of itself:
+        <md>a(2+ab)=a(1+\cos t)=-\frac{(1-\cos t)(1+\cos t)}{\sin t}=-\frac{\sin^2t}{\sin t}=-\sin t.</md>
+        Three slides make a rotation, for every angle between <m>-180^\circ</m> and
+        <m>180^\circ</m>.
+      </p>
+      <p>
+        Try the quarter turn, where <m>a=-\tan45^\circ=-1</m> and <m>b=1</m>. The point
+        <m>(1,2)</m> travels
+        <md>(1,2)\to(-1,2)\to(-1,1)\to(-2,1),</md>
+        and <m>(-2,1)</m> is the image of <m>(1,2)</m> under the counterclockwise quarter turn.
+      </p>
+      <p>
+        On a screen, each row or column slides by a whole number of pixels, after rounding. A sliding
+        row keeps all of its pixels, so the rotation keeps them too: every pixel of the original
+        appears once in the result, and running the three slides backward restores the picture
+        exactly.
+      </p>
+    </aside>
+
     <p>
-      Matrix multiplication lets us keep track of connected machines. The determinant describes another feature of these transformations. A rotation turns a square without
-      changing its area. A shear slants it without changing area. A projection flattens it to a
-      line and destroys its area completely. Somewhere inside a square matrix there must be a
-      single number that measures this area or volume effect. Chapter 2 already gave that number
-      a name: the determinant.
+      Matrix multiplication keeps track of connected machines. Another feature of these four moves
+      also deserves a number of its own: their effect on area. A rotation turns a square and
+      preserves its area. A shear slants the square and also preserves its area. A projection
+      flattens it onto a line, leaving area zero. The single number that measures this effect was
+      introduced in Chapter 2: the determinant.
     </p>
   </subsection>
 </section>

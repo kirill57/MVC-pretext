@@ -4,16 +4,14 @@
   <title>The Jacobian matrix</title>
 
   <introduction>
-<p>
-    <xref ref="sec-7-differentials"/> turned the derivative of a scalar function into a
-    <m>1</m>-form:
-    <md>df=f_x\,dx+f_y\,dy.</md>
-    That was one linear function. But many transformations have several output components.
-    Each component has its own differential, and those differentials want to be stacked.
-  </p>
-
-  <p>That stack is the Jacobian matrix.</p>
-
+    <p>
+      <xref ref="sec-7-differentials"/> wrote the derivative of a scalar function as one linear
+      function,
+      <md>df=f_x\,dx+f_y\,dy.</md>
+      A transformation has several output components, and each component has its own differential.
+      Stacking these differentials as rows gives the Jacobian matrix, which predicts how the
+      transformation moves every small displacement.
+    </p>
   </introduction>
 
   <subsection xml:id="c7s5-rubber-sheet-map">
@@ -21,51 +19,38 @@
 
     <p>
       Imagine a square grid printed on a thin rubber sheet. The sheet is pulled so that a point
-      <m>(x,y)</m> moves to a new point
-      <md>F(x,y)=(X(x,y),Y(x,y)).</md>
-      Suppose the rule is
+      <m>(x,y)</m> moves to a new point <m>F(x,y)=(X(x,y),Y(x,y))</m>, where
       <md>\boxed{ F(x,y)= \left( x+\frac15xy,\; y+\frac1{10}x^2 \right). }</md>
-      This is not a linear transformation, because of the terms <m>xy</m> and <m>x^2</m>. But
-      near one point it should look almost linear if the point is viewed closely enough.
+      The terms <m>xy</m> and <m>x^2</m> make this a nonlinear transformation, so straight grid
+      lines may bend. Through a magnifying glass, however, a small piece of the sheet looks as if
+      it had been stretched by a linear map. Which linear map do we see near the point
+      <m>P=(2,1)</m>?
     </p>
 
     <p>
-      Take
-      <md>P=(2,1).</md>
-      Then
+      The point itself moves to
       <md>F(2,1)= \left( 2+\frac25,\; 1+\frac4{10} \right) = \left(\frac{12}{5},\frac75\right).</md>
-    </p>
-
-    <p>
-      Now make a small step
-      <md>(\Delta x,\Delta y)</md>
-      from <m>P</m>. The new point is
-      <md>(2+\Delta x,\;1+\Delta y).</md>
-      Compute the change in the first output:
+      Take a small step <m>(\Delta x,\Delta y)</m> from <m>P</m>, to
+      <m>(2+\Delta x,\;1+\Delta y)</m>, and compute how each output changes. For the first
+      output,
       <md>
         <mrow>X(2+\Delta x,1+\Delta y)-X(2,1) \amp= \left(2+\Delta x+\frac15(2+\Delta x)(1+\Delta y)\right)-\frac{12}{5}</mrow>
         <mrow>\amp= \frac65\Delta x+\frac25\Delta y+\frac15\Delta x\,\Delta y.</mrow>
       </md>
-      The linear part is
-      <md>\frac65\Delta x+\frac25\Delta y.</md>
-    </p>
-
-    <p>
-      Now compute the change in the second output:
+      For the second output,
       <md>
         <mrow>Y(2+\Delta x,1+\Delta y)-Y(2,1) \amp= \left(1+\Delta y+\frac1{10}(2+\Delta x)^2\right)-\frac75</mrow>
         <mrow>\amp= \frac25\Delta x+\Delta y+\frac1{10}(\Delta x)^2.</mrow>
       </md>
-      The linear part is
-      <md>\frac25\Delta x+\Delta y.</md>
+      In each line, the last term is second order in the step. Keep the linear parts.
     </p>
 
     <p>
-      So near <m>P</m>,
+      Near <m>P</m>,
       <md>\boxed{ F(2+\Delta x,1+\Delta y) \approx F(2,1) + \left( \frac65\Delta x+\frac25\Delta y,\; \frac25\Delta x+\Delta y \right). }</md>
-      The linear machine acting on the small displacement is
-      <md>(\Delta x,\Delta y) \longmapsto \left( \frac65\Delta x+\frac25\Delta y,\; \frac25\Delta x+\Delta y \right).</md>
-      As a matrix, this is
+      The linear map acting on the small displacement is
+      <md>(\Delta x,\Delta y) \longmapsto \left( \frac65\Delta x+\frac25\Delta y,\; \frac25\Delta x+\Delta y \right),</md>
+      and as a matrix it is
       <md>\boxed{ \begin{pmatrix} \frac65 \amp \frac25\\[1mm] \frac25 \amp 1 \end{pmatrix} \begin{pmatrix} \Delta x\\ \Delta y \end{pmatrix}. }</md>
     </p>
 
@@ -74,14 +59,15 @@
       Write its columns as <m>F_x(P)=(6/5,2/5)</m> and <m>F_y(P)=(2/5,1)</m>:
       these are the componentwise rates of change when only the indicated input varies.
       The image displacements predicted for steps of sizes <m>\Delta x</m> and
-      <m>\Delta y</m> are <m>\Delta x\,F_x(P)</m> and <m>\Delta y\,F_y(P)</m>.
+      <m>\Delta y</m> are <m>\Delta x\,F_x(P)</m> and <m>\Delta y\,F_y(P)</m>. They are the two
+      sides of the parallelogram in the figure.
     </p>
 
     <figure xml:id="c7s5-fig-rubber-sheet">
       <caption>Near one point, a nonlinear map sends a small square almost to a parallelogram.
       The derivative matrix gives that parallelogram.</caption>
       <image width="80%">
-        <shortdescription>Near one point, a nonlinear map sends a small square almost to a parallelogram. The derivative matrix gives that...</shortdescription>
+        <shortdescription>The derivative matrix sends a small square with corner P to a parallelogram with corner F(P).</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.9, &gt;=stealth]
             \begin{scope}
@@ -131,15 +117,10 @@
 
     <p>
       A scalar function has one output. A transformation
-      <md>F:\mathbb R^n\to\mathbb R^m</md>
-      has <m>m</m> output components:
-      <md>F(\mathbf x)= \bigl(F_1(\mathbf x),F_2(\mathbf x),\ldots,F_m(\mathbf x)\bigr).</md>
-      Each component <m>F_i</m> is a scalar-valued function.
-    </p>
-
-    <p>
-      The derivative should be the best linear map from input displacements to output
-      displacements.
+      <m>F:\mathbb R^n\to\mathbb R^m</m> has <m>m</m> output components:
+      <md>F(\mathbf x)= \bigl(F_1(\mathbf x),F_2(\mathbf x),\ldots,F_m(\mathbf x)\bigr),</md>
+      where each <m>F_i</m> is a scalar-valued function. Its derivative should be the best linear
+      map from input displacements to output displacements.
     </p>
 
     <definition xml:id="c7s5-def-differentiability-transformation">
@@ -163,16 +144,15 @@
     </definition>
 
     <p>
-      This is the vector-valued version of the definition in
-      <xref ref="sec-7-the-total-derivative-as-the-best-linear"/>. The only change is that the
-      error is now a vector, so we measure its size with a norm.
+      This is the definition of <xref ref="sec-7-the-total-derivative-as-the-best-linear"/> with
+      one change. The error is now a vector, so its size is measured with a norm.
     </p>
 
     <p>
-      If
-      <md>F=(F_1,\ldots,F_m)</md>
-      is differentiable at <m>\mathbf p</m>, then each component <m>F_i</m> is differentiable at
-      <m>\mathbf p</m>. Its differential gives one row of the derivative matrix.
+      If <m>F=(F_1,\ldots,F_m)</m> is differentiable at <m>\mathbf p</m>, then each component
+      <m>F_i</m> is differentiable at <m>\mathbf p</m>, because each component of the error is at
+      most as large as the whole error vector. The differential of <m>F_i</m> gives row
+      <m>i</m> of the derivative matrix.
     </p>
   </subsection>
 
@@ -180,36 +160,14 @@
     <title>The Jacobian matrix</title>
 
     <p>
-      Let
-      <md>F:\mathbb R^n\to\mathbb R^m</md>
-      have component functions
-      <md>F_1,\ldots,F_m.</md>
-      Use input coordinates
-      <md>x_1,x_2,\ldots,x_n.</md>
-      The partial derivatives form an <m>m\times n</m> matrix:
+      Let <m>F:\mathbb R^n\to\mathbb R^m</m> have component functions <m>F_1,\ldots,F_m</m>, and
+      use input coordinates <m>x_1,x_2,\ldots,x_n</m>. The partial derivatives form an
+      <m>m\times n</m> matrix:
       <md>\boxed{ J_F(\mathbf p) = \begin{pmatrix} \dfrac{\partial F_1}{\partial x_1}(\mathbf p) \amp \dfrac{\partial F_1}{\partial x_2}(\mathbf p) \amp \cdots \amp \dfrac{\partial F_1}{\partial x_n}(\mathbf p) \\[3mm] \dfrac{\partial F_2}{\partial x_1}(\mathbf p) \amp \dfrac{\partial F_2}{\partial x_2}(\mathbf p) \amp \cdots \amp \dfrac{\partial F_2}{\partial x_n}(\mathbf p) \\ \vdots \amp \vdots \amp \ddots \amp \vdots \\[1mm] \dfrac{\partial F_m}{\partial x_1}(\mathbf p) \amp \dfrac{\partial F_m}{\partial x_2}(\mathbf p) \amp \cdots \amp \dfrac{\partial F_m}{\partial x_n}(\mathbf p) \end{pmatrix}. }</md>
       This matrix is called the <term>Jacobian matrix</term> of <m>F</m> at <m>\mathbf p</m>. It
-      is also called the <term>Jacobi matrix</term>.
+      is also called the <term>Jacobi matrix</term>. The entry in row <m>i</m> and column
+      <m>j</m> tells how fast output <m>i</m> changes when input <m>j</m> moves alone.
     </p>
-
-    <exercise xml:id="checkpoint-7-5-why-a-matrix">
-      <title>Why a whole matrix?</title>
-      <statement>
-        <p>
-          A map <m>F:\mathbb R^n\to\mathbb R^m</m> sends inputs to outputs, yet its derivative
-          turns out to be a whole <m>m\times n</m> matrix of partial derivatives rather than a
-          single number. Where do the <m>m</m> rows and the <m>n</m> columns come from? What is each
-          partial derivative <m>\partial F_i/\partial x_j</m> actually keeping track of?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Think about what you must specify to predict an output change: there are <m>m</m> separate
-          output components to track, and each one can respond to a nudge in any of the <m>n</m> input
-          directions.
-        </p>
-      </hint>
-    </exercise>
 
     <p>
       When <m>F</m> is differentiable at <m>\mathbf p</m>, the Jacobian matrix is the matrix of
@@ -219,10 +177,8 @@
 
     <p>
       For the rubber sheet map,
-      <md>F(x,y)= \left( x+\frac15xy,\; y+\frac1{10}x^2 \right),</md>
-      we have
-      <md>F_1(x,y)=x+\frac15xy, \qquad F_2(x,y)=y+\frac1{10}x^2.</md>
-      The partial derivatives are
+      <md>F_1(x,y)=x+\frac15xy, \qquad F_2(x,y)=y+\frac1{10}x^2,</md>
+      the partial derivatives are
       <md>\frac{\partial F_1}{\partial x}=1+\frac15y, \qquad \frac{\partial F_1}{\partial y}=\frac15x,</md>
       and
       <md>\frac{\partial F_2}{\partial x}=\frac15x, \qquad \frac{\partial F_2}{\partial y}=1.</md>
@@ -230,53 +186,161 @@
       <md>\boxed{ J_F(x,y) = \begin{pmatrix} 1+\frac15y \amp \frac15x\\[1mm] \frac15x \amp 1 \end{pmatrix}. }</md>
       At <m>P=(2,1)</m>,
       <md>\boxed{ J_F(2,1) = \begin{pmatrix} \frac65 \amp \frac25\\[1mm] \frac25 \amp 1 \end{pmatrix}. }</md>
-      This is exactly the matrix found by expanding the map near <m>P</m>.
+      Differentiating has reproduced the matrix that we found by expanding the map near
+      <m>P</m>.
     </p>
+
+    <exercise xml:id="checkpoint-7-5-why-a-matrix">
+      <title>Read a weather balloon's matrix</title>
+      <statement>
+        <p>
+          A weather balloon at position <m>(x,y,z)</m>, in kilometers, measures the temperature
+          <m>F_1</m> in degrees Celsius and the pressure <m>F_2</m> in hectopascals (hPa). At its
+          current position,
+          <md>J_F=\begin{pmatrix} 0.2 \amp -0.5 \amp -6.5\\ 0 \amp 0.1 \amp -120 \end{pmatrix}.</md>
+          Explain why the matrix has two rows and three columns. Which entry gives the change of
+          pressure per kilometer of climb? Predict the change in each reading when the balloon
+          drifts <m>1</m> km east, in the direction of increasing <m>x</m>, and rises
+          <m>0.1</m> km.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          In a Jacobian matrix each row belongs to one output, and each column belongs to one
+          input. List the outputs and the inputs of the balloon's measurement.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The change of pressure per kilometer of climb stands in the row of the pressure and in
+          the column of the height. For the prediction, write the balloon's move as a
+          displacement <m>(\Delta x,\Delta y,\Delta z)</m> in kilometers.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Multiply the matrix by <m>(1,0,0.1)</m>. The dot product of each row with this
+          displacement predicts the change of one reading. Attach the unit of that reading to
+          the number.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Treat the two motions separately. The drift contributes the first column, and the
+          climb contributes <m>0.1</m> times the third column. The sum of these two
+          contributions should equal your prediction.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c7s5-rows-as-differentials">
     <title>Rows as differentials of component functions</title>
 
-    <p>The row viewpoint is the one that connects directly to differentials.</p>
-
     <p>
-      For
-      <md>F=(F_1,F_2),</md>
-      the component differentials are
-      <md>dF_1=F_{1x}\,dx+F_{1y}\,dy,</md>
-      and
-      <md>dF_2=F_{2x}\,dx+F_{2y}\,dy.</md>
-      At a point <m>P</m>, these become
-      <md>dF_{1,P}=F_{1x}(P)\,dx+F_{1y}(P)\,dy,</md>
-      <md>dF_{2,P}=F_{2x}(P)\,dx+F_{2y}(P)\,dy.</md>
-      Stacking them gives
+      A matrix can be read by rows or by columns, and for a Jacobian both readings have a
+      geometric meaning. Start with the rows. For <m>F=(F_1,F_2)</m>, the component differentials
+      at a point <m>P</m> are
+      <md>
+        <mrow>dF_{1,P} \amp=F_{1x}(P)\,dx+F_{1y}(P)\,dy,</mrow>
+        <mrow>dF_{2,P} \amp=F_{2x}(P)\,dx+F_{2y}(P)\,dy.</mrow>
+      </md>
+      Stacking their coefficients gives
       <md>\boxed{ J_F(P) = \begin{pmatrix} \text{coefficients of }dF_{1,P}\\ \text{coefficients of }dF_{2,P} \end{pmatrix}. }</md>
-    </p>
-
-    <p>
       For the rubber sheet map at <m>P=(2,1)</m>,
-      <md>dF_{1,P}=\frac65\,dx+\frac25\,dy,</md>
-      and
-      <md>dF_{2,P}=\frac25\,dx+dy.</md>
-      Therefore
+      <md>dF_{1,P}=\frac65\,dx+\frac25\,dy, \qquad dF_{2,P}=\frac25\,dx+dy,</md>
+      and these are the rows of
       <md>J_F(P) = \begin{pmatrix} \frac65 \amp \frac25\\[1mm] \frac25 \amp 1 \end{pmatrix}.</md>
+      Each row tells how one output coordinate responds to all the inputs.
     </p>
 
-    <p>Rows measure how each output coordinate changes.</p>
-
     <p>
-      Columns tell a different story. The first column is the output rate of change per unit
-      step in the <m>x</m>-direction:
-      <md>F_x(P)= \begin{pmatrix} F_{1x}(P)\\ F_{2x}(P) \end{pmatrix}.</md>
-      The second column is the output rate of change per unit step in the <m>y</m>-direction:
-      <md>F_y(P)= \begin{pmatrix} F_{1y}(P)\\ F_{2y}(P) \end{pmatrix}.</md>
-      A step of size <m>\Delta x</m> therefore produces approximately
+      Now read the columns. The first column is the output rate of change per unit
+      step in the <m>x</m>-direction, and the second is the output rate of change per unit step
+      in the <m>y</m>-direction:
+      <md>F_x(P)= \begin{pmatrix} F_{1x}(P)\\ F_{2x}(P) \end{pmatrix}, \qquad F_y(P)= \begin{pmatrix} F_{1y}(P)\\ F_{2y}(P) \end{pmatrix}.</md>
+      A step of size <m>\Delta x</m> produces approximately
       <m>\Delta x\,F_x(P)</m>, and similarly for <m>\Delta y</m>.
       So the rows are differentials of component functions, while the columns are images of
       unit coordinate directions under the derivative.
     </p>
 
-    <p>Both views are useful.</p>
+    <exercise xml:id="checkpoint-7-5-rows-and-columns">
+      <title>One matrix, two readings</title>
+      <statement>
+        <p>
+          At a point <m>P</m>, a differentiable map <m>F=(F_1,F_2)</m> has
+          <md>J_F(P)=\begin{pmatrix} 3 \amp -1\\ 0 \amp 2 \end{pmatrix}.</md>
+          Write the differential <m>dF_{1,P}</m>. Which input direction leaves <m>F_2</m>
+          unchanged to first order? If only <m>y</m> increases, by <m>0.01</m>, in which
+          direction does the image point move, and by about how much?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A row of the Jacobian shows how one output responds to all the inputs. A column shows
+          how the image point moves when one input moves alone. Decide for each question which
+          reading it needs.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The entries of the first row are the coefficients of <m>dx</m> and <m>dy</m> in
+          <m>dF_{1,P}</m>. Write <m>dF_{2,P}</m> from the second row as well, and ask for which
+          steps it is zero.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          A step in <m>y</m> alone uses the second column. Multiply this column by <m>0.01</m>
+          to get the displacement of the image point. The distance is the length of that vector.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Multiply <m>J_F(P)</m> by the direction you found for the second question. The second
+          component of the product should be zero. Then multiply <m>J_F(P)</m> by the step
+          <m>(0,0.01)</m> and compare with your image displacement.
+        </p>
+      </hint>
+    </exercise>
+
+    <example xml:id="c7s5-ex-perimeter-and-area">
+      <title>Perimeter and area of a rectangle, and what is special about a square</title>
+      <statement>
+        <p>
+          A rectangle with sides <m>x</m> and <m>y</m> has perimeter <m>2x+2y</m> and area
+          <m>xy</m>. Collect both measurements in one transformation,
+          <md>F(x,y)=(2x+2y,\;xy), \qquad J_F(x,y)=\begin{pmatrix} 2 \amp 2\\ y \amp x \end{pmatrix}.</md>
+          Can the area change while the perimeter stays the same?
+        </p>
+        <p>
+          Start with a <m>3</m> by <m>2</m> rectangle and make it wider and shorter:
+          <m>\mathbf h=(0.1,-0.1)</m>. The Jacobian predicts
+          <md>\begin{pmatrix} 2 \amp 2\\ 2 \amp 3 \end{pmatrix}\begin{pmatrix} 0.1\\ -0.1 \end{pmatrix}=\begin{pmatrix} 0\\ -0.1 \end{pmatrix}.</md>
+          The perimeter stays at <m>10</m>, and the area drops by about <m>0.1</m>. The exact new
+          area is <m>(3.1)(1.9)=5.89</m>, a drop of <m>0.11</m>.
+        </p>
+        <p>
+          Now start with a square of side <m>s</m>. The rows of the Jacobian are the
+          differentials of perimeter and area,
+          <md>2\,dx+2\,dy \qquad\text{and}\qquad s\,dx+s\,dy,</md>
+          and the second is <m>\frac{s}{2}</m> times the first. Every small change of a square
+          that keeps the perimeter fixed therefore keeps the area fixed to first order. This is
+          the mark of an extreme case: among all rectangles with a given perimeter, the square
+          has the largest area. <xref ref="ch09-gradient-optimization"/> will turn proportional
+          rows into a general method for finding such extremes.
+        </p>
+      </statement>
+    </example>
   </subsection>
 
   <subsection xml:id="c7s5-local-linearization">
@@ -285,59 +349,35 @@
     <p>
       When <m>F</m> is differentiable at <m>\mathbf p</m>, the Jacobian matrix gives the linear approximation:
       <md>\boxed{ F(\mathbf p+\mathbf h) \approx F(\mathbf p)+J_F(\mathbf p)\mathbf h. }</md>
-      In coordinates, for a map
-      <md>F(x,y)=(F_1(x,y),F_2(x,y)),</md>
-      near <m>(a,b)</m>,
+      In coordinates, for a map <m>F(x,y)=(F_1(x,y),F_2(x,y))</m> near <m>(a,b)</m>,
       <md>
         \boxed{\begin{aligned}
         F_1(a+\Delta x,b+\Delta y) \amp\approx F_1(a,b) + F_{1x}(a,b)\,\Delta x + F_{1y}(a,b)\,\Delta y,\\
         F_2(a+\Delta x,b+\Delta y) \amp\approx F_2(a,b) + F_{2x}(a,b)\,\Delta x + F_{2y}(a,b)\,\Delta y.
         \end{aligned}}
       </md>
-      This is just the scalar linear approximation applied to each component.
+      Each line is the scalar linear approximation of one component.
     </p>
 
-    <exercise xml:id="checkpoint-7-5-near-a-point">
-      <title>What does the Jacobian see?</title>
-      <statement>
-        <p>
-          The local linearization says <m>F(\mathbf p+\mathbf h)\approx F(\mathbf p)+J_F(\mathbf p)\mathbf h</m>.
-          In plain words, what is the Jacobian matrix <m>J_F(\mathbf p)</m> telling you about how the
-          map behaves in a tiny neighborhood of <m>\mathbf p</m>? What kind of map does <m>F</m> look
-          like up close, and why does the curving part of <m>F</m> not appear in this picture?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Imagine zooming in on <m>\mathbf p</m> until the bending of <m>F</m> is too small to notice.
-          What is left of the map is captured entirely by <m>J_F(\mathbf p)</m> acting on the
-          displacement <m>\mathbf h</m>.
-        </p>
-      </hint>
-    </exercise>
-
     <example xml:id="c7s5-ex-small-displacement">
-      <title>A small displacement through the rubber map</title>
+      <title>Predict where a point of the rubber sheet lands</title>
       <statement>
         <p>
-          Use
+          The rubber sheet map
           <md>F(x,y)= \left( x+\frac15xy,\; y+\frac1{10}x^2 \right)</md>
-          at
-          <md>P=(2,1),</md>
-          and take
-          <md>\mathbf h=(0.03,-0.04).</md>
-          The linear prediction is
+          sends <m>P=(2,1)</m> to <m>\left(\frac{12}{5},\frac75\right)=(2.4,1.4)</m>. Where does
+          it send the nearby point <m>(2.03,0.96)</m>? We predict the answer with the Jacobian,
+          then compare with the exact value.
+        </p>
+        <p>
+          The displacement is <m>\mathbf h=(0.03,-0.04)</m>, and
           <md>
             <mrow>J_F(P)\mathbf h \amp= \begin{pmatrix} \frac65 \amp \frac25\\[1mm] \frac25 \amp 1 \end{pmatrix} \begin{pmatrix} 0.03\\ -0.04 \end{pmatrix}</mrow>
             <mrow>\amp= \begin{pmatrix} \frac65(0.03)+\frac25(-0.04)\\[1mm] \frac25(0.03)-0.04 \end{pmatrix}</mrow>
             <mrow>\amp= \begin{pmatrix} 0.020\\ -0.028 \end{pmatrix}.</mrow>
           </md>
           So
-          <md>F(2.03,0.96) \approx F(2,1)+(0.020,-0.028).</md>
-          Since
-          <md>F(2,1)=\left(\frac{12}{5},\frac75\right)=(2.4,1.4),</md>
-          the prediction is
-          <md>F(2.03,0.96)\approx(2.420,1.372).</md>
+          <md>F(2.03,0.96) \approx F(2,1)+(0.020,-0.028)=(2.420,1.372).</md>
         </p>
         <p>
           The exact value is
@@ -345,19 +385,102 @@
             <mrow>F(2.03,0.96) \amp= \left( 2.03+\frac15(2.03)(0.96),\; 0.96+\frac1{10}(2.03)^2 \right)</mrow>
             <mrow>\amp= (2.41976,\;1.37209).</mrow>
           </md>
-          The Jacobian gave the first-order change. The remaining error came from products and
-          squares of the small displacement components.
+          The errors are <m>-0.00024=\frac15(0.03)(-0.04)</m> and
+          <m>0.00009=\frac1{10}(0.03)^2</m>. They are the second-order terms that we dropped when
+          we first expanded the map.
         </p>
       </statement>
     </example>
+
+    <exercise xml:id="checkpoint-7-5-near-a-point">
+      <title>Predict, compute, explain the leftover</title>
+      <statement>
+        <p>
+          Let <m>F(x,y)=(xy,\;x+y^2)</m>. Use <m>J_F(3,1)</m> to predict <m>F(3.1,0.9)</m>. Then
+          compute the exact value, and account for the difference in each component.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Near <m>(3,1)</m> the map behaves like <m>F(3,1)+J_F(3,1)\mathbf h</m>, where
+          <m>\mathbf h</m> is the step. The matrix carries the terms with one small factor, so
+          the difference must come from terms with two.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The step is <m>\mathbf h=(0.1,-0.1)</m>, and <m>F(3,1)=(3,4)</m>. The rows of the
+          Jacobian are <m>(y,x)</m> and <m>(1,2y)</m>. Evaluate them at <m>(3,1)</m> and
+          multiply by <m>\mathbf h</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Compute <m>F(3.1,0.9)</m> from the formula. To explain the difference, expand
+          <m>(3+\Delta x)(1+\Delta y)</m> and <m>(3+\Delta x)+(1+\Delta y)^2</m>, and mark the
+          term in each that the Jacobian leaves out.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Repeat the comparison with the half step <m>(0.05,-0.05)</m>. If the differences are
+          second order, each of them should become four times smaller.
+        </p>
+      </hint>
+    </exercise>
+
+    <aside xml:id="c7s5-connection-newton-plane">
+      <title>Connection: Newton's method in the plane</title>
+      <p>
+        The circle <m>x^2+y^2=4</m> and the hyperbola <m>xy=1</m> cross near the point
+        <m>(2,0.5)</m>. Where exactly? Two nonlinear equations in two unknowns are hard to solve
+        directly, so solve a linear problem that is close to them. Write the equations as
+        <m>F(x,y)=(0,0)</m>, where
+        <md>F(x,y)=\left(x^2+y^2-4,\;xy-1\right), \qquad J_F(x,y)=\begin{pmatrix} 2x \amp 2y\\ y \amp x \end{pmatrix}.</md>
+      </p>
+      <p>
+        From a guess <m>\mathbf p</m>, we look for a step <m>\mathbf h</m> with
+        <m>F(\mathbf p+\mathbf h)=\mathbf 0</m>. Replace the left side by its linear
+        approximation and solve
+        <md>J_F(\mathbf p)\mathbf h=-F(\mathbf p).</md>
+      </p>
+      <p>
+        Begin with the rough guess <m>\mathbf p=(2,0)</m>. There <m>F=(0,-1)</m>, and the linear
+        system is
+        <md>\begin{pmatrix} 4 \amp 0\\ 0 \amp 2 \end{pmatrix}\mathbf h=\begin{pmatrix} 0\\ 1 \end{pmatrix}, \qquad \mathbf h=\left(0,\tfrac12\right).</md>
+        The improved guess is <m>(2,0.5)</m>. There <m>F=(0.25,0)</m>, and the next system is
+        <md>\begin{pmatrix} 4 \amp 1\\ 0.5 \amp 2 \end{pmatrix}\mathbf h=\begin{pmatrix} -0.25\\ 0 \end{pmatrix}, \qquad \mathbf h=\left(-\tfrac1{15},\tfrac1{60}\right).</md>
+        The second improved guess is about <m>(1.9333,0.5167)</m>. The true crossing is
+        <m>(1.9319,0.5176)</m> to four decimal places. Two small linear systems have brought us
+        within <m>0.002</m> of the answer.
+      </p>
+      <p>
+        This is Newton's method from single-variable calculus. The step
+        <m>-\frac{f(p)}{f'(p)}</m> has become <m>-J_F(\mathbf p)^{-1}F(\mathbf p)</m>, and
+        dividing by a slope has become inverting a matrix.
+      </p>
+      <p>
+        When a system has several solutions, the starting guess decides which one is reached. Take
+        the equation <m>z^3=1</m> for a complex number <m>z=x+iy</m>. It is a pair of real
+        equations with three solutions, spaced evenly around the unit circle. Color each starting
+        point of the plane by the solution that Newton's method reaches. We quote the outcome
+        without proof: every boundary point of one colored region is also a boundary point of the
+        other two, and the boundary repeats its pattern at smaller and smaller scales. It is a
+        fractal.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c7s5-parametrized-surface">
     <title>A parametrized surface and its Jacobian</title>
 
     <p>
-      The Jacobian matrix also works when the output dimension is larger than the input
-      dimension.
+      The Jacobian matrix also describes maps whose output dimension is larger than the input
+      dimension. The main example is a parametrized surface.
     </p>
 
     <p>
@@ -381,39 +504,28 @@
     </p>
 
     <p>
-      Let
-      <md>\mathbf s(u,v)= \left( u,\; v,\; 2+\frac{u^2}{4}-\frac{v^2}{9} \right).</md>
-      This is a parametrized surface:
-      <md>\mathbf s:\mathbb R^2\to\mathbb R^3.</md>
-      The component functions are
+      For example, the surface
+      <md>\mathbf s(u,v)= \left( u,\; v,\; 2+\frac{u^2}{4}-\frac{v^2}{9} \right)</md>
+      is a map <m>\mathbf s:\mathbb R^2\to\mathbb R^3</m> with component functions
       <md>s_1(u,v)=u, \qquad s_2(u,v)=v, \qquad s_3(u,v)=2+\frac{u^2}{4}-\frac{v^2}{9}.</md>
-      The Jacobian matrix is
+      Its Jacobian matrix is
       <md>\boxed{ J_{\mathbf s}(u,v) = \begin{pmatrix} 1 \amp 0\\ 0 \amp 1\\[1mm] \frac{u}{2} \amp -\frac{2v}{9} \end{pmatrix}. }</md>
-      This is a <m>3\times2</m> matrix. It cannot have a determinant, because it is not square.
-    </p>
-
-    <p>
-      Its columns are
-      <md>\mathbf s_u(u,v)= \left(1,0,\frac{u}{2}\right),</md>
-      and
-      <md>\mathbf s_v(u,v)= \left(0,1,-\frac{2v}{9}\right).</md>
+      The matrix has three rows and two columns. Determinants belong to square matrices, so here
+      the geometry is read from the columns:
+      <md>\mathbf s_u(u,v)= \left(1,0,\frac{u}{2}\right), \qquad \mathbf s_v(u,v)= \left(0,1,-\frac{2v}{9}\right).</md>
       These are independent tangent directions on this smooth graph. A step of size
-      <m>\Delta u</m> produces approximately <m>\Delta u\,\mathbf s_u</m>;
+      <m>\Delta u</m> produces approximately <m>\Delta u\,\mathbf s_u</m>, and
       a step of size <m>\Delta v</m> produces approximately <m>\Delta v\,\mathbf s_v</m>.
     </p>
 
     <p>
-      At
-      <md>(u,v)=(2,3),</md>
-      the tangent directions are
-      <md>\mathbf s_u(2,3)=(1,0,1),</md>
-      and
-      <md>\mathbf s_v(2,3)=\left(0,1,-\frac23\right).</md>
-      So near the surface point
+      At <m>(u,v)=(2,3)</m>, the surface point and the tangent directions are
       <md>\mathbf s(2,3)= \left(2,3,2+1-1\right)=(2,3,2),</md>
-      the surface is locally approximated by
+      <md>\mathbf s_u(2,3)=(1,0,1), \qquad \mathbf s_v(2,3)=\left(0,1,-\frac23\right).</md>
+      Near that point the surface is approximated by
       <md>\boxed{ \mathbf s(2+\Delta u,3+\Delta v) \approx (2,3,2) + \Delta u(1,0,1) + \Delta v\left(0,1,-\frac23\right). }</md>
-      This is a tangent plane written in vector form.
+      This is a tangent plane written in vector form: a point plus all combinations of two
+      tangent directions.
     </p>
   </subsection>
 
@@ -421,38 +533,15 @@
     <title>The Jacobian determinant as local area or volume scaling</title>
 
     <p>
-      A determinant appears only when the Jacobian matrix is square:
-      <md>F:\mathbb R^n\to\mathbb R^n.</md>
-      Then
-      <md>\det J_F(\mathbf p)</md>
-      measures the signed scaling of the derivative when <m>F</m> is differentiable.
-    </p>
-
-    <p>
-      For a map
-      <md>F(x,y)=(X(x,y),Y(x,y)),</md>
-      the Jacobian determinant is
+      When a map has as many outputs as inputs, <m>F:\mathbb R^n\to\mathbb R^n</m>, its Jacobian
+      matrix is square and has a determinant. A determinant measures how a linear map scales
+      signed area or volume. So when <m>F</m> is differentiable at <m>\mathbf p</m>, the number
+      <m>\det J_F(\mathbf p)</m> is the signed scaling factor of the linear map that approximates
+      <m>F</m> there. For a map <m>F(x,y)=(X(x,y),Y(x,y))</m>, the Jacobian determinant is
       <md>\boxed{ \frac{\partial(X,Y)}{\partial(x,y)} = \det \begin{pmatrix} X_x \amp X_y\\ Y_x \amp Y_y \end{pmatrix} = X_xY_y-X_yY_x. }</md>
-      At a point, this number tells how a tiny signed area is scaled.
+      Its size tells how much a tiny area near the point is magnified, and its sign tells whether
+      the map keeps or reverses orientation.
     </p>
-
-    <exercise xml:id="checkpoint-7-5-what-the-determinant-measures">
-      <title>What does the determinant measure?</title>
-      <statement>
-        <p>
-          When <m>F:\mathbb R^n\to\mathbb R^n</m> is differentiable at <m>\mathbf p</m>, the number <m>\det J_F(\mathbf p)</m> appears. What
-          does this single number tell you about how the map treats a tiny region near <m>\mathbf p</m>?
-          And what extra information is carried by its <em>sign</em> that its size alone does not?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          A tiny square or cube near <m>\mathbf p</m> gets pushed to a tiny parallelogram or
-          parallelepiped. Think about how its area or volume changes, and about whether the map flips
-          the region over or keeps its orientation.
-        </p>
-      </hint>
-    </exercise>
 
     <p>
       For the rubber sheet map,
@@ -460,18 +549,95 @@
       Therefore
       <md>\boxed{ \det J_F(2,1) = \frac65\cdot1-\frac25\cdot\frac25 = \frac{26}{25}. }</md>
       So a very small area near <m>P=(2,1)</m> is expanded by a factor of about
-      <md>\frac{26}{25}=1.04.</md>
-      The determinant is positive, so the local orientation is preserved.
+      <m>\frac{26}{25}=1.04</m>. The determinant is positive, so the local orientation is
+      preserved.
     </p>
 
+    <exercise xml:id="checkpoint-7-5-what-the-determinant-measures">
+      <title>What happens to a tiny square?</title>
+      <statement>
+        <p>
+          A differentiable map <m>F:\mathbb R^2\to\mathbb R^2</m> has
+          <m>J_F(\mathbf p)=\begin{pmatrix} 0 \amp 2\\ 3 \amp 0 \end{pmatrix}</m>. A tiny square
+          with a corner at <m>\mathbf p</m> has area <m>0.0001</m>, and its corners are labeled in
+          counterclockwise order. Which statement best describes its image?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p>Area about <m>0.0006</m>, corners in counterclockwise order</p></statement>
+          <feedback><p>The size is right. The determinant is <m>0\cdot0-2\cdot3=-6</m>, and its sign says that the orientation is reversed.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Area about <m>-0.0006</m>, corners in clockwise order</p></statement>
+          <feedback><p>The clockwise order is right. The minus sign records the reversal, and the area itself is <m>|\det J_F(\mathbf p)|</m> times the original area.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Area about <m>0.0005</m>, corners in counterclockwise order</p></statement>
+          <feedback><p>Adding the entries <m>2</m> and <m>3</m> mixes lengths. The two sides of the square are stretched by <m>3</m> and by <m>2</m>, so the area is multiplied by their product.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Area about <m>0.0006</m>, corners in clockwise order</p></statement>
+          <feedback><p>The size of the determinant scales the area by <m>6</m>, and its negative sign reverses the order of the corners.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The Jacobian determinant is a signed area factor. Its size tells how areas are scaled,
+          and its sign tells whether the orientation is kept or reversed. Can an area itself be
+          negative?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute the determinant. Then sketch where the two sides of the square go: a step in
+          <m>x</m> follows the first column, and a step in <m>y</m> follows the second. In which
+          sense do you turn from the first image to the second?
+        </p>
+      </hint>
+    </exercise>
+
+    <example xml:id="c7s5-ex-robot-arm">
+      <title>Why a straight robot arm gets stuck</title>
+      <statement>
+        <p>
+          A robot arm in a plane has two links of length <m>1</m>. The shoulder at the origin
+          turns by the angle <m>\alpha</m>, and the elbow bends by a further angle
+          <m>\beta</m>. The hand is at
+          <md>F(\alpha,\beta)=\left(\cos\alpha+\cos(\alpha+\beta),\;\sin\alpha+\sin(\alpha+\beta)\right).</md>
+          How does the hand respond to small turns of the two joints?
+        </p>
+        <p>
+          The Jacobian answers the question:
+          <md>J_F(\alpha,\beta)=\begin{pmatrix} -\sin\alpha-\sin(\alpha+\beta) \amp -\sin(\alpha+\beta)\\ \cos\alpha+\cos(\alpha+\beta) \amp \cos(\alpha+\beta) \end{pmatrix}.</md>
+          The first column is the motion of the hand when only the shoulder turns, and the second
+          is its motion when only the elbow turns. With <m>\alpha=0</m> and
+          <m>\beta=\frac{\pi}{2}</m>, the hand is at <m>(1,1)</m>, and
+          <md>J_F\left(0,\tfrac{\pi}{2}\right)=\begin{pmatrix} -1 \amp -1\\ 1 \amp 0 \end{pmatrix}.</md>
+          The two columns point in different directions, so combinations of small turns can move
+          the hand any way we like. To raise it by <m>0.1</m>, for example, turn the shoulder by
+          <m>0.1</m> and the elbow by <m>-0.1</m> radian.
+        </p>
+        <p>
+          Expand the determinant and use the subtraction formula for sine:
+          <md>\det J_F=\sin(\alpha+\beta)\cos\alpha-\cos(\alpha+\beta)\sin\alpha=\sin\beta.</md>
+          When the arm is stretched straight, <m>\beta=0</m> and the determinant is zero. Both
+          columns are then multiples of <m>(-\sin\alpha,\cos\alpha)</m>, the direction
+          perpendicular to the arm. Small turns can swing the hand sideways, and to first order no
+          combination pulls it inward. Engineers call this a singular position and plan motions
+          that avoid it.
+        </p>
+      </statement>
+    </example>
+
     <p>
-      The same fact can be written using the algebra from
+      The area formula can also be written using the algebra from
       <xref ref="c2s7-def-wedge-linear-measurements"/>. Here <m>dX</m> and <m>dY</m>
       mean differentials of the component functions on the input plane, evaluated at one
       fixed input point. Thus every measurement below acts on input vectors. Since
-      <md>dX=X_x\,dx+X_y\,dy</md>
-      and
-      <md>dY=Y_x\,dx+Y_y\,dy,</md>
+      <md>dX=X_x\,dx+X_y\,dy, \qquad dY=Y_x\,dx+Y_y\,dy,</md>
       we get
       <md>
         <mrow>dX\wedge dY \amp= (X_x\,dx+X_y\,dy)\wedge(Y_x\,dx+Y_y\,dy)</mrow>
@@ -480,26 +646,85 @@
       </md>
       Thus
       <md>\boxed{ dX\wedge dY = \det(J_F)\,dx\wedge dy. }</md>
-      The determinant is the coefficient that converts the old signed area form into the new
-      signed area form.
+      The determinant is the coefficient that converts the signed area spanned by two input
+      displacements into the signed area spanned by their images.
     </p>
 
     <p>
       In three variables, <m>\det J_F</m> likewise measures the signed volume scaling
       of the linear derivative. The corresponding volume-form formula will be explained in
-      <xref ref="sec-12-pullbacks-of-area-and-volume-elements"/>.
+      <xref ref="sec-12-pullbacks-of-area-and-volume-elements"/>. This is why the Jacobian
+      determinant will appear in every change of variables for double and triple integrals: a
+      coordinate change rescales tiny areas and volumes, and the determinant measures that
+      scaling.
     </p>
 
-    <p>
-      This is why the Jacobian determinant will appear in change of variables for double and
-      triple integrals. A coordinate change rescales tiny areas and volumes, and the determinant measures
-      that scaling.
-    </p>
+    <aside xml:id="c7s5-connection-angle-preserving">
+      <title>Connection: maps that bend lines and keep right angles</title>
+      <p>
+        Squaring the complex number <m>x+iy</m> gives <m>(x^2-y^2)+2xy\,i</m>, which is the
+        plane map
+        <md>F(x,y)=(x^2-y^2,\;2xy).</md>
+        Send a square grid through it. A vertical line <m>x=c</m> becomes the curve
+        <m>(c^2-y^2,2cy)</m>, a parabola that opens to the left. A horizontal line
+        <m>y=c</m> becomes <m>(x^2-c^2,2cx)</m>, a parabola that opens to the right. The grid is
+        strongly bent, and yet every crossing in the picture is still a right angle.
+      </p>
+
+      <image xml:id="c7s5-img-angle-preserving" width="75%">
+        <shortdescription>Left: a square grid. Right: its image under squaring, two families of parabolas that cross at right angles.</shortdescription>
+<latex-image>
+        \begin{tikzpicture}[scale=1.5, &gt;=stealth]
+            \begin{scope}
+                \draw[-&gt;] (-0.2,0) -- (2.0,0) node[right] {\(x\)};
+                \draw[-&gt;] (0,-0.2) -- (0,1.6) node[above] {\(y\)};
+                \fill[orange!45] (1,0.5) rectangle (1.25,0.75);
+                \foreach \c in {0.5,0.75,1,1.25,1.5} {\draw[blue!60!black, thick] (\c,0) -- (\c,1.25);}
+                \foreach \c in {0,0.25,0.5,0.75,1,1.25} {\draw[red!65!black, thick] (0.5,\c) -- (1.5,\c);}
+            \end{scope}
+            \draw[-&gt;, thick] (2.35,0.8) -- (3.05,0.8) node[midway, above] {\(F\)};
+            \begin{scope}[shift={(4.6,0)}, scale=0.62]
+                \draw[-&gt;] (-1.7,0) -- (2.7,0) node[right] {\(X\)};
+                \draw[-&gt;] (0,-0.3) -- (0,4.1) node[above] {\(Y\)};
+                \fill[orange!45]
+                    plot[domain=0.5:0.75, samples=12] ({1-\x*\x},{2*\x}) --
+                    plot[domain=1:1.25, samples=12] ({\x*\x-0.5625},{1.5*\x}) --
+                    plot[domain=0.75:0.5, samples=12] ({1.5625-\x*\x},{2.5*\x}) --
+                    plot[domain=1.25:1, samples=12] ({\x*\x-0.25},{\x}) -- cycle;
+                \foreach \c in {0.5,0.75,1,1.25,1.5} {\draw[blue!60!black, thick, domain=0:1.25, samples=40] plot ({\c*\c-\x*\x},{2*\c*\x});}
+                \foreach \c in {0,0.25,0.5,0.75,1,1.25} {\draw[red!65!black, thick, domain=0.5:1.5, samples=40] plot ({\x*\x-\c*\c},{2*\c*\x});}
+            \end{scope}
+        \end{tikzpicture}
+        </latex-image>
+      </image>
+
+      <p>
+        The Jacobian explains why. Write the point as <m>(x,y)=(r\cos\theta,r\sin\theta)</m>. Then
+        <md>J_F(x,y)=\begin{pmatrix} 2x \amp -2y\\ 2y \amp 2x \end{pmatrix}=2r\begin{pmatrix} \cos\theta \amp -\sin\theta\\ \sin\theta \amp \cos\theta \end{pmatrix}.</md>
+        This is a rotation by <m>\theta</m> followed by a magnification by <m>2r</m>. Rotations
+        and magnifications preserve angles, so near each point other than the origin the map
+        turns and enlarges or shrinks a small square, and the image is still nearly a square. Its
+        area is multiplied by <m>\det J_F=4r^2</m>.
+      </p>
+      <p>
+        At the origin the Jacobian is the zero matrix, and the explanation stops working. So does
+        the property: the positive <m>x</m>-axis goes to the positive <m>X</m>-axis, the positive
+        <m>y</m>-axis goes to the negative <m>X</m>-axis, and the right angle between them opens
+        to a straight angle.
+      </p>
+      <p>
+        Sailors rely on the same idea. The Mercator chart stretches the sphere by equal factors
+        in the north-south and east-west directions at each point, so an angle measured with a
+        compass at sea appears unchanged on the paper.
+        <xref ref="c12s1-connection-mercator" text="title"/> looks at the price of this
+        convenience.
+      </p>
+    </aside>
 
     <p>
-      For a differentiable transformation, the Jacobian matrix represents its local linear
-      behavior. The next section gives a practical test for when the partial derivatives fit
-      together into this approximation.
+      A differentiable transformation behaves near a point like its Jacobian matrix. The next
+      section gives a practical test that tells when the partial derivatives fit together into
+      this approximation.
     </p>
   </subsection>
 </section>

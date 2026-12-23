@@ -5,17 +5,15 @@
 
   <introduction>
 <p>
-    <xref ref="sec-10-double-integrals-over-general-regions"/> taught us how to integrate over
-    regions that are not rectangles. The main tool was slicing. But circular regions still felt
-    awkward in rectangular coordinates. A disk can be described by
+    <xref ref="sec-10-double-integrals-over-general-regions"/> taught us to integrate over general
+    regions by slicing. A disk can be described that way,
     <md>-a\le x\le a, \qquad -\sqrt{a^2-x^2}\le y\le \sqrt{a^2-x^2},</md>
-    but those square roots are a sign that the coordinates are fighting the geometry.
-  </p>
-
-  <p>
-    For circular regions, the natural coordinates are
+    and the square roots then follow us through the whole calculation. They appear because straight
+    slices are a poor match for a round edge. For circular regions the natural coordinates are
+    distance and angle:
     <md>x=r\cos\theta, \qquad y=r\sin\theta.</md>
-    Rewriting the region also requires us to understand how area changes.
+    To integrate in them we must rewrite the region, rewrite the function, and find out how area is
+    measured on a polar grid.
   </p>
 
   </introduction>
@@ -24,37 +22,20 @@
     <title>A circular bowl</title>
 
     <p>
-      A shallow circular bowl has height
-      <md>z=9-x^2-y^2</md>
-      above the circular floor
-      <md>x^2+y^2\le 9.</md>
-      The volume under the surface is
-      <md>V=\iint_D (9-x^2-y^2)\,dA,</md>
-      where
-      <md>D=\{(x,y):x^2+y^2\le9\}.</md>
+      A dome of height <m>z=9-x^2-y^2</m> stands above the circular floor
+      <m>D=\{(x,y):x^2+y^2\le9\}</m>. The volume under it is
+      <md>V=\iint_D (9-x^2-y^2)\,dA.</md>
+      In rectangular coordinates this becomes
+      <md>\int_{-3}^{3} \int_{-\sqrt{9-x^2}}^{\sqrt{9-x^2}} (9-x^2-y^2)\,dy\,dx,</md>
+      with the circular boundary hidden in the square-root limits.
     </p>
 
     <p>
-      In rectangular coordinates, the same integral becomes
-      <md>\int_{-3}^{3} \int_{-\sqrt{9-x^2}}^{\sqrt{9-x^2}} (9-x^2-y^2)\,dy\,dx.</md>
-      The circular boundary appears in the square-root limits.
-    </p>
-
-    <p>
-      In polar coordinates,
-      <md>x^2+y^2=r^2.</md>
-      The disk is simply
-      <md>0\le r\le3, \qquad 0\le\theta\le2\pi.</md>
-      The height becomes
-      <md>9-x^2-y^2=9-r^2.</md>
-    </p>
-
-    <p>
-      But there is one more piece. A tiny polar box does not have area
-      <md>\Delta r\,\Delta\theta.</md>
-      It has area approximately
-      <md>r\,\Delta r\,\Delta\theta.</md>
-      So the integral should be
+      In polar coordinates <m>x^2+y^2=r^2</m>, so the disk is
+      <md>0\le r\le3, \qquad 0\le\theta\le2\pi,</md>
+      and the height is <m>9-r^2</m>. One more piece is needed. A tiny polar box with sides
+      <m>\Delta r</m> and <m>\Delta\theta</m> has area approximately
+      <m>r\,\Delta r\,\Delta\theta</m>, as the next subsection explains. So the integral is
       <md>V= \int_0^{2\pi}\int_0^3 (9-r^2)r\,dr\,d\theta.</md>
       Compute:
       <md>
@@ -65,10 +46,9 @@
       </md>
       Thus
       <md>\boxed{ V=\frac{81\pi}{2}. }</md>
-    </p>
-
-    <p>
-      The factor <m>r</m> is the new feature. Everything in polar integration depends on it.
+      A cylinder with the same base and height <m>9</m> has volume <m>81\pi</m>, so the dome fills
+      exactly half of its cylinder. The factor <m>r</m> is the new feature, and every polar integral
+      depends on it.
     </p>
   </subsection>
 
@@ -78,24 +58,21 @@
     <p>
       A polar grid is made from circles and rays. If we fix <m>r</m> and let <m>\theta</m>
       change, we move around a circle. If we fix <m>\theta</m> and let <m>r</m> change, we move
-      along a ray.
+      along a ray. So a small polar cell has two kinds of sides. The sides along the rays have length
+      <m>\Delta r</m>. The sides along the circles are arcs, and
+      <md>\text{arc length}=(\text{radius})(\text{angle})\approx r\,\Delta\theta.</md>
+      Therefore
+      <md>\Delta A \approx (r\,\Delta\theta)(\Delta r) = r\,\Delta r\,\Delta\theta.</md>
     </p>
 
     <p>
-      A small polar rectangle has two side lengths:
-      <md>\text{radial side length}\approx \Delta r,</md>
-      and
-      <md>\text{circular side length}\approx r\,\Delta\theta.</md>
-      The second formula is arc length:
-      <md>\text{arc length}=(\text{radius})(\text{angle}).</md>
-      Therefore
-      <md>\Delta A \approx (r\,\Delta\theta)(\Delta r) = r\,\Delta r\,\Delta\theta.</md>
-      More precisely, subtracting two circular-sector areas gives
+      Subtracting two circular-sector areas gives the exact value:
       <md>\Delta A=\tfrac12\bigl((r+\Delta r)^2-r^2\bigr)\Delta\theta
         =r\,\Delta r\,\Delta\theta+\tfrac12(\Delta r)^2\Delta\theta.</md>
       On a bounded parameter region, the total error from the second term is bounded by
       a constant times the largest radial width. It therefore tends to zero as the grid
-      is refined. This supplies the area factor directly, before the general substitution theorem.
+      is refined. This gives the area factor directly. The general substitution theorem of a later
+      chapter will confirm it.
     </p>
 
     <figure xml:id="c10s5-fig-polar-rectangle">
@@ -143,17 +120,58 @@
       </image>
     </figure>
 
-    <p>There is also a differential-forms way to see the same factor.</p>
+    <exercise xml:id="checkpoint-10-5-extra-r-factor">
+      <title>Measure one cell</title>
+      <statement>
+        <p>
+          A polar cell is given by <m>10\le r\le10.1</m> and <m>0\le\theta\le0.02</m>, with <m>r</m> in
+          meters. Find the lengths of its straight sides and of its inner arc. Find its exact area as a
+          difference of two sectors. Compare the area with <m>r\,\Delta r\,\Delta\theta</m> and with
+          <m>\Delta r\,\Delta\theta</m>.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The straight sides of a polar cell run along rays, and the curved sides run along
+          circles. An angle becomes a length only after you multiply it by a radius.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The inner arc has radius <m>10</m> and angle <m>0.02</m>. For the exact area, subtract
+          two sectors: a sector of radius <m>R</m> and angle <m>\Delta\theta</m> has area
+          <m>\frac12R^2\Delta\theta</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Now compute <m>r\,\Delta r\,\Delta\theta</m> with <m>r=10</m>, and
+          <m>\Delta r\,\Delta\theta</m>. Compare the numbers with the exact area, and compare
+          the units as well. An angle in radians is a pure number.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Find the length of the outer arc too, and take the average of the two arcs. This
+          average times the length of a straight side should reproduce your exact area.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
-      From
-      <md>x=r\cos\theta, \qquad y=r\sin\theta,</md>
-      regard <m>x(r,\theta)</m> and <m>y(r,\theta)</m> as scalar functions on the parameter
-      plane. Their differentials there are
-      <md>d(x(r,\theta))=\cos\theta\,dr-r\sin\theta\,d\theta,</md>
-      and
-      <md>d(y(r,\theta))=\sin\theta\,dr+r\cos\theta\,d\theta.</md>
-      Now wedge:
+      Differential forms give the same factor by algebra. From <m>x=r\cos\theta</m> and
+      <m>y=r\sin\theta</m>, regard <m>x(r,\theta)</m> and <m>y(r,\theta)</m> as scalar functions on
+      the parameter plane. Their differentials there are
+      <md>
+        <mrow>d(x(r,\theta))\amp=\cos\theta\,dr-r\sin\theta\,d\theta,</mrow>
+        <mrow>d(y(r,\theta))\amp=\sin\theta\,dr+r\cos\theta\,d\theta.</mrow>
+      </md>
+      Now take the wedge product. The terms with <m>dr\wedge dr</m> and
+      <m>d\theta\wedge d\theta</m> vanish, and <m>d\theta\wedge dr=-dr\wedge d\theta</m>:
       <md>
         <mrow>d(x(r,\theta))\wedge d(y(r,\theta)) \amp= (\cos\theta\,dr-r\sin\theta\,d\theta) \wedge (\sin\theta\,dr+r\cos\theta\,d\theta)</mrow>
         <mrow>\amp= r\cos^2\theta\,dr\wedge d\theta + r\sin^2\theta\,dr\wedge d\theta</mrow>
@@ -162,32 +180,11 @@
       </md>
       So the standard area form becomes
       <md>\boxed{ d(x(r,\theta))\wedge d(y(r,\theta))=r\,dr\wedge d\theta. }</md>
-      This expresses target signed area in parameter coordinates. <xref ref="sec-12-pullbacks-of-area-and-volume-elements"/>
-      will name this operation <term>pullback</term>.
-      For ordinary positive area,
+      This expresses signed area in the <m>xy</m>-plane in parameter coordinates.
+      <xref ref="sec-12-pullbacks-of-area-and-volume-elements"/> will name this operation
+      <term>pullback</term>. For ordinary positive area,
       <md>\boxed{ dA=r\,dr\,d\theta. }</md>
     </p>
-
-    <p>This is the same factor we saw geometrically.</p>
-
-    <exercise xml:id="checkpoint-10-5-extra-r-factor">
-      <title>Where does the extra <m>r</m> come from?</title>
-      <statement>
-        <p>
-          In rectangular coordinates a tiny cell has area <m>dx\,dy</m>, but in polar coordinates
-          the area element is <m>dA=r\,dr\,d\theta</m> instead of just <m>dr\,d\theta</m>.
-          Without computing anything, explain why a polar cell must pick up that extra factor of
-          <m>r</m>. What is it about the <em>shape</em> of a polar grid that forces this?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Two opposite sides of a polar cell are little arcs, not straight segments. Think about
-          the arc-length rule <m>(\text{length})=(\text{radius})(\text{angle})</m>, and ask how
-          the length of that arc depends on how far out you are.
-        </p>
-      </hint>
-    </exercise>
   </subsection>
 
   <subsection xml:id="c10s5-subsec-polar-rectangles">
@@ -204,10 +201,8 @@
         <p>
           A <term>polar rectangle</term> is a region described by
           <md>\boxed{ a\le r\le b, \qquad \alpha\le\theta\le\beta. }</md>
-          In the <m>xy</m>-plane, this is the region between the circles
-          <md>r=a \qquad\text{and}\qquad r=b</md>
-          and between the rays
-          <md>\theta=\alpha \qquad\text{and}\qquad \theta=\beta.</md>
+          In the <m>xy</m>-plane, this is the region between the circles <m>r=a</m> and <m>r=b</m>
+          and between the rays <m>\theta=\alpha</m> and <m>\theta=\beta</m>.
         </p>
       </statement>
     </definition>
@@ -215,31 +210,7 @@
     <p>
       For example,
       <md>1\le r\le3, \qquad 0\le\theta\le\pi</md>
-      is a half-annulus.
-    </p>
-
-    <exercise xml:id="checkpoint-10-5-cell-size-varies">
-      <title>Same bounds, different size?</title>
-      <statement>
-        <p>
-          Picture two polar rectangles with the <em>same</em> spans <m>\Delta r</m> and
-          <m>\Delta\theta</m>: one hugging the origin, the other far out near the edge of a
-          disk. Even though they share identical <m>(r,\theta)</m> dimensions, the far one
-          encloses much more physical area. Why does a polar rectangle of fixed
-          <m>(r,\theta)</m> size grow as it moves outward?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          The two slanted sides are rays through the origin, so they spread apart as <m>r</m>
-          increases. How wide is the cell at radius <m>r</m>? Compare the arc <m>r\,\Delta\theta</m>
-          near the origin with the same arc far away.
-        </p>
-      </hint>
-    </exercise>
-
-    <p>
-      Its area is
+      is a half-annulus. Its area is
       <md>
         <mrow>A \amp= \int_0^\pi\int_1^3 r\,dr\,d\theta</mrow>
         <mrow>\amp= \int_0^\pi \left[ \frac12r^2 \right]_1^3 d\theta</mrow>
@@ -253,7 +224,7 @@
     <figure xml:id="c10s5-fig-half-annulus">
       <caption>A polar rectangle can be a curved sector or annular sector.</caption>
       <image width="60%">
-        <shortdescription>A polar rectangle can be a curved sector or annular sector.</shortdescription>
+        <shortdescription>The upper half of a ring between circles of radius 1 and radius 3 centered at the origin.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.95, &gt;=stealth]
             \draw[-&gt;] (-3.8,0) -- (3.8,0) node[right] {\(x\)};
@@ -275,6 +246,98 @@
         </latex-image>
       </image>
     </figure>
+
+    <exercise xml:id="checkpoint-10-5-cell-size-varies">
+      <title>Rings on a dartboard</title>
+      <statement>
+        <p>
+          A disk of radius <m>4</m> is divided by the circles <m>r=1,2,3</m> into a small disk and three
+          rings, all of width <m>1</m>. Find the four areas. Eight equally spaced rays cut each part into
+          eight cells. How many times larger is an outermost cell than an innermost one? What fraction of
+          the whole disk lies beyond radius <m>2</m>?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The rays cut every part into eight equal cells, so the cells compare in the same way
+          as the rings do. How does the area of a ring of width <m>1</m> change with its
+          distance from the center?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The part between the radii <m>k-1</m> and <m>k</m> has area <m>\pi k^2-\pi(k-1)^2</m>.
+          Compute it for <m>k=1,2,3,4</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the ratio, divide the area of the outermost ring by the area of the small disk.
+          For the fraction, add the areas of the rings beyond radius <m>2</m> and divide by the
+          area of the whole disk.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Your four areas should add up to the area of a disk of radius <m>4</m>. Find the
+          fraction a second way: compute the share of the disk <m>r\le2</m> and subtract it from
+          <m>1</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <aside xml:id="c10s5-connection-sunflower">
+      <title>Connection: how a sunflower packs its seeds</title>
+      <p>
+        The part of a disk within distance <m>r</m> of the center has area proportional to
+        <m>r^2</m>. So to spread points evenly over a disk, the point number <m>n</m> should sit at a
+        distance proportional to <m>\sqrt n</m>. Then the disk that holds the first <m>n</m> points has
+        area proportional to <m>n</m>, and every point owns the same amount of room.
+      </p>
+
+      <image xml:id="c10s5-img-sunflower" width="46%">
+        <shortdescription>Three hundred dots fill a disk evenly and form spirals in both directions, as in the head of a sunflower.</shortdescription>
+<latex-image>
+        \begin{tikzpicture}
+            \foreach \a in {0,...,37} {
+                \foreach \b in {0,...,7} {
+                    \pgfmathsetmacro{\rad}{0.165*sqrt(8*\a+\b+1)}
+                    \pgfmathsetmacro{\ang}{20.064*\a+137.508*\b}
+                    \fill[orange!75!black] (\ang:\rad) circle (0.072);
+                }
+            }
+        \end{tikzpicture}
+        </latex-image>
+      </image>
+
+      <p>
+        What about the angle? A sunflower adds its seeds one after another and turns by nearly the same
+        angle between one seed and the next. If the turn were a quarter of a circle, the seeds would line
+        up along four rays and leave empty wedges between them. Any simple fraction of a circle has the
+        same trouble. The best turn avoids all simple fractions, and the number that is hardest to
+        approximate by fractions is the golden ratio <m>\varphi=\frac{1+\sqrt5}{2}</m> (a fact we quote).
+        It gives the angle
+        <md>\frac{360^\circ}{\varphi^2}\approx137.5^\circ.</md>
+      </p>
+      <p>
+        The picture places dot <m>n</m> at
+        <md>\boxed{r=c\sqrt n,\qquad \theta=n\cdot137.5^\circ,}</md>
+        and the spirals that you see follow from this rule alone. They appear because nearby dots line
+        up, and the number of spirals in each direction is usually a Fibonacci number, on the page and in a real
+        flower.
+      </p>
+      <p>
+        The square root also answers a practical question. To choose a random point in a disk of radius
+        <m>R</m>, take a random number <m>u</m> between <m>0</m> and <m>1</m> and set
+        <m>r=R\sqrt u</m>. With <m>r=Ru</m> the points would crowd near the center, since half of them
+        would land in the inner quarter of the area. The factor <m>r</m> in <m>dA=r\,dr\,d\theta</m> is the
+        same fact in the language of integrals.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c10s5-subsec-polar-formula">
@@ -305,43 +368,139 @@
       <title>Idea of the proof</title>
       <p>
         Divide the region into small polar rectangles. A small piece at radius <m>r</m> has
-        area approximately
-        <md>r\,\Delta r\,\Delta\theta.</md>
-        On that piece,
-        <md>f(x,y)=f(r\cos\theta,r\sin\theta).</md>
-        So a Riemann sum looks like
+        area approximately <m>r\,\Delta r\,\Delta\theta</m>, and on that piece
+        <m>f(x,y)=f(r\cos\theta,r\sin\theta)</m>. So a Riemann sum looks like
         <md>\sum f(r\cos\theta,r\sin\theta)\,r\,\Delta r\,\Delta\theta.</md>
         As the polar pieces get small, this sum becomes
         <md>\int_\alpha^\beta \int_{g(\theta)}^{h(\theta)} f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.</md>
-          The differential calculation above records the same signed factor. The sector-area argument justifies passing from these sums to the integral.
+        The sector-area argument above justifies passing from these sums to the integral, and the
+        calculation with differentials records the same factor with its sign.
       </p>
     </proof>
 
-    <p>There are two warnings hidden in the theorem.</p>
+    <example xml:id="c10s5-ex-quarter-disk-gaussian">
+      <title>An integral that only polar coordinates can finish</title>
+      <statement>
+        <p>
+          Evaluate
+          <md>I=\int_0^2\int_0^{\sqrt{4-x^2}}e^{-(x^2+y^2)}\,dy\,dx.</md>
+        </p>
+        <p>
+          The inner integral has no elementary antiderivative in <m>y</m>. So read the region from the
+          limits: <m>0\le x\le2</m>, and <m>y</m> runs from <m>0</m> up to the circle
+          <m>x^2+y^2=4</m>. This is the quarter disk of radius <m>2</m> in the first quadrant,
+          <md>0\le r\le2,\qquad 0\le\theta\le\frac\pi2.</md>
+          Replace <m>x^2+y^2</m> by <m>r^2</m> and <m>dy\,dx</m> by <m>r\,dr\,d\theta</m>:
+          <md>
+            <mrow>I \amp= \int_0^{\pi/2}\int_0^2e^{-r^2}\,r\,dr\,d\theta</mrow>
+            <mrow>\amp= \frac\pi2\left[-\frac12e^{-r^2}\right]_0^2</mrow>
+            <mrow>\amp= \frac\pi4\left(1-e^{-4}\right)\approx0.771.</mrow>
+          </md>
+          The area factor <m>r</m> is exactly what the substitution <m>u=r^2</m> needs. As a check, the
+          integrand is at most <m>1</m> and the region has area <m>\pi\approx3.14</m>, so the answer must
+          be less than <m>3.14</m>.
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-10-5-spot-the-setup">
+      <title>Choose the setup</title>
+      <statement>
+        <p>
+          Let <m>D</m> be the right half of the ring <m>1\le x^2+y^2\le4</m>, where <m>x\ge0</m>. Which
+          integral equals <m>\iint_Dx\,dA</m>?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>\displaystyle\int_{-\pi/2}^{\pi/2}\int_1^2r\cos\theta\,dr\,d\theta</m></p></statement>
+          <feedback><p>The integrand is <m>x=r\cos\theta</m>, and the area element contributes one more factor <m>r</m>.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>\displaystyle\int_{-\pi/2}^{\pi/2}\int_1^2r^2\cos\theta\,dr\,d\theta</m></p></statement>
+          <feedback><p>The right half-plane is <m>-\frac\pi2\le\theta\le\frac\pi2</m>, and <m>x\,dA=(r\cos\theta)\,r\,dr\,d\theta</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\displaystyle\int_{0}^{\pi}\int_1^2r^2\cos\theta\,dr\,d\theta</m></p></statement>
+          <feedback><p>These angles describe the upper half of the ring, where <m>y\ge0</m>. This integral is <m>0</m>, while <m>x\ge0</m> on <m>D</m> makes the correct value positive.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\displaystyle\int_{-\pi/2}^{\pi/2}\int_1^4r^2\cos\theta\,dr\,d\theta</m></p></statement>
+          <feedback><p>The condition <m>x^2+y^2\le4</m> means <m>r^2\le4</m>, so <m>r</m> runs up to <m>2</m>.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A change to polar coordinates touches three things: the limits, the integrand, and the
+          area element. Examine them one at a time, and compare each with the four choices.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Read the limits of <m>r</m> from <m>1\le r^2\le4</m>, and the limits of <m>\theta</m>
+          from <m>r\cos\theta\ge0</m>. Then write <m>x\,dA</m> in terms of <m>r</m> and
+          <m>\theta</m>, and count the factors of <m>r</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-10-5-convert-to-polar">
+      <title>Convert and compute</title>
+      <statement>
+        <p>
+          Sketch the region of integration of
+          <md>\int_{-2}^{2}\int_0^{\sqrt{4-x^2}}\sqrt{x^2+y^2}\,dy\,dx,</md>
+          convert the integral to polar coordinates, and evaluate it. What does the integral measure if
+          <m>\sqrt{x^2+y^2}</m> is read as the distance to the origin?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The integrand is the distance to the origin, and the upper limit is a piece of a
+          circle about the origin. Both become short in polar coordinates. Read the region from
+          the limits first.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          For each <m>x</m> between <m>-2</m> and <m>2</m>, the slice runs from the
+          <m>x</m>-axis up to <m>y=\sqrt{4-x^2}</m>. Square this equation to recognize the
+          curve, and shade all the slices.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Give the limits of <m>r</m> and <m>\theta</m> that cover the shaded region once. The
+          integrand becomes <m>r</m>, and <m>dA</m> brings a second factor <m>r</m>. For the
+          meaning, say what one small patch contributes to the sum.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Divide your value by the area of the region. The quotient is the average of the
+          integrand. It should lie between <m>1</m> and <m>2</m>, because more of the area lies
+          far from the origin than near it.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
-      First, the function <m>f</m> is assumed continuous. This is a safe hypothesis that
-      guarantees the usual Riemann integral exists. A wildly discontinuous function, such as the
-      function that is <m>1</m> at rational-coordinate points and <m>0</m> at
-      irrational-coordinate points inside a disk, is not Riemann integrable.
-    </p>
-
-    <p>Second, the polar description must not cover the region more than once.</p>
-
-    <p>
-      For example,
+      Two hypotheses of the theorem deserve attention. The function <m>f</m> is assumed continuous,
+      which guarantees that the usual Riemann integral exists. The polar description is assumed to cover
+      the region once. For example,
       <md>0\le r\le1, \qquad 0\le\theta\le4\pi</md>
       traces the unit disk twice. If we integrate <m>1</m>, we get
       <md>
         <mrow>\int_0^{4\pi}\int_0^1 r\,dr\,d\theta \amp= \int_0^{4\pi}\frac12\,d\theta</mrow>
-        <mrow>\amp= 2\pi.</mrow>
+        <mrow>\amp= 2\pi,</mrow>
       </md>
-      But the area of the unit disk is only
-      <md>\pi.</md>
-      The setup counted every point twice.
-    </p>
-
-    <p>
+      while the area of the unit disk is <m>\pi</m>. The setup counted every point twice.
       <md>\boxed{ \text{A repeated polar description gives a repeated integral.} }</md>
     </p>
   </subsection>
@@ -352,14 +511,8 @@
     <p>
       A function is radially symmetric if it depends only on the distance from the origin:
       <md>f(x,y)=F(r), \qquad r=\sqrt{x^2+y^2}.</md>
-      On a disk or annulus centered at the origin, polar coordinates make this especially
-      simple.
-    </p>
-
-    <p>
-      If
-      <md>D=\{(x,y):0\le r\le a\},</md>
-      then
+      On a disk or annulus centered at the origin, polar coordinates then reduce the double integral to a
+      single one. If <m>D</m> is the disk <m>0\le r\le a</m>, then
       <md>
         <mrow>\iint_D F(r)\,dA \amp= \int_0^{2\pi}\int_0^a F(r)\,r\,dr\,d\theta</mrow>
         <mrow>\amp= 2\pi\int_0^a F(r)\,r\,dr.</mrow>
@@ -369,25 +522,49 @@
     </p>
 
     <p>
-      The factor <m>2\pi</m> comes from going all the way around the circle. The factor
-      <m>r</m> still comes from area.
+      Read the right side as a sum over thin rings. A ring of radius <m>r</m> and thickness <m>dr</m> can
+      be cut and straightened into a strip of length <m>2\pi r</m> and width <m>dr</m>, so its area is
+      <m>2\pi r\,dr</m>. The function has the same value <m>F(r)</m> all along the ring.
     </p>
 
     <exercise xml:id="checkpoint-10-5-why-symmetry-helps">
-      <title>Why does symmetry simplify so much?</title>
+      <title>Add up the rings</title>
       <statement>
         <p>
-          When the integrand depends only on the distance from the origin, the polar double
-          integral collapses to a single integral with a clean factor of <m>2\pi</m> out front.
-          Why does radial symmetry let one of the two integrations happen almost for free? What
-          role does the choice of polar coordinates play in making this possible?
+          A town has the shape of a disk of radius <m>5</m> kilometers. At distance <m>r</m> kilometers
+          from the center, the population density is <m>P(r)=\frac{3000}{1+r}</m> people per square
+          kilometer. Estimate the number of people in the thin ring between <m>r=2</m> and
+          <m>r=2.1</m>. Then write the total population as a single integral and evaluate it.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          If <m>f=F(r)</m>, the integrand does not change as <m>\theta</m> sweeps around. Ask
-          what the inner <m>\theta</m>-integral of a quantity that is constant in <m>\theta</m>
-          must equal, and where the <m>2\pi</m> comes from.
+          The density has the same value all along a thin ring. So the ring holds density times
+          area, and a thin ring can be cut and straightened into a strip.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The ring at <m>r=2</m> has length <m>2\pi(2)</m> and width <m>0.1</m>. Multiply its
+          area by the density <m>P(2)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the total, add the rings of area <m>2\pi r\,dr</m> from the center to the edge of
+          the town. The integrand contains <m>\frac{r}{1+r}</m>, which equals
+          <m>1-\frac{1}{1+r}</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Put <m>r=2</m> and <m>dr=0.1</m> into your integrand: you should recover the estimate
+          for the thin ring. Divide your total by the area <m>25\pi</m>. The average density
+          should lie between <m>500</m> and <m>3000</m>, and closer to <m>500</m>.
         </p>
       </hint>
     </exercise>
@@ -396,11 +573,8 @@
       <title>A radially symmetric mound</title>
       <statement>
         <p>
-          A circular pile of sand has height
-          <md>h(r)=12-3r</md>
-          over the disk
-          <md>0\le r\le4.</md>
-          The total volume is
+          A circular pile of sand has height <m>h(r)=12-3r</m> over the disk <m>0\le r\le4</m>. The total
+          volume is
           <md>
             <mrow>V \amp= \int_0^{2\pi}\int_0^4 (12-3r)r\,dr\,d\theta</mrow>
             <mrow>\amp= 2\pi\int_0^4 (12r-3r^2)\,dr</mrow>
@@ -410,6 +584,33 @@
           </md>
           Thus
           <md>\boxed{ V=64\pi. }</md>
+          The pile is a cone of radius <m>4</m> and height <m>12</m>, and the formula
+          <m>\frac13\pi(4^2)(12)=64\pi</m> confirms the answer.
+        </p>
+      </statement>
+    </example>
+
+    <example xml:id="c10s5-ex-between-two-surfaces">
+      <title>A scoop between a cone and a dome</title>
+      <statement>
+        <p>
+          Find the volume of the solid above the cone <m>z=\sqrt{x^2+y^2}</m> and below the paraboloid
+          <m>z=2-x^2-y^2</m>.
+        </p>
+        <p>
+          In polar coordinates the surfaces are <m>z=r</m> and <m>z=2-r^2</m>. They meet where
+          <m>r=2-r^2</m>, that is, <m>(r-1)(r+2)=0</m>, so <m>r=1</m>. The shadow of the solid is the unit
+          disk. Above the point at distance <m>r</m> from the origin, the vertical thickness of the solid is
+          <m>(2-r^2)-r</m>. Therefore
+          <md>
+            <mrow>V \amp= \int_0^{2\pi}\int_0^1(2-r^2-r)\,r\,dr\,d\theta</mrow>
+            <mrow>\amp= 2\pi\left[r^2-\frac{r^4}{4}-\frac{r^3}{3}\right]_0^1</mrow>
+            <mrow>\amp= 2\pi\cdot\frac{5}{12}=\frac{5\pi}{6}.</mrow>
+          </md>
+          <md>\boxed{V=\frac{5\pi}{6}\approx2.62.}</md>
+          Check by cutting the solid at height <m>z=1</m>. Below is a cone of volume
+          <m>\frac{\pi}{3}</m>. Above is a cap of the paraboloid, which fills half of its cylinder, with
+          volume <m>\frac\pi2</m>. The sum is <m>\frac{5\pi}{6}</m>.
         </p>
       </statement>
     </example>
@@ -419,31 +620,19 @@
     <title>A shifted circle</title>
 
     <p>
-      Polar coordinates are useful whenever a boundary has a simple polar equation.
-    </p>
-
-    <p>
-      Consider the disk
+      Polar coordinates are useful whenever a boundary has a simple polar equation. Consider the disk
       <md>D:\quad x^2+y^2\le2x.</md>
-      Complete the square:
-      <md>x^2-2x+y^2\le0,</md>
-      so
-      <md>(x-1)^2+y^2\le1.</md>
-      This is the disk of radius <m>1</m> centered at <m>(1,0)</m>.
+      Completing the square gives
+      <md>(x-1)^2+y^2\le1,</md>
+      so this is the disk of radius <m>1</m> centered at <m>(1,0)</m>.
     </p>
 
     <p>
-      In polar coordinates,
-      <md>x^2+y^2=r^2, \qquad x=r\cos\theta.</md>
-      So the boundary
-      <md>x^2+y^2=2x</md>
-      becomes
-      <md>r^2=2r\cos\theta.</md>
-      For <m>r\ge0</m>, this gives
-      <md>r=2\cos\theta.</md>
-      This is nonnegative when
-      <md>-\frac{\pi}{2}\le\theta\le\frac{\pi}{2}.</md>
-      Thus the disk is
+      In polar coordinates the boundary <m>x^2+y^2=2x</m> becomes <m>r^2=2r\cos\theta</m>. For
+      <m>r\gt0</m> this gives
+      <md>r=2\cos\theta,</md>
+      which is nonnegative when <m>-\frac{\pi}{2}\le\theta\le\frac{\pi}{2}</m>. Every ray in this range
+      leaves the origin and exits the disk at distance <m>2\cos\theta</m>. Thus the disk is
       <md>-\frac{\pi}{2}\le\theta\le\frac{\pi}{2}, \qquad 0\le r\le2\cos\theta.</md>
     </p>
 
@@ -474,11 +663,7 @@
     </figure>
 
     <p>
-      Now find
-      <md>\iint_D (x^2+y^2)\,dA.</md>
-      Since
-      <md>x^2+y^2=r^2,</md>
-      we get
+      Now find <m>\iint_D (x^2+y^2)\,dA</m>. The integrand is <m>r^2</m>, so
       <md>
         <mrow>\iint_D (x^2+y^2)\,dA \amp= \int_{-\pi/2}^{\pi/2} \int_0^{2\cos\theta} r^2\,r\,dr\,d\theta</mrow>
         <mrow>\amp= \int_{-\pi/2}^{\pi/2} \left[ \frac14r^4 \right]_0^{2\cos\theta} d\theta</mrow>
@@ -495,17 +680,59 @@
       Thus
       <md>\boxed{ \iint_D (x^2+y^2)\,dA=\frac{3\pi}{2}. }</md>
     </p>
+
+    <exercise xml:id="checkpoint-10-5-count-once">
+      <title>Twice the right answer</title>
+      <statement>
+        <p>
+          A student finds the area of the shifted disk <m>(x-1)^2+y^2\le1</m> as
+          <md>\int_0^{2\pi}\int_0^{2\cos\theta}r\,dr\,d\theta=\int_0^{2\pi}2\cos^2\theta\,d\theta=2\pi.</md>
+          Geometry gives <m>\pi</m>. What went wrong, and how should the limits be changed?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The polar formula reads <m>r</m> as a distance and asks that every point of the region
+          is reached once. Follow the ray at angle <m>\theta</m> through a full turn. Where does
+          it meet the disk?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Evaluate the upper limit <m>2\cos\theta</m> at <m>\theta=0</m>, <m>\frac\pi2</m>, and
+          <m>\pi</m>. The theorem asks for <m>0\le g(\theta)\le h(\theta)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          A point with a negative <m>r</m> is plotted on the opposite ray. Which part of the
+          disk do these points trace? The inner integral <m>\frac12(2\cos\theta)^2</m> is
+          positive for them too, so look at the picture and keep only the rays that enter the
+          disk.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Integrate <m>2\cos^2\theta=1+\cos2\theta</m> over your new interval. The result should
+          be the area known from geometry, and <m>2\cos\theta</m> should be at least zero on the
+          whole interval.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c10s5-subsec-spiral-region">
     <title>A spiral region</title>
 
-    <p>Polar coordinates also describe regions bounded by spirals.</p>
-
     <p>
-      Suppose a garden path has boundary
+      Polar coordinates also describe regions bounded by spirals. Suppose a garden path has boundary
       <md>r=\frac{\theta}{2\pi}, \qquad 0\le\theta\le2\pi.</md>
-      The region inside one turn of the spiral is
+      As <m>\theta</m> turns once, <m>r</m> grows from <m>0</m> to <m>1</m>. The region inside one turn of
+      the spiral is
       <md>0\le\theta\le2\pi, \qquad 0\le r\le \frac{\theta}{2\pi}.</md>
       Its area is
       <md>
@@ -517,12 +744,14 @@
       </md>
       So
       <md>\boxed{ A=\frac{\pi}{3}. }</md>
+      The unit circle through the end of the path encloses area <m>\pi</m>, so the spiral takes exactly
+      one third of it. Archimedes proved this about two thousand years before the integral sign existed.
     </p>
 
     <figure xml:id="c10s5-fig-spiral-region">
-      <caption>A spiral region can have very simple polar bounds.</caption>
+      <caption>One turn of the spiral <m>r=\theta/(2\pi)</m> encloses one third of the unit disk.</caption>
       <image width="55%">
-        <shortdescription>A spiral region can have very simple polar bounds.</shortdescription>
+        <shortdescription>A spiral from the origin to distance 1 after one full turn. The shaded region inside has area pi over 3.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=2.1, &gt;=stealth]
             \draw[-&gt;] (-1.25,0) -- (1.35,0) node[right] {\(x\)};
@@ -545,28 +774,20 @@
     </figure>
 
     <p>
-      The rectangular description of the same region would be unpleasant. The polar description
-      is almost a sentence:
-      <md>\text{as $\theta$ turns once, $r$ grows from $0$ to $1$.}</md>
+      In polar coordinates the bounds of this region are as short as those of a triangle. In rectangular
+      coordinates the same edge would have to be cut into several pieces, with each boundary height found
+      numerically.
     </p>
   </subsection>
 
   <subsection xml:id="c10s5-subsec-main-lesson">
-    <title>The main lesson</title>
+    <title>A routine for polar integrals</title>
 
     <p>
-      Changing to polar coordinates does two things:
-      <md>x=r\cos\theta,\qquad y=r\sin\theta,</md>
-      and
-      <md>dA=r\,dr\,d\theta.</md>
+      Changing to polar coordinates does two things. The substitution
+      <m>x=r\cos\theta</m>, <m>y=r\sin\theta</m> changes the function and the region. The rule
+      <m>dA=r\,dr\,d\theta</m> changes the area element. A safe routine is:
     </p>
-
-    <p>
-      The first line changes the function and the region. The second line changes the area
-      element.
-    </p>
-
-    <p>So the safe routine is:</p>
 
     <p>
 <ol>
@@ -574,8 +795,7 @@
       <li><p>Rewrite the boundary in polar form.</p></li>
       <li>
         <p>
-          Rewrite the integrand using
-          <md>x=r\cos\theta,\qquad y=r\sin\theta.</md>
+          Rewrite the integrand using <m>x=r\cos\theta</m> and <m>y=r\sin\theta</m>.
         </p>
       </li>
       <li><p>Multiply by the area factor <m>r</m>.</p></li>
@@ -584,17 +804,9 @@
 </p>
 
     <p>
-      The factor <m>r</m> records the physical width of an angular step.
+      We can now integrate over many regions, and the next section asks what else the integrals can
+      measure. The same symbol <m>\iint_D f\,dA</m> gives mass, center of mass, rotational inertia,
+      probability, average temperature, or rainfall, depending on the meaning of <m>f</m>.
     </p>
-
-    <p>
-      Now that we can integrate over many regions, we can ask what double integrals are good for
-      besides volume. The same symbol
-      <md>\iint_D f\,dA</md>
-      can measure mass, center of mass, rotational inertia, probability, average temperature,
-      rainfall, or elevation.
-    </p>
-
-    <p>The integral is the same. The meaning of <m>f</m> changes.</p>
   </subsection>
 </section>

@@ -4,11 +4,11 @@
   <title>Linear transformations <m>\mathbb R^n\to\mathbb R^m</m></title>
 
   <introduction>
-<p>A linear function produces one number. A linear transformation produces a vector.</p>
-
   <p>
-    That sounds like a larger idea, but it is built from the one we already know. Each
-    coordinate of the output is a linear function of the input.
+    A linear function produces one number. A linear transformation produces a vector, and each
+    coordinate of that vector is a linear function of the input. We will see how such a
+    transformation moves a whole grid, and how a small rectangular table of numbers, a matrix,
+    records everything it does.
   </p>
 
   </introduction>
@@ -17,40 +17,23 @@
     <title>A machine that moves a grid</title>
 
     <p>
-      Picture a square grid drawn on a sheet of rubber. A machine grabs the sheet and moves
-      every point so that straight grid lines remain straight and evenly spaced.
+      Picture a square grid drawn on a sheet of rubber. A machine grabs the sheet and moves every
+      point so that straight grid lines remain straight and evenly spaced, and the origin stays in
+      place. Suppose the machine sends the basic east step <m>\mathbf e_1=(1,0)</m> to
+      <m>\mathbf u=(2,1)</m>, and the basic north step <m>\mathbf e_2=(0,1)</m> to
+      <m>\mathbf v=(1,3)</m>. Where does it send the point <m>(4,2)</m>?
     </p>
 
     <p>
-      Suppose the machine sends the basic east step
-      <md>\mathbf e_1=(1,0)</md>
-      to
-      <md>\mathbf u=(2,1),</md>
-      and sends the basic north step
-      <md>\mathbf e_2=(0,1)</md>
-      to
-      <md>\mathbf v=(1,3).</md>
-    </p>
-
-    <p>
-      Then the point
-      <md>(4,2)</md>
-      can be written as
-      <md>4\mathbf e_1+2\mathbf e_2.</md>
-      If the machine respects scaling and addition, its output must be
-      <md>4\mathbf u+2\mathbf v.</md>
-      So
+      The point is reached by four east steps and two north steps:
+      <m>(4,2)=4\mathbf e_1+2\mathbf e_2</m>. If the machine respects scaling and addition, the
+      output is reached by four steps <m>\mathbf u</m> and two steps <m>\mathbf v</m>:
       <md>
         <mrow>T(4,2) \amp= 4(2,1)+2(1,3)</mrow>
         <mrow>\amp= (8,4)+(2,6)</mrow>
         <mrow>\amp= (10,10).</mrow>
       </md>
-    </p>
-
-    <p>
-      For a general input
-      <md>(x,y)=x\mathbf e_1+y\mathbf e_2,</md>
-      the same reasoning gives
+      For a general input <m>(x,y)=x\mathbf e_1+y\mathbf e_2</m>, the same reasoning gives
       <md>
         <mrow>T(x,y) \amp= x(2,1)+y(1,3)</mrow>
         <mrow>\amp= (2x+y,\;x+3y).</mrow>
@@ -98,25 +81,52 @@
     </figure>
 
     <p>
-      This example contains the main idea. Once we know where the basic directions go,
-      linearity tells us where every vector goes.
+      This example contains the main idea. Once we know where the basic directions go, linearity
+      tells us where every vector goes.
     </p>
 
     <exercise xml:id="checkpoint-3-2-grid-to-parallelogram">
-      <title>Why a parallelogram?</title>
+      <title>Follow a faraway square</title>
       <statement>
         <p>
-          The machine sends the unit square (spanned by <m>\mathbf e_1</m> and <m>\mathbf e_2</m>)
-          to the parallelogram spanned by <m>T(\mathbf e_1)</m> and <m>T(\mathbf e_2)</m>. Why must
-          the image of an evenly spaced square grid always be a grid of identical parallelograms,
-          rather than something curved or unevenly spaced?
+          Use the machine <m>T(x,y)=(2x+y,\;x+3y)</m>. Take the grid square with corners
+          <m>(2,1)</m>, <m>(3,1)</m>, <m>(3,2)</m>, <m>(2,2)</m> and find the images of its four
+          corners. Compare the sides of the image with <m>T(\mathbf e_1)</m> and
+          <m>T(\mathbf e_2)</m>. What shape is the image, and how is it related to the shaded
+          parallelogram in the figure?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Each grid point is a combination <m>a\mathbf e_1+b\mathbf e_2</m> with whole-number steps.
-          Think about what the two rules <m>T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v)</m> and
-          <m>T(c\mathbf u)=cT(\mathbf u)</m> force the spacing between neighboring images to be.
+          A linear map treats equal steps equally:
+          <m>T(\mathbf p+\mathbf e_1)=T(\mathbf p)+T(\mathbf e_1)</m> for every point
+          <m>\mathbf p</m>. What does this say about the side of the image that starts at
+          <m>T(\mathbf p)</m>?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute the images of the four corners from the formula. The first one is
+          <m>T(2,1)=(2\cdot2+1,\;2+3\cdot1)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Subtract the image of <m>(2,1)</m> from the images of its neighbors <m>(3,1)</m> and
+          <m>(2,2)</m>, and compare the two differences with <m>T(\mathbf e_1)</m> and
+          <m>T(\mathbf e_2)</m>. The shaded parallelogram has a corner at the origin. Where is
+          the matching corner of your image?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Compute the image of the far corner a second way, as
+          <m>T(3,2)=3T(\mathbf e_1)+2T(\mathbf e_2)</m>. It should agree with the corner you
+          found from the formula.
         </p>
       </hint>
     </exercise>
@@ -125,11 +135,9 @@
       <title>Linear transformation</title>
       <statement>
         <p>
-          A function
-          <md>T:\mathbb R^n\to\mathbb R^m</md>
-          is called a <term>linear transformation</term> if, for all vectors
-          <md>\mathbf u,\mathbf v\in\mathbb R^n</md>
-          and all scalars <m>c</m>,
+          A function <m>T:\mathbb R^n\to\mathbb R^m</m> is called a <term>linear
+          transformation</term> if, for all vectors <m>\mathbf u,\mathbf v\in\mathbb R^n</m> and
+          all scalars <m>c</m>,
           <md>T(\mathbf u+\mathbf v)=T(\mathbf u)+T(\mathbf v),</md>
           and
           <md>T(c\mathbf u)=cT(\mathbf u).</md>
@@ -138,75 +146,58 @@
     </definition>
 
     <p>
-      The definition is the same as the definition of a linear function, except that the output
-      is now a vector.
-    </p>
-
-    <p>
-      A linear transformation must send the zero vector to the zero vector:
+      This is the definition of a linear function with a vector as the output. As before, the
+      zero vector gives a quick test: every linear transformation satisfies
       <md>T(\mathbf 0)=\mathbf 0.</md>
-      So translations are not linear.
     </p>
 
     <example xml:id="c3s2-ex-translation-not-linear">
-      <title>A translation is not linear</title>
+      <title>Sliding the whole plane fails the test</title>
       <statement>
         <p>
-          The rule
-          <md>F(x,y)=(x+1,y)</md>
-          moves every point one unit to the right. It is a perfectly useful geometric motion,
-          but it is not linear because
+          The rule <m>F(x,y)=(x+1,y)</m> moves every point one unit to the right. The picture stays
+          perfectly rigid. Is <m>F</m> linear? The origin gives the answer at once:
           <md>F(0,0)=(1,0)\neq(0,0).</md>
-          Also,
-          <md>F((1,0)+(0,1))=F(1,1)=(2,1),</md>
-          while
-          <md>F(1,0)+F(0,1)=(2,0)+(1,1)=(3,1).</md>
-          The addition rule fails.
+          The addition rule fails as well:
+          <md>F((1,0)+(0,1))=F(1,1)=(2,1), \qquad F(1,0)+F(0,1)=(2,0)+(1,1)=(3,1).</md>
+          Adding first moves the sum once. Moving first and then adding counts the slide twice. A
+          translation is therefore an affine map: the identity map, which is linear, followed by a
+          constant shift.
         </p>
       </statement>
     </example>
 
     <p>
-      Translations will return when we discuss affine maps and tangent planes. For now, linear
-      transformations are the origin-fixing machines.
+      A linear transformation holds the origin fixed. Translations return when we combine the two
+      ideas in affine maps and tangent planes.
     </p>
   </subsection>
 
   <subsection xml:id="c3s2-images-basis-determine">
     <title>Images of basis vectors determine the whole map</title>
 
-    <p>The grid example illustrates a general rule.</p>
-
     <p>
-      Let
-      <md>T:\mathbb R^n\to\mathbb R^m</md>
-      be linear. Every input vector can be written as
-      <md>\mathbf x=x_1\mathbf e_1+\cdots+x_n\mathbf e_n.</md>
-      Then linearity forces
-      <md>\boxed{ T(\mathbf x) = x_1T(\mathbf e_1)+\cdots+x_nT(\mathbf e_n). }</md>
-    </p>
-
-    <p>
-      So the entire transformation is determined by the <m>n</m> output vectors
-      <md>T(\mathbf e_1),\quad T(\mathbf e_2),\quad \ldots,\quad T(\mathbf e_n).</md>
+      The grid example illustrates a general rule. Two arrows in the output, the images of
+      <m>\mathbf e_1</m> and <m>\mathbf e_2</m>, fixed the position of every other point. In
+      <m>\mathbb R^n</m> there are <m>n</m> such arrows,
+      <md>T(\mathbf e_1),\quad T(\mathbf e_2),\quad \ldots,\quad T(\mathbf e_n),</md>
+      and they determine the whole transformation.
     </p>
 
     <theorem xml:id="c3s2-thm-determined-by-basis">
       <title>A linear transformation is determined by its values on the standard basis</title>
       <statement>
         <p>
-          Let
-          <md>T:\mathbb R^n\to\mathbb R^m</md>
-          be linear. Then, for every
-          <md>\mathbf x=(x_1,\ldots,x_n),</md>
+          Let <m>T:\mathbb R^n\to\mathbb R^m</m> be linear. Then, for every
+          <m>\mathbf x=(x_1,\ldots,x_n)</m>,
           <md>\boxed{ T(\mathbf x) = x_1T(\mathbf e_1)+x_2T(\mathbf e_2)+\cdots+x_nT(\mathbf e_n). }</md>
         </p>
       </statement>
       <proof>
         <p>
           Use the standard basis expansion
-          <md>\mathbf x=x_1\mathbf e_1+x_2\mathbf e_2+\cdots+x_n\mathbf e_n.</md>
-          Then apply linearity:
+          <m>\mathbf x=x_1\mathbf e_1+x_2\mathbf e_2+\cdots+x_n\mathbf e_n</m>. Then apply
+          linearity:
           <md>
             <mrow>T(\mathbf x) \amp= T(x_1\mathbf e_1+x_2\mathbf e_2+\cdots+x_n\mathbf e_n)</mrow>
             <mrow>\amp= x_1T(\mathbf e_1)+x_2T(\mathbf e_2)+\cdots+x_nT(\mathbf e_n).</mrow>
@@ -215,47 +206,58 @@
       </proof>
     </theorem>
 
-    <p>The hypothesis that <m>T</m> is linear is essential.</p>
+    <p>
+      The theorem depends on linearity. The next example shows two maps that agree on both basis
+      vectors and differ at most other points.
+    </p>
 
     <example xml:id="c3s2-ex-without-linearity">
-      <title>Without linearity, basis vectors are not enough</title>
+      <title>Two maps that share their basis values</title>
       <statement>
         <p>
-          Consider two maps from <m>\mathbb R^2</m> to <m>\mathbb R^2</m>:
-          <md>I(x,y)=(x,y)</md>
-          and
-          <md>N(x,y)=(x^2,y).</md>
-          They agree on the standard basis:
-          <md>I(1,0)=(1,0)=N(1,0),</md>
-          and
-          <md>I(0,1)=(0,1)=N(0,1).</md>
-          But they do not agree everywhere:
-          <md>I(2,0)=(2,0),</md>
-          while
-          <md>N(2,0)=(4,0).</md>
-          The map <m>N</m> is not linear. Knowing what it does to the basis vectors does not
-          determine what it does to every vector.
+          Compare the maps
+          <md>I(x,y)=(x,y) \qquad\text{and}\qquad N(x,y)=(x^2,y).</md>
+          On the standard basis they agree:
+          <md>I(1,0)=(1,0)=N(1,0), \qquad I(0,1)=(0,1)=N(0,1).</md>
+          At the point <m>(2,0)</m> they differ, since <m>I(2,0)=(2,0)</m> and
+          <m>N(2,0)=(4,0)</m>. The map <m>I</m> is linear, so its basis values predict every other
+          value. The map <m>N</m> squares the first coordinate and breaks the scaling rule, so its
+          values at <m>\mathbf e_1</m> and <m>\mathbf e_2</m> tell us only about those two points.
         </p>
       </statement>
     </example>
 
-    <p>Linearity is what lets the basic directions control the whole map.</p>
-
     <exercise xml:id="checkpoint-3-2-basis-determines-all">
-      <title>Why do the basis images decide everything?</title>
+      <title>Catch the bad measurement</title>
       <statement>
         <p>
-          Suppose <m>T:\mathbb R^n\to\mathbb R^m</m> is linear and you are told the <m>n</m> output vectors
-          <m>T(\mathbf e_1),\ldots,T(\mathbf e_n)</m>, and no further values of <m>T</m>. Explain in
-          your own words why this is already enough information to predict <m>T(\mathbf x)</m> for
-          every possible input <m>\mathbf x</m>.
+          An engineer believes that a machine <m>T:\mathbb R^2\to\mathbb R^2</m> is linear and
+          records four measurements:
+          <md>T(1,0)=(1,2),\quad T(0,1)=(0,3),\quad T(-1,1)=(-1,1),\quad T(2,1)=(2,8).</md>
+          Assume the first two are correct. Which of the other two agrees with linearity, and which
+          one contradicts it? What should the contradicting value have been?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Any input can be rebuilt from the basis as
-          <m>\mathbf x=x_1\mathbf e_1+\cdots+x_n\mathbf e_n</m>. What do the two linearity rules let
-          you do once <m>\mathbf x</m> is written that way?
+          For a linear machine, the outputs at <m>(1,0)</m> and <m>(0,1)</m> predict the output
+          at every other point. Each further measurement is then a test.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write <m>(-1,1)=-\mathbf e_1+\mathbf e_2</m> and predict its image from the first two
+          measurements. Treat <m>(2,1)</m> in the same way, and compare each prediction with the
+          recorded pair, one coordinate at a time.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Since <m>(-1,1)+(2,1)=(1,2)</m>, your two predicted outputs should add up to the
+          prediction <m>(1,2)+2(0,3)</m> for the point <m>(1,2)</m>.
         </p>
       </hint>
     </exercise>
@@ -265,13 +267,13 @@
     <title>Matrices as representations of linear transformations</title>
 
     <p>
-      For the grid machine above,
-      <md>T(\mathbf e_1)=(2,1), \qquad T(\mathbf e_2)=(1,3).</md>
-      It is convenient to store these two output vectors as the columns of a rectangular array:
+      For the grid machine above, <m>T(\mathbf e_1)=(2,1)</m> and <m>T(\mathbf e_2)=(1,3)</m>. These
+      two vectors determine everything, so we store them as the columns of a rectangular array:
       <md>A= \begin{pmatrix} 2\amp1\\ 1\amp3 \end{pmatrix}.</md>
-      Then
+      To apply the machine to <m>(x,y)</m>, take <m>x</m> copies of the first column and
+      <m>y</m> copies of the second:
       <md>T(x,y) = x\begin{pmatrix}2\\1\end{pmatrix} + y\begin{pmatrix}1\\3\end{pmatrix} = \begin{pmatrix} 2x+y\\ x+3y \end{pmatrix}.</md>
-      This is matrix-vector multiplication.
+      This operation is matrix-vector multiplication.
     </p>
 
     <definition xml:id="c3s2-def-matrix">
@@ -281,54 +283,48 @@
           An <m>m\times n</m> matrix is a rectangular array of numbers with <m>m</m> rows and
           <m>n</m> columns:
           <md>A= \begin{pmatrix} a_{11}\amp a_{12}\amp\cdots\amp a_{1n}\\ a_{21}\amp a_{22}\amp\cdots\amp a_{2n}\\ \vdots\amp\vdots\amp\ddots\amp\vdots\\ a_{m1}\amp a_{m2}\amp\cdots\amp a_{mn} \end{pmatrix}.</md>
-          If its columns are
-          <md>\mathbf a_1,\mathbf a_2,\ldots,\mathbf a_n\in\mathbb R^m,</md>
-          then for
-          <md>\mathbf x=(x_1,\ldots,x_n)\in\mathbb R^n,</md>
-          we define
+          If its columns are <m>\mathbf a_1,\mathbf a_2,\ldots,\mathbf a_n\in\mathbb R^m</m>, then
+          for <m>\mathbf x=(x_1,\ldots,x_n)\in\mathbb R^n</m>, we define
           <md>\boxed{ A\mathbf x = x_1\mathbf a_1+x_2\mathbf a_2+\cdots+x_n\mathbf a_n. }</md>
         </p>
       </statement>
     </definition>
 
     <p>
-      This definition says that a matrix acts by mixing its columns according to the input
-      coordinates.
-    </p>
-
-    <p>
-      In row form, the same multiplication is
+      The input coordinates are the amounts, and the columns are the ingredients: <m>A\mathbf x</m>
+      mixes the columns of <m>A</m> in the proportions listed in <m>\mathbf x</m>. Collecting the
+      result one output coordinate at a time gives the row form of the same multiplication:
       <md>A\mathbf x = \begin{pmatrix} a_{11}x_1+a_{12}x_2+\cdots+a_{1n}x_n\\ a_{21}x_1+a_{22}x_2+\cdots+a_{2n}x_n\\ \vdots\\ a_{m1}x_1+a_{m2}x_2+\cdots+a_{mn}x_n \end{pmatrix}.</md>
-      Each output coordinate is a linear function of the input.
+      Each output coordinate is the dot product of one row of <m>A</m> with the input, which is a
+      linear function of <m>\mathbf x</m>.
     </p>
 
     <example xml:id="c3s2-ex-2x3-matrix">
-      <title>A <m>2\times 3</m> matrix</title>
+      <title>Multiplying by a <m>2\times 3</m> matrix</title>
       <statement>
         <p>
-          Let
-          <md>A= \begin{pmatrix} 1\amp2\amp0\\ 0\amp-1\amp3 \end{pmatrix}.</md>
-          Then <m>A</m> takes inputs from <m>\mathbb R^3</m> and produces outputs in
-          <m>\mathbb R^2</m>:
-          <md>A:\mathbb R^3\to\mathbb R^2.</md>
-          For
-          <md>\mathbf x=(x,y,z),</md>
-          <md>A\mathbf x = \begin{pmatrix} x+2y\\ -y+3z \end{pmatrix}.</md>
-          For example,
-          <md>A(4,1,2) = \begin{pmatrix} 4+2\\ -1+6 \end{pmatrix} = \begin{pmatrix} 6\\ 5 \end{pmatrix}.</md>
+          What does the matrix
+          <md>A= \begin{pmatrix} 1\amp2\amp0\\ 0\amp-1\amp3 \end{pmatrix}</md>
+          do to the vector <m>(4,1,2)</m>? The matrix has three columns, so it accepts inputs from
+          <m>\mathbb R^3</m>. It has two rows, so its outputs lie in <m>\mathbb R^2</m>. Mixing the
+          columns gives
+          <md>4\begin{pmatrix}1\\0\end{pmatrix}+1\begin{pmatrix}2\\-1\end{pmatrix}+2\begin{pmatrix}0\\3\end{pmatrix}=\begin{pmatrix}6\\5\end{pmatrix}.</md>
+          The row form gives the same answer from the general formula:
+          <md>A\begin{pmatrix}x\\y\\z\end{pmatrix} = \begin{pmatrix} x+2y\\ -y+3z \end{pmatrix}, \qquad A(4,1,2) = \begin{pmatrix} 4+2\\ -1+6 \end{pmatrix} = \begin{pmatrix} 6\\ 5 \end{pmatrix}.</md>
         </p>
       </statement>
     </example>
 
-    <p>Now the relationship between matrices and linear transformations can be stated cleanly.</p>
+    <p>
+      Every matrix gives a linear transformation, and every linear transformation comes from exactly
+      this construction.
+    </p>
 
     <theorem xml:id="c3s2-thm-every-lt-has-matrix">
       <title>Every linear transformation has a matrix</title>
       <statement>
         <p>
-          Let
-          <md>T:\mathbb R^n\to\mathbb R^m</md>
-          be linear. Form the matrix
+          Let <m>T:\mathbb R^n\to\mathbb R^m</m> be linear. Form the matrix
           <md>A= \begin{pmatrix} |\amp|\amp\amp|\\ T(\mathbf e_1)\amp T(\mathbf e_2)\amp\cdots\amp T(\mathbf e_n)\\ |\amp|\amp\amp| \end{pmatrix},</md>
           whose columns are the images of the standard basis vectors. Then
           <md>\boxed{ T(\mathbf x)=A\mathbf x }</md>
@@ -336,27 +332,20 @@
         </p>
         <p>
           Conversely, every <m>m\times n</m> matrix <m>A</m> defines a linear transformation
-          <md>\mathbf x\longmapsto A\mathbf x</md>
-          from <m>\mathbb R^n</m> to <m>\mathbb R^m</m>.
+          <m>\mathbf x\longmapsto A\mathbf x</m> from <m>\mathbb R^n</m> to <m>\mathbb R^m</m>.
         </p>
       </statement>
       <proof>
         <p>
-          Let
-          <md>\mathbf x=(x_1,\ldots,x_n).</md>
-          By the previous theorem,
+          Let <m>\mathbf x=(x_1,\ldots,x_n)</m>. By the previous theorem,
           <md>T(\mathbf x) = x_1T(\mathbf e_1)+\cdots+x_nT(\mathbf e_n).</md>
-          But the columns of <m>A</m> are exactly
-          <md>T(\mathbf e_1),\ldots,T(\mathbf e_n).</md>
-          So the right-hand side is precisely
-          <md>A\mathbf x.</md>
+          The vectors <m>T(\mathbf e_1),\ldots,T(\mathbf e_n)</m> are the columns of <m>A</m>, so the
+          right-hand side is <m>A\mathbf x</m>.
         </p>
         <p>
           Conversely, suppose <m>A</m> is an <m>m\times n</m> matrix with columns
-          <md>\mathbf a_1,\ldots,\mathbf a_n.</md>
-          For vectors
-          <md>\mathbf x=(x_1,\ldots,x_n), \qquad \mathbf y=(y_1,\ldots,y_n),</md>
-          we have
+          <m>\mathbf a_1,\ldots,\mathbf a_n</m>. For vectors
+          <m>\mathbf x=(x_1,\ldots,x_n)</m> and <m>\mathbf y=(y_1,\ldots,y_n)</m>, we have
           <md>
             <mrow>A(\mathbf x+\mathbf y) \amp= A(x_1+y_1,\ldots,x_n+y_n)</mrow>
             <mrow>\amp= (x_1+y_1)\mathbf a_1+\cdots+(x_n+y_n)\mathbf a_n</mrow>
@@ -371,54 +360,94 @@
     </theorem>
 
     <p>
-      A matrix is the coordinate record of a linear transformation. It expresses the transformation in a chosen coordinate system.
+      A matrix is the coordinate record of a linear transformation. The transformation is the
+      motion itself, and the matrix describes that motion in the standard coordinates.
     </p>
 
     <exercise xml:id="checkpoint-3-2-columns-meaning">
-      <title>What do the columns mean?</title>
+      <title>Build the matrix from two arrows</title>
       <statement>
         <p>
-          Take the matrix and read it one column at a time. Geometrically, what does each single
-          column of <m>A</m> tell you about the transformation it represents? Why is it the
-          <em>columns</em> (and not the rows) that carry this particular meaning?
+          A linear transformation <m>T:\mathbb R^2\to\mathbb R^2</m> sends <m>\mathbf e_1</m> to
+          <m>(0,2)</m> and <m>\mathbf e_2</m> to <m>(-1,0)</m>. Which matrix represents
+          <m>T</m>?
         </p>
       </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>\begin{pmatrix}0\amp2\\-1\amp0\end{pmatrix}</m></p></statement>
+          <feedback><p>Here the images are written as rows. This matrix sends <m>\mathbf e_1</m> to its first column <m>(0,-1)</m>. The images belong in the columns.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\begin{pmatrix}-1\amp0\\0\amp2\end{pmatrix}</m></p></statement>
+          <feedback><p>The two columns are the right arrows in the wrong order. The first column must be the image of <m>\mathbf e_1</m>.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>\begin{pmatrix}0\amp-1\\2\amp0\end{pmatrix}</m></p></statement>
+          <feedback><p>The first column is <m>T(\mathbf e_1)</m> and the second column is <m>T(\mathbf e_2)</m>.</p></feedback>
+        </choice>
+      </choices>
       <hint>
+        <title>Idea</title>
         <p>
-          Try multiplying <m>A</m> by a basis vector such as <m>\mathbf e_1=(1,0,\ldots,0)</m> using
-          the rule <m>A\mathbf x=x_1\mathbf a_1+\cdots+x_n\mathbf a_n</m>. Which column survives, and
-          where does that basis vector end up?
+          The matrix of <m>T</m> stores the images of the two basis vectors. The question is
+          where each image is written: in a row or in a column, and in which order.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Multiply each candidate by <m>\mathbf e_1</m>. One copy of the first column plus zero
+          copies of the second leaves the first column alone. Compare the result with
+          <m>(0,2)</m>, then repeat with <m>\mathbf e_2</m>.
         </p>
       </hint>
     </exercise>
+
+    <aside xml:id="c3s2-connection-derivative-matrix">
+      <title>Connection: the derivative as a quarter turn</title>
+      <p>
+        The rules <m>(f+g)'=f'+g'</m> and <m>(cf)'=cf'</m> from single-variable calculus say that
+        differentiation respects sums and scaling. So differentiation is a linear transformation,
+        with functions playing the part of vectors. What does its matrix look like?
+      </p>
+      <p>
+        Take all the waves <m>A\cos t+B\sin t</m>, and record each one by its coordinates
+        <m>(A,B)</m>. The basis vectors are <m>\cos t=(1,0)</m> and <m>\sin t=(0,1)</m>. The columns
+        of the matrix are the images of these two. The derivative of <m>\cos t</m> is
+        <m>-\sin t</m>, with coordinates <m>(0,-1)</m>. The derivative of <m>\sin t</m> is
+        <m>\cos t</m>, with coordinates <m>(1,0)</m>. Therefore
+        <md>D=\begin{pmatrix}0\amp1\\-1\amp0\end{pmatrix},\qquad D\begin{pmatrix}A\\B\end{pmatrix}=\begin{pmatrix}B\\-A\end{pmatrix}.</md>
+        The arrow <m>(B,-A)</m> has the same length as <m>(A,B)</m> and is perpendicular to it. On
+        these waves, differentiation is a clockwise quarter turn.
+      </p>
+      <p>
+        The geometry now explains two facts you may have memorized. Differentiating twice is a half
+        turn, which reverses every arrow, so <m>f''=-f</m> for each of these waves. Differentiating
+        four times is a full turn, so the fourth derivative of the sine is the sine again.
+      </p>
+      <p>
+        For polynomials <m>a+bx+cx^2</m> with basis <m>1,x,x^2</m>, the derivative is
+        <m>b+2cx</m>, and the matrix is
+        <md>\begin{pmatrix}0\amp1\amp0\\0\amp0\amp2\\0\amp0\amp0\end{pmatrix},\qquad (a,b,c)\longmapsto(b,2c,0)\longmapsto(2c,0,0)\longmapsto(0,0,0).</md>
+        This matrix pushes each coefficient down one place and drops the last, so three applications
+        erase everything. That is the familiar fact that the third derivative of a quadratic is
+        zero. One operation has two characters: on waves it turns forever, and on polynomials it
+        runs out.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c3s2-rows-columns">
     <title>Rows, columns, inputs, and outputs</title>
 
-    <p>The columns tell us where the basis vectors go.</p>
-
     <p>
-      For
-      <md>A= \begin{pmatrix} 2\amp1\\ 1\amp3 \end{pmatrix},</md>
-      the first column says
-      <md>A\mathbf e_1=(2,1),</md>
-      and the second column says
-      <md>A\mathbf e_2=(1,3).</md>
-    </p>
-
-    <p>The rows tell us the output measurements.</p>
-
-    <p>
-      The first row
-      <md>(2,1)</md>
-      produces the first coordinate:
-      <md>2x+y.</md>
-      The second row
-      <md>(1,3)</md>
-      produces the second coordinate:
-      <md>x+3y.</md>
-      So a matrix has two equally important readings:
+      A matrix can be read in two ways, and both readings are useful. Take
+      <md>A= \begin{pmatrix} 2\amp1\\ 1\amp3 \end{pmatrix}.</md>
+      Reading by columns tells us where the basis vectors go: <m>A\mathbf e_1=(2,1)</m> and
+      <m>A\mathbf e_2=(1,3)</m>. Reading by rows tells us how each output coordinate is measured:
+      the first row <m>(2,1)</m> produces the first coordinate <m>2x+y</m>, and the second row
+      <m>(1,3)</m> produces the second coordinate <m>x+3y</m>.
     </p>
 
     <table xml:id="c3s2-tab-columns-rows">
@@ -429,10 +458,33 @@
       </tabular>
     </table>
 
+    <example xml:id="c3s2-ex-bakery">
+      <title>A bakery reads its matrix both ways</title>
+      <statement>
+        <p>
+          A bakery makes loaves of bread and cakes. A loaf uses <m>500</m> g of flour, <m>10</m> g
+          of sugar, and no eggs. A cake uses <m>200</m> g of flour, <m>150</m> g of sugar, and
+          <m>3</m> eggs. How much of each ingredient is needed for <m>x</m> loaves and <m>y</m>
+          cakes, and in particular for <m>6</m> loaves and <m>4</m> cakes?
+        </p>
+        <p>
+          The input is the order <m>(x,y)</m> and the output is the shopping list (flour, sugar,
+          eggs). The matrix has one column for each product and one row for each ingredient:
+          <md>A=\begin{pmatrix}500\amp200\\10\amp150\\0\amp3\end{pmatrix}.</md>
+          Each column is the recipe for one product, the image of an order for one item. Each row
+          tracks one ingredient across the whole order. For <m>(x,y)=(6,4)</m>,
+          <md>A\begin{pmatrix}6\\4\end{pmatrix}=\begin{pmatrix}500\cdot6+200\cdot4\\10\cdot6+150\cdot4\\0\cdot6+3\cdot4\end{pmatrix}=\begin{pmatrix}3800\\660\\12\end{pmatrix}.</md>
+          The bakery needs <m>3.8</m> kg of flour, <m>660</m> g of sugar, and <m>12</m> eggs. The
+          transformation goes from <m>\mathbb R^2</m> to <m>\mathbb R^3</m>, and its matrix is
+          <m>3\times2</m>.
+        </p>
+      </statement>
+    </example>
+
     <p>
       The size of a matrix follows the direction of the transformation:
       <md>T:\mathbb R^n\to\mathbb R^m \qquad\Longleftrightarrow\qquad A\text{ is }m\times n.</md>
-      The input dimension <m>n</m> is the number of columns. The output dimension <m>m</m> is
+      The input dimension <m>n</m> is the number of columns, and the output dimension <m>m</m> is
       the number of rows.
     </p>
 
@@ -461,48 +513,83 @@
     </table>
 
     <example xml:id="c3s2-ex-projection">
-      <title>A projection</title>
+      <title>The floor plan: a projection that forgets height</title>
       <statement>
         <p>
-          The map
-          <md>P:\mathbb R^3\to\mathbb R^2</md>
-          that drops the height coordinate is
-          <md>P(x,y,z)=(x,y).</md>
-          It is linear. Its matrix is
+          An architect's floor plan records the position of every object and drops its height. The
+          map is <m>P:\mathbb R^3\to\mathbb R^2</m>, <m>P(x,y,z)=(x,y)</m>. Each output coordinate
+          is linear, so <m>P</m> is linear, and its matrix is
           <md>P= \begin{pmatrix} 1\amp0\amp0\\ 0\amp1\amp0 \end{pmatrix}.</md>
-          The columns tell us
+          The columns say what happens to each direction:
           <md>P(\mathbf e_1)=(1,0), \qquad P(\mathbf e_2)=(0,1), \qquad P(\mathbf e_3)=(0,0).</md>
-          The third basis direction is collapsed because vertical motion has no shadow on the
-          floor.
+          The third column is zero because vertical motion casts no shadow on the floor. A lamp and
+          the table beneath it appear at the same point of the plan.
         </p>
       </statement>
     </example>
 
     <example xml:id="c3s2-ex-plane-into-space">
-      <title>A map from the plane into space</title>
+      <title>Laying a flat sheet onto a tilted plane</title>
       <statement>
         <p>
-          Let
-          <md>S:\mathbb R^2\to\mathbb R^3</md>
-          be defined by
-          <md>S(x,y)=(x,\;y,\;2x-y).</md>
-          This map places the <m>xy</m>-plane onto the tilted plane
-          <md>z=2x-y.</md>
-          Its matrix is
+          The map <m>S:\mathbb R^2\to\mathbb R^3</m> given by <m>S(x,y)=(x,\;y,\;2x-y)</m> moves
+          each point of the plane vertically, up or down, to the tilted plane <m>z=2x-y</m>. Its matrix is
           <md>A= \begin{pmatrix} 1\amp0\\ 0\amp1\\ 2\amp-1 \end{pmatrix}.</md>
           The columns are
           <md>S(\mathbf e_1)=(1,0,2), \qquad S(\mathbf e_2)=(0,1,-1).</md>
-          So the two ordinary coordinate directions in the input plane become two direction
-          vectors lying in the tilted plane.
+          The two coordinate directions of the input plane become two direction vectors lying in
+          the tilted plane. The formula <m>S(x,y)=x(1,0,2)+y(0,1,-1)</m> is the parametric equation
+          of a plane from Chapter 1, now read as a linear transformation.
         </p>
       </statement>
     </example>
 
+    <exercise xml:id="checkpoint-3-2-side-view">
+      <title>Design the side view</title>
+      <statement>
+        <p>
+          The floor plan <m>P(x,y,z)=(x,y)</m> looks straight down. The side view looks along the
+          <m>x</m>-axis and records only <m>(y,z)</m>. Write the matrix of the side view, state its
+          size, and find every point of <m>\mathbb R^3</m> that appears at <m>(0,0)</m> in the
+          side view.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The side view is the linear map <m>(x,y,z)\mapsto(y,z)</m>. The columns of its matrix
+          are the images of the basis vectors.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Find the side view of each of <m>\mathbf e_1</m>, <m>\mathbf e_2</m>,
+          <m>\mathbf e_3</m> and write the three results as columns. Count the rows and the
+          columns to read off the size.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the last question, set both output coordinates equal to zero. Which coordinate of
+          the input is still free, and what set do these points form?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Multiply your matrix by <m>(x,y,z)</m>. The result should be <m>(y,z)</m>. Then choose
+          two different points of your set and multiply again. Both should land at <m>(0,0)</m>.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
-      This is the first time matrices have appeared as objects of their own. But their real
-      power shows up when machines are connected. If one linear transformation moves a grid and
-      a second transformation moves the new grid again, the combined effect is still linear. We can compute the matrix of the composition from the matrices of the two transformations. This computation gives the rule for
-      multiplying matrices.
+      A single matrix records a single motion. The next question is what happens when machines are
+      connected. If one linear transformation moves a grid and a second one moves the result, the
+      combined effect is again linear, so it has a matrix of its own. Computing that matrix from the
+      two original ones leads to matrix multiplication.
     </p>
   </subsection>
 </section>

@@ -5,9 +5,11 @@
 
   <introduction>
 <p>
-    Single-variable calculus lived on a line. A point was described by one number, and
-    there were only two directions to move: left or right. Many real-life questions involve several coordinates. A storm moves across a map, a satellite moves through space,
-    and the temperature in a room depends on where you stand.
+    Single-variable calculus lived on a line. One number located a point, and there were two
+    ways to move: left or right. Most questions about the world need more room. A storm drifts
+    across a map, a satellite travels through space, and the temperature in a room depends on
+    where you stand. Before we can ask how fast such things change, we need a way to say where
+    they are.
   </p>
 
   </introduction>
@@ -16,26 +18,22 @@
     <title>From one input to many inputs</title>
 
     <p>
-      Imagine a small weather station on the coast. A radar image says that the center of a
-      storm cell is
-      <md>12 \text{ km east}, \qquad 5 \text{ km north}</md>
-      of the station. The location is naturally written as the ordered pair
-      <md>P=(12,5).</md>
-      A helicopter hovering above the same point needs a third number. If it is <m>0.8</m> km
-      above the ground, its position is
-      <md>H=(12,5,0.8).</md>
+      Imagine a small weather station on the coast. A radar image shows the center of a storm
+      cell <m>12</m> km east and <m>5</m> km north of the station. We write this location as the
+      ordered pair <m>P=(12,5)</m>. A helicopter hovering above the same spot needs a third
+      number. If it is <m>0.8</m> km above the ground, its position is <m>H=(12,5,0.8)</m>.
     </p>
 
     <p>
-      Each coordinate records one aspect of the position. The first two numbers
-      locate a point on a flat map. The third number locates height. But the idea is the
-      same: a position is described by several coordinates.
+      Each coordinate answers one question about the position: how far east, how far north, how
+      high. The number of coordinates is the number of independent questions we must answer to
+      pin the location down.
     </p>
 
     <figure xml:id="fig-storm-grid">
-      <caption>The storm moves from <m>P</m> to <m>Q</m>, requiring a larger coordinate grid.</caption>
+      <caption>The storm center moves from <m>P</m> to <m>Q</m>. The blue arrow records the change of position, <m>3</m> km east and <m>4</m> km north.</caption>
       <image width="60%">
-        <shortdescription>The storm moves from P to Q, requiring a larger coordinate grid.</shortdescription>
+        <shortdescription>A map grid with the station at the origin, the storm at P = (12,5), then at Q = (15,9), and the arrow (3,4) from P to Q.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.5, &gt;=stealth]
           % axes
@@ -45,7 +43,7 @@
           \draw[step=1, gray!20, very thin] (0,0) grid (17,10);
           % Point P
           \fill (12,5) circle (3pt);
-          \node[below right] at (12,5) {\(P=(12,5)\)};
+          \node[below left] at (12,5) {\(P=(12,5)\)};
           \draw[dashed] (12,0) -- (12,5);
           \draw[dashed] (0,5) -- (12,5);
           \node[below] at (12,0) {\(12\)};
@@ -67,8 +65,9 @@
     </figure>
 
     <p>
-      This is the first reason multivariable calculus begins with geometry. Before we can
-      differentiate or integrate, we need to know where things are.
+      Multivariable calculus begins with geometry for this reason. Derivatives will compare
+      nearby points and integrals will add contributions from many points, so the first task is
+      to locate points and to describe the motion from one to another.
     </p>
   </subsection>
 
@@ -76,63 +75,77 @@
     <title>Position, displacement, and measured quantities</title>
 
     <p>
-      Now suppose the storm moves. One hour later its center is
-      <md>Q=(15,9).</md>
-      We can subtract the coordinates to find the displacement:
+      Now suppose the storm moves. One hour later its center is at <m>Q=(15,9)</m>. Subtracting
+      coordinates gives the change of position, called the displacement:
       <md>Q-P=(15-12,\;9-5)=(3,4).</md>
-      That means the storm moved <m>3</m> km east and <m>4</m> km north.
-    </p>
-
-    <p>
-      If it moved in a straight line, the distance traveled is found from the same
-      Pythagorean theorem used in the plane:
+      The storm moved <m>3</m> km east and <m>4</m> km north. If it traveled in a straight line,
+      the Pythagorean theorem gives the distance:
       <md>\sqrt{3^2+4^2}=5 \text{ km}.</md>
+      It covered <m>5</m> km in one hour, so its average speed was <m>5</m> km per hour.
     </p>
 
     <example xml:id="ex-storm-displacement">
-      <title>A storm displacement</title>
+      <title>One displacement, two starting points</title>
       <statement>
         <p>
-          The point
-          <md>P=(12,5)</md>
-          is a location. The ordered pair
-          <md>(3,4)</md>
-          is a displacement. It tells us how to move from <m>P</m> to <m>Q</m>:
+          The pair <m>P=(12,5)</m> is a location. The pair <m>(3,4)</m> is a displacement. It tells
+          us how to move from <m>P</m> to <m>Q</m>:
           <md>(12,5)+(3,4)=(15,9).</md>
-          The same displacement could start somewhere else:
+          A fishing boat at <m>(2,1)</m> that drifts in the same wind for the same hour may undergo
+          the same displacement and arrive somewhere else:
           <md>(2,1)+(3,4)=(5,5).</md>
-          So a displacement is not tied to one fixed place. It can be applied to any point.
+          A displacement is an instruction that can be applied at any point.
         </p>
       </statement>
     </example>
 
     <p>
-      This distinction is small, but it will save us from confusion later.
-    </p>
-
-    <p>
-      A <term>point</term> is a location. A <term>vector</term> is a displacement.
-      Coordinates let us write both with ordered lists, but the meanings are different.
+      A <term>point</term> is a location. A <term>vector</term> is a displacement. We write both
+      as ordered lists of numbers, and the situation tells us which meaning is intended. The
+      distinction will matter later, when a curve has a position and a velocity at the same
+      moment and both are written as triples.
     </p>
 
     <exercise xml:id="checkpoint-1-1-point-vs-displacement">
-      <title>Point or displacement?</title>
+      <title>Two drones, one instruction</title>
       <statement>
         <p>
-          One drone lifts off from the rooftop <m>R=(2,1)</m>; a second drone lifts off from
-          a different rooftop <m>S=(7,3)</m>. Both receive the same instruction, the
-          displacement <m>(4,4)</m>. Without computing either landing point, decide two
-          things and say why: do the drones end at the same place, and does the pair
-          <m>(4,4)</m> on its own tell you where either drone <em>is</em>? In one sentence,
-          what does a displacement record, and what does it deliberately leave out?
+          One drone lifts off from the rooftop <m>R=(2,1)</m> and a second from the rooftop
+          <m>S=(7,3)</m>. Both receive the same instruction, the displacement <m>(4,4)</m>.
+        </p>
+        <p>
+          Predict the displacement from the first landing point to the second. Then compute both
+          landing points and check your prediction. Finally, a third drone follows the same
+          instruction and lands at <m>(10,10)</m>. Where did it take off?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Ask what question each ordered pair answers. A point answers <q>where?</q>; a
-          displacement answers <q>which way, and how far?</q> Try applying the same
-          instruction at two different starting points and notice whether the
-          <em>change</em> depends on where you began.
+          The instruction tells a drone how far to move, and both drones move by the same
+          amount. What does a shared shift do to the gap between two points?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>S-R</m>, the displacement between the rooftops. Then add <m>(4,4)</m> to
+          each rooftop and subtract the two landing points in the same order.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the third drone, the starting point <m>P</m> is unknown and satisfies
+          <m>P+(4,4)=(10,10)</m>. Undo the instruction.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Draw both rooftops and both landing points. They should be the corners of a
+          parallelogram. Then apply the instruction to your third takeoff point: the drone
+          should land at <m>(10,10)</m>.
         </p>
       </hint>
     </exercise>
@@ -142,26 +155,22 @@
     <title>A first story: locating a storm, a satellite, and a temperature reading</title>
 
     <p>
-      The same coordinates can also be used as inputs to a function.
+      Coordinates can also be the inputs of a function. At the point <m>(12,5)</m>, a weather
+      sensor might report a temperature of <m>18^\circ</m>C, which we write as
+      <m>T(12,5)=18</m>. Measuring the temperature over a whole region gives a function
+      <m>T(x,y)</m>. Its input is a point on a map, and its output is a number.
     </p>
 
     <p>
-      At the point <m>(12,5)</m>, a weather sensor might report a temperature of
-      <m>18^\circ</m>C. Temperature assigns a number to a point:
-      <md>T(12,5)=18.</md>
-      If the temperature is measured over a whole region, we have a function
-      <md>T(x,y).</md>
-      The input is a point on a map, and the output is a number.
-    </p>
-
-    <p>
-      A satellite position is different. At time <m>t</m>, the satellite has three coordinates:
+      A satellite reverses the roles. At time <m>t</m>, its position has three coordinates:
       <md>\mathbf r(t)=(x(t),y(t),z(t)).</md>
-      Here the input is one number, time, but the output is a point in space.
+      Here the input is one number, the time, and the output is a point in space.
     </p>
 
     <p>
-      So several kinds of functions will appear in this book:
+      Different situations therefore lead to different kinds of functions, sorted by how many
+      numbers go in and how many come out. The table below lists four kinds that organize this
+      book.
     </p>
 
     <table xml:id="tab-kinds-of-functions">
@@ -196,29 +205,56 @@
     </table>
 
     <p>
-      The last example is especially important. A wind field assigns an arrow to every
-      point. At one point the wind may blow east; at another, northeast; at another, not at
-      all. Later, this idea will become a <term>vector field</term>. Vector fields are the
-      natural language of fluids, force, electricity, magnetism, and many of the integral
-      theorems near the end of the book.
+      The last row deserves a closer look. A wind map assigns an arrow to every point. At one
+      point the wind may blow east, at another northeast, and at a third the air may be still. A
+      function that assigns a vector to each point is called a <term>vector field</term>. Vector
+      fields describe flowing water, gravity, electricity, and magnetism, and the integral
+      theorems near the end of the book are statements about them.
     </p>
 
     <exercise xml:id="checkpoint-1-1-temperature-vs-wind">
-      <title>One number or one arrow?</title>
+      <title>Find the vector field</title>
       <statement>
         <p>
-          On the same weather map, the temperature reading <m>T(x,y)</m> and the wind
-          <m>\mathbf F(x,y)</m> are both <q>functions of position.</q> Yet only one of them
-          is called a <term>vector field</term>. Without writing any formulas, explain what
-          the wind output carries at each point that the temperature output does not, and why
-          that difference is exactly what earns the wind the name <term>vector field</term>.
+          For each quantity, say how many numbers go in and how many come out. Exactly one of the
+          four is a vector field. Which one?
+        </p>
+        <p>
+          <ol marker="(a)">
+            <li><p>The rainfall that fell yesterday at each point of a map.</p></li>
+            <li><p>The current at each point on the surface of a lake.</p></li>
+            <li><p>The position of a hiker on a map at each time <m>t</m>.</p></li>
+            <li><p>The air pressure at each point of a room.</p></li>
+          </ol>
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Picture standing at one spot and asking, <q>What does this map hand me here?</q>
-          The thermometer hands you a single number; the wind hands you something you could
-          draw as an arrow. Think about what an arrow records that a number alone cannot.
+          A vector field assigns an arrow to every point. So there are two things to test for
+          each quantity: what you put in, and what comes out.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          For each quantity, complete the sentence <q>Tell me <m>\ldots</m> and I will tell you
+          <m>\ldots</m>.</q> Then count the coordinates needed to name the input: a place on a
+          map, a place in a room, or a moment of time. Count the output in the same way.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Two of the four quantities return more than one number. For each of these two, look at
+          the input again: is it a place or a moment?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Sketch the quantity you chose. Your picture should be a region covered with arrows,
+          one arrow at every point.
         </p>
       </hint>
     </exercise>
@@ -228,49 +264,88 @@
     <title>What changes from single-variable calculus, and what stays the same</title>
 
     <p>
-      Single-variable calculus asked questions like these:
-      <md>\text{How fast is } f(x) \text{ changing?}</md>
-      and
-      <md>\text{How much has accumulated from } a \text{ to } b?</md>
+      Single-variable calculus asked two questions. How fast is <m>f(x)</m> changing? How much has
+      accumulated from <m>a</m> to <m>b</m>? Both questions remain, and the geometry around them
+      grows.
     </p>
 
     <p>
-      Those questions remain. But the geometry changes.
+      For a function of one variable, the graph is a curve in the plane, and at each input there
+      is one line along which to move. For a function of two variables, the graph is usually a
+      surface in space, and from each input point we can set out in infinitely many directions.
+      A hiker on a hillside can walk north, south, east, west, or along any slanted path between
+      them, and the climb depends on the choice.
     </p>
 
-    <p>
-      For a function of one variable, the graph is a curve in the plane. At a point, there is
-      one main direction to move along the input line. For a function of two variables, the
-      graph is usually a surface in space. At a point in the input plane, there are infinitely
-      many directions to move.
-    </p>
-
-    <p>
-      A hiker standing on a hillside can walk north, south, east, west, or along any slanted
-      path between them. A single slope number no longer tells the whole story.
-    </p>
-
-    <exercise xml:id="checkpoint-1-1-slope-needs-direction">
-      <title>Why one slope is not enough?</title>
+    <example xml:id="c1s1-ex-climb-depends-on-heading">
+      <title>One hillside, three climbs</title>
       <statement>
         <p>
-          On a single-variable graph, asking <q>how steep is it here?</q> has one answer. On a
-          hillside, the same question feels incomplete until you add something. What is the
-          missing piece of information that the hiker must supply before <q>how steep?</q>
-          becomes a sensible question, and why did that piece never come up on the number line?
+          A hillside is shaped like a tilted board. Its height, in meters, above the point
+          <m>x</m> meters east and <m>y</m> meters north of a gate is
+          <md>f(x,y)=0.3x.</md>
+          A hiker stands at the gate and walks <m>10</m> meters, measured on the map. How much does
+          the hiker climb?
+        </p>
+        <p>
+          Walking east leads to <m>(10,0)</m>, where the height is <m>f(10,0)=3</m>. The climb is
+          <m>3</m> meters. Walking north leads to <m>(0,10)</m>, where <m>f(0,10)=0</m>. The path is
+          level. Walking northeast leads to the point <m>(d,d)</m> with
+          <m>\sqrt{d^2+d^2}=10</m>, so <m>d=5\sqrt2\approx 7.07</m>, and the climb is
+          <md>f(5\sqrt2,\,5\sqrt2)=0.3\cdot 5\sqrt2\approx 2.12\text{ meters}.</md>
+          Three headings from the same spot give three different steepnesses. The question
+          <q>how steep is it here?</q> has an answer once we also say <q>in this direction.</q>
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-1-1-slope-needs-direction">
+      <title>How steep, and which way?</title>
+      <statement>
+        <p>
+          Another tilted board of a hillside rises <m>4</m> meters for every <m>10</m> meters walked
+          north and stays level for a walk due east. All distances are measured on the map.
+        </p>
+        <p>
+          How much height does a hiker gain or lose in <m>10</m> meters walked south? In
+          <m>10</m> meters walked west? In <m>10</m> meters walked northeast? Then list
+          every heading along which the path is level.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          On a line there were only two ways to move, so the answer was forced. On a hill the
-          hiker gets to <em>choose</em> a way to step. Think about what changes between facing
-          uphill and facing along the slope at the same spot.
+          Every walk on the map has a northward part and an eastward part. Which of the two
+          changes the height on this board?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Find the climb for one meter of northward progress. Then write down the northward part
+          of each walk, counting progress to the south as negative.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The northeast walk is the diagonal of a square with sides <m>d</m> north and <m>d</m>
+          east, so <m>d^2+d^2=10^2</m>. Multiply <m>d</m> by the climb per meter. For the last
+          question, look for headings whose northward part is zero.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          A <m>10</m> meter walk straight north climbs <m>4</m> meters, and no other heading
+          climbs more. The northeast walk covers more than half of that northward distance, so
+          its climb should lie strictly between <m>2</m> and <m>4</m> meters.
         </p>
       </hint>
     </exercise>
 
     <p>
-      The old ideas will return in new forms:
+      The familiar ideas of single-variable calculus return in new forms.
     </p>
 
     <table xml:id="tab-old-ideas-new-forms">
@@ -304,15 +379,17 @@
     </table>
 
     <p>
-      The last line is the beginning of the long story of the book. The Fundamental Theorem of Calculus will generalize.
+      The last row holds the long story of the book. The Fundamental Theorem of Calculus says that
+      a derivative added up over an interval equals a difference of values at its two endpoints.
+      In later chapters the interval becomes a curve, a surface, or a solid, the endpoints become
+      its boundary, and the theorem keeps the same shape.
     </p>
 
     <p>
-      For now, the next step is much simpler. The difference between two locations behaves
-      like a reusable instruction:
-      <md>\text{move } 3 \text{ east and } 4 \text{ north}.</md>
-      That instruction is the first object we need to understand carefully. It is called a
-      <term>vector</term>.
+      Our starting point is the smallest ingredient of that story. The difference between two
+      locations behaves like a reusable instruction, such as <q>move <m>3</m> east and <m>4</m>
+      north.</q> The next section studies these instructions, the vectors, and learns to add and
+      scale them.
     </p>
   </subsection>
 </section>

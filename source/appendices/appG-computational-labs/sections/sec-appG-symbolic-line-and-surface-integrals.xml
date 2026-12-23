@@ -7,13 +7,17 @@
   <subsection xml:id="appG-sym-symbolic-setup">
     <title>Symbolic setup</title>
 
+    <p>
+      <c>SymPy</c> works with exact formulas. Import it once:
+    </p>
+
     <program language="python">
       <code>
 import sympy as sp
       </code>
     </program>
 
-    <p>Define variables:</p>
+    <p>Declare every letter that will appear in a formula:</p>
 
     <program language="python">
       <code>
@@ -24,17 +28,13 @@ x, y, z, t, u, v = sp.symbols("x y z t u v")
 
   <subsection xml:id="appG-sym-line-integral-1-form">
     <title>Line integral of a <m>1</m>-form</title>
-
-    <p>Let
-    <md>\omega=P\,dx+Q\,dy+R\,dz.</md></p>
-
-    <p>Let
-    <md>\mathbf r(t)=(x(t),y(t),z(t)),
+    <p>
+      Let <m>\omega=P\,dx+Q\,dy+R\,dz</m>, and let the curve be
+      <md>\mathbf r(t)=(x(t),y(t),z(t)),
     \qquad
-    a\le t\le b.</md></p>
-
-    <p>Then
-    <md>
+    a\le t\le b.</md>
+      Substitute the curve into the form:
+      <md>
     \int_C\omega
     =
     \int_a^b
@@ -45,11 +45,17 @@ x, y, z, t, u, v = sp.symbols("x y z t u v")
     +
     R(\mathbf r(t))z'(t)
     \right]\,dt.
-    </md></p>
+    </md>
+    </p>
   </subsection>
 
   <subsection xml:id="appG-sym-sympy-line-integral-pattern">
     <title>SymPy line integral pattern</title>
+
+    <p>
+      Replace each ellipsis by a formula. The first three use <c>x, y, z</c>, and the next three use
+      <c>t</c>:
+    </p>
 
     <program language="python">
       <code>
@@ -76,25 +82,22 @@ value = sp.integrate(integrand, (t, a, b))
 
   <subsection xml:id="appG-sym-line-integral-vector-field">
     <title>Line integral of a vector field</title>
-
-    <p>For
-    <md>\mathbf F=(P,Q,R),</md>
-    <md>\int_C\mathbf F\cdot d\mathbf r</md>
-    uses the same formula as the <m>1</m>-form
-    <md>P\,dx+Q\,dy+R\,dz.</md></p>
+    <p>
+      For <m>\mathbf F=(P,Q,R)</m>, the work integral
+      <md>\int_C\mathbf F\cdot d\mathbf r</md>
+      is the integral of the <m>1</m>-form
+      <md>P\,dx+Q\,dy+R\,dz,</md>
+      so the same pattern applies.
+    </p>
   </subsection>
 
   <subsection xml:id="appG-sym-surface-flux-integral">
     <title>Surface flux integral</title>
-
-    <p>Let
-    <md>\mathbf F=(P,Q,R).</md></p>
-
-    <p>Let
-    <md>\mathbf r(u,v)=(x(u,v),y(u,v),z(u,v)).</md></p>
-
-    <p>Then
-    <md>
+    <p>
+      Let <m>\mathbf F=(P,Q,R)</m>, and let the surface be
+      <md>\mathbf r(u,v)=(x(u,v),y(u,v),z(u,v)),</md>
+      oriented by <m>\mathbf r_u\times\mathbf r_v</m>. Then
+      <md>
     \iint_S\mathbf F\cdot\widehat{\mathbf n}\,dS
     =
     \iint_D
@@ -102,11 +105,16 @@ value = sp.integrate(integrand, (t, a, b))
     \cdot
     (\mathbf r_u\times\mathbf r_v)
     \,du\,dv.
-    </md></p>
+    </md>
+    </p>
   </subsection>
 
   <subsection xml:id="appG-sym-sympy-surface-flux-pattern">
     <title>SymPy surface flux pattern</title>
+
+    <p>
+      The names <c>xu, yu, zu</c> hold the parametrization <m>x(u,v),y(u,v),z(u,v)</m>:
+    </p>
 
     <program language="python">
       <code>
@@ -142,42 +150,52 @@ value = sp.integrate(
       </code>
     </program>
 
-    <p>The order of <m>(u,v)</m> bounds must match the expression.</p>
+    <p>
+      In <c>sp.integrate</c>, the first range is integrated first. If the limits of <c>u</c> depend
+      on <c>v</c>, keep <c>u</c> first, as shown. If the limits of <c>v</c> depend on <c>u</c>, list
+      <c>v</c> first.
+    </p>
   </subsection>
 
   <subsection xml:id="appG-sym-surface-area">
     <title>Surface area</title>
 
-    <p><md>
+    <p>
+      Area uses the length of the same normal vector:
+      <md>
     \operatorname{Area}(S)
     =
     \iint_D
-    |\mathbf r_u\times\mathbf r_v|
+    \|\mathbf r_u\times\mathbf r_v\|
     \,du\,dv.
-    </md></p>
-
-    <p>Symbolic pattern:</p>
+    </md>
+      Continue from the flux pattern, which defined <c>normal</c>:
+    </p>
 
     <program language="python">
       <code>
-area_integrand = sp.sqrt(normal.dot(normal))
+area_integrand = sp.sqrt(sp.simplify(normal.dot(normal)))
 area = sp.integrate(area_integrand, (u, u0, u1), (v, v0, v1))
       </code>
     </program>
+
+    <p>
+      Simplify before taking the root. On the unit sphere this step replaces a sum of squares by
+      <m>\sin^2u</m>, and the integral then comes out as <m>4\pi</m>.
+    </p>
   </subsection>
 
   <subsection xml:id="appG-sym-curl">
     <title>Curl</title>
 
-    <p>For
-    <md>\mathbf F=(P,Q,R),</md>
-    <md>
+    <p>
+      For <m>\mathbf F=(P,Q,R)</m>,
+      <md>
     \nabla\times\mathbf F
     =
     (R_y-Q_z,\ P_z-R_x,\ Q_x-P_y).
-    </md></p>
-
-    <p>SymPy pattern:</p>
+    </md>
+    </p>
 
     <program language="python">
       <code>
@@ -193,11 +211,12 @@ curlF = sp.Matrix([
   <subsection xml:id="appG-sym-divergence">
     <title>Divergence</title>
 
-    <p><md>
+    <p>
+      For the same field,
+      <md>
     \nabla\cdot\mathbf F=P_x+Q_y+R_z.
-    </md></p>
-
-    <p>SymPy pattern:</p>
+    </md>
+    </p>
 
     <program language="python">
       <code>
@@ -209,11 +228,12 @@ divF = sp.diff(P, x) + sp.diff(Q, y) + sp.diff(R, z)
   <subsection xml:id="appG-sym-gradient">
     <title>Gradient</title>
 
-    <p><md>
+    <p>
+      For a scalar function <m>f(x,y,z)</m>,
+      <md>
     \nabla f=(f_x,f_y,f_z).
-    </md></p>
-
-    <p>SymPy pattern:</p>
+    </md>
+    </p>
 
     <program language="python">
       <code>
@@ -229,13 +249,13 @@ gradf = sp.Matrix([
   <subsection xml:id="appG-sym-jacobian">
     <title>Jacobian</title>
 
-    <p>For
-    <md>F=(F_1,\ldots,F_m),</md>
-    <md>
+    <p>
+      For <m>F=(F_1,\ldots,F_m)</m>, the entry in row <m>i</m> and column <m>j</m> is a partial
+      derivative of the <m>i</m>th output:
+      <md>
     J_F=\left(\frac{\partial F_i}{\partial x_j}\right).
-    </md></p>
-
-    <p>SymPy pattern:</p>
+    </md>
+    </p>
 
     <program language="python">
       <code>
@@ -248,13 +268,15 @@ J = F.jacobian([x, y, z])
   <subsection xml:id="appG-sym-greens-theorem-check">
     <title>Green's theorem check</title>
 
-    <p>For
-    <md>\omega=P\,dx+Q\,dy,</md>
-    <md>
+    <p>
+      For <m>\omega=P\,dx+Q\,dy</m>,
+      <md>
     d\omega=(Q_x-P_y)\,dx\wedge dy.
-    </md></p>
-
-    <p>Symbolic scalar curl:</p>
+    </md>
+      Compute the scalar curl, integrate it over the region, and compare the result with the
+      counterclockwise line integral of <m>\omega</m> around the boundary. The two answers test
+      each other:
+    </p>
 
     <program language="python">
       <code>
@@ -264,32 +286,48 @@ scalar_curl = sp.diff(Q, x) - sp.diff(P, y)
   </subsection>
 
   <subsection xml:id="appG-sym-orientation-warnings">
-    <title>Orientation warnings</title>
+    <title>Checking the orientation</title>
 
-    <p>For a curve, reversing the parametrization changes the sign of a <m>1</m>-form integral.</p>
-
-    <p>For a surface, switching <m>u</m> and <m>v</m> changes
-    <md>\mathbf r_u\times\mathbf r_v</md>
-    to
-    <md>-\mathbf r_u\times\mathbf r_v.</md></p>
-
-    <p>Flux changes sign when orientation reverses.</p>
-
-    <p>Surface area does not.</p>
+    <p>
+      For a curve, reversing the parametrization changes the sign of a <m>1</m>-form integral. For
+      a surface, switching <m>u</m> and <m>v</m> changes
+      <md>\mathbf r_u\times\mathbf r_v</md>
+      to
+      <md>-\mathbf r_u\times\mathbf r_v,</md>
+      and the flux changes sign. Surface area stays the same. Compare the computed normal at one
+      point with the direction you intended.
+    </p>
   </subsection>
 
   <subsection xml:id="appG-sym-symbolic-warnings">
-    <title>Symbolic warnings</title>
+    <title>Reading a symbolic answer</title>
 
-    <p>A symbolic answer may be correct but hard to read.</p>
+    <p>
+      A correct answer may arrive in an unfamiliar form. Three commands rewrite it.
+    </p>
 
-    <p>Use:
-    <md>\texttt{sp.simplify}</md></p>
+    <table xml:id="appG-sym-tab-rewriting">
+      <title>Commands that rewrite a symbolic answer.</title>
+      <tabular>
+        <row>
+          <cell><c>sp.simplify</c></cell>
+          <cell>looks for a shorter form</cell>
+        </row>
+        <row>
+          <cell><c>sp.factor</c></cell>
+          <cell>writes a polynomial as a product</cell>
+        </row>
+        <row>
+          <cell><c>sp.expand</c></cell>
+          <cell>multiplies everything out</cell>
+        </row>
+      </tabular>
+    </table>
 
-    <p><md>\texttt{sp.factor}</md></p>
-
-    <p><md>\texttt{sp.expand}</md></p>
-
-    <p>Always check assumptions, especially signs and parameter ranges.</p>
+    <p>
+      Check the assumptions, especially signs and parameter ranges. Declare a positive symbol with
+      <c>sp.symbols("r", positive=True)</c>, so that <m>\sqrt{r^2}</m> becomes <m>r</m>. To test a
+      long answer, evaluate it at one convenient point.
+    </p>
   </subsection>
 </section>

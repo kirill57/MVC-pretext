@@ -5,14 +5,16 @@
 
   <introduction>
 <p>
-    A curve needed one parameter:
-    <md>\mathbf r(t).</md>
-    A surface needs two. One parameter moves along one family of curves on the surface;
-    the other moves along a crossing family. Together they form a coordinate grid on the
-    surface. In <xref ref="c5s2-subsec-surface-grid-velocities" text="title"/>, ordinary
-    derivatives of these grid curves first gave us tangent velocities, regular parameter
-    points, and normals. We now express the same construction with partial derivatives
-    and justify the local tangent-plane approximation.
+    A curve <m>\mathbf r(t)</m> needs one parameter. A surface needs two: one parameter moves
+    along one family of curves on the surface, and the other moves along a crossing family.
+    Together they draw a coordinate grid on the surface.
+  </p>
+
+  <p>
+    In <xref ref="c5s2-subsec-surface-grid-velocities" text="title"/>, ordinary derivatives of
+    these grid curves gave us tangent velocities, regular parameter points, and normals. We now
+    express the same construction with partial derivatives and justify the tangent plane as a
+    local approximation of the surface.
   </p>
 
   </introduction>
@@ -21,52 +23,71 @@
     <title>Two parameters make a surface</title>
 
     <p>
-      Think of a rectangular sheet of rubber. Before it is bent, a point on the sheet can be
-      labeled by two numbers:
-      <md>(u,v).</md>
-      After the sheet is bent into space, the point has three coordinates:
-      <md>(x,y,z).</md>
-      So a bent sheet is naturally described by a function
+      Think of a rectangular sheet of rubber. Before it is bent, a point on the sheet is labeled
+      by two numbers <m>(u,v)</m>. After the sheet is bent into space, the same point has three
+      coordinates <m>(x,y,z)</m>. A bent sheet is therefore described by a function
       <md>\mathbf r(u,v)=(x(u,v),y(u,v),z(u,v)).</md>
-    </p>
-
-    <p>
       The input <m>(u,v)</m> lives in a flat parameter region. The output <m>\mathbf r(u,v)</m>
       lives in space.
     </p>
 
-    <exercise xml:id="checkpoint-15-1-two-numbers-three-numbers">
-      <title>Why two parameters?</title>
+    <p>
+      For example, a cylinder of radius <m>2</m> is described by
+      <md>\mathbf r(\theta,z)=(2\cos\theta,\,2\sin\theta,\,z),
+      \qquad 0\le \theta\le 2\pi,\quad 0\le z\le 5.</md>
+      The parameter <m>\theta</m> moves around the cylinder, and the parameter <m>z</m> moves
+      upward. The parameter point <m>\theta=\pi/3</m>, <m>z=4</m> lands at
+      <md>\mathbf r\left(\frac{\pi}{3},4\right) = \left(1,\sqrt3,4\right).</md>
+      The flat rectangle <m>0\le \theta\le 2\pi</m>, <m>0\le z\le5</m> has been wrapped into the
+      side of a cylinder, with its left and right edges meeting along a vertical seam.
+    </p>
+
+    <exercise xml:id="checkpoint-15-1-wrap-the-cylinder">
+      <title>Unwrap a point</title>
       <statement>
         <p>
-          A surface lives in three-dimensional space, yet we describe it using only two
-          parameters <m>(u,v)</m>. Why two and not three? What does this say about how a
-          surface sits inside space?
+          Use the cylinder parametrization above.
+        </p>
+        <p>
+          <ol>
+            <li><p>Which parameters <m>(\theta,z)</m> produce the point <m>(0,-2,3)</m>?</p></li>
+            <li><p>Draw the diagonal of the parameter rectangle from <m>(0,0)</m> to <m>(2\pi,5)</m>. Describe its image on the cylinder.</p></li>
+          </ol>
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Think about how many directions you can actually walk while staying on the rubber
-          sheet, before it is bent or after.
+          On this cylinder <m>\theta</m> says how far you have turned around the axis, and
+          <m>z</m> says how high you are. Each part asks you to translate between the flat sheet
+          and the wrapped one.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          For the first part, solve <m>2\cos\theta=0</m> and <m>2\sin\theta=-2</m> together for
+          <m>0\le\theta\le2\pi</m>, and read <m>z</m> from the third coordinate. For the second
+          part, write <m>z</m> as a multiple of <m>\theta</m> along the diagonal.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Find the image points on the diagonal for
+          <m>\theta=0,\ \frac{\pi}{2},\ \pi,\ \frac{3\pi}{2},\ 2\pi</m>. From one to the next,
+          watch how much the point turns and how much it climbs.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Put your parameters into <m>\mathbf r(\theta,z)</m> and compare all three coordinates
+          with <m>(0,-2,3)</m>. On the curve, every quarter turn should raise the point by the
+          same amount, <m>\frac54</m>.
         </p>
       </hint>
     </exercise>
-
-    <p>
-      For example, a cylinder of radius <m>2</m> can be described by
-      <md>\mathbf r(\theta,z)=(2\cos\theta,\,2\sin\theta,\,z),</md>
-      where
-      <md>0\le \theta\le 2\pi, \qquad 0\le z\le 5.</md>
-      The parameter <m>\theta</m> moves around the cylinder. The parameter <m>z</m> moves upward.
-    </p>
-
-    <p>
-      If <m>\theta=\pi/3</m> and <m>z=4</m>, then
-      <md>\mathbf r\left(\frac{\pi}{3},4\right) = \left(1,\sqrt3,4\right).</md>
-      So the flat rectangle
-      <md>0\le \theta\le 2\pi,\qquad 0\le z\le5</md>
-      has been wrapped into the side of a cylinder.
-    </p>
 
     <figure xml:id="c15s1-fig-parametrization-rectangle-to-surface">
       <caption>A parametrization turns a flat two-parameter domain into a surface. (Interactive: drag to rotate, scroll to zoom.)</caption>
@@ -111,52 +132,96 @@
     </definition>
 
     <p>
-      The parameter names can be <m>u</m> and <m>v</m>. On a cylinder, it is more
-      natural to use <m>\theta</m> and <m>z</m>. On a sphere, it is more natural to use two angles.
+      Choose parameter names that describe the motion. The letters <m>u</m> and <m>v</m> always
+      work. On a cylinder, <m>\theta</m> and <m>z</m> are more natural, and on a sphere we use two
+      angles.
     </p>
+
+    <exercise xml:id="checkpoint-15-1-two-numbers-three-numbers">
+      <title>Surface or curve?</title>
+      <statement>
+        <p>
+          Let <m>u</m>, <m>v</m>, and <m>t</m> range over all real numbers. Decide whether the image
+          of each map is a surface or a curve, and name the shape.
+        </p>
+        <p>
+          <ol>
+            <li><p><m>\mathbf p(u,v)=(u,\;v,\;3)</m></p></li>
+            <li><p><m>\mathbf q(u,v)=(u+v,\;u+v,\;2u+2v)</m></p></li>
+            <li><p><m>\mathbf c(t)=(\cos t,\;\sin t,\;t)</m></p></li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A surface appears when the parameters can push the point in two independent
+          directions. Count the independent directions of motion in the image.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          For <m>\mathbf p</m> and <m>\mathbf q</m>, raise <m>u</m> alone by <m>1</m>, then
+          raise <m>v</m> alone by <m>1</m>, and compare the two displacements. For
+          <m>\mathbf c</m>, follow the point as <m>t</m> grows, first seen from above and then
+          in height.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In <m>\mathbf q</m>, set <m>s=u+v</m> and write all three coordinates in terms of
+          <m>s</m>. How many numbers do you now need to name a point of the image?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Describe each shape by equations in <m>x,y,z</m> or by a point and a direction. Then
+          choose three sets of parameter values and confirm that every resulting point fits your
+          description.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c15s1-subsec-coordinate-curves-on-a-surface">
     <title>Coordinate curves on a surface</title>
 
-    <p>A parametrized surface comes with two families of curves.</p>
-
     <p>
-      For the cylinder
-      <md>\mathbf r(\theta,z)=(2\cos\theta,2\sin\theta,z),</md>
-      hold <m>z</m> fixed and let <m>\theta</m> vary. We get a horizontal circle:
+      Return to the cylinder
+      <m>\mathbf r(\theta,z)=(2\cos\theta,2\sin\theta,z)</m>. Hold <m>z=z_0</m> fixed and let
+      <m>\theta</m> vary. The point travels along a horizontal circle:
       <md>\theta\longmapsto (2\cos\theta,2\sin\theta,z_0).</md>
-      Hold <m>\theta</m> fixed and let <m>z</m> vary. We get a vertical line:
+      Hold <m>\theta=\theta_0</m> fixed and let <m>z</m> vary. The point travels along a vertical
+      line:
       <md>z\longmapsto (2\cos\theta_0,2\sin\theta_0,z).</md>
+      These two families of curves form the grid on the surface. Each one is an ordinary space curve,
+      so each one has a velocity, and that velocity is a partial derivative of <m>\mathbf r</m>.
     </p>
-
-    <p>These two curve families form the grid on the surface.</p>
 
     <example xml:id="c4s5-ex-tangent-directions-cylinder">
       <title>Tangent directions on a cylinder</title>
       <statement>
         <p>
-          For the cylinder
-          <md>\mathbf r(\theta,z)=(2\cos\theta,2\sin\theta,z),</md>
-          differentiate with respect to <m>\theta</m>:
-          <md>\mathbf r_\theta(\theta,z)=(-2\sin\theta,2\cos\theta,0).</md>
-          This points around the cylinder.
+          Which two directions does the grid offer at the point of the cylinder with
+          <m>\theta=\pi/3</m> and <m>z=2</m>? Differentiate
+          <m>\mathbf r(\theta,z)=(2\cos\theta,2\sin\theta,z)</m> in each parameter while the other
+          one stays fixed:
+          <md>\mathbf r_\theta(\theta,z)=(-2\sin\theta,2\cos\theta,0),
+          \qquad \mathbf r_z(\theta,z)=(0,0,1).</md>
+          The first vector points around the cylinder. The second points straight up.
         </p>
         <p>
-          Differentiate with respect to <m>z</m>:
-          <md>\mathbf r_z(\theta,z)=(0,0,1).</md>
-          This points straight upward.
-        </p>
-        <p>
-          At
-          <md>\theta=\frac{\pi}{3},\qquad z=2,</md>
-          the point on the cylinder is
-          <md>\mathbf r\left(\frac{\pi}{3},2\right) = (1,\sqrt3,2).</md>
-          The two tangent directions are
-          <md>\mathbf r_\theta\left(\frac{\pi}{3},2\right) = (-\sqrt3,1,0)</md>
-          and
-          <md>\mathbf r_z\left(\frac{\pi}{3},2\right) = (0,0,1).</md>
-          One direction goes around the pipe. The other goes up the pipe.
+          At <m>\theta=\pi/3</m>, <m>z=2</m>, the point is
+          <m>\mathbf r\left(\frac{\pi}{3},2\right) = (1,\sqrt3,2)</m>, and the two tangent vectors
+          are
+          <md>\mathbf r_\theta\left(\frac{\pi}{3},2\right) = (-\sqrt3,1,0),
+          \qquad \mathbf r_z\left(\frac{\pi}{3},2\right) = (0,0,1).</md>
+          One direction goes around the pipe and the other goes up the pipe. Their lengths differ:
+          one radian of <m>\theta</m> carries the point <m>2</m> units along the circle, while one unit
+          of <m>z</m> lifts it by <m>1</m>.
         </p>
       </statement>
     </example>
@@ -175,9 +240,10 @@
     </definition>
 
     <p>
-      Independent coordinate tangent vectors describe two local directions of a sheet.
-      Dependent vectors signal a defect in this parametrization; they do not by themselves
-      prove that the geometric surface has a singularity.
+      When the two coordinate tangent vectors are linearly independent, they describe two local
+      directions of a sheet. When they are dependent, this parametrization has a defect at that
+      point. The surface itself may still be smooth there, and the last part of this section shows how
+      to tell.
     </p>
   </subsection>
 
@@ -185,22 +251,13 @@
     <title>Normal direction from the cross product</title>
 
     <p>
-      Two nonparallel tangent vectors determine a plane. A normal vector to that plane is
-      given by their cross product:
-      <md>\mathbf r_u\times \mathbf r_v.</md>
-    </p>
-
-    <p>
-      For the cylinder,
-      <md>\mathbf r_\theta=(-2\sin\theta,2\cos\theta,0), \qquad \mathbf r_z=(0,0,1).</md>
-      So
-      <md>
-        <mrow>\mathbf r_\theta\times \mathbf r_z \amp= (2\cos\theta,2\sin\theta,0).</mrow>
-      </md>
-      This vector points radially outward. At <m>\theta=\pi/3</m>,
-      <md>\mathbf r_\theta\times \mathbf r_z=(1,\sqrt3,0).</md>
-      That is exactly the outward normal direction at the point
-      <md>(1,\sqrt3,z).</md>
+      Two nonparallel tangent vectors determine a plane, and their cross product
+      <m>\mathbf r_u\times \mathbf r_v</m> is perpendicular to that plane. For the cylinder,
+      <md>\mathbf r_\theta\times \mathbf r_z = (-2\sin\theta,2\cos\theta,0)\times(0,0,1)
+      = (2\cos\theta,2\sin\theta,0).</md>
+      This vector points radially outward. At <m>\theta=\pi/3</m> it equals
+      <m>(1,\sqrt3,0)</m>, the horizontal direction from the axis to the point
+      <m>(1,\sqrt3,z)</m>.
     </p>
 
     <figure xml:id="c4s5-fig-cylinder-tangent-directions">
@@ -243,26 +300,45 @@
     </figure>
 
     <p>
-      The order matters. If we reverse the order,
-      <md>\mathbf r_z\times \mathbf r_\theta = -(\mathbf r_\theta\times \mathbf r_z),</md>
-      so the normal points inward instead of outward. This sign will become part of
-      orientation and flux later.
+      Reversing the order of the factors reverses the normal:
+      <md>\mathbf r_z\times \mathbf r_\theta = -(\mathbf r_\theta\times \mathbf r_z).</md>
+      The new normal points inward, toward the axis. This sign will soon carry the orientation of the
+      surface and the sign of flux.
     </p>
 
     <exercise xml:id="checkpoint-15-1-order-of-the-cross-product">
-      <title>What does the order encode?</title>
+      <title>Order the factors</title>
       <statement>
         <p>
-          Swapping <m>\mathbf r_u\times \mathbf r_v</m> for <m>\mathbf r_v\times \mathbf r_u</m>
-          flips the normal to the other side of the surface. Geometrically, the surface itself
-          has not changed at all. So what extra piece of information are we choosing when we
-          pick an order for the cross product?
+          The bowl <m>z=x^2+y^2</m> has the parametrization
+          <m>\mathbf r(u,v)=(u,v,u^2+v^2)</m>. Compute <m>\mathbf r_u\times\mathbf r_v</m> at
+          <m>(u,v)=(1,0)</m>. Does it point into the bowl (upward) or out through the bottom
+          (downward)? Which product gives the opposite normal?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The surface is the same either way, but you select which normal direction
-          counts as positive. An arbitrary patch need not have an inside or an outside.
+          The cross product of the two tangent vectors is perpendicular to the bowl, and the
+          order of the factors decides on which side it points. The vertical component tells you
+          whether that side is up or down.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Differentiate <m>(u,v,u^2+v^2)</m> in each parameter and substitute <m>(1,0)</m>. This
+          gives <m>\mathbf r_u=(1,0,2)</m> and <m>\mathbf r_v=(0,1,0)</m>. Take their cross
+          product in this order.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Your vector should have dot product <m>0</m> with <m>(1,0,2)</m> and with
+          <m>(0,1,0)</m>. At <m>(1,0,1)</m> a normal into the bowl leans toward the
+          <m>z</m>-axis, and one out through the bottom leans away from it. See that the
+          <m>x</m>-component agrees with your description.
         </p>
       </hint>
     </exercise>
@@ -272,63 +348,90 @@
       <statement>
         <p>
           A parametrization
-          <md>\mathbf r(u,v)</md>
+          <m>\mathbf r(u,v)</m>
           is called <term>smooth</term> if its first partial derivatives are continuous.
         </p>
         <p xml:id="c4s5-def-regular-point">
           It is called <term>regular</term> at <m>(u,v)</m> if
           <md>\boxed{ \mathbf r_u(u,v)\times \mathbf r_v(u,v)\ne \mathbf 0. }</md>
-          At an interior parameter point, a smooth regular map describes a smooth sheet
-          after restricting to a sufficiently small neighborhood. To justify the local-sheet claim, a nonzero component of the cross product is a nonzero
-          <m>2\times2</m> minor of the derivative. Project onto those two output coordinates.
-          The inverse function theorem from <xref ref="sec-8-inverse-functions"/> gives local
-          inverse coordinates, in which the third output coordinate is a <m>C^1</m> graph.
-          Distinct parameter neighborhoods may still meet in the image;
-          the tangent plane belongs to the selected local sheet.
         </p>
       </statement>
     </definition>
 
+    <p>
+      Regularity says that the two parameter directions open up a small patch of surface. If the
+      cross product is zero, the tiny parallelogram they span has collapsed to a segment or a point.
+    </p>
+
+    <p>
+      Near an interior parameter point, a smooth regular map traces one smooth sheet, provided the
+      parameter neighborhood is small enough. The reason is the inverse function theorem of
+      <xref ref="sec-8-inverse-functions"/>. Each component of the cross product is a
+      <m>2\times2</m> minor of the derivative, and at a regular point at least one of them is
+      nonzero. Project onto the two output coordinates of that minor. The theorem gives local inverse
+      coordinates, in which the third output coordinate is a <m>C^1</m> function of the other two, so
+      the sheet is locally a graph. Two different parameter neighborhoods may still meet in space, as
+      when a surface crosses itself, and the tangent plane then belongs to the sheet we have
+      selected.
+    </p>
+
     <exercise xml:id="checkpoint-4-5-two-tangents-and-cross-product">
-      <title>What do the two tangents build?</title>
+      <title>Three directions on a globe</title>
       <statement>
         <p>
-          Holding <m>v</m> fixed and varying <m>u</m> gives one grid curve; holding <m>u</m> fixed and
-          varying <m>v</m> gives another. Why does this produce <em>two</em> tangent vectors
-          <m>\mathbf r_u</m> and <m>\mathbf r_v</m> at a point, and at a regular point, what geometric
-          object does their cross product <m>\mathbf r_u\times\mathbf r_v</m> describe?
+          A globe of radius <m>3</m> has the parametrization
+          <md>\mathbf r(\phi,\theta)=(3\sin\phi\cos\theta,\,3\sin\phi\sin\theta,\,3\cos\phi),</md>
+          where <m>\phi</m> is measured down from the north pole. At the equator point with
+          <m>\phi=\pi/2</m>, <m>\theta=0</m>, compute <m>\mathbf r_\phi</m>,
+          <m>\mathbf r_\theta</m>, and their cross product. Describe each vector to someone standing
+          at that point.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Each parameter direction traces its own curve through the point, and each curve has
-          its own tangent. Recall that a cross product is perpendicular to both factors. If
-          <m>\mathbf r_u</m> and <m>\mathbf r_v</m> both lie in its tangent plane, where must
-          <m>\mathbf r_u\times\mathbf r_v</m> point?
+          Each partial derivative is the velocity of a walker who changes one angle and keeps
+          the other fixed. Where does the walker go when <m>\phi</m> grows, and where when
+          <m>\theta</m> grows?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The person stands at <m>(3,0,0)</m>. Differentiate <m>\mathbf r</m> with respect to
+          <m>\phi</m> and with respect to <m>\theta</m> first, and substitute <m>\phi=\pi/2</m>,
+          <m>\theta=0</m> afterward.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In general,
+          <m>\mathbf r_\phi=(3\cos\phi\cos\theta,\,3\cos\phi\sin\theta,\,-3\sin\phi)</m> and
+          <m>\mathbf r_\theta=(-3\sin\phi\sin\theta,\,3\sin\phi\cos\theta,\,0)</m>. For the
+          person at this point, north is the direction <m>(0,0,1)</m>, and the sky lies in the
+          direction away from the center of the globe.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          All three vectors should be perpendicular to one another. The two tangent vectors meet
+          at a right angle, so the length of their cross product should be the product of their
+          lengths.
         </p>
       </hint>
     </exercise>
-
-    <p>
-      The regularity condition says that the two parameter directions really make a little
-      surface patch, not just a curve or a point.
-    </p>
   </subsection>
 
   <subsection xml:id="c15s1-subsec-tangent-planes-to-parametrized-surfaces">
     <title>Tangent planes to parametrized surfaces</title>
 
     <p>
-      At an interior point of a smooth regular patch, the tangent plane is spanned by
-      <md>\mathbf r_u(u_0,v_0) \qquad\text{and}\qquad \mathbf r_v(u_0,v_0).</md>
-      If
-      <md>\mathbf p=\mathbf r(u_0,v_0),</md>
-      then a parametric equation for the tangent plane is
-      <md>\boxed{ \mathbf X=\mathbf p+s\,\mathbf r_u(u_0,v_0)+t\,\mathbf r_v(u_0,v_0). }</md>
-      A normal vector is
-      <md>\mathbf n=\mathbf r_u(u_0,v_0)\times \mathbf r_v(u_0,v_0),</md>
-      so the same plane can be written as
-      <md>\boxed{ \mathbf n\cdot(\mathbf X-\mathbf p)=0. }</md>
+      At an interior point of a smooth regular patch, the two coordinate tangent vectors span the
+      tangent plane. Starting from the point <m>\mathbf p=\mathbf r(u_0,v_0)</m>, we reach every point
+      of the plane by adding a multiple of each. The cross product gives the same plane by a single
+      equation.
     </p>
 
     <theorem xml:id="c15s1-thm-tangent-plane-to-a-parametrized-surface">
@@ -338,8 +441,7 @@
           Let
           <md>\mathbf r:D\to\mathbb R^3</md>
           be smooth on a neighborhood of an interior point <m>(u_0,v_0)</m> and
-          regular there. Set
-          <md>\mathbf p=\mathbf r(u_0,v_0).</md>
+          regular there. Set <m>\mathbf p=\mathbf r(u_0,v_0)</m>.
           Then the tangent plane to this local sheet at <m>\mathbf p</m> is
           <md>\boxed{ \mathbf X=\mathbf p+s\,\mathbf r_u(u_0,v_0)+t\,\mathbf r_v(u_0,v_0). }</md>
           Equivalently, if
@@ -352,50 +454,79 @@
 
     <proof>
       <p>
-        The curve
-        <md>u\longmapsto \mathbf r(u,v_0)</md>
-        lies on the surface, and its velocity at <m>u=u_0</m> is
-        <md>\mathbf r_u(u_0,v_0).</md>
-        So <m>\mathbf r_u</m> is tangent to the surface.
+        The curve <m>u\longmapsto \mathbf r(u,v_0)</m> lies on the surface, and its velocity at
+        <m>u=u_0</m> is <m>\mathbf r_u(u_0,v_0)</m>. The curve
+        <m>v\longmapsto \mathbf r(u_0,v)</m> also lies on the surface, and its velocity at
+        <m>v=v_0</m> is <m>\mathbf r_v(u_0,v_0)</m>. Both vectors are therefore tangent to the
+        surface.
       </p>
       <p>
-        Similarly, the curve
-        <md>v\longmapsto \mathbf r(u_0,v)</md>
-        lies on the surface, and its velocity at <m>v=v_0</m> is
-        <md>\mathbf r_v(u_0,v_0).</md>
-        So <m>\mathbf r_v</m> is also tangent.
-      </p>
-      <p>
-        By the local linear approximation in <xref ref="c7s5-parametrized-surface" text="title"/>,
+        The plane they span approximates the surface in every direction. By the local linear
+        approximation in <xref ref="c7s5-parametrized-surface" text="title"/>,
         <md>\mathbf r(u_0+h,v_0+k)=\mathbf p+h\mathbf r_u+k\mathbf r_v+\mathbf E(h,k),
         \qquad \frac{\|\mathbf E(h,k)\|}{\sqrt{h^2+k^2}}\longrightarrow0.</md>
-        Thus this plane approximates all nearby parameter displacements to first order,
-        not just the two coordinate curves. Regularity makes it a plane rather than a line;
-        the cross product is normal to it.
+        The point <m>\mathbf p+h\mathbf r_u+k\mathbf r_v</m> lies in the plane, and the error is small
+        compared with the parameter displacement <m>(h,k)</m>, whatever its direction. Regularity
+        guarantees that the two vectors span a plane, and the cross product is normal to it.
       </p>
     </proof>
 
     <example xml:id="c15s1-ex-a-tangent-plane-to-a-cylinder">
-      <title>A tangent plane to a cylinder</title>
+      <title>A flat plate touching a pipe</title>
       <statement>
         <p>
-          For the cylinder
-          <md>\mathbf r(\theta,z)=(2\cos\theta,2\sin\theta,z),</md>
-          take
-          <md>\theta=\frac{\pi}{3}, \qquad z=4.</md>
-          Then
-          <md>\mathbf p=(1,\sqrt3,4).</md>
-          The tangent vectors are
+          A flat metal plate is welded to the pipe
+          <m>\mathbf r(\theta,z)=(2\cos\theta,2\sin\theta,z)</m> at the point with
+          <m>\theta=\pi/3</m> and <m>z=4</m>. Find the plane of the plate.
+        </p>
+        <p>
+          The point is <m>\mathbf p=(1,\sqrt3,4)</m>, and the tangent vectors there are
           <md>\mathbf r_\theta=(-\sqrt3,1,0), \qquad \mathbf r_z=(0,0,1).</md>
-          A normal vector is
+          Their cross product gives the normal
           <md>\mathbf n=\mathbf r_\theta\times\mathbf r_z=(1,\sqrt3,0).</md>
-          Therefore the tangent plane is
-          <md>(1,\sqrt3,0)\cdot\bigl((x,y,z)-(1,\sqrt3,4)\bigr)=0.</md>
-          That is
-          <md>x-1+\sqrt3(y-\sqrt3)=0,</md>
-          or
+          The tangent plane is
+          <md>(1,\sqrt3,0)\cdot\bigl((x,y,z)-(1,\sqrt3,4)\bigr)=0,</md>
+          that is, <m>x-1+\sqrt3(y-\sqrt3)=0</m>, or
           <md>\boxed{ x+\sqrt3\,y=4. }</md>
-          The tangent plane is vertical, as it should be for the side of a cylinder.
+          The variable <m>z</m> is absent, so the plane is vertical, as it should be for a plate
+          leaning flat against the side of an upright pipe. As a check, the line
+          <m>x+\sqrt3\,y=4</m> in the floor lies at distance <m>4/\sqrt{1+3}=2</m> from the axis,
+          which is the radius.
+        </p>
+      </statement>
+    </example>
+
+    <example xml:id="c15s1-ex-spiral-ramp">
+      <title>How steep is a spiral ramp?</title>
+      <statement>
+        <p>
+          A parking garage has a spiral ramp
+          <md>\mathbf r(s,\theta)=(s\cos\theta,\,s\sin\theta,\,\theta),\qquad s\ge0,</md>
+          where <m>s</m> is the distance from the central axis. One full turn climbs
+          <m>2\pi</m> units, from one floor to the next. Find the normal to the ramp, and decide
+          where the ramp is steepest.
+        </p>
+        <p>
+          The tangent vectors point outward along the floor and forward up the ramp:
+          <md>\mathbf r_s=(\cos\theta,\sin\theta,0),\qquad
+          \mathbf r_\theta=(-s\sin\theta,s\cos\theta,1).</md>
+          Their cross product is
+          <md>\mathbf r_s\times\mathbf r_\theta=(\sin\theta,-\cos\theta,s).</md>
+          Its length is <m>\sqrt{1+s^2}</m>, which is positive for every <m>s</m>, so the ramp is
+          regular everywhere, even on the axis.
+        </p>
+        <p>
+          The vertical component of the normal is <m>s</m> and its horizontal part has length
+          <m>1</m>. For large <m>s</m> the normal is nearly vertical and the ramp is nearly flat. Near
+          the axis the normal is nearly horizontal and the ramp is nearly a wall. The formula for
+          <m>\mathbf r_\theta</m> says the same thing: a driver at distance <m>s</m> covers <m>s</m>
+          units of floor for each unit of climb, so the slope is <m>1/s</m>. The outside lane
+          is the gentle one.
+        </p>
+        <p>
+          At <m>s=2</m>, <m>\theta=\pi/2</m>, the point is <m>(0,2,\pi/2)</m>, the normal is
+          <m>(1,0,2)</m>, and the tangent plane is
+          <md>x+2\left(z-\frac{\pi}{2}\right)=0.</md>
         </p>
       </statement>
     </example>
@@ -405,25 +536,20 @@
     <title>Graphs as parametrized surfaces</title>
 
     <p>
-      If <m>g</m> has continuous first partial derivatives, its graph
-      <md>z=g(x,y)</md>
-      is a smooth surface. It has the natural parametrization
+      The graph <m>z=g(x,y)</m> of a function with continuous first partial derivatives is a smooth
+      surface. The coordinates <m>x</m> and <m>y</m> themselves serve as parameters:
       <md>\boxed{ \mathbf r(x,y)=(x,y,g(x,y)). }</md>
       The two tangent vectors are
-      <md>\mathbf r_x=(1,0,g_x), \qquad \mathbf r_y=(0,1,g_y).</md>
-      Their cross product is
-      <md>
-        <mrow>\mathbf r_x\times \mathbf r_y \amp= (-g_x,-g_y,1).</mrow>
-      </md>
-      So a normal vector to the graph is
-      <md>\boxed{ (-g_x,-g_y,1). }</md>
+      <md>\mathbf r_x=(1,0,g_x), \qquad \mathbf r_y=(0,1,g_y),</md>
+      and their cross product is
+      <md>\boxed{ \mathbf r_x\times \mathbf r_y=(-g_x,-g_y,1). }</md>
+      The last component is <m>1</m>, so every graph is regular and this normal always points upward.
     </p>
 
     <p>
-      This agrees with the tangent-plane formula from
-      <xref ref="ch09-gradient-optimization"/>. If
-      <md>\mathbf p=(a,b,g(a,b)),</md>
-      then
+      The result agrees with the tangent-plane formula from
+      <xref ref="ch09-gradient-optimization"/>. If <m>\mathbf p=(a,b,g(a,b))</m>, then
+      <m>\mathbf n\cdot(\mathbf X-\mathbf p)=0</m> becomes
       <md>z-g(a,b)=g_x(a,b)(x-a)+g_y(a,b)(y-b).</md>
     </p>
 
@@ -432,111 +558,182 @@
       <statement>
         <p>
           A shade cloth over a courtyard has height
-          <md>g(x,y)=4+\frac{x}{3}-\frac{y}{4}-\frac{x^2}{12}.</md>
-          At the point
-          <md>(x,y)=(1,2),</md>
-          the height is
+          <md>g(x,y)=4+\frac{x}{3}-\frac{y}{4}-\frac{x^2}{12}</md>
+          meters above the ground point <m>(x,y)</m>. Find its tangent plane above <m>(1,2)</m>, and use the plane to
+          estimate the height above <m>(1.3,2)</m>.
+        </p>
+        <p>
+          The height at <m>(1,2)</m> is
           <md>g(1,2) = 4+\frac13-\frac12-\frac1{12} = \frac{15}{4}.</md>
           The partial derivatives are
-          <md>g_x(x,y)=\frac13-\frac{x}{6}, \qquad g_y(x,y)=-\frac14.</md>
-          At <m>(1,2)</m>,
-          <md>g_x(1,2)=\frac16, \qquad g_y(1,2)=-\frac14.</md>
-          So the tangent plane is
+          <md>g_x(x,y)=\frac13-\frac{x}{6}, \qquad g_y(x,y)=-\frac14,</md>
+          so <m>g_x(1,2)=\frac16</m> and <m>g_y(1,2)=-\frac14</m>. The tangent plane is
           <md>\boxed{ z-\frac{15}{4} = \frac16(x-1)-\frac14(y-2). }</md>
-          In parametric-surface language, this is the same plane spanned by
+          As a parametrized surface, this is the plane through
+          <m>\left(1,2,\frac{15}{4}\right)</m> spanned by
           <md>\mathbf r_x=\left(1,0,\frac16\right), \qquad \mathbf r_y=\left(0,1,-\frac14\right).</md>
+        </p>
+        <p>
+          Moving <m>0.3</m> meters in the <m>x</m>-direction, the plane predicts a height of
+          <m>3.75+\frac16(0.3)=3.80</m>. The cloth itself has height
+          <m>g(1.3,2)=3.7925</m>, so the estimate is within one centimeter.
         </p>
       </statement>
     </example>
+
+    <exercise xml:id="checkpoint-15-1-graph-normal">
+      <title>Which vector is normal to the graph?</title>
+      <statement>
+        <p>
+          Which vector is normal to the surface <m>z=x^2-3y</m> at the point <m>(1,1,-2)</m>?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>(1,1,-2)</m></p></statement>
+          <feedback><p>This is the position of the point. The normal comes from the derivatives of the surface at that point.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>(2,-3,0)</m></p></statement>
+          <feedback><p>This is the gradient of <m>x^2-3y</m> placed in the floor. It shows the direction of steepest climb on the map, and a normal to the surface also needs a vertical component.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>(2,-3,1)</m></p></statement>
+          <feedback><p>Check a dot product: with <m>\mathbf r_x=(1,0,2)</m> this vector gives <m>2+2=4</m>, so the two are not perpendicular. The horizontal components need the opposite sign.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>(-2,3,1)</m></p></statement>
+          <feedback><p>Here <m>g_x=2x=2</m> and <m>g_y=-3</m>, so <m>(-g_x,-g_y,1)=(-2,3,1)</m>.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A normal vector is perpendicular to every tangent vector at the point. On a graph, a
+          step in the <m>x</m>-direction and a step in the <m>y</m>-direction give two tangent
+          vectors to test with.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          With <m>g(x,y)=x^2-3y</m>, the tangent vectors are <m>(1,0,g_x)</m> and
+          <m>(0,1,g_y)</m>. Evaluate the two slopes at <m>(1,1)</m> and take the dot product of
+          each choice with both vectors.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c15s1-subsec-why-the-hypotheses-matter">
     <title>Why the hypotheses matter</title>
 
     <p>
-      We asked for smoothness and regularity because tangent planes can fail in two different
-      ways.
+      Smoothness and regularity protect the tangent plane from two different failures: a crease and a
+      sharp tip.
     </p>
 
     <p>
-      First, a surface can have a crease. Consider
-      <md>z=|x|.</md>
-      A natural parametrization is
-      <md>\mathbf r(x,y)=(x,y,|x|).</md>
-      Along the line <m>x=0</m>, the surface folds like a roof ridge. Approaching from <m>x&gt;0</m>,
-      the surface has slope <m>+1</m> in the <m>x</m>-direction. Approaching from <m>x&lt;0</m>, it has
-      slope <m>-1</m>. There is no single tangent plane along the crease.
-    </p>
-
-
-    <p>
-      The partial derivative with respect to <m>x</m> does not exist there. Smoothness ensures a consistent linear approximation across the patch.
+      A crease appears when smoothness fails. The surface <m>z=|x|</m> has the natural
+      parametrization <m>\mathbf r(x,y)=(x,y,|x|)</m>. Along the line <m>x=0</m> the surface folds
+      like a roof ridge turned upside down. Approaching from <m>x&gt;0</m>, it has slope <m>+1</m> in the
+      <m>x</m>-direction. Approaching from <m>x&lt;0</m>, it has slope <m>-1</m>. The partial derivative
+      with respect to <m>x</m> does not exist on the crease, and no single plane fits both sides.
+      Continuous partial derivatives guarantee one consistent linear approximation across the patch.
     </p>
 
     <example xml:id="c4s5-ex-regularity-cone-tip">
       <title>Why regularity matters: the tip of a cone</title>
       <statement>
         <p>
-          The upper cone
-          <md>z=\sqrt{x^2+y^2}</md>
-          has the parametrization
+          The upper cone <m>z=\sqrt{x^2+y^2}</m> has the parametrization
           <md>\mathbf r(s,\theta) = (s\cos\theta,s\sin\theta,s), \qquad s\ge0,\quad 0\le\theta\le2\pi.</md>
-          For <m>s\gt0</m>, the parameters describe points away from the tip.
+          Its tangent directions are
+          <md>\mathbf r_s=(\cos\theta,\sin\theta,1), \qquad
+          \mathbf r_\theta=(-s\sin\theta,s\cos\theta,0).</md>
+          At the tip, <m>s=0</m>, every angle gives the same point
+          <m>\mathbf r(0,\theta)=(0,0,0)</m>. There <m>\mathbf r_\theta=(0,0,0)</m>, so
+          <m>\mathbf r_s\times\mathbf r_\theta=\mathbf 0</m>, and the parametrization is not regular.
         </p>
         <p>
-          At the tip,
-          <md>s=0,</md>
-          all angles give the same point:
-          <md>\mathbf r(0,\theta)=(0,0,0).</md>
-          The tangent directions are
-          <md>\mathbf r_s=(\cos\theta,\sin\theta,1),</md>
-          and
-          <md>\mathbf r_\theta=(-s\sin\theta,s\cos\theta,0).</md>
-          At <m>s=0</m>,
-          <md>\mathbf r_\theta=(0,0,0).</md>
-          So
-          <md>\mathbf r_s\times\mathbf r_\theta=\mathbf 0.</md>
-          The parametrization is not regular at the tip.
-        </p>
-        <p>
-          Geometrically, this matches what we see. The cone has a sharp point. The three straight generators with directions
-          <m>(1,0,1)</m>, <m>(-1,0,1)</m>, and <m>(0,1,1)</m> all reach the tip.
-          Their determinant is <m>-2</m>, so they do not lie in one plane.
-          Thus no single tangent plane can contain all three directions.
+          The geometry confirms that the cone has a sharp point. Three of its straight generators
+          leave the tip in the directions
+          <m>(1,0,1)</m>, <m>(-1,0,1)</m>, and <m>(0,1,1)</m>.
+          Their determinant is <m>-2</m>, so they are linearly independent and do not fit in one
+          plane. The cone therefore has no tangent plane at its tip.
         </p>
       </statement>
     </example>
 
     <p xml:id="c15s1-sphere-coordinate-defect">
-      The geometry requires a separate check when the parametrization loses regularity. The spherical coordinates
-      of <xref ref="c4s5-ex-latitude-longitude"/> collapse at a pole, but near the north
+      A zero cross product is a signal to look more closely, because the defect may belong to the
+      coordinates alone. The spherical coordinates
+      of <xref ref="c4s5-ex-latitude-longitude"/> collapse at a pole. Near the north
       pole the same sphere has the regular graph patch
       <md>\mathbf q(u,v)=(u,v,\sqrt{9-u^2-v^2}),\qquad u^2+v^2\lt9.</md>
-      At <m>(0,0)</m> its coordinate tangent vectors are <m>(1,0,0)</m> and <m>(0,1,0)</m>.
-      The sphere therefore has a tangent plane there. The cone's three independent
-      generator directions, rather than merely a zero cross product, rule out a plane at its tip.
+      At <m>(0,0)</m> its coordinate tangent vectors are <m>(1,0,0)</m> and <m>(0,1,0)</m>,
+      so the sphere has a horizontal tangent plane at the pole. One regular patch is enough to prove
+      that a tangent plane exists. For the cone, the three independent generator directions prove that
+      none exists.
     </p>
 
     <exercise xml:id="checkpoint-15-1-why-regularity-is-needed">
       <title>A coordinate defect or a sharp tip?</title>
-      <statement><p>Both the cone coordinates and the spherical coordinates have a zero
-      cross product at a collapsed edge. Why does this fact alone not decide whether
-      the image has a tangent plane? What additional argument distinguishes the cone?</p></statement>
-      <hint><p>Use the regular graph patch for the sphere and the three independent
-      generator directions for the cone.</p></hint>
+      <statement>
+        <p>
+          Each parametrization has a zero cross product at the given point. Decide whether the image
+          has a tangent plane there, and give a reason.
+        </p>
+        <p>
+          <ol>
+            <li><p><m>\mathbf r(u,v)=(u^3,v,0)</m> at <m>(u,v)=(0,0)</m></p></li>
+            <li><p>Spherical coordinates on a sphere, at the north pole</p></li>
+            <li><p><m>\mathbf r(s,\theta)=(s\cos\theta,s\sin\theta,2s)</m>, <m>s\ge0</m>, at <m>s=0</m></p></li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A zero cross product can come from an awkward parametrization or from the shape
+          itself. The question is about the set of points: does one plane fit it near the given
+          point?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Describe each image near the point in words or by an equation. A regular
+          parametrization of the same points proves that a tangent plane exists. Three linearly
+          independent directions in the surface, all starting at the point, prove that none
+          exists.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In the first part, let <m>s=u^3</m> and ask which values <m>s</m> takes. Near the pole
+          of the sphere, try <m>x</m> and <m>y</m> as parameters. In the third part, list the
+          directions in which the lines <m>\theta=0</m>, <m>\theta=\pi/2</m>, and
+          <m>\theta=\pi</m> leave the point.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          If you claim a tangent plane, draw two curves in the surface through the point and
+          confirm that their velocities lie in your plane. If you claim that there is none,
+          confirm that the determinant of your three directions is different from <m>0</m>.
+        </p>
+      </hint>
     </exercise>
 
     <p>
-      So a smooth regular patch is the surface version of a smooth curve with nonzero
-      velocity. It has a well-defined tangent plane and a normal direction.
-    </p>
-
-    <p>
-      To measure area, we also need the size of the cross product. The vector
-      <md>\mathbf r_u\times\mathbf r_v</md>
-      does two jobs at once: it points perpendicular to the surface, and its length measures
-      how much a tiny parameter rectangle has been stretched. That length is the next
-      piece of the story.
+      A smooth regular patch is the surface version of a smooth curve with nonzero velocity: it has a
+      well-defined tangent plane and a normal direction. The vector
+      <m>\mathbf r_u\times\mathbf r_v</m> also carries a second piece of information. Its direction is
+      perpendicular to the surface, and its length measures how much a tiny parameter rectangle has
+      been stretched. That length is what we need to measure area.
     </p>
   </subsection>
 </section>

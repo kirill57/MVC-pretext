@@ -5,15 +5,15 @@
 
   <introduction>
 <p>
-    A scalar field attaches one number to each point. A temperature field says,
-    <q>at this point, the temperature is <m>21^\circ\text{C}</m>.</q> A height field
-    says, <q>at this point, the height is <m>80</m> meters.</q>
+    A scalar field attaches one number to each point. A temperature map reads
+    <m>21^\circ\text{C}</m> at one point of a room, and a height map reads <m>80</m> meters
+    at one point of a hillside.
   </p>
 
   <p>
-    A vector field attaches an arrow to each point. A wind field says, <q>at this point,
-    the air is moving northeast at this speed.</q> A force field says, <q>at this point, a
-    particle would be pulled in this direction with this strength.</q>
+    A vector field attaches an arrow to each point. A wind map records the direction and
+    speed of the air at every point of a region. A force field records the direction and
+    strength of the pull that a particle would feel at every point.
   </p>
 
   </introduction>
@@ -22,11 +22,11 @@
     <title>A vector attached to every point</title>
 
     <p>
-      Picture a shallow circular fountain. Water swirls around the center. Put the center
-      at the origin, and suppose the horizontal velocity of the water at the point
-      <m>(x,y)</m> is
+      Picture a shallow circular fountain of radius <m>4</m> meters in which the water
+      swirls around the center. Put the center at the origin, and suppose the horizontal
+      velocity of the water at the point <m>(x,y)</m>, in meters per second, is
       <md>\mathbf V(x,y)=\frac14(-y,x).</md>
-      At a few points,
+      Four points on the rim show the pattern.
     </p>
 
     <table xml:id="c13s1-tab-fountain-values">
@@ -44,9 +44,13 @@
     </table>
 
     <p>
-      So water on the right side moves upward, water at the top moves left, water on the
-      left moves downward, and water at the bottom moves right. The arrows circle around
-      the origin.
+      Water on the right side moves upward, water at the top moves left, water on the left
+      moves downward, and water at the bottom moves right. The arrows circle
+      counterclockwise around the origin. Their lengths tell the speed. At distance
+      <m>r=\sqrt{x^2+y^2}</m> from the center,
+      <md>\|\mathbf V(x,y)\|=\frac14\sqrt{y^2+x^2}=\frac r4,</md>
+      so the water rests at the center and moves fastest, at <m>1</m> meter per second,
+      along the rim.
     </p>
 
     <figure xml:id="c13s1-fig-fountain-field">
@@ -75,27 +79,44 @@
     </figure>
 
     <p>
-      This picture gives a velocity at every point. If a tiny
-      floating leaf reaches the point <m>(2,3)</m>, the field tells the leaf what velocity
-      to have there:
+      The picture is a set of instructions, one for every point. A tiny floating leaf that
+      reaches the point <m>(2,3)</m> receives the velocity
       <md>\mathbf V(2,3)=\frac14(-3,2)=\left(-\frac34,\frac12\right).</md>
+      The field assigns this arrow to the point itself, and any leaf that arrives there
+      reads the same instruction.
     </p>
 
     <exercise xml:id="checkpoint-13-1-instruction-book">
-      <title>An instruction book, not a journey?</title>
+      <title>Read the instruction book</title>
       <statement>
         <p>
-          We said the picture of <m>\mathbf V</m> is <q>a whole instruction book</q> rather
-          than the path of one moving particle. What does it mean that the field assigns a
-          vector to a point like <m>(2,3)</m> even if no leaf ever floats there? Why might it
-          be misleading to read the arrows as if they trace out a single trajectory?
+          Two leaves float in the fountain, one at <m>(2,3)</m> and one at
+          <m>(-2,-3)</m>. Compare the velocities that the field gives them. Then find all
+          points of the fountain where the water moves at <m>\frac12</m> meter per second.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Think about how many points the domain has, and ask what the arrow at <m>(2,3)</m>
-          is promising: a velocity for <em>whatever</em> arrives there, not a record of where
-          anything has been.
+          The field turns a position into a velocity. Two features of a velocity can be
+          compared, its direction and its length, and here the length depends only on the
+          distance <m>r</m> from the center.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Substitute <m>(2,3)</m> and <m>(-2,-3)</m> into <m>\frac14(-y,x)</m> and watch the
+          signs. For the second question, set the speed <m>r/4</m> equal to <m>\frac12</m> and
+          describe all points that satisfy this equation.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Each velocity should have dot product <m>0</m> with the position of its leaf. For the
+          second question, pick one of your points that lies off the axes, compute
+          <m>\mathbf V</m> there, and find its length.
         </p>
       </hint>
     </exercise>
@@ -106,7 +127,7 @@
         <p>
           A <term>vector field</term> on a region <m>D</m> in the plane is a function
           <md>\mathbf F:D\subseteq\mathbb R^2\to\mathbb R^2.</md>
-          Usually we write
+          We usually write
           <md>\mathbf F(x,y)=(P(x,y),Q(x,y)).</md>
         </p>
         <p>
@@ -119,100 +140,131 @@
     </definition>
 
     <p>
-      The input is a point. The output is a vector. We draw the output vector with its
-      tail placed at the input point.
+      The input is a point and the output is a vector. We draw the output vector with its
+      tail at the input point.
     </p>
 
     <p>
-      The domain matters. The formula
+      Every vector field comes with a domain. The formula
       <md>\mathbf F(x,y)=\frac{1}{x^2+y^2}(-y,x)</md>
-      looks like a swirling field, but it is not defined at the origin. Its domain is
+      also describes a swirl, and it makes sense at every point except the origin. Its domain
+      is the punctured plane
       <md>\mathbb R^2\setminus\{(0,0)\}.</md>
-      That missing point will become important later, when we study conservative fields.
-      A tiny hole can change the behavior of every closed curve around it.
+      That one missing point plays a leading role in
+      <xref ref="sec-13-curl-tests-in-the-plane-and-in"/>, where it changes the line
+      integral around every closed curve that encircles it.
     </p>
   </subsection>
 
   <subsection xml:id="c13s1-subsec-velocity-force-gradient">
     <title>Velocity fields, force fields, and gradient fields</title>
 
-    <p>Vector fields appear in several different roles.</p>
-
     <p>
-      A <term>velocity field</term> tells how a fluid or moving crowd flows. The fountain
-      field
+      The same mathematical object plays several roles. A <term>velocity field</term> tells
+      how a fluid or a moving crowd flows. The fountain field
       <md>\mathbf V(x,y)=\frac14(-y,x)</md>
-      is a velocity field. It assigns a velocity vector to every point in the water.
+      is a velocity field, because it assigns a velocity to every point of the water.
     </p>
 
     <p>
       A <term>force field</term> tells what force would act on a particle placed at each
-      point. For example, a simplified gravitational field pointing toward the origin has
-      the form
+      point. The gravitational pull of a planet centered at the origin has the form
       <md>\mathbf G(x,y,z)=-\frac{k}{(x^2+y^2+z^2)^{3/2}}(x,y,z),</md>
       where <m>k\gt 0</m>. The vector <m>(x,y,z)</m> points away from the origin, so the
-      negative sign points back toward the origin. The denominator says the field weakens
-      with distance.
+      minus sign turns the force toward the origin. At distance <m>\rho</m> from the origin
+      the vector <m>(x,y,z)</m> has length <m>\rho</m>, so the force has size
+      <m>k\rho/\rho^3=k/\rho^2</m>. Doubling the distance divides the pull by four.
     </p>
 
     <p>
-      A <term>gradient field</term> comes from a scalar field. If
-      <md>f(x,y)</md>
-      is a differentiable scalar field, then
+      A <term>gradient field</term> comes from a scalar field. If <m>f(x,y)</m> is
+      differentiable, then
       <md>\nabla f(x,y)=\bigl(f_x(x,y),f_y(x,y)\bigr)</md>
-      is a vector field.
-    </p>
-
-    <p>
-      For example, let
-      <md>h(x,y)=100+4x+3y-x^2-y^2.</md>
-      This could be a simple height model for a hill. Its gradient field is
+      is a vector field. For example, let
+      <md>h(x,y)=100+4x+3y-x^2-y^2</md>
+      be the height of a hill. Its gradient field is
       <md>\nabla h(x,y)=(4-2x,\;3-2y).</md>
-      At the point <m>(1,1)</m>,
-      <md>\nabla h(1,1)=(2,1).</md>
-      A hiker standing there sees the steepest uphill direction pointing roughly east and
-      slightly north.
+      At the point <m>(1,1)</m> the arrow is <m>\nabla h(1,1)=(2,1)</m>, so a hiker standing
+      there climbs most steeply by walking two steps east for every step north. At the point
+      <m>\left(2,\frac32\right)</m> the arrow is the zero vector, and the hiker has reached
+      the summit.
     </p>
 
     <p>
       Recall from <xref ref="sec-9-the-gradient-and-level-sets"/> that gradients cross
-      level curves at right angles. A gradient field is tied to the contour map of the scalar field that produced it.
+      level curves at right angles and point toward larger values. A gradient field
+      therefore carries the contour map of the scalar field that produced it.
     </p>
 
     <exercise xml:id="checkpoint-13-1-gradient-knows-the-hill">
-      <title>Why is a gradient field special?</title>
+      <title>Which arrow belongs to the hill?</title>
       <statement>
         <p>
-          A force field or a wind field is just <q>an arrow at every point.</q> A gradient
-          field <m>\nabla f</m> is also an arrow at every point, yet we say it is <q>tied to
-          the contour map</q> of <m>f</m>. What extra information does a gradient field carry
-          that a generic vector field need not, and why does that matter when you look at its
-          arrows?
+          The contour lines of a hillside are the lines <m>x+2y=c</m>, and the height
+          increases as <m>c</m> increases. Which vector could be the gradient of the height
+          function at a point of this hillside?
         </p>
       </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>(2,-1)</m></p></statement>
+          <feedback><p>This arrow points along the contour line <m>x+2y=c</m>, because moving by <m>(2,-1)</m> changes <m>x+2y</m> by <m>2-2=0</m>. Walking this way keeps the height constant.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>(-1,-2)</m></p></statement>
+          <feedback><p>This arrow is perpendicular to the contour lines. It points toward smaller <m>c</m>, so it points straight downhill.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>(3,6)</m></p></statement>
+          <feedback><p>This arrow is a positive multiple of <m>(1,2)</m>, the normal direction of the lines <m>x+2y=c</m> that points toward larger <m>c</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>(2,1)</m></p></statement>
+          <feedback><p>The coefficients are exchanged. A normal vector of the line <m>x+2y=c</m> has the coefficients in the order <m>(1,2)</m>.</p></feedback>
+        </choice>
+      </choices>
       <hint>
+        <title>Idea</title>
         <p>
-          Recall that <m>\nabla f</m> points across level curves at right angles and toward
-          increasing <m>f</m>. Could you reconstruct something about the underlying surface
-          from its gradient arrows alone? Could you do that for an arbitrary field of arrows?
+          A gradient crosses the contour lines at right angles and points toward larger values.
+          Which directions are perpendicular to the line <m>x+2y=c</m>?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Find a step <m>(a,b)</m> along a contour line, that is, a step with <m>a+2b=0</m>.
+          Take its dot product with each arrow. For the arrows that pass, see whether
+          <m>x+2y</m> grows or falls when you move along the arrow.
         </p>
       </hint>
     </exercise>
 
     <example xml:id="c13s1-ex-not-gradient-field">
-      <title>A swirling field</title>
+      <title>A staircase that climbs forever</title>
       <statement>
         <p>
-          The swirling field
-          <md>\mathbf V(x,y)=(-y,x)</md>
-          has arrows tangent to circles centered at the origin. If it were the gradient of
-          some height function, its arrows would be perpendicular to that height function's
-          level curves. But these arrows go around in circles. They look more like rotation
-          than uphill motion.
+          The arrows of the swirling field
+          <md>\mathbf W(x,y)=(-y,x)</md>
+          are tangent to circles centered at the origin. Could this field be the gradient of
+          some height function <m>f</m>?
         </p>
         <p>
-          Later we will learn a test that detects this difference. Some fields are gradients
-          in disguise. Others carry genuine circulation.
+          Suppose it were, and walk once counterclockwise around the unit circle along
+          <m>\mathbf r(t)=(\cos t,\sin t)</m>. The velocity is
+          <m>\mathbf r'(t)=(-\sin t,\cos t)</m>, which equals the arrow
+          <m>\mathbf W(\mathbf r(t))</m>. By the chain rule along a curve, the height would
+          change at the rate
+          <md>\frac{d}{dt}f(\mathbf r(t))=\nabla f(\mathbf r(t))\cdot\mathbf r'(t)
+          =\|\mathbf r'(t)\|^2=1.</md>
+          The walker would climb steadily for the whole lap, gaining <m>2\pi</m> units of
+          height, and would then stand at the starting point, where the height is the one we
+          began with. A height function has one value at each point, so the swirling field is
+          not a gradient field.
+        </p>
+        <p>
+          <xref ref="sec-13-curl-tests-in-the-plane-and-in"/> turns this observation into a
+          quick test with derivatives.
         </p>
       </statement>
     </example>
@@ -222,11 +274,10 @@
     <title>Sketching vector fields</title>
 
     <p>
-      A vector field drawing cannot show every arrow. There are infinitely many points. A
-      sketch chooses representative points and draws enough arrows to reveal the pattern.
+      A sketch of a vector field shows a sample of its arrows, chosen so that the pattern
+      becomes visible. Four basic fields in the plane are the vocabulary for reading many
+      others.
     </p>
-
-    <p>Here are four basic fields in the plane.</p>
 
     <table xml:id="c13s1-tab-basic-fields">
       <title>Four basic vector fields in the plane.</title>
@@ -244,36 +295,34 @@
     </table>
 
     <p>
-      The length of an arrow matters, but only up to the scale of the drawing. If one arrow
-      is too long, it can hide the rest of the picture. It is common to shorten all arrows
-      while preserving their directions, or to draw only direction arrows. A sketch is meant
-      to show structure, not to be a measuring device.
+      Full-length arrows often run into one another and hide the pattern. It is common to
+      shorten all arrows by the same factor, or to draw every arrow with the same length so
+      that only directions are shown. State which convention you use, and read a sketch for
+      its structure: where the arrows turn, where they grow, and where they vanish.
     </p>
 
     <example xml:id="c13s1-ex-sketch-saddle-field">
       <title>Sketching a saddle-like field</title>
       <statement>
         <p>
-          Consider
-          <md>\mathbf F(x,y)=(x,-y).</md>
-          On the <m>x</m>-axis, where <m>y=0</m>,
-          <md>\mathbf F(x,0)=(x,0).</md>
-          So arrows point away from the origin along the <m>x</m>-axis.
+          To sketch
+          <md>\mathbf F(x,y)=(x,-y),</md>
+          begin with the axes, where one component vanishes. On the <m>x</m>-axis we have
+          <m>\mathbf F(x,0)=(x,0)</m>, so the arrows point away from the origin. On the
+          <m>y</m>-axis we have <m>\mathbf F(0,y)=(0,-y)</m>, so the arrows point toward the
+          origin.
         </p>
         <p>
-          On the <m>y</m>-axis, where <m>x=0</m>,
-          <md>\mathbf F(0,y)=(0,-y).</md>
-          So arrows point toward the origin along the <m>y</m>-axis.
-        </p>
-        <p>
-          This field pushes outward in one direction and inward in the perpendicular
-          direction. The origin is a saddle-type equilibrium: motion near it is attracted
-          from some directions and repelled in others.
+          Between the axes the two effects combine. At <m>(1,1)</m> the arrow is
+          <m>(1,-1)</m>, and at <m>(-1,1)</m> it is <m>(-1,-1)</m>. The field pushes outward
+          horizontally and inward vertically. The origin is a saddle-type equilibrium: motion
+          near it is attracted along one direction and repelled along the other, much as a
+          ball on a mountain pass can roll away on two sides.
         </p>
       </statement>
     </example>
 
-    <p>A few practical rules help when drawing a field.</p>
+    <p>The same steps work for most fields that you sketch by hand.</p>
 
     <table xml:id="c13s1-tab-drawing-steps">
       <title>Practical steps for sketching a vector field.</title>
@@ -291,35 +340,109 @@
     </table>
 
     <p>
-      The points where
-      <md>\mathbf F(\mathbf p)=\mathbf 0</md>
-      are called <term>equilibrium points</term>. If the field is a velocity field,
-      the constant curve at such a point satisfies the velocity equation. This observation
-      does not by itself prove that every solution starting there must remain there;
-      uniqueness requires additional hypotheses on the field.
+      The points where <m>\mathbf F(\mathbf p)=\mathbf 0</m> are called
+      <term>equilibrium points</term>. In a velocity field, a particle at an equilibrium
+      point can rest there forever, because its constant position has velocity
+      <m>\mathbf 0</m>, exactly as the field demands. When the components of the field are
+      <m>C^1</m>, resting is the only motion that starts at that point and obeys the field.
+      This uniqueness is a theorem about differential equations, and we quote it without
+      proof.
     </p>
+
+    <exercise xml:id="checkpoint-13-1-sketch-shear">
+      <title>Sketch a river current</title>
+      <statement>
+        <p>
+          Let <m>\mathbf F(x,y)=(y,0)</m>. Compute the arrows at <m>(0,1)</m>, <m>(3,1)</m>,
+          <m>(0,2)</m>, <m>(0,-1)</m>, and <m>(3,0)</m>, and sketch the field. Find all of its
+          equilibrium points.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The formula <m>(y,0)</m> uses only one of the two coordinates. Points that share this
+          coordinate receive the same arrow.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The second component is always <m>0</m>, so every arrow is horizontal. Substitute the
+          five points, and let the sign and size of <m>y</m> tell you which way each arrow
+          points and how long it is.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          At an equilibrium point both components of <m>(y,0)</m> are zero. The second one
+          always is, so write down the condition from the first one and ask which points of the
+          plane satisfy it.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Slide your whole sketch <m>3</m> units to the right. Every arrow and every equilibrium
+          point should land on an arrow or an equilibrium point of the same field.
+        </p>
+      </hint>
+    </exercise>
+
+    <aside xml:id="c13s1-connection-hairy-ball">
+      <title>Connection: somewhere on Earth the wind is still</title>
+      <p>
+        Attach to every point of the Earth's surface the horizontal wind at that point. This
+        is a vector field on a sphere, and each arrow is tangent to the sphere. Try to design
+        a wind that blows at every point.
+      </p>
+      <p>
+        A natural first attempt sends the air due east everywhere:
+        <md>\mathbf W(x,y,z)=(-y,x,0).</md>
+        The arrow is tangent to the sphere because
+        <m>(x,y,z)\cdot(-y,x,0)=0</m>. Its length is <m>\sqrt{x^2+y^2}</m>, which is
+        positive everywhere except at the two poles, where the wind stops. Rescaling the arrows to length
+        <m>1</m> leaves the poles as trouble spots. Walk around the North Pole on a tiny
+        circle and the direction <q>east</q> makes a full turn, so there is no way to choose
+        an arrow at the pole that fits continuously with its neighbors.
+      </p>
+      <p>
+        Every other attempt meets the same fate. A theorem of topology, which we quote
+        without proof, says that <em>every continuous tangent vector field on a sphere is
+        zero at some point</em>. It is known as the hairy ball theorem, because it also says
+        that hair combed flat on a ball must leave a tuft or a bald spot. If we treat the
+        wind as continuous, then at each moment some place on Earth has horizontal wind speed
+        exactly zero.
+      </p>
+      <p>
+        A doughnut is different. Take a circle of radius <m>a</m> whose center lies at
+        distance <m>R\gt a</m> from the <m>z</m>-axis, and rotate it around that axis to make
+        a torus. The same field <m>\mathbf W</m> is tangent to the torus, because it points
+        along the rotation that made the surface. Every point of the torus has
+        <m>\sqrt{x^2+y^2}\ge R-a\gt0</m>, so this wind blows everywhere. The calm point is
+        forced by the shape of the sphere rather than by any law of weather, and
+        <xref ref="c17s5-connection-number-two" text="title"/> explains how to count such
+        points.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c13s1-subsec-flow-lines">
     <title>Flow lines and qualitative behavior</title>
 
     <p>
-      A vector field tells a moving particle what velocity it should have at each point. A
-      path that obeys the field is called a flow line.
-    </p>
-
-    <p>
-      For the fountain field
-      <md>\mathbf V(x,y)=(-y,x),</md>
-      the circle
-      <md>\mathbf r(t)=(R\cos t,R\sin t)</md>
-      is a flow line. Its velocity is
-      <md>\mathbf r'(t)=(-R\sin t,R\cos t).</md>
-      But
-      <md>\mathbf V(\mathbf r(t))=\mathbf V(R\cos t,R\sin t)=(-R\sin t,R\cos t).</md>
-      So
-      <md>\mathbf r'(t)=\mathbf V(\mathbf r(t)).</md>
-      The particle follows the arrows exactly.
+      Release a leaf in the fountain at distance <m>R</m> from the center. The field
+      <md>\mathbf V(x,y)=\frac14(-y,x)</md>
+      tells the leaf its velocity at every point it visits. What path does the leaf follow?
+      The arrows are tangent to circles, so we try a circle of radius <m>R</m> traversed at
+      the speed <m>R/4</m> that the field prescribes there:
+      <md>\mathbf r(t)=\left(R\cos\frac t4,\;R\sin\frac t4\right).</md>
+      Its velocity is
+      <md>\mathbf r'(t)=\frac14\left(-R\sin\frac t4,\;R\cos\frac t4\right),</md>
+      and the arrow assigned by the field at the leaf's position is
+      <md>\mathbf V(\mathbf r(t))=\frac14\left(-R\sin\frac t4,\;R\cos\frac t4\right).</md>
+      The two vectors agree at every instant, so the leaf obeys the field.
     </p>
 
     <definition xml:id="c13s1-def-flow-line">
@@ -327,8 +450,7 @@
       <statement>
         <p>
           Let <m>\mathbf F</m> be a vector field. A differentiable curve
-          <md>\mathbf r(t)</md>
-          is called a <term>flow line</term> of <m>\mathbf F</m> if
+          <m>\mathbf r(t)</m> is called a <term>flow line</term> of <m>\mathbf F</m> if
           <md>\boxed{\mathbf r'(t)=\mathbf F(\mathbf r(t))}</md>
           for every <m>t</m> in its interval of definition.
         </p>
@@ -336,28 +458,90 @@
     </definition>
 
     <p>
-      The equation
-      <md>\mathbf r'(t)=\mathbf F(\mathbf r(t))</md>
-      says that the curve's velocity at each moment equals the arrow assigned by the field
-      at the curve's current position.
+      The two sides of the equation come from different sources. The left side is read from
+      the motion. The right side is read from the field, at the point where the particle is
+      at that instant. As the particle moves, it reads a new arrow at each new position.
+    </p>
+
+    <p>
+      For the unscaled swirl <m>\mathbf W(x,y)=(-y,x)</m>, which turns four times as fast,
+      the circle <m>\mathbf r(t)=(R\cos t,R\sin t)</m> is a flow line:
+      <md>\mathbf r'(t)=(-R\sin t,R\cos t)=\mathbf W(\mathbf r(t)).</md>
+      This field will be our test case throughout the chapter.
     </p>
 
     <exercise xml:id="checkpoint-13-1-flow-line-meaning">
-      <title>What does the flow-line equation really say?</title>
+      <title>Right road, wrong speed</title>
       <statement>
         <p>
-          The definition asks that <m>\mathbf r'(t)=\mathbf F(\mathbf r(t))</m> at every
-          instant. In plain words, why does this single equation force the curve to <q>obey
-          the field</q>? And why does it matter that the right-hand side is evaluated at the
-          curve's <em>current</em> position <m>\mathbf r(t)</m> rather than at some fixed point?
+          A student claims that <m>\mathbf r(t)=(\cos 2t,\sin 2t)</m> is a flow line of
+          <m>\mathbf W(x,y)=(-y,x)</m>, because it travels counterclockwise around the unit
+          circle and the arrows of <m>\mathbf W</m> are tangent to that circle. Compute both
+          sides of the flow-line equation. Then repair the claim in two ways: change the
+          path, or change the field.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Imagine reading the field like a set of directions handed to you wherever you happen
-          to stand. If you stepped off the path even slightly, the instruction you receive
-          would change. Along a proposed flow line, compare its instantaneous velocity with
-          the arrow assigned by the field at that same point.
+          A flow line satisfies <m>\mathbf r'(t)=\mathbf W(\mathbf r(t))</m> at every moment.
+          This is an equation between two vectors, so what must agree besides the direction?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\mathbf r'(t)</m> with the chain rule. Then substitute <m>x=\cos2t</m>,
+          <m>y=\sin2t</m> into <m>(-y,x)</m>, and compare the lengths of the two vectors.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The two lengths have a constant ratio. You can change the rate at which the path runs
+          around the circle, or you can multiply every arrow of the field by a constant.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Put each repaired pair into the flow-line equation. The two sides should be the same
+          vector for every <m>t</m>, and each repaired path should still go counterclockwise
+          around the unit circle.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-13-1-fountain-lap">
+      <title>Which leaf finishes first?</title>
+      <statement>
+        <p>
+          One leaf starts at <m>(2,0)</m> in the fountain and another starts at
+          <m>(4,0)</m>. Predict which one completes a lap first. Then compute both lap times
+          from the flow lines
+          <m>\left(R\cos\frac t4,R\sin\frac t4\right)</m>.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A lap time depends on the length of the lap and on the speed. The outer leaf has
+          farther to go. How does its speed compare with the speed of the inner leaf?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          On the flow line the leaf has polar angle <m>t/4</m> at time <m>t</m>. A lap is
+          complete when this angle has grown by <m>2\pi</m>. Do this for <m>R=2</m> and for
+          <m>R=4</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Compute each lap time a second way: divide the circumference of the leaf's circle by
+          the speed <m>R/4</m> of the water there.
         </p>
       </hint>
     </exercise>
@@ -366,49 +550,53 @@
       <title>Flow lines of a radial field</title>
       <statement>
         <p>
-          Let
-          <md>\mathbf F(x,y)=(x,y).</md>
-          If a particle starts at
-          <md>\mathbf r(0)=(a,b),</md>
-          then
+          In the field <m>\mathbf F(x,y)=(x,y)</m> every arrow equals the position vector of
+          its tail. A particle that starts at <m>\mathbf r(0)=(a,b)</m> must therefore have
+          velocity equal to its position, and the exponential function is the function that
+          equals its own derivative. We try
           <md>\mathbf r(t)=(ae^t,be^t)</md>
-          is a flow line, because
+          and check:
           <md>\mathbf r'(t)=(ae^t,be^t)=\mathbf r(t)=\mathbf F(\mathbf r(t)).</md>
-          The particle moves along the ray through <m>(a,b)</m>, away from the origin. The
-          origin is an equilibrium point, but nearby points are pushed outward.
+        </p>
+        <p>
+          The particle moves along the ray through <m>(a,b)</m>, away from the origin, and its
+          distance from the origin is multiplied by <m>e</m> in each unit of time. The origin is
+          an equilibrium point, and every point near it is carried outward.
         </p>
       </statement>
     </example>
 
     <example xml:id="c13s1-ex-flow-lines-saddle">
-      <title>Flow lines of a saddle field</title>
+      <title>Flow lines of a saddle field are hyperbolas</title>
       <statement>
         <p>
           For
           <md>\mathbf F(x,y)=(x,-y),</md>
-          a flow line through <m>(a,b)</m> is
-          <md>\mathbf r(t)=(ae^t,be^{-t}).</md>
-          Then
+          the first coordinate should grow at a rate equal to itself and the second should
+          decay at a rate equal to itself. The flow line through <m>(a,b)</m> is
+          <md>\mathbf r(t)=(ae^t,be^{-t}),</md>
+          because
           <md>\mathbf r'(t)=(ae^t,-be^{-t})=\mathbf F(ae^t,be^{-t}).</md>
-          If <m>ab\ne0</m>, the product of the coordinates along the flow is
+          Multiply the coordinates to find the shape of the path:
           <md>x(t)y(t)=ae^t\cdot be^{-t}=ab.</md>
-          So the flow lines lie on hyperbolas
-          <md>xy=\text{constant}.</md>
+          If <m>ab\ne0</m>, the particle stays on one branch of the hyperbola
+          <m>xy=ab</m>. It slides in along the vertical direction, turns near the origin, and
+          leaves along the horizontal direction. If <m>ab=0</m>, the particle starts on an axis
+          and stays on it.
         </p>
       </statement>
     </example>
 
     <p>
-      A vector field drawing is therefore a prediction device. It tells us where motion is
-      fast or slow, where it turns, where it settles, and where it circulates.
+      A vector field drawing is therefore a prediction device. It shows where motion is fast
+      or slow, where it turns, where it settles, and where it circulates.
     </p>
 
     <p>
-      But motion is only one thing we can do with a curve. A curve can also carry material.
-      A wire can have density. A trail can have snow depth. A cable can have temperature.
-      Those scalar quantities can be added along a path. Before
-      we let vector fields do work, we need the simpler integral that adds scalar quantities
-      along curves.
+      Motion is one use of a curve. A curve can also carry material: a wire has density, a
+      trail has snow depth, a cable has temperature. Those scalar quantities can be added up
+      along a path. The next section builds that integral first, and the section after it
+      lets vector fields do work.
     </p>
   </subsection>
 </section>

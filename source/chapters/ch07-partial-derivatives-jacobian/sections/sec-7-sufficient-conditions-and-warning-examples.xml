@@ -1,21 +1,19 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Converted from multivariable_calculus/chapters/ch07-partial-derivatives-jacobian.tex, Section 6.
      Status: CONVERTED. --><section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec-7-sufficient-conditions-and-warning-examples">
-  <title>Sufficient conditions and warning examples</title>
+  <title>Sufficient conditions and test cases</title>
 
   <introduction>
-<p>
-    The Jacobian matrix in <xref ref="sec-7-the-jacobian-matrix"/> was built from partial
-    derivatives. That is natural, but it hides a danger. Partial derivatives are measured along
-    coordinate slices. The total derivative must work for every small displacement at once.
-  </p>
-
-  <p>So we need a test that says when the slices fit together.</p>
-
+    <p>
+      The Jacobian matrix in <xref ref="sec-7-the-jacobian-matrix"/> was built from partial
+      derivatives, which are measured along coordinate slices. The total derivative must work for
+      every small displacement at once. This section gives a quick test that tells when the slices
+      fit together, and then studies four functions that show exactly what the test promises.
+    </p>
   </introduction>
 
   <subsection xml:id="c7s6-subsec-a-safe-example-first">
-    <title>A safe example first</title>
+    <title>When the partial derivatives vary continuously</title>
 
     <p>
       Return to the rubber sheet map
@@ -24,15 +22,10 @@
       <md>F_{1x}=1+\frac15y,\qquad F_{1y}=\frac15x,</md>
       and
       <md>F_{2x}=\frac15x,\qquad F_{2y}=1.</md>
-      These are polynomial functions. They are continuous everywhere.
+      These are polynomials, so they are continuous everywhere. A nearby point has nearby
+      coordinate slopes, and the local linear model changes gradually from point to point. In
+      this situation the Jacobian matrix is the total derivative.
     </p>
-
-    <p>
-      A nearby point has nearby coordinate slopes, so the local linear model varies
-      continuously from point to point.
-    </p>
-
-    <p>This is the good situation. In it, the Jacobian matrix is the total derivative.</p>
 
     <theorem xml:id="c7s6-thm-continuous-partials-imply-differentiability">
       <title>Continuous partial derivatives imply differentiability</title>
@@ -90,7 +83,9 @@
       </proof>
     </theorem>
 
-    <p>The same test works in any finite number of variables and for vector-valued maps.</p>
+    <p>
+      The same test works in any finite number of variables and for vector-valued maps.
+    </p>
 
     <theorem xml:id="c7s6-thm-jacobian-test-for-differentiability">
       <title>Jacobian test for differentiability</title>
@@ -110,254 +105,381 @@
     </theorem>
 
     <p>
-      The proof is just the scalar theorem applied to each component. The component errors are
-      each smaller than first order, so the vector error is also smaller than first order.
+      To prove this version, apply the scalar argument to each component, changing one coordinate
+      at a time. Every component of the error is then smaller than first order, so the error
+      vector is smaller than first order as well.
     </p>
 
     <p>
-      This theorem is one of the most useful tests in the course. For polynomials, trigonometric
-      functions, exponentials, logarithms on their domains, and rational functions away from zero
-      denominators, the partial derivatives are continuous. In those settings, the Jacobian
-      matrix really is the derivative.
+      This theorem settles most questions about differentiability at a glance. Polynomials,
+      trigonometric functions, exponentials, logarithms on their domains, and rational functions
+      away from zero denominators all have continuous partial derivatives. For functions built
+      from these pieces, the Jacobian matrix is the derivative.
     </p>
 
-    <p>Now come the warnings.</p>
+    <example xml:id="c7s6-ex-cone">
+      <title>A cone passes the test everywhere except at its tip</title>
+      <statement>
+        <p>
+          The graph of <m>f(x,y)=\sqrt{x^2+y^2}</m> is a cone with its tip at the origin. Where
+          is <m>f</m> differentiable?
+        </p>
+        <p>
+          Away from the origin,
+          <md>f_x=\frac{x}{\sqrt{x^2+y^2}}, \qquad f_y=\frac{y}{\sqrt{x^2+y^2}}.</md>
+          Both are quotients of continuous functions with a positive denominator, so they are
+          continuous near every point <m>(a,b)\ne(0,0)</m>. The theorem says that <m>f</m> is
+          differentiable at all of these points. The gradient is a unit vector that points
+          directly away from the origin: the cone rises at slope <m>1</m>, straight outward.
+        </p>
+        <p>
+          At the origin the test is silent, so we return to the definition of the partial
+          derivative:
+          <md>\frac{f(h,0)-f(0,0)}{h}=\frac{|h|}{h},</md>
+          which is <m>1</m> for <m>h\gt0</m> and <m>-1</m> for <m>h\lt0</m>. The limit does not
+          exist, so <m>f_x(0,0)</m> does not exist. A differentiable function has partial
+          derivatives, so <m>f</m> is not differentiable at the tip.
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-7-6-where-the-test-applies">
+      <title>Where does the test give its guarantee?</title>
+      <statement>
+        <p>
+          For each function, describe the set of points where the theorem guarantees
+          differentiability:
+          <md>\text{(a)}\ e^x\cos(xy), \qquad \text{(b)}\ \ln(x^2+y^2), \qquad \text{(c)}\ \sqrt{x-y}.</md>
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The theorem has three conditions on a point: it is an interior point of the domain,
+          the partial derivatives exist in a disk around it, and they are continuous at the
+          point.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          For each function, describe first where the formula makes sense. Then compute both
+          partial derivatives and find where these new formulas are defined and continuous.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In (b), both partial derivatives have the denominator <m>x^2+y^2</m>. In (c),
+          differentiating moves the square root into the denominator. What happens to the
+          function and to its partials on the line <m>x=y</m>?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          For each set, choose one point inside and picture a small disk around it that stays in
+          the set. If your set leaves out some points of the plane, choose one of them and name
+          the condition that fails there.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c7s6-subsec-sufficient-not-necessary">
-    <title>Continuous partials are sufficient, not necessary</title>
+    <title>Differentiable with a discontinuous partial derivative</title>
 
     <p>
-      The theorem gives a reliable test. A function can be
-      differentiable even when its partial derivatives are not continuous.
-    </p>
-
-    <p>
-      Define
+      The theorem says that continuous partial derivatives are enough. Are they required? The
+      following function answers the question. Define
       <md>f(x,y)=\begin{cases}x^2\sin\left(\dfrac1x\right), &amp; x\ne0,\\[2mm]0, &amp; x=0.\end{cases}</md>
-      This function does not depend on <m>y</m>. At the origin,
+      The value depends on <m>x</m> alone. The graph is a ribbon that oscillates faster and
+      faster near <m>x=0</m> while staying between <m>-x^2</m> and <m>x^2</m>. At the origin,
       <md>f_x(0,0)=\lim_{h\to0}\frac{h^2\sin(1/h)-0}{h}=\lim_{h\to0}h\sin(1/h)=0,</md>
-      and
-      <md>f_y(0,0)=0.</md>
-      So the candidate total derivative at the origin is the zero linear function.
+      and <m>f_y(0,0)=0</m>. So the candidate for the total derivative is the zero linear
+      function.
     </p>
 
     <p>
-      To check differentiability, estimate the error:
-      <md>|f(x,y)|=\left|x^2\sin\left(\frac1x\right)\right|\le x^2</md>
-      when <m>x\ne0</m>, and the same inequality is true when <m>x=0</m>. Since
-      <md>x^2\le x^2+y^2,</md>
-      we get
+      To check differentiability, estimate the error of the candidate. For <m>x\ne0</m>,
+      <md>|f(x,y)|=\left|x^2\sin\left(\frac1x\right)\right|\le x^2\le x^2+y^2,</md>
+      and the same bound holds when <m>x=0</m>. Dividing by the step length gives
       <md>\frac{|f(x,y)-0|}{\sqrt{x^2+y^2}}\le\sqrt{x^2+y^2}\to0.</md>
       Therefore <m>f</m> is differentiable at the origin.
     </p>
 
     <p>
-      But <m>f_x</m> is not continuous at the origin. For <m>x\ne0</m>,
+      Now look at the partial derivative nearby. For <m>x\ne0</m>,
       <md>f_x(x,y)=2x\sin\left(\frac1x\right)-\cos\left(\frac1x\right).</md>
-      The term
-      <md>\cos\left(\frac1x\right)</md>
-      oscillates as <m>x\to0</m>. So <m>f_x(x,y)</m> does not approach <m>f_x(0,0)=0</m>.
+      The first term tends to zero, while <m>\cos\left(\frac1x\right)</m> keeps oscillating
+      between <m>-1</m> and <m>1</m> as <m>x\to0</m>. So <m>f_x(x,y)</m> has no limit at the
+      origin, and <m>f_x</m> is not continuous there.
     </p>
 
-    <p>The moral is one-way:</p>
-
     <p>
-      <md>\text{continuous partial derivatives guarantee differentiability,}</md>
-      but
-      <md>\text{differentiability does not require continuous partial derivatives.}</md>
-    </p><exercise xml:id="checkpoint-7-6-sufficient-vs-necessary">
-      <title>Sufficient or necessary?</title>
+      The implication runs in one direction:
+      <md>\text{continuous partial derivatives}\quad\Longrightarrow\quad\text{differentiable}.</md>
+      Continuous partials are a <em>sufficient</em> condition: whenever they hold,
+      differentiability follows. They are not a <em>necessary</em> condition, because this
+      function is differentiable without them. When the test fails, go back to the definition and
+      examine the error directly.
+    </p>
+
+    <exercise xml:id="checkpoint-7-6-sufficient-vs-necessary">
+      <title>The test fails. What now?</title>
       <statement>
         <p>
-          The continuous-partials test is a <em>sufficient</em> condition for differentiability,
-          not a <em>necessary</em> one. In your own words, what is the difference between a
-          sufficient condition and a necessary condition, and why does that distinction matter
-          when you fail the test? If a function's partial derivatives turn out <em>not</em> to be
-          continuous at a point, what may you conclude about differentiability there?
+          A function <m>f(x,y)</m> has partial derivatives at every point of a disk around
+          <m>\mathbf p</m>, and you find that <m>f_x</m> is not continuous at <m>\mathbf p</m>.
+          What can you conclude about differentiability at <m>\mathbf p</m>?
         </p>
       </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>f</m> is not differentiable at <m>\mathbf p</m>.</p></statement>
+          <feedback><p>This reverses the arrow of the theorem. The function <m>x^2\sin\left(\frac1x\right)</m> is differentiable at the origin, although its <m>x</m>-derivative is discontinuous there.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>f</m> is differentiable at <m>\mathbf p</m>, because both partial derivatives exist near <m>\mathbf p</m>.</p></statement>
+          <feedback><p>Existence is weaker than differentiability. The function <m>\frac{x^2y}{x^2+y^2}</m>, extended by <m>0</m> at the origin, has partial derivatives everywhere and fails to be differentiable at the origin.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Either answer is possible, so the error in the definition has to be examined.</p></statement>
+          <feedback><p>A sufficient condition gives a guarantee when it holds. When it fails, it leaves the question open.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>f</m> is not continuous at <m>\mathbf p</m>.</p></statement>
+          <feedback><p>The discontinuity belongs to <m>f_x</m>, a different function from <m>f</m>. In the example above, <m>f</m> is continuous everywhere.</p></feedback>
+        </choice>
+      </choices>
       <hint>
+        <title>Idea</title>
         <p>
-          A sufficient condition is enough to guarantee the conclusion; a necessary condition is
-          one the conclusion cannot do without. Try filling in the implication arrow:
-          <m>\text{continuous partials} \Rightarrow \text{differentiable}</m>. Does the arrow run
-          the other way too? Think about what the <m>x^2\sin(1/x)</m> example just showed you.
+          The theorem has the form <q>if A, then B</q>, where A says that the partial
+          derivatives are continuous and B says that <m>f</m> is differentiable. What does such
+          a statement tell you when A is false?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Test each choice on two functions of this chapter, <m>x^2\sin\left(\frac1x\right)</m>
+          and <m>\frac{x^2y}{x^2+y^2}</m>, both extended by <m>0</m>. For both, <m>f_x</m> is
+          discontinuous at the origin. A valid conclusion must fit both of them.
         </p>
       </hint>
     </exercise>
   </subsection>
 
   <subsection xml:id="c7s6-subsec-partials-without-continuity">
-    <title>Partial derivatives can exist without continuity</title>
+    <title>Partial derivatives at a point of discontinuity</title>
 
     <p>
-      A sharper warning comes from the function
-      <md>S(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2}, &amp; (x,y)\ne(0,0),\\[2mm]0, &amp; (x,y)=(0,0).\end{cases}</md>
-      We met this kind of example when studying limits. Along the <m>x</m>-axis,
-      <md>S(x,0)=0.</md>
-      Along the <m>y</m>-axis,
-      <md>S(0,y)=0.</md>
-      Therefore
+      Now weaken the hypothesis and ask only that the partial derivatives exist at the point. The
+      function
+      <md>S(x,y)=\begin{cases}\dfrac{xy}{x^2+y^2}, &amp; (x,y)\ne(0,0),\\[2mm]0, &amp; (x,y)=(0,0)\end{cases}</md>
+      from <xref ref="c7s1-subsec-warning-coordinate-slopes" text="title"/> shows how little this
+      says. It vanishes on both axes, <m>S(x,0)=0</m> and <m>S(0,y)=0</m>, so
       <md>S_x(0,0)=0,\qquad S_y(0,0)=0.</md>
-      Both partial derivatives exist at the origin.
-    </p>
-
-    <p>
-      But <m>S</m> is not continuous at the origin. Along the diagonal <m>y=x</m>,
+      Along the diagonal <m>y=x</m>, however,
       <md>S(x,x)=\frac{x^2}{2x^2}=\frac12</md>
-      for <m>x\ne0</m>. Along the <m>x</m>-axis,
-      <md>S(x,0)=0.</md>
-      The function does not settle down to one value near the origin.
+      for every <m>x\ne0</m>. Two approaches to the origin give the values <m>0</m> and
+      <m>\frac12</m>, so <m>S</m> is not continuous at the origin, although both partial
+      derivatives exist there.
     </p>
 
     <p>
-      Differentiability implies continuity: the linear part satisfies
+      Differentiability is stronger: it implies continuity. In the definition, the linear part
+      satisfies
       <m>|Df(\mathbf p)(\mathbf h)|\le\|\nabla f(\mathbf p)\|\,\|\mathbf h\|</m>
-      by Cauchy<ndash/>Schwarz, and both it and the remainder tend to zero with <m>\mathbf h</m>.
-      Therefore <m>S</m> cannot be differentiable at the
-      origin.
+      by the Cauchy-Schwarz inequality, so both it and the remainder tend to zero with
+      <m>\mathbf h</m>, and <m>f(\mathbf p+\mathbf h)\to f(\mathbf p)</m>. Therefore <m>S</m>
+      cannot be differentiable at the origin.
     </p>
 
-    <p>
-      So partial derivatives at a point do not even guarantee continuity. They only check two
-      coordinate slices.
-    </p>
-  </subsection>
-
-  <subsection xml:id="c7s6-subsec-partials-without-differentiability">
-    <title>Partial derivatives can exist without differentiability</title>
-
-    <p>
-      The previous example failed because the function was not continuous. The next one is more
-      subtle: the function is continuous, and the partial derivatives exist, but the total
-      derivative still fails.
-    </p>
-
-    <p>
-      Define
-      <md>G(x,y)=\begin{cases}\dfrac{x^2y}{x^2+y^2}, &amp; (x,y)\ne(0,0),\\[2mm]0, &amp; (x,y)=(0,0).\end{cases}</md>
-      First, <m>G</m> is continuous at the origin. For <m>(x,y)\ne(0,0)</m>,
-      <md>|G(x,y)|=\frac{|x|^2|y|}{x^2+y^2}\le|y|.</md>
-      Since
-      <md>|y|\le\sqrt{x^2+y^2},</md>
-      we get
-      <md>|G(x,y)|\to0</md>
-      as <m>(x,y)\to(0,0)</m>. Thus
-      <md>G(x,y)\to G(0,0).</md>
-    </p>
-
-    <p>
-      Now compute the partial derivatives at the origin. Along the <m>x</m>-axis,
-      <md>G(h,0)=0,</md>
-      so
-      <md>G_x(0,0)=\lim_{h\to0}\frac{G(h,0)-G(0,0)}{h}=0.</md>
-      Along the <m>y</m>-axis,
-      <md>G(0,h)=0,</md>
-      so
-      <md>G_y(0,0)=0.</md>
-      If <m>G</m> were differentiable at the origin, its total derivative would have to be
-      <md>DG(0,0)(\Delta x,\Delta y)=0.</md>
-      The tangent plane formula would predict
-      <md>z=0.</md>
-    </p>
-
-    <p>
-      Now test the diagonal path
-      <md>y=x.</md>
-      For <m>x\ne0</m>,
-      <md>G(x,x)=\frac{x^3}{2x^2}=\frac{x}{2}.</md>
-      The proposed linear approximation is <m>0</m>, so the error along this path is
-      <md>R(x,x)=\frac{x}{2}.</md>
-      The input step length is
-      <md>\sqrt{x^2+x^2}=\sqrt2\,|x|.</md>
-      Therefore
-      <md>\frac{|R(x,x)|}{\sqrt{x^2+x^2}}=\frac{|x|/2}{\sqrt2\,|x|}=\frac1{2\sqrt2}.</md>
-      This does not approach <m>0</m>.
-    </p>
-
-    <p>So <m>G</m> is not differentiable at the origin.</p>
-
-    <exercise xml:id="checkpoint-7-6-partials-without-differentiability">
-      <title>Both partials exist, yet no derivative?</title>
+    <exercise xml:id="checkpoint-7-6-change-the-value">
+      <title>Can a new value at the origin repair it?</title>
       <statement>
         <p>
-          For this <m>G</m>, both partial derivatives exist at the origin, yet the function is not
-          differentiable there. How can that happen? What does each partial derivative actually
-          measure, and what does it miss? Explain why knowing the behavior along the two coordinate
-          axes is not enough to pin down the behavior in every direction at once.
+          Suppose we redefine <m>S(0,0)=\frac12</m>, to match the diagonal, and keep all other
+          values. Is the new function continuous at the origin? Does its <m>x</m>-partial
+          derivative at the origin exist?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          A partial derivative only watches the function along one coordinate slice, where the
-          other variable is held fixed. Differentiability is a stronger demand: a single linear map
-          must approximate the change for <em>every</em> small displacement. Look at what the
-          diagonal path <m>y=x</m> did that the axes could not see.
+          Continuity compares the value at the origin with the values at all nearby points. The
+          <m>x</m>-partial derivative compares it with the values on the <m>x</m>-axis alone.
+          The new value enters both comparisons.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          What are the values of <m>S</m> on the <m>x</m>-axis near the origin, and how do they
+          compare with <m>\frac12</m>? For the partial derivative, write the difference quotient
+          <m>\frac{S(h,0)-S(0,0)}{h}</m> with the new value.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Evaluate your difference quotient at <m>h=0.1</m>, <m>h=0.01</m>, and <m>h=-0.01</m>.
+          Do these numbers settle down to one value? Your answer about the partial derivative
+          should agree with what you see.
         </p>
       </hint>
     </exercise>
+  </subsection>
+
+  <subsection xml:id="c7s6-subsec-partials-without-differentiability">
+    <title>Continuous, with partial derivatives, and still not differentiable</title>
 
     <p>
-      The function is continuous. The two coordinate partial derivatives exist. But no linear
-      approximation works in all small directions at once.
+      The function <m>S</m> fails because it is discontinuous. Perhaps continuity together with
+      partial derivatives is enough? Test the idea on
+      <md>G(x,y)=\begin{cases}\dfrac{x^2y}{x^2+y^2}, &amp; (x,y)\ne(0,0),\\[2mm]0, &amp; (x,y)=(0,0).\end{cases}</md>
+      This function is continuous at the origin. For <m>(x,y)\ne(0,0)</m>,
+      <md>|G(x,y)|=\frac{|x|^2|y|}{x^2+y^2}\le|y|\le\sqrt{x^2+y^2},</md>
+      so <m>G(x,y)\to0=G(0,0)</m> as <m>(x,y)\to(0,0)</m>.
     </p>
+
+    <p>
+      The partial derivatives at the origin exist. The function vanishes on both axes, so
+      <md>G_x(0,0)=\lim_{h\to0}\frac{G(h,0)-G(0,0)}{h}=0</md>
+      and, in the same way, <m>G_y(0,0)=0</m>. If <m>G</m> were differentiable at the origin, its
+      total derivative would have to be
+      <md>DG(0,0)(\Delta x,\Delta y)=0.</md>
+    </p>
+
+    <p>
+      Test this candidate along the diagonal <m>y=x</m>. For <m>x\ne0</m>,
+      <md>G(x,x)=\frac{x^3}{2x^2}=\frac{x}{2},</md>
+      so the error is <m>R(x,x)=\frac{x}{2}</m>, while the step length is
+      <m>\sqrt{x^2+x^2}=\sqrt2\,|x|</m>. Therefore
+      <md>\frac{|R(x,x)|}{\sqrt{x^2+x^2}}=\frac{|x|/2}{\sqrt2\,|x|}=\frac1{2\sqrt2}.</md>
+      The quotient stays constant as the step shrinks, so <m>G</m> is not differentiable at the
+      origin. The function is continuous, both partial derivatives exist, and still the only
+      possible linear approximation leaves an error of the same order as the step.
+    </p>
+
+    <exercise xml:id="checkpoint-7-6-partials-without-differentiability">
+      <title>Run the three tests</title>
+      <statement>
+        <p>
+          Let <m>f(x,y)=\sqrt{|xy|}</m>. At the origin, decide whether <m>f</m> is continuous,
+          whether both partial derivatives exist, and whether <m>f</m> is differentiable.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each of the three questions has its own tool: a bound that covers all nearby points,
+          the values on the two axes, and the error of the only possible linear function
+          compared with the step.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Let <m>r=\sqrt{x^2+y^2}</m>. Both <m>|x|</m> and <m>|y|</m> are at most <m>r</m>,
+          which gives a bound for <m>\sqrt{|xy|}</m>. For the partial derivatives, look at
+          <m>f(h,0)</m> and <m>f(0,h)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Use the two partial derivatives as the coefficients of the candidate linear function.
+          Then measure its error along <m>y=x</m>: find <m>f(x,x)</m> and divide by the step
+          length <m>\sqrt2\,|x|</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Compute the quotient of error and step length at <m>(0.1,0.1)</m> and at
+          <m>(0.01,0.01)</m>. Differentiability would require this quotient to tend to zero. See
+          whether the two numbers support your decision.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c7s6-subsec-tangent-plane-can-fail">
-    <title>The tangent plane formula can fail without differentiability</title>
-
-    <p>The graph of <m>G</m> gives the geometric warning.</p>
+    <title>A formal tangent plane that misses the surface</title>
 
     <p>
-      Since
+      The graph of <m>G</m> shows what goes wrong in geometric terms. Since
       <md>G_x(0,0)=0,\qquad G_y(0,0)=0,</md>
-      the formal tangent plane formula would give
-      <md>z=0.</md>
-      Along the coordinate axes, that plane looks correct:
+      the tangent plane formula produces the plane <m>z=0</m>. Along the coordinate axes this
+      plane fits perfectly:
       <md>G(x,0)=0,\qquad G(0,y)=0.</md>
-      But along the diagonal,
+      Along the diagonal the graph climbs away from it, with
       <md>G(x,x)=\frac{x}{2}.</md>
-      The graph rises with a nonzero first-order slope along a direction that the coordinate
-      slices missed.
+      The surface has a nonzero first-order slope in a direction that lies between the two
+      coordinate slices.
     </p>
 
     <p>
       A tangent plane matches the whole surface to first order. Differentiability supplies
-      that approximation in every direction.
+      that approximation in every direction, so the tangent plane formula is used at points where
+      the function is differentiable.
     </p>
 
     <exercise xml:id="checkpoint-7-6-tangent-plane-can-fail">
-      <title>Why might the plane not be tangent?</title>
+      <title>Could a tilted plane do better?</title>
       <statement>
         <p>
-          The plane <m>z=0</m> is built from the partial derivatives
-          <m>G_x(0,0)=0</m> and <m>G_y(0,0)=0</m>, and it hugs the graph perfectly along both
-          coordinate axes. Yet it is not a genuine tangent plane. Why can a plane assembled from
-          the partials fail to be tangent to the surface? What would a true tangent plane have to
-          do that this one does not?
+          Perhaps the plane <m>z=0</m> is a poor choice and another plane <m>z=Ax+By</m> fits the
+          graph of <m>G</m> at the origin in every direction. Find the values of <m>A</m> and
+          <m>B</m> that match the slopes of <m>G</m> along the two axes, and the condition on
+          <m>A</m> and <m>B</m> that matches the graph along <m>y=x</m>. What do you conclude?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The partials only certify the fit along two special directions. A true tangent plane must
-          match the surface to first order in <em>all</em> directions. Ask yourself how the graph
-          behaves along the diagonal <m>y=x</m>: does the plane <m>z=0</m> still cling to the
-          surface there, or does the surface peel away with a nonzero slope?
+          A plane <m>z=Ax+By</m> through the origin has two numbers to adjust. A tangent plane
+          has to match the slope of the surface in every direction. How many directions does it
+          take to fix <m>A</m> and <m>B</m>?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Along the <m>x</m>-axis the plane has height <m>Ax</m> and <m>G=0</m>. Along the
+          <m>y</m>-axis it has height <m>By</m> and again <m>G=0</m>. Which values of <m>A</m>
+          and <m>B</m> make the slopes equal?
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Along <m>y=x</m> the plane has height <m>(A+B)x</m> and <m>G=\frac x2</m>. Write the
+          condition for equal slopes, and hold it next to the values that you found from the
+          axes.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Take the plane that you found from the axes, and compare its height with the height of
+          <m>G</m> at <m>(0.1,0)</m>, <m>(0,0.1)</m>, and <m>(0.1,0.1)</m>. Your conclusion
+          should explain what you see at these three points together.
         </p>
       </hint>
     </exercise>
 
     <p>
-      For <m>(x,y)\ne(0,0)</m>, the partial derivatives of <m>G</m> are
-      <md>G_x(x,y)=\frac{2xy^3}{(x^2+y^2)^2},</md>
-      and
-      <md>G_y(x,y)=\frac{x^2(x^2-y^2)}{(x^2+y^2)^2}.</md>
-      These partial derivatives are not continuous at the origin. For example, along <m>y=x</m>,
-      <md>G_x(x,x)=\frac12,</md>
-      while
-      <md>G_x(0,0)=0.</md>
-      So the continuous-partials theorem did not apply, and the failure was real.
+      The theorem on continuous partials gives no guarantee here, and we can see why. For
+      <m>(x,y)\ne(0,0)</m>, the partial derivatives of <m>G</m> are
+      <md>G_x(x,y)=\frac{2xy^3}{(x^2+y^2)^2}, \qquad G_y(x,y)=\frac{x^2(x^2-y^2)}{(x^2+y^2)^2}.</md>
+      Along <m>y=x</m>,
+      <md>G_x(x,x)=\frac12, \qquad\text{while}\qquad G_x(0,0)=0.</md>
+      The <m>x</m>-slope jumps from <m>\frac12</m> to <m>0</m> at the origin, so <m>G_x</m> is
+      not continuous there.
     </p>
   </subsection>
 
@@ -365,28 +487,75 @@
     <title>What the test gives us</title>
 
     <p>
-      For most functions built from familiar smooth pieces, the Jacobian matrix can be trusted.
-      For example,
+      For most functions built from familiar smooth pieces, the test applies at once. For example,
       <md>F(x,y,z)=\left(e^{xy}+z,\;\sin(xz)+y^2\right)</md>
       has continuous partial derivatives everywhere. So <m>F</m> is differentiable everywhere, and
       <md>DF(x,y,z)(\Delta x,\Delta y,\Delta z)=J_F(x,y,z)\begin{pmatrix}\Delta x\\\Delta y\\\Delta z\end{pmatrix}.</md>
       The Jacobian is
       <md>\boxed{J_F(x,y,z)=\begin{pmatrix}ye^{xy} &amp; xe^{xy} &amp; 1\\z\cos(xz) &amp; 2y &amp; x\cos(xz)\end{pmatrix}.}</md>
       This is a <m>2\times3</m> matrix because the input has three coordinates and the output has
-      two.
-    </p>
-
-    <p>
-      Near any point, this matrix gives the first-order response of the two outputs to a small
+      two. Near any point, it gives the first-order response of the two outputs to a small
       movement in space.
     </p>
 
+    <example xml:id="c7s6-ex-quotient-that-passes">
+      <title>A quotient that passes every test</title>
+      <statement>
+        <p>
+          The functions <m>S</m> and <m>G</m> might suggest that every quotient with
+          <m>x^2+y^2</m> in the denominator causes trouble at the origin. Look at
+          <md>K(x,y)=\begin{cases}\dfrac{x^2y^2}{x^2+y^2}, &amp; (x,y)\ne(0,0),\\[2mm]0, &amp; (x,y)=(0,0).\end{cases}</md>
+        </p>
+        <p>
+          The function vanishes on the axes, so <m>K_x(0,0)=K_y(0,0)=0</m>, and the candidate for
+          the total derivative is zero. Let <m>r=\sqrt{x^2+y^2}</m>. Since <m>x^2\le r^2</m> and
+          <m>y^2\le r^2</m>,
+          <md>\frac{|K(x,y)|}{r}\le\frac{r^2\cdot r^2}{r^2\cdot r}=r\to0.</md>
+          So <m>K</m> is differentiable at the origin.
+        </p>
+        <p>
+          The degrees tell the story. The numerators of <m>S</m>, <m>G</m>, and <m>K</m> have
+          degrees <m>2</m>, <m>3</m>, and <m>4</m>, while the denominator has degree <m>2</m>.
+          Near the origin the three functions have the sizes <m>r^0</m>, <m>r^1</m>, and
+          <m>r^2</m>. The first does not tend to zero, the second is as large as the step, and the
+          third is small compared with the step.
+        </p>
+      </statement>
+    </example>
+
     <p>
-      The chapter has now turned derivatives into linear maps. That viewpoint changes how the
-      chain rule looks. If a moving particle passes through a temperature field, or if one
-      coordinate change follows another, the nonlinear functions should first be replaced by their
-      local linear parts. Linear parts compose by matrix multiplication. That is the next return
-      of the single-variable chain rule, now written in the language of Jacobian matrices.
+      The table collects the test functions of this section and their behavior at the origin. Read
+      it from left to right. Each property in a column is guaranteed by the property in the column
+      to its right, and the three rows with a mixture of answers show that each guarantee runs in
+      one direction only.
+    </p>
+
+    <table xml:id="c7s6-tab-test-functions">
+      <title>Four functions at the origin.</title>
+      <tabular halign="center">
+        <col width="27%"/>
+        <col width="18%"/>
+        <col width="22%"/>
+        <col width="18%"/>
+        <row header="yes" bottom="medium">
+          <cell><p>Function, with value <m>0</m> at the origin</p></cell>
+          <cell><p>Partial derivatives exist</p></cell>
+          <cell><p>Differentiable</p></cell>
+          <cell><p>Continuous partial derivatives</p></cell>
+        </row>
+        <row><cell><p><m>\dfrac{xy}{x^2+y^2}</m> (discontinuous)</p></cell><cell><p>yes</p></cell><cell><p>no</p></cell><cell><p>no</p></cell></row>
+        <row><cell><p><m>\dfrac{x^2y}{x^2+y^2}</m> (continuous)</p></cell><cell><p>yes</p></cell><cell><p>no</p></cell><cell><p>no</p></cell></row>
+        <row><cell><p><m>x^2\sin\left(\dfrac1x\right)</m> (continuous)</p></cell><cell><p>yes</p></cell><cell><p>yes</p></cell><cell><p>no</p></cell></row>
+        <row><cell><p><m>\dfrac{x^2y^2}{x^2+y^2}</m> (continuous)</p></cell><cell><p>yes</p></cell><cell><p>yes</p></cell><cell><p>yes</p></cell></row>
+      </tabular>
+    </table>
+
+    <p>
+      The chapter has now turned derivatives into linear maps, and that viewpoint changes how the
+      chain rule looks. When a moving particle passes through a temperature field, or when one
+      coordinate change follows another, each nonlinear function can be replaced near a point by
+      its linear part. Linear parts compose by matrix multiplication. The next chapter develops
+      the single-variable chain rule into this matrix form.
     </p>
   </subsection>
 </section>

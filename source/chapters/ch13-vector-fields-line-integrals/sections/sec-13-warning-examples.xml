@@ -1,42 +1,33 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Converted from multivariable_calculus/chapters/ch13-vector-fields-line-integrals.tex, Section 13.7.
      Status: CONVERTED. --><section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec-13-warning-examples">
-  <title>Warning examples</title>
+  <title>Testing the hypotheses</title>
 
   <introduction>
 <p>
-    <xref ref="sec-13-curl-tests-in-the-plane-and-in"/> gave a useful test:
-    <md>P_y=Q_x</md>
-    in the plane, or
-    <md>\nabla\times\mathbf F=\mathbf 0</md>
-    in space. But it also gave a warning: this test is local. It checks tiny rotation near
-    each point. It does not, by itself, know the shape of the whole domain.
+    <xref ref="sec-13-curl-tests-in-the-plane-and-in"/> gave a quick test: <m>P_y=Q_x</m> in
+    the plane, or <m>\nabla\times\mathbf F=\mathbf 0</m> in space. The test measures rotation
+    near each point, and the shape of the domain decides what may be concluded from it.
   </p>
 
   <p>
-    This section collects the traps in one place. They are worth seeing slowly, because most
-    mistakes with conservative fields come from forgetting one of them.
+    This section puts the hypotheses to work on a few carefully chosen fields. Each example
+    isolates one feature: a hole in the domain, a dependence on the route, a singular point,
+    or a change of domain with the formula kept fixed.
   </p>
 
   </introduction>
 
   <subsection xml:id="c13s7-subsec-curl-zero-no-global-potential">
-    <title>Curl zero but no global potential on a punctured plane</title>
+    <title>Zero curl on a punctured plane: a closed form that senses a hole</title>
 
     <p>
       Consider the <m>1</m>-form
       <md>\alpha=\frac{-y\,dx+x\,dy}{x^2+y^2}</md>
-      on the punctured plane
-      <md>D=\mathbb R^2\setminus\{(0,0)\}.</md>
-      The origin is missing, so the denominator is never zero on <m>D</m>.
-    </p>
-
-    <p>
-      Write
-      <md>\alpha=P\,dx+Q\,dy,</md>
-      where
-      <md>P(x,y)=\frac{-y}{x^2+y^2}, \qquad Q(x,y)=\frac{x}{x^2+y^2}.</md>
-      Compute:
+      on the punctured plane <m>D=\mathbb R^2\setminus\{(0,0)\}</m>. The origin is excluded, so
+      the denominator is positive everywhere on <m>D</m>. The coefficients are
+      <md>P(x,y)=\frac{-y}{x^2+y^2}, \qquad Q(x,y)=\frac{x}{x^2+y^2},</md>
+      and the quotient rule gives
       <md>
         <mrow>P_y \amp= \frac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2}</mrow>
         <mrow>\amp= \frac{y^2-x^2}{(x^2+y^2)^2},</mrow>
@@ -46,55 +37,26 @@
         <mrow>Q_x \amp= \frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2}</mrow>
         <mrow>\amp= \frac{y^2-x^2}{(x^2+y^2)^2}.</mrow>
       </md>
-      Thus
-      <md>P_y=Q_x</md>
-      everywhere on <m>D</m>.
+      Thus <m>P_y=Q_x</m> everywhere on <m>D</m>, and the local curl test passes.
     </p>
-
-    <p>So the local curl test passes.</p>
-
-    <exercise xml:id="checkpoint-13-7-local-test-misses-hole">
-      <title>What did the test not check?</title>
-      <statement>
-        <p>
-          The condition <m>P_y=Q_x</m> only looks at derivatives at each individual point.
-          Why is it possible for this point-by-point test to pass everywhere on <m>D</m>
-          and still leave room for a loop integral like <m>\oint_C\alpha=2\pi</m> to be
-          nonzero? What feature of <m>D</m> is the local test simply unable to notice?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          A derivative only knows what happens in a tiny neighborhood of a point. Ask yourself
-          whether any such neighborhood can ever <lq/>feel<rq/> the missing origin, and what a
-          whole loop can sense that a single point cannot.
-        </p>
-      </hint>
-    </exercise>
 
     <p>
       Now integrate around the unit circle
       <md>C:\quad \mathbf r(t)=(\cos t,\sin t), \qquad 0\le t\le2\pi.</md>
-      Along this circle,
-      <md>x=\cos t,\qquad y=\sin t,</md>
-      so
-      <md>dx=-\sin t\,dt, \qquad dy=\cos t\,dt.</md>
-      Then
+      Along this circle <m>dx=-\sin t\,dt</m> and <m>dy=\cos t\,dt</m>, so
       <md>
         <mrow>\alpha \amp= \frac{-(\sin t)(-\sin t\,dt)+(\cos t)(\cos t\,dt)}{\cos^2t+\sin^2t}</mrow>
-        <mrow>\amp= dt.</mrow>
+        <mrow>\amp= dt,</mrow>
       </md>
-      Therefore
+      and therefore
       <md>\boxed{\oint_C \alpha=2\pi.}</md>
     </p>
 
     <p>
-      If <m>\alpha</m> were exact on all of <m>D</m>, then
-      <md>\alpha=d\phi</md>
-      for some potential <m>\phi</m>, and every closed-curve integral would be zero:
+      If <m>\alpha</m> were equal to <m>d\phi</m> for some potential <m>\phi</m> on all of
+      <m>D</m>, then every integral around a closed curve would be zero:
       <md>\oint_C d\phi=0.</md>
-      But this closed-curve integral is <m>2\pi</m>. So <m>\alpha</m> is not exact on the
-      punctured plane.
+      This one is <m>2\pi</m>, so <m>\alpha</m> is not exact on the punctured plane.
     </p>
 
     <figure xml:id="c13s7-fig-punctured-plane-circulation">
@@ -130,71 +92,165 @@
     </figure>
 
     <p>
-      The curl test is local.
-      A loop can detect a hole that no tiny derivative sees.
+      A derivative at a point uses values in a small disk around that point, and every point
+      of <m>D</m> has such a disk free of the origin. The loop reaches all the way around. It
+      detects the hole, while each derivative sees an ordinary patch of the plane.
     </p>
+
+    <exercise xml:id="checkpoint-13-7-local-test-misses-hole">
+      <title>Four loops, four answers</title>
+      <statement>
+        <p>
+          Find <m>\oint\alpha</m> around each loop, using the theorems of this chapter and as
+          little computation as possible.
+        </p>
+        <p>
+          <ol>
+            <li><p>The unit circle centered at the origin, traveled once clockwise.</p></li>
+            <li><p>The unit circle centered at the origin, traveled three times counterclockwise.</p></li>
+            <li><p>The circle of radius <m>1</m> centered at <m>(3,0)</m>, traveled once counterclockwise.</p></li>
+            <li><p>The square with corners <m>(-4,-1),(-2,-1),(-2,1),(-4,1)</m>, traveled once counterclockwise.</p></li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The form <m>\alpha</m> adds up the change in polar angle, seen from the origin. You
+          know its integral for one counterclockwise lap of the unit circle. Which of the four
+          loops go around the origin?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          For the first two loops start from <m>\oint_C\alpha=2\pi</m>, and use what reversing a
+          path and repeating a lap do to a line integral.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For each of the last two loops, find a half-plane that contains the loop and leaves
+          out the origin. It is simply connected, and <m>\alpha</m> is closed on it. What does
+          the curl test then say about <m>\alpha</m> there?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Stand at the origin and keep your eyes on a point that travels along the loop. Your
+          total turn, counted positive counterclockwise, should equal your answer.
+        </p>
+      </hint>
+    </exercise>
+
+    <example xml:id="c13s7-ex-radial-exact-with-hole">
+      <title>The same hole, and an exact form</title>
+      <statement>
+        <p>
+          On the same punctured plane consider
+          <md>\beta=\frac{x\,dx+y\,dy}{x^2+y^2}.</md>
+          Is it closed, and is it exact?
+        </p>
+        <p>
+          Both derivatives equal <m>\frac{-2xy}{(x^2+y^2)^2}</m>, so <m>\beta</m> is closed. The
+          hole prevents us from applying the theorem on simply connected regions, so we search
+          for a potential directly. The numerator is half of <m>d(x^2+y^2)</m>, which suggests
+          a logarithm:
+          <md>\beta=d\left(\frac12\ln(x^2+y^2)\right)=d(\ln r).</md>
+          The function <m>\ln r</m> has one value at each point of <m>D</m>, so
+          <m>\beta</m> is exact, and its integral around every closed curve is <m>0</m>,
+          including the curves that surround the origin.
+        </p>
+        <p>
+          Compare the two forms. On a loop around the origin the distance <m>r</m> returns to
+          its starting value, and the angle <m>\theta</m> has grown by <m>2\pi</m>. A hole makes
+          it possible for a closed form to fail to be exact. Each form must then be checked on
+          its own.
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-13-7-spiral-form">
+      <title>Test a spiral field</title>
+      <statement>
+        <p>
+          The field whose work form is
+          <md>\gamma=\frac{(x-y)\,dx+(x+y)\,dy}{x^2+y^2}</md>
+          has arrows that spiral outward. Decide whether <m>\gamma</m> is closed on the punctured
+          plane, and whether it is exact there.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          An outward spiral combines motion away from the origin with motion around it. This
+          section has studied one form for each of these two motions.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Sort the numerator into <m>x\,dx+y\,dy</m> and <m>-y\,dx+x\,dy</m>, so that
+          <m>\gamma</m> becomes a sum of two familiar forms.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Derivatives and integrals of a sum can be taken term by term. Use the known curls of
+          the two parts for the first question and their integrals around the unit circle for
+          the second.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Substitute <m>x=\cos t</m>, <m>y=\sin t</m> into <m>\gamma</m> directly. The integrand
+          should simplify to a constant, and the integral from <m>0</m> to <m>2\pi</m> should
+          agree with your sum.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c13s7-subsec-path-dependent-same-endpoints">
     <title>A path-dependent integral with the same endpoints</title>
 
     <p>
-      Path independence is a strong property. It says that every path from <m>A</m> to <m>B</m>
-      gives the same integral. Here is a simple field where that fails.
-    </p>
-
-    <p>
-      Let
-      <md>\eta=-y\,dx+x\,dy.</md>
-      Move from
-      <md>A=(0,0)</md>
-      to
-      <md>B=(1,1).</md>
+      Path independence says that every path from <m>A</m> to <m>B</m> gives the same
+      integral. For the swirling form
+      <md>\eta=-y\,dx+x\,dy</md>
+      two routes from <m>A=(0,0)</m> to <m>B=(1,1)</m> are enough to show that the route
+      matters.
     </p>
 
     <p>
       First take the straight path
       <md>C_1:\quad \mathbf r(t)=(t,t), \qquad 0\le t\le1.</md>
-      Then
-      <md>x=t,\qquad y=t,\qquad dx=dt,\qquad dy=dt.</md>
-      So
-      <md>\eta=-t\,dt+t\,dt=0.</md>
-      Therefore
+      Here <m>x=y=t</m> and <m>dx=dy=dt</m>, so
+      <md>\eta=-t\,dt+t\,dt=0</md>
+      and
       <md>\boxed{\int_{C_1}\eta=0.}</md>
+      The path runs along a ray from the origin, and the swirling arrows are perpendicular to
+      it.
     </p>
 
     <p>
-      Now take the broken path <m>C_2</m>: first go east from <m>(0,0)</m> to <m>(1,0)</m>, then
-      go north from <m>(1,0)</m> to <m>(1,1)</m>.
+      Now take the broken path <m>C_2</m>, east from <m>(0,0)</m> to <m>(1,0)</m> and then
+      north to <m>(1,1)</m>. On the eastward segment <m>y=0</m> and <m>dy=0</m>, so
+      <m>\eta=0</m>. On the northward segment <m>x=1</m> and <m>dx=0</m>, so
+      <m>\eta=dy</m>. Thus
+      <md>\boxed{\int_{C_2}\eta = \int_0^1 dy = 1.}</md>
     </p>
 
     <p>
-      On the eastward segment,
-      <md>y=0,\qquad dy=0,</md>
-      so
-      <md>-y\,dx+x\,dy=0.</md>
-      On the northward segment,
-      <md>x=1,\qquad dx=0,</md>
-      so
-      <md>-y\,dx+x\,dy=dy.</md>
-      Thus
-      <md>\int_{C_2}\eta = \int_0^1 dy = 1.</md>
-      So
-      <md>\boxed{\int_{C_2}\eta=1.}</md>
-    </p>
-
-    <p>
-      The endpoints are the same, but the integrals are different:
-      <md>\int_{C_1}\eta=0, \qquad \int_{C_2}\eta=1.</md>
-      So <m>\eta</m> is not exact, and its integral is not path independent.
-    </p>
-
-    <p>
-      The curl test sees the problem immediately:
-      <md>P=-y,\qquad Q=x,</md>
-      so
+      The endpoints agree and the integrals differ, so the integral of <m>\eta</m> depends on
+      the path, and <m>\eta</m> is not exact. The curl test reaches the same verdict from two
+      derivatives. With <m>P=-y</m> and <m>Q=x</m>,
       <md>Q_x-P_y=1-(-1)=2.</md>
-      This form carries rotation everywhere.
+      This form carries rotation at every point.
     </p>
 
     <figure xml:id="c13s7-fig-path-dependence-endpoints">
@@ -231,143 +287,219 @@
       </image>
     </figure>
 
-    <p>A conservative field has no memory of the route. This one does.</p>
+    <exercise xml:id="checkpoint-13-7-choose-your-route">
+      <title>Order three routes</title>
+      <statement>
+        <p>
+          A third route <m>C_3</m> from <m>(0,0)</m> to <m>(1,1)</m> goes north first, to
+          <m>(0,1)</m>, and then east. Predict the sign of <m>\int_{C_3}\eta</m> by comparing
+          the direction of travel on the second leg with the arrows of <m>(-y,x)</m> there. Then
+          compute the integral, and order the three routes from least work to most work.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Work is positive where you travel with the arrows and negative where you travel
+          against them. On which leg of <m>C_3</m> are the arrows perpendicular to the motion?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          On the first leg <m>x=0</m> and <m>dx=0</m>. On the second leg <m>y=1</m> and
+          <m>dy=0</m>. Draw the arrow <m>(-y,x)</m> at one or two points of the second leg and
+          compare it with your direction of travel.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Substitute <m>y=1</m> and <m>dy=0</m> into <m>\eta=-y\,dx+x\,dy</m> and integrate from
+          <m>x=0</m> to <m>x=1</m>. The text gives the values for <m>C_1</m> and <m>C_2</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The sign of your integral should match your prediction. Its size should equal the
+          length of the second leg times the size of the horizontal component of the arrows
+          there.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c13s7-subsec-singularity-hidden-at-origin">
-    <title>A vector field with a singularity hidden at the origin</title>
+    <title>Circulation around a singular point</title>
 
     <p>
-      The most dangerous mistake is to compute a curl on the points where a field is defined
-      and then silently pretend the field is defined everywhere.
-    </p>
-
-    <p>
-      Return to
-      <md>\mathbf A(x,y)= \left( \frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2} \right).</md>
-      This is the vector field associated with
-      <md>\alpha=\frac{-y\,dx+x\,dy}{x^2+y^2}.</md>
-      It is not defined at the origin.
+      Before using a computed curl, record where the field is defined. The field associated
+      with <m>\alpha</m> is
+      <md>\mathbf A(x,y)= \left( \frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2} \right),</md>
+      and it is defined at every point except the origin. How does it behave close to that
+      point?
     </p>
 
     <p>
       Around a circle of radius <m>R\gt 0</m>,
       <md>\mathbf r(t)=(R\cos t,R\sin t), \qquad 0\le t\le2\pi,</md>
-      we have
-      <md>dx=-R\sin t\,dt, \qquad dy=R\cos t\,dt.</md>
-      The numerator becomes
+      we have <m>dx=-R\sin t\,dt</m> and <m>dy=R\cos t\,dt</m>. The numerator of
+      <m>\alpha</m> becomes
       <md>
         <mrow>-y\,dx+x\,dy \amp= -(R\sin t)(-R\sin t\,dt)+(R\cos t)(R\cos t\,dt)</mrow>
-        <mrow>\amp= R^2\,dt.</mrow>
+        <mrow>\amp= R^2\,dt,</mrow>
       </md>
-      The denominator is
-      <md>x^2+y^2=R^2.</md>
-      So
-      <md>\alpha=dt,</md>
-      and therefore
+      and the denominator is <m>x^2+y^2=R^2</m>. So <m>\alpha=dt</m>, and
       <md>\boxed{\oint_{C_R}\alpha=2\pi}</md>
-      for every radius <m>R\gt 0</m>.
+      for every radius <m>R\gt 0</m>. Even a circle of radius <m>R=10^{-6}</m> has
+      circulation <m>2\pi</m>.
     </p>
 
     <p>
-      This is strange at first. The circle can be tiny:
-      <md>R=10^{-6}.</md>
-      The circulation is still
-      <md>2\pi.</md>
-    </p>
-
-    <p>
-      The reason is that the field gets stronger near the missing point. Its length is
-      <md>\|\mathbf A(x,y)\| = \frac{1}{\sqrt{x^2+y^2}}.</md>
-      On a circle of radius <m>R</m>, the field has size <m>1/R</m>. The circumference is
-      <m>2\pi R</m>. Their product stays roughly
+      The field makes this possible by growing stronger near the missing point. Its length is
+      <md>\|\mathbf A(x,y)\| = \frac{1}{\sqrt{x^2+y^2}},</md>
+      so on the circle of radius <m>R</m> the arrows are tangent with size <m>1/R</m>, and the
+      circumference is <m>2\pi R</m>. The product is the same for every radius:
       <md>\frac1R\cdot 2\pi R=2\pi.</md>
     </p>
 
-    <p>The missing origin prevents these circles from contracting to a point within the domain.</p>
-
     <exercise xml:id="checkpoint-13-7-shrinking-loop-keeps-circulation">
-      <title>Why won't shrinking help?</title>
+      <title>Which power keeps the balance?</title>
       <statement>
         <p>
-          We found <m>\oint_{C_R}\alpha=2\pi</m> for <em>every</em> radius <m>R\gt 0</m>,
-          no matter how tiny. If we could only contract the loop down to a single point, the
-          integral would have to vanish. Conceptually, why can't we ever finish shrinking the
-          loop here, and what does that stubborn <m>2\pi</m> reveal about the hole at the origin?
+          Let <m>r=\sqrt{x^2+y^2}</m> and consider the swirling fields
+          <m>\mathbf A_p=\dfrac{1}{r^p}(-y,x)</m> on the punctured plane. Find the circulation
+          of <m>\mathbf A_p</m> around the counterclockwise circle of radius <m>R</m>. For which
+          <m>p</m> is it the same for every radius? What happens to it as <m>R\to0</m> when
+          <m>p=1</m> and when <m>p=3</m>?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Imagine pulling the loop tighter and tighter toward the center. Is the point you are
-          trying to reach actually part of the domain? A loop that cannot be shrunk to a point
-          inside <m>D</m> is exactly what detects something the formula alone hides.
+          The field is tangent to the circle and has the same size at all of its points. So the
+          circulation is a product of two factors: the size of the field on the circle and the
+          length of the circle.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          On the circle <m>r=R</m> the vector <m>(-y,x)</m> has length <m>R</m>. Divide by
+          <m>R^p</m> to get the size of <m>\mathbf A_p</m>, and multiply by the circumference.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Collect the powers of <m>R</m> into one power. Ask for which <m>p</m> its exponent is
+          zero. For <m>p=1</m> and <m>p=3</m>, the sign of the exponent decides what happens as
+          <m>R\to0</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          On the unit circle all the fields <m>\mathbf A_p</m> agree, so your formula should
+          give <m>2\pi</m> at <m>R=1</m> for every <m>p</m>. For <m>p=0</m>, compare it with a
+          direct parametrization of the circle of radius <m>2</m>.
         </p>
       </hint>
     </exercise>
 
     <p>
-      So the statement
-      <md>\nabla\times\mathbf A=\mathbf 0</md>
-      is true only on the punctured plane. It is not a statement about the whole disk
-      containing the origin, because <m>\mathbf A</m> is not a vector field there.
+      The equation <m>\nabla\times\mathbf A=\mathbf 0</m> is therefore a statement about the
+      punctured plane. A disk around the origin contains a point where <m>\mathbf A</m> is
+      undefined, so theorems that ask for a <m>C^1</m> field on the whole disk do not apply to
+      it.
       <md>\boxed{\text{Before applying any theorem, check the domain of the field.}}</md>
     </p>
+
+    <aside xml:id="c13s7-connection-winding-number">
+      <title>Connection: counting turns, and why every polynomial has a root</title>
+      <p>
+        Along any path that avoids the origin, <m>\alpha</m> records the change in polar angle.
+        A closed path returns to its starting direction, so its total change is a whole number
+        of full turns. That number,
+        <md>n(C)=\frac1{2\pi}\oint_C\alpha,</md>
+        is called the winding number of <m>C</m> around the origin. The path
+        <m>(\cos3t,\sin3t)</m>, <m>0\le t\le2\pi</m>, has winding number <m>3</m>, and a loop
+        that stays in the half-plane <m>x\gt0</m> has winding number <m>0</m>.
+      </p>
+      <p>
+        Now deform a loop continuously, keeping it away from the origin. Its winding number
+        varies continuously (a fact we quote), and it is always an integer, so it stays
+        constant. The count can change only at a moment when the loop crosses the origin.
+      </p>
+      <p>
+        This gives a sketch of a proof that every polynomial
+        <m>p(z)=z^n+a_{n-1}z^{n-1}+\cdots+a_0</m> with <m>n\ge1</m> has a complex root. Let
+        <m>z</m> travel once around the circle <m>|z|=R</m> and watch the closed path traced by
+        <m>p(z)</m> in the plane.
+      </p>
+
+      <image xml:id="c13s7-img-winding" width="62%">
+        <shortdescription>Three closed curves. The smallest misses the origin, the middle one passes through it, the largest winds around it twice.</shortdescription>
+<latex-image>
+        \begin{tikzpicture}[scale=0.62, &gt;=stealth]
+          \draw[-&gt;, gray!70!black] (-4.2,0) -- (8.2,0);
+          \draw[-&gt;, gray!70!black] (0,-5.8) -- (0,6.1);
+          \draw[very thick, blue!65!black, domain=0:360, samples=180, smooth, variable=\t]
+            plot ({4*cos(2*\t)+2*cos(\t)+1},{4*sin(2*\t)+2*sin(\t)});
+          \draw[very thick, red!70!black, domain=0:360, samples=140, smooth, variable=\t]
+            plot ({cos(2*\t)+cos(\t)+1},{sin(2*\t)+sin(\t)});
+          \draw[very thick, green!45!black, domain=0:360, samples=100, smooth, variable=\t]
+            plot ({0.25*cos(2*\t)+0.5*cos(\t)+1},{0.25*sin(2*\t)+0.5*sin(\t)});
+          \fill (0,0) circle (3.2pt);
+          \node[blue!65!black, right] at (4.7,4.9) {\(R=2\)};
+          \node[red!70!black, right] at (2.5,1.75) {\(R=1\)};
+          \draw[green!45!black, thin] (1.5,-0.62) -- (2.7,-1.7);
+          \node[green!45!black, right] at (2.6,-1.85) {\(R=\tfrac12\)};
+        \end{tikzpicture}
+        </latex-image>
+      </image>
+
+      <p>
+        The picture shows <m>p(z)=z^2+z+1</m>. For large <m>R</m> the term <m>z^n</m> is larger
+        than all the others together. It travels around the origin <m>n</m> times, because
+        taking the <m>n</m>th power multiplies angles by <m>n</m>, and <m>p(z)</m> follows it like a dog
+        on a leash shorter than the walker's distance to the origin. So the path of
+        <m>p(z)</m> winds <m>n</m> times. For tiny <m>R</m> the path stays close to the
+        constant <m>a_0</m>. If <m>a_0=0</m>, then <m>z=0</m> is a root. Otherwise the tiny path
+        winds <m>0</m> times.
+      </p>
+      <p>
+        Shrink <m>R</m> from large to tiny. The count must fall from <m>n</m> to <m>0</m>, so
+        at some radius the path passes through the origin. At that moment <m>p(z)=0</m>. In the
+        picture this happens at <m>R=1</m>, where the two roots
+        <m>-\frac12\pm\frac{\sqrt3}2i</m> lie.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c13s7-subsec-domain-matters-as-much-as-formula">
     <title>Why the domain matters as much as the formula</title>
 
-    <p>The same formula can behave differently on different domains.</p>
-
-    <exercise xml:id="checkpoint-13-7-half-plane-vs-punctured-plane">
-      <title>Same formula, different fate?</title>
-      <statement>
-        <p>
-          On the right half-plane <m>D_+</m> the form <m>\alpha</m> is exact, with potential
-          <m>\theta=\arctan(y/x)</m>, yet on the punctured plane <m>D</m> the identical
-          formula is closed but not exact. The local rule never changed. Conceptually, what is
-          it about <m>D_+</m> that lets a single-valued potential exist, and what does the hole
-          in <m>D</m> do to that same potential?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Think about whether you can loop all the way around the origin while staying inside
-          <m>D_+</m>. Then picture following <m>\theta</m> continuously once around the origin
-          in <m>D</m> and ask whether you arrive back at the same value you started with.
-        </p>
-      </hint>
-    </exercise>
-
     <p>
-      Again take
-      <md>\alpha=\frac{-y\,dx+x\,dy}{x^2+y^2}.</md>
-    </p>
-
-    <p>
-      On the right half-plane
-      <md>D_+=\{(x,y):x\gt 0\},</md>
-      define
+      Keep the formula
+      <md>\alpha=\frac{-y\,dx+x\,dy}{x^2+y^2}</md>
+      fixed and change the domain. On the right half-plane
+      <m>D_+=\{(x,y):x\gt 0\}</m>, define
       <md>\theta(x,y)=\arctan\left(\frac{y}{x}\right).</md>
       Then
-      <md>\theta_x= \frac{-y}{x^2+y^2}, \qquad \theta_y= \frac{x}{x^2+y^2}.</md>
-      So
+      <md>\theta_x= \frac{-y}{x^2+y^2}, \qquad \theta_y= \frac{x}{x^2+y^2},</md>
+      so
       <md>\boxed{d\theta=\alpha}</md>
-      on <m>D_+</m>. On the right half-plane, the form is exact.
+      on <m>D_+</m>, and the form is exact there.
     </p>
 
     <p>
-      But on the punctured plane
-      <md>D=\mathbb R^2\setminus\{(0,0)\},</md>
-      the same formula is not exact, because
+      On the punctured plane <m>D=\mathbb R^2\setminus\{(0,0)\}</m> the same formula gives a
+      form that is closed and not exact, because
       <md>\oint_{\text{unit circle}}\alpha=2\pi.</md>
-    </p>
-
-    <p>
-      And on the whole plane
-      <md>\mathbb R^2,</md>
-      the same formula does not even define a <m>1</m>-form, because it is undefined at
-      <m>(0,0)</m>.
+      On the whole plane <m>\mathbb R^2</m> the formula is undefined at <m>(0,0)</m>, so it
+      does not define a <m>1</m>-form there at all.
     </p>
 
     <table xml:id="c13s7-tab-domain-status-of-alpha">
@@ -385,7 +517,7 @@
         </row>
         <row>
           <cell><m>\mathbb R^2\setminus\{(0,0)\}</m></cell>
-          <cell>closed but not exact</cell>
+          <cell>closed and not exact</cell>
           <cell><m>\oint \alpha=2\pi</m></cell>
         </row>
         <row>
@@ -397,23 +529,64 @@
     </table>
 
     <p>
-      This is why we never say only
-      <md>\omega=P\,dx+Q\,dy.</md>
-      We say:
+      For this reason a complete description of a form names its domain:
       <md>\omega=P\,dx+Q\,dy \quad\text{on a domain }D.</md>
+      The formula gives the local measuring rule. The domain tells us which paths are allowed,
+      which loops can shrink, and which singular points have been removed. A potential must be
+      one function, with one value at each point, on the whole domain.
     </p>
 
-    <p>
-      The formula tells us the local measuring rule. The domain tells us which paths are
-      allowed, which loops can shrink, and which singularities have been removed. A potential function works continuously and single-valuedly on the whole domain.
-    </p>
+    <exercise xml:id="checkpoint-13-7-half-plane-vs-punctured-plane">
+      <title>Cut the plane, keep the angle</title>
+      <statement>
+        <p>
+          Let <m>S</m> be the plane with the origin and the negative <m>x</m>-axis removed. On
+          <m>S</m>, let <m>\theta</m> be the polar angle with values between <m>-\pi</m> and
+          <m>\pi</m>. Use <m>\theta</m> to find <m>\int\alpha</m> along any path in <m>S</m> from
+          <m>(0,-1)</m> to <m>(0,1)</m>. Then find <m>\int\alpha</m> along the left half of the
+          unit circle from <m>(0,-1)</m> to <m>(0,1)</m>, and explain why the two answers may
+          differ.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          On <m>S</m> the angle <m>\theta</m> is one function with one value at each point, and
+          <m>d\theta=\alpha</m>. So integrals of <m>\alpha</m> are differences of <m>\theta</m>,
+          for every path that stays in <m>S</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Find <m>\theta(0,1)</m> and <m>\theta(0,-1)</m>, both between <m>-\pi</m> and
+          <m>\pi</m>. Then trace the left half of the circle and see whether it stays in
+          <m>S</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Along the left half, follow an angle that changes continuously. Start with
+          <m>\frac{3\pi}2</m> at <m>(0,-1)</m>, pass through <m>(-1,0)</m>, and stop at
+          <m>(0,1)</m>. The integral is the final angle minus the initial one.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Go up along the right half of the circle and back down along the left half. This is
+          one counterclockwise lap, so your first answer minus your second one should equal
+          <m>2\pi</m>.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
-      The form
-      <md>\alpha</md>
-      has no local curl away from the origin, yet a loop around the origin detects something
-      global. To connect local curl with boundary circulation, we need a theorem that adds
-      curl over a whole region. That theorem is Green's theorem.
+      The form <m>\alpha</m> has zero curl at every point of its domain, and a loop around the
+      origin still has a nonzero total. To connect local curl with circulation around a
+      boundary, we need a theorem that adds curl over a whole region. That theorem is Green's
+      theorem.
     </p>
   </subsection>
 </section>

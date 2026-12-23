@@ -5,12 +5,14 @@
 
   <introduction>
 <p>
-    Recall from <xref ref="sec-7-directional-derivatives"/> that the
-    gradient gives directional derivatives:
+    Recall from <xref ref="sec-7-directional-derivatives"/> that the gradient computes every
+    directional derivative:
     <md>D_{\mathbf u}f(\mathbf p)=\nabla f(\mathbf p)\cdot \mathbf u.</md>
-    So if a direction <m>\mathbf u</m> produces no first-order change in <m>f</m>, then
+    A direction <m>\mathbf u</m> in which <m>f</m> has zero first-order change therefore
+    satisfies
     <md>\nabla f(\mathbf p)\cdot \mathbf u=0.</md>
-    That one dot product explains why gradients cross contour lines at right angles.
+    That one dot product explains why gradients cross contour lines at right angles, and it
+    gives a quick way to write tangent lines and tangent planes.
   </p>
 
   </introduction>
@@ -20,44 +22,24 @@
 
     <p>
       Picture a hill behind an observatory. Let <m>x</m> measure meters east and <m>y</m> measure
-      meters north. Suppose the height is modeled by
+      meters north, and suppose the height in meters is
       <md>h(x,y)=100+4x+3y-x^2-xy-y^2.</md>
-      At the point
-      <md>P=(1,0),</md>
-      the height is
-      <md>h(1,0)=100+4-1=103.</md>
-      So <m>P</m> lies on the contour line
-      <md>h(x,y)=103.</md>
+      A hiker stands at <m>P=(1,0)</m>, where the height is <m>h(1,0)=100+4-1=103</m>. So
+      <m>P</m> lies on the contour line <m>h(x,y)=103</m>. In which direction should the hiker
+      set out to stay on that contour?
     </p>
 
     <p>
-      The gradient is
-      <md>\nabla h(x,y)=\left(4-2x-y,\ 3-x-2y\right).</md>
-      At <m>P=(1,0)</m>,
-      <md>\nabla h(1,0)=(2,2).</md>
-    </p>
-
-    <p>
-      Now suppose a hiker starts at <m>P</m> and walks along the contour line <m>h=103</m>.
-      Along that walk, the height does not change. So any tangent direction to the contour
-      must give directional derivative <m>0</m>. If
-      <md>\mathbf v=(a,b)</md>
-      is a tangent vector at <m>P</m>, then
-      <md>\nabla h(P)\cdot \mathbf v=0.</md>
-      Here that says
-      <md>(2,2)\cdot(a,b)=0,</md>
-      or
-      <md>2a+2b=0.</md>
-      Thus
-      <md>a+b=0.</md>
-      One tangent direction is
-      <md>(1,-1).</md>
-    </p>
-
-    <p>
-      The tangent line through <m>P=(1,0)</m> is therefore
-      <md>(x,y)=(1,0)+t(1,-1),</md>
-      or
+      The gradient answers the question. Differentiating,
+      <md>\nabla h(x,y)=\left(4-2x-y,\ 3-x-2y\right),
+      \qquad \nabla h(1,0)=(2,2).</md>
+      Height is constant along the contour, so the directional derivative along any tangent
+      direction to the contour is <m>0</m>. If <m>\mathbf v=(a,b)</m> is tangent at
+      <m>P</m>, then
+      <md>\nabla h(P)\cdot \mathbf v=(2,2)\cdot(a,b)=2a+2b=0,</md>
+      which gives <m>a+b=0</m>. One tangent direction is <m>(1,-1)</m>, so the hiker should set
+      out toward the southeast, or in the opposite direction, toward the northwest. The tangent
+      line through <m>P=(1,0)</m> is <m>(x,y)=(1,0)+t(1,-1)</m>, or
       <md>\boxed{x+y=1.}</md>
     </p>
 
@@ -65,7 +47,7 @@
       <caption>The gradient points normal to the contour line. The tangent direction gives
       zero first-order change.</caption>
       <image width="60%">
-        <shortdescription>The gradient points normal to the contour line. The tangent direction gives zero first-order change.</shortdescription>
+        <shortdescription>Oval contour lines of a hill. The gradient arrow at the point (1,0) meets the tangent line x+y=1 at a right angle.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.95, &gt;=stealth]
             \draw[-&gt;] (-0.5,0) -- (5.5,0) node[right] {\(x\)};
@@ -97,70 +79,41 @@
     </figure>
 
     <p>
-      Along the tangent line <m>x+y=1</m>, write
-      <md>(x,y)=(1+t,-t),</md>
-      then
+      How well does the tangent line follow the contour? Along it, <m>(x,y)=(1+t,-t)</m>, and
+      substitution gives
       <md>h(1+t,-t)=103-t^2.</md>
-      The height changes by a second-order amount. The tangent line only captures the
-      first-order behavior of the contour at <m>P</m>.
+      The first-order term in <m>t</m> has disappeared, and only a second-order change remains.
+      Compare two steps of length <m>0.1</m> meter. The step along the tangent line lowers the
+      hiker by <m>0.005</m> meter. The step in the direction of the gradient raises the hiker by
+      about <m>0.27</m> meter, which is more than fifty times as much.
     </p>
-
-    <p>That is exactly what a tangent line should do.</p>
   </subsection>
 
   <subsection xml:id="c9s1-subsec-gradient-normal-level-curve">
     <title>The gradient as normal to a level curve</title>
 
-    <p>The example gives the general pattern.</p>
-
     <p>
-      Suppose
-      <md>f(x,y)=c</md>
-      is a level curve, and suppose a differentiable parametrization of part of the curve is
-      <md>\mathbf r(t)=(x(t),y(t)).</md>
-      Since the curve stays on one level set,
+      The hill followed a general pattern. Suppose <m>f(x,y)=c</m> is a level curve, and suppose
+      <m>\mathbf r(t)=(x(t),y(t))</m> is a differentiable parametrization of part of it. The
+      curve stays on one level set, so
       <md>f(\mathbf r(t))=c</md>
       for all <m>t</m>. Differentiate both sides with respect to <m>t</m>. The left side uses the
       chain rule from <xref ref="sec-8-the-chain-rule-along-a-curve"/>:
       <md>\frac{d}{dt}f(\mathbf r(t))=\nabla f(\mathbf r(t))\cdot \mathbf r'(t).</md>
       The right side is constant, so its derivative is <m>0</m>. Therefore
       <md>\boxed{\nabla f(\mathbf r(t))\cdot \mathbf r'(t)=0.}</md>
-      The velocity vector <m>\mathbf r'(t)</m> is tangent to the level curve. The gradient is
+      The velocity <m>\mathbf r'(t)</m> is tangent to the level curve, and the gradient is
       orthogonal to it.
     </p>
-
-    <exercise xml:id="checkpoint-9-1-gradient-perp-level-curve">
-      <title>Why perpendicular?</title>
-      <statement>
-        <p>
-          A curve that stays on the level set <m>f(x,y)=c</m> never lets <m>f</m> change as you
-          travel along it. Use that single fact to explain, in your own words, why
-          <m>\nabla f(\mathbf p)</m> must be perpendicular to the level curve at a point
-          <m>\mathbf p</m> (where <m>\nabla f(\mathbf p)\ne\mathbf 0</m>).
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Walking along the curve means the directional derivative in the tangent direction is
-          zero. What does <m>\nabla f(\mathbf p)\cdot \mathbf r'(t)=0</m> say about the angle
-          between those two vectors?
-        </p>
-      </hint>
-    </exercise>
 
     <theorem xml:id="c9s1-thm-gradient-normal-level-curve">
       <title>Gradient normal to a level curve</title>
       <statement>
         <p>
-          Let <m>f</m> be differentiable near a point
-          <md>\mathbf p=(a,b),</md>
-          and suppose
-          <md>\nabla f(\mathbf p)\ne \mathbf 0.</md>
-          If the level set
-          <md>f(x,y)=f(a,b)</md>
-          is a smooth curve near <m>\mathbf p</m>, then
-          <md>\boxed{\nabla f(\mathbf p)}</md>
-          is normal to the level curve at <m>\mathbf p</m>.
+          Let <m>f</m> be differentiable near a point <m>\mathbf p=(a,b)</m>, and suppose
+          <m>\nabla f(\mathbf p)\ne \mathbf 0</m>. If the level set <m>f(x,y)=f(a,b)</m> is a
+          smooth curve near <m>\mathbf p</m>, then <m>\nabla f(\mathbf p)</m> is normal to the
+          level curve at <m>\mathbf p</m>.
         </p>
         <p>
           The tangent line is
@@ -171,13 +124,9 @@
       </statement>
       <proof>
         <p>
-          Let
-          <md>\mathbf r(t)</md>
-          be a differentiable parametrization of the level curve, with
-          <md>\mathbf r(t_0)=\mathbf p.</md>
-          Since
-          <md>f(\mathbf r(t))=f(\mathbf p),</md>
-          the chain rule gives
+          Let <m>\mathbf r(t)</m> be a differentiable parametrization of the level curve with
+          <m>\mathbf r(t_0)=\mathbf p</m> and nonzero velocity <m>\mathbf r'(t_0)</m>. Since
+          <m>f(\mathbf r(t))=f(\mathbf p)</m>, the chain rule gives
           <md>\nabla f(\mathbf r(t_0))\cdot \mathbf r'(t_0)=0.</md>
           Thus the gradient is perpendicular to the tangent direction. A line through
           <m>\mathbf p</m> with normal vector <m>\nabla f(\mathbf p)</m> has equation
@@ -186,144 +135,214 @@
       </proof>
     </theorem>
 
+    <exercise xml:id="checkpoint-9-1-gradient-perp-level-curve">
+      <title>Recover the gradient from a path</title>
+      <statement>
+        <p>
+          A robot drives along a level curve of a differentiable function <m>f</m>. As it passes
+          through a point <m>\mathbf p</m>, its velocity is <m>(3,-1)</m>. Three measurements of
+          <m>\nabla f(\mathbf p)</m> are reported: <m>(2,6)</m>, <m>(-1,-3)</m>, and
+          <m>(6,-2)</m>. Which of them agree with the robot's path? A second robot finds that
+          <m>f</m> increases when it moves a little to the north of <m>\mathbf p</m>. Which
+          measurement is correct?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Along a level curve the value of <m>f</m> stays constant. What angle does the gradient
+          make with a velocity that keeps <m>f</m> constant?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Take the dot product of each reported gradient with <m>(3,-1)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Two reports pass this test, and they point in opposite directions along one line. The
+          rate of change of <m>f</m> toward the north is the second component of the gradient.
+          Which sign does the second robot require?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Take a small step north, <m>(0,0.1)</m>, and compute its dot product with the gradient
+          you chose. The result should be an increase.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-9-1-tangent-direction">
+      <title>Which way along the curve?</title>
+      <statement>
+        <p>
+          Which vector is tangent to the level curve <m>xy=6</m> at the point <m>(2,3)</m>?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>(3,2)</m></p></statement>
+          <feedback><p>This is the gradient of <m>f(x,y)=xy</m> at <m>(2,3)</m>. It points straight across the curve, so it is the normal direction.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>(2,3)</m></p></statement>
+          <feedback><p>This is the position vector of the point. Its dot product with the gradient <m>(3,2)</m> is <m>12</m>, so <m>f</m> increases in this direction.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>(2,-3)</m></p></statement>
+          <feedback><p>Its dot product with the gradient <m>(3,2)</m> is <m>6-6=0</m>, so <m>f</m> has zero first-order change in this direction.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>(3,-2)</m></p></statement>
+          <feedback><p>Its dot product with <m>(3,2)</m> is <m>9-4=5</m>. To turn <m>(a,b)</m> into a perpendicular vector, exchange the two entries and then change one sign.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The function <m>f(x,y)=xy</m> keeps the value <m>6</m> along the curve, so a step in a
+          tangent direction changes <m>f</m> by zero to first order. How must such a direction
+          lie relative to the gradient?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\nabla f=(y,x)</m> at the point <m>(2,3)</m>. Then take its dot product
+          with each of the four vectors.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
-      The condition
-      <md>\nabla f(\mathbf p)\ne\mathbf 0</md>
-      gives the gradient a normal direction. When the gradient vanishes, the level set may
-      fail to have a single tangent line.
+      The condition <m>\nabla f(\mathbf p)\ne\mathbf 0</m> gives the gradient a direction, and
+      that direction is the normal. Where the gradient vanishes, the level set can take other
+      shapes.
     </p>
 
     <example xml:id="c9s1-ex-nonzero-gradient-condition">
-      <title>Why the nonzero-gradient condition is needed</title>
+      <title>Zero gradient: a crossing, and an isolated point</title>
       <statement>
         <p>
-          Let
-          <md>f(x,y)=x^2-y^2.</md>
-          At the origin,
-          <md>\nabla f(0,0)=(0,0).</md>
-          The level set
-          <md>f(x,y)=0</md>
-          is
-          <md>x^2-y^2=0,</md>
-          so
-          <md>(x-y)(x+y)=0.</md>
-          Thus the level set is the crossing of two lines:
+          Let <m>f(x,y)=x^2-y^2</m>. At the origin, <m>\nabla f(0,0)=(0,0)</m>. The level set
+          <m>f(x,y)=0</m> satisfies
+          <md>x^2-y^2=(x-y)(x+y)=0,</md>
+          so it is a crossing of two lines,
           <md>y=x \qquad\text{and}\qquad y=-x.</md>
+          One branch has tangent direction <m>(1,1)</m> and the other has tangent direction
+          <m>(1,-1)</m>. The level set has two tangent lines at the origin.
         </p>
         <p>
-          At the origin there is no single tangent line to the whole level set. One branch has
-          tangent direction <m>(1,1)</m>, and the other has tangent direction <m>(1,-1)</m>.
+          Now let <m>f(x,y)=x^2+y^2</m>. Again <m>\nabla f(0,0)=\mathbf 0</m>, and the level set
+          <m>f(x,y)=0</m> is the single point <m>(0,0)</m>.
         </p>
         <p>
-          The zero gradient warned us that the ordinary tangent-line picture might break.
+          In both cases the vanishing gradient signals that the shape of the level set near the
+          origin must be found from the formula itself.
         </p>
       </statement>
     </example>
 
     <p>
-      A different failure can also happen. For
-      <md>f(x,y)=x^2+y^2,</md>
-      the level set
-      <md>f(x,y)=0</md>
-      is only the single point <m>(0,0)</m>. Again
-      <md>\nabla f(0,0)=\mathbf 0,</md>
-      and there is no ordinary curve to draw.
+      When the first partial derivatives are continuous near the point and the gradient is
+      nonzero, the implicit function theorem from <xref ref="sec-8-implicit-functions"/>
+      guarantees that the level set is a smooth curve near the point. The formula in the theorem
+      then gives its tangent line.
     </p>
 
-    <p>
-      When the first partial derivatives are continuous near the point and the gradient is nonzero, the implicit function theorem from
-      <xref ref="ch08-chain-rule-coordinate-changes"/>
-      says the level set really does behave locally like a smooth curve. The tangent formula
-      then tells us its first-order direction.
-    </p>
+    <aside xml:id="c9s1-connection-whispering-gallery">
+      <title>Connection: the room where a whisper crosses the floor</title>
+      <p>
+        In a room with elliptical walls there are two special points <m>A</m> and <m>B</m>, the
+        foci. A person at <m>A</m> whispers, and a listener at <m>B</m> makes out every word,
+        while people elsewhere in the room hear much less. The gradient explains why.
+      </p>
+      <p>
+        An ellipse is a level curve of
+        <md>f(P)=\|P-A\|+\|P-B\|,</md>
+        because a loop of string around two pins keeps the sum of the two distances constant
+        (<xref ref="c6s2-connection-distance-sums" text="title"/>). Start with one distance. For
+        <m>P=(x,y)</m> and <m>A=(a_1,a_2)</m>,
+        <md>\frac{\partial}{\partial x}\sqrt{(x-a_1)^2+(y-a_2)^2}
+          =\frac{x-a_1}{\|P-A\|},</md>
+        and the <m>y</m>-derivative has the same form. So the gradient of the distance to
+        <m>A</m> is the unit vector <m>\mathbf u=(P-A)/\|P-A\|</m>, which points directly away
+        from <m>A</m>. In the same way the distance to <m>B</m> has gradient
+        <m>\mathbf v=(P-B)/\|P-B\|</m>. Therefore
+        <md>\nabla f(P)=\mathbf u+\mathbf v.</md>
+      </p>
+
+      <image xml:id="c9s1-img-whispering-gallery" width="62%">
+        <shortdescription>An ellipse with foci A and B. At a wall point P, unit vectors away from A and B add to a gradient normal to the wall.</shortdescription>
+<latex-image>
+        \begin{tikzpicture}[scale=1.25, &gt;=stealth]
+            \draw[very thick, gray!60!black, fill=gray!6] (0,0) ellipse (3 and 2);
+            \coordinate (A) at (-2.236,0);
+            \coordinate (B) at (2.236,0);
+            \coordinate (P) at (1.5,1.732);
+            \draw[thick, blue!60!black] (A) -- (P) -- (B);
+            \draw[blue!60!black, thick, -&gt;] (A) -- ($(A)!0.5!(P)$);
+            \draw[blue!60!black, thick, -&gt;] (P) -- ($(P)!0.6!(B)$);
+            \draw[dashed, gray!70!black] (P) -- ($(P)-(0.431,1.12)$);
+            \draw[-&gt;, thick, red!65!black] (P) -- ++(0.907,0.421) node[right] {\(\mathbf u\)};
+            \draw[-&gt;, thick, red!65!black] (P) -- ++(-0.391,0.920) node[left] {\(\mathbf v\)};
+            \draw[dotted, red!65!black] ($(P)+(0.907,0.421)$) -- ++(-0.391,0.920);
+            \draw[dotted, red!65!black] ($(P)+(-0.391,0.920)$) -- ++(0.907,0.421);
+            \draw[-&gt;, very thick, red!75!black] (P) -- ++(0.516,1.341)
+                node[above] {\(\nabla f(P)=\mathbf u+\mathbf v\)};
+            \fill (A) circle (1.6pt) node[below] {\(A\)};
+            \fill (B) circle (1.6pt) node[below] {\(B\)};
+            \fill (P) circle (1.6pt) node[below left=5pt and 6pt] {\(P\)};
+        \end{tikzpicture}
+        </latex-image>
+      </image>
+
+      <p>
+        Two facts now meet. The gradient is normal to the level curve, so
+        <m>\mathbf u+\mathbf v</m> is normal to the wall. And <m>\mathbf u</m> and
+        <m>\mathbf v</m> both have length <m>1</m>, so they span a rhombus, whose diagonal
+        <m>\mathbf u+\mathbf v</m> bisects the angle between them. The normal to the wall
+        therefore bisects the angle <m>APB</m>. A wall reflects sound at equal angles to its
+        normal, so every sound ray from <m>A</m> leaves the wall in the direction of <m>B</m>,
+        wherever it strikes.
+      </p>
+      <p>
+        The constant sum has a second effect. Every path from <m>A</m> to the wall to <m>B</m> has
+        the same length, so all the echoes arrive at <m>B</m> at the same moment and reinforce one
+        another. Some medical devices that break up kidney stones use this geometry: a shock wave
+        starts at one focus of a reflector and gathers at the other, where the stone lies.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c9s1-subsec-gradient-normal-level-surface">
     <title>The gradient as normal to a level surface</title>
 
-    <p>The same reasoning works in space.</p>
-
     <p>
-      Suppose <m>F</m> has continuous first partial derivatives near
-      <m>\mathbf p</m> (that is, <m>F</m> is <m>C^1</m> there),
-      <m>F(\mathbf p)=c</m>, and <m>\nabla F(\mathbf p)\ne\mathbf0</m>.
-      The implicit function theorem makes <m>F(x,y,z)=c</m> a smooth level
-      surface near <m>\mathbf p</m>. A differentiable curve
-      <md>\mathbf r(t)=(x(t),y(t),z(t))</md>
-      lying on that surface satisfies
-      <md>F(\mathbf r(t))=c.</md>
-      Differentiating gives
+      The same reasoning works in space. Suppose <m>F</m> has continuous first partial
+      derivatives near <m>\mathbf p</m> (that is, <m>F</m> is <m>C^1</m> there),
+      <m>F(\mathbf p)=c</m>, and <m>\nabla F(\mathbf p)\ne\mathbf0</m>. The implicit function
+      theorem makes <m>F(x,y,z)=c</m> a smooth level surface near <m>\mathbf p</m>. A
+      differentiable curve <m>\mathbf r(t)=(x(t),y(t),z(t))</m> lying on that surface satisfies
+      <m>F(\mathbf r(t))=c</m>, and differentiating gives
       <md>\nabla F(\mathbf r(t))\cdot \mathbf r'(t)=0.</md>
-      Every tangent direction at <m>\mathbf p</m> is perpendicular to its
-      nonzero gradient. This gives the normal vector and tangent plane
-      <m>\nabla F(\mathbf p)\cdot(\mathbf x-\mathbf p)=0</m>.
-      A zero gradient is perpendicular to every vector but cannot specify a normal
-      direction; the construction requires the nonzero hypothesis.
+      Every tangent direction at <m>\mathbf p</m> is perpendicular to the nonzero vector
+      <m>\nabla F(\mathbf p)</m>, so this vector is normal to the surface.
     </p>
-
-    <exercise xml:id="checkpoint-9-1-gradient-normal-tangent-plane">
-      <title>One plane, two defining functions</title>
-      <statement><p>Suppose <m>F</m> is <m>C^1</m> near a point
-        <m>\mathbf p</m> of <m>F=c</m>, with <m>\nabla F(\mathbf p)\ne0</m>.
-        Explain why the gradient determines the tangent plane. Then compare
-        <m>F(x,y,z)=z</m> and <m>G(x,y,z)=z^2</m> at level zero.
-        Find both zero sets and both gradients on them. Why does failure of
-        the gradient test for <m>G</m> not make this surface singular?</p></statement>
-      <hint><p>Differentiate <m>F(\mathbf r(t))=c</m> along a surface
-        curve. A plane needs a nonzero normal. For the comparison, evaluate
-        <m>(0,0,1)</m> and <m>(0,0,2z)</m> when <m>z=0</m>.</p></hint>
-      <solution><p>The chain rule makes every tangent vector perpendicular to
-        <m>\nabla F(\mathbf p)</m>. The implicit function theorem ensures a
-        surface with a tangent plane, whose equation is
-        <m>\nabla F(\mathbf p)\cdot(\mathbf x-\mathbf p)=0</m>.
-        Both zero sets in the comparison are the plane <m>z=0</m>.
-        Its gradients are <m>(0,0,1)</m> for <m>F</m> and zero for
-        <m>G</m>. The plane is smooth; the second defining function simply
-        fails a sufficient test for finding its normal.</p></solution>
-    </exercise>
-
-    <example xml:id="c9s1-ex-tangent-plane-ellipsoidal-shell">
-      <title>A tangent plane to an ellipsoidal shell</title>
-      <statement>
-        <p>
-          A thin ellipsoidal shell is modeled by the level surface
-          <md>F(x,y,z)=x^2+2y^2+3z^2=6.</md>
-          The point
-          <md>P=(1,1,1)</md>
-          lies on the shell because
-          <md>1^2+2(1)^2+3(1)^2=6.</md>
-        </p>
-        <p>
-          The gradient is
-          <md>\nabla F(x,y,z)=(2x,4y,6z),</md>
-          so
-          <md>\nabla F(1,1,1)=(2,4,6).</md>
-          This is a normal vector to the surface at <m>P</m>.
-        </p>
-        <p>
-          The tangent plane is
-          <md>(2,4,6)\cdot\bigl((x,y,z)-(1,1,1)\bigr)=0.</md>
-          So
-          <md>2(x-1)+4(y-1)+6(z-1)=0.</md>
-          Dividing by <m>2</m>,
-          <md>\boxed{x+2y+3z=6.}</md>
-        </p>
-      </statement>
-    </example>
 
     <theorem xml:id="c9s1-thm-gradient-normal-level-surface">
       <title>Gradient normal to a level surface</title>
       <statement>
         <p>
-          Let <m>F</m> be differentiable near
-          <md>\mathbf p=(a,b,c),</md>
-          and suppose
-          <md>\nabla F(\mathbf p)\ne\mathbf 0.</md>
-          If the level set
-          <md>F(x,y,z)=F(a,b,c)</md>
-          is a smooth surface near <m>\mathbf p</m>, then
-          <md>\boxed{\nabla F(\mathbf p)}</md>
-          is normal to the surface at <m>\mathbf p</m>.
+          Let <m>F</m> be differentiable near <m>\mathbf p=(a,b,c)</m>, and suppose
+          <m>\nabla F(\mathbf p)\ne\mathbf 0</m>. If the level set <m>F(x,y,z)=F(a,b,c)</m> is a
+          smooth surface near <m>\mathbf p</m>, then <m>\nabla F(\mathbf p)</m> is normal to the
+          surface at <m>\mathbf p</m>.
         </p>
         <p>
           The tangent plane is
@@ -335,13 +354,147 @@
     </theorem>
 
     <p>
+      The hypothesis <m>\nabla F(\mathbf p)\ne\mathbf 0</m> matters here too. The zero vector is
+      perpendicular to every vector, so a zero gradient leaves the normal direction undetermined.
+    </p>
+
+    <example xml:id="c9s1-ex-tangent-plane-ellipsoidal-shell">
+      <title>A tangent plane to an ellipsoidal shell</title>
+      <statement>
+        <p>
+          A thin shell is modeled by the ellipsoid
+          <md>F(x,y,z)=x^2+2y^2+3z^2=6.</md>
+          A flat brace must touch it at <m>P=(1,1,1)</m>. In which plane should the brace lie?
+        </p>
+        <p>
+          The point is on the shell, because <m>1^2+2(1)^2+3(1)^2=6</m>. The gradient
+          <m>\nabla F(x,y,z)=(2x,4y,6z)</m> supplies the normal vector
+          <md>\nabla F(1,1,1)=(2,4,6).</md>
+          The tangent plane is
+          <md>2(x-1)+4(y-1)+6(z-1)=0,</md>
+          and dividing by <m>2</m> gives
+          <md>\boxed{x+2y+3z=6.}</md>
+          Substituting <m>(1,1,1)</m> gives <m>6=6</m>, so the plane passes through the point of
+          contact.
+        </p>
+      </statement>
+    </example>
+
+    <example xml:id="c9s1-ex-curve-of-intersection">
+      <title>The edge where two surfaces meet</title>
+      <statement>
+        <p>
+          The sphere <m>x^2+y^2+z^2=9</m> and the saddle-shaped roof <m>z=xy</m> both contain the
+          point <m>P=(1,2,2)</m>. They meet along a curve through <m>P</m>. Find the tangent line
+          to that curve.
+        </p>
+        <p>
+          The curve lies on both surfaces, so its tangent direction is perpendicular to both
+          normals. Write the surfaces as level sets of <m>F=x^2+y^2+z^2</m> and
+          <m>G=xy-z</m>. Then
+          <md>\nabla F=(2x,2y,2z),\qquad \nabla G=(y,x,-1),</md>
+          and at <m>P</m> these are <m>(2,4,4)</m> and <m>(2,1,-1)</m>. The cross product is
+          perpendicular to both. Using half of the first vector,
+          <md>(1,2,2)\times(2,1,-1)=(-4,5,-3).</md>
+          So the tangent line is
+          <md>\boxed{(x,y,z)=(1,2,2)+t(-4,5,-3).}</md>
+          Check the two dot products: <m>-4+10-6=0</m> and <m>-8+5+3=0</m>. The normals did all
+          the work, and the curve itself was never parametrized.
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-9-1-graph-as-level-surface">
+      <title>An old formula in a new form</title>
+      <statement>
+        <p>
+          The graph <m>z=x^2+3xy</m> passes through <m>(1,1,4)</m>. Write it as a level surface
+          <m>F(x,y,z)=0</m>, use <m>\nabla F</m> to find the tangent plane at that point, and
+          compare the result with the linear approximation
+          <m>z=f(1,1)+f_x(1,1)(x-1)+f_y(1,1)(y-1)</m>.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Move every term of <m>z=f(x,y)</m> to one side, and the graph becomes a level set of a
+          function of three variables. The gradient of that function is normal to the surface.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Take <m>F(x,y,z)=x^2+3xy-z</m>. Compute <m>\nabla F</m>, evaluate it at
+          <m>(1,1,4)</m>, and use it as the normal vector of the plane.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Write <m>\nabla F(1,1,4)\cdot(x-1,\,y-1,\,z-4)=0</m> and solve this equation for
+          <m>z</m>. Separately compute <m>f(1,1)</m>, <m>f_x(1,1)</m>, and <m>f_y(1,1)</m>, and
+          compare the two formulas term by term.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Your plane should contain <m>(1,1,4)</m>. Above <m>(1.1,\,1)</m> the graph has height
+          <m>4.51</m>, and the height of your plane there should differ from it by about
+          <m>0.01</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <exercise xml:id="checkpoint-9-1-gradient-normal-tangent-plane">
+      <title>One plane, two defining functions</title>
+      <statement>
+        <p>
+          Consider <m>F(x,y,z)=z</m> and <m>G(x,y,z)=z^2</m>. Find the zero set of each function
+          and the gradient of each function at the points of its zero set. Which function supplies
+          a normal vector through the theorem? What does the other gradient tell you about the
+          shape of its zero set?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          One set of points can be described by many functions, and each function has its own
+          gradient there. The theorem on level surfaces turns a gradient into a normal vector
+          under one condition. Which condition?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Solve <m>z=0</m> and <m>z^2=0</m> to find the two zero sets. Compute <m>\nabla F</m>
+          and <m>\nabla G</m> as functions of <m>(x,y,z)</m>, and put in the points of the zero
+          set afterward.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Compare each gradient with the hypothesis <m>\nabla F(\mathbf p)\ne\mathbf 0</m>. For
+          a function that fails the hypothesis, read the theorem again: what does it say about
+          the shape of the zero set in that case?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Test your last answer on <m>x^2+y^2+z^2</m>, whose zero set is a single point. Compute
+          its gradient at that point and compare it with <m>\nabla G</m> on the zero set of
+          <m>G</m>. Your conclusion about shape should fit both sets.
+        </p>
+      </hint>
+    </exercise>
+
+    <p>
       In the language of differentials, the same statement is shorter. A tangent vector
-      <md>\mathbf v</md>
-      to the level surface must satisfy
+      <m>\mathbf v</m> to the level surface satisfies
       <md>\boxed{dF_{\mathbf p}(\mathbf v)=0.}</md>
-      Since
-      <md>dF=F_x\,dx+F_y\,dy+F_z\,dz,</md>
-      this says
+      Since <m>dF=F_x\,dx+F_y\,dy+F_z\,dz</m>, this says
       <md>F_x(a,b,c)v_1+F_y(a,b,c)v_2+F_z(a,b,c)v_3=0.</md>
       The tangent plane is the set of first-order motions that <m>dF</m> sends to zero.
     </p>
@@ -350,35 +503,13 @@
   <subsection xml:id="c9s1-subsec-orthogonality-flow-lines-contours">
     <title>Orthogonality of flow lines and contours</title>
 
-    <p>Contour maps show level curves. The gradient points across them.</p>
-
     <p>
-      If a hiker walks in the direction of steepest uphill motion, the velocity is parallel to
-      <md>\nabla h.</md>
-      If rainwater runs downhill, its velocity is often modeled as parallel to
-      <md>-\nabla h.</md>
-      Either way, the motion crosses contours at right angles, because each contour's tangent
-      direction is perpendicular to the gradient.
+      A contour map shows the curves along which height stays constant. Two other motions cross
+      those curves. A hiker who climbs as steeply as possible moves parallel to
+      <m>\nabla h</m>, and rainwater running downhill is often modeled as moving parallel to
+      <m>-\nabla h</m>. Both motions cross every contour at a right angle, because each contour's
+      tangent direction is perpendicular to the gradient.
     </p>
-
-    <exercise xml:id="checkpoint-9-1-steepest-path-crosses-contours">
-      <title>Right-angle crossings?</title>
-      <statement>
-        <p>
-          A path of steepest ascent moves along <m>\nabla f</m>, and steepest descent moves along
-          <m>-\nabla f</m>. Explain why both kinds of path cross the contour lines at right angles,
-          and why that makes intuitive sense for the path of fastest possible climb or descent.
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Each contour's tangent direction is perpendicular to <m>\nabla f</m>. If your velocity is
-          parallel to <m>\nabla f</m> (or <m>-\nabla f</m>), how can it sit relative to that tangent
-          direction? Sliding any bit <em>along</em> a contour would waste effort on motion that does
-          not change height.
-        </p>
-      </hint>
-    </exercise>
 
     <p>
       A curve satisfying
@@ -389,25 +520,86 @@
         <mrow>\amp= \nabla f(\mathbf r(t))\cdot \nabla f(\mathbf r(t))</mrow>
         <mrow>\amp= \|\nabla f(\mathbf r(t))\|^2.</mrow>
       </md>
-      So unless the gradient is zero, <m>f</m> increases along its own gradient flow.
+      So <m>f</m> increases along its own gradient flow wherever the gradient is nonzero. For
+      downhill flow, <m>\mathbf r'(t)=-\nabla f(\mathbf r(t))</m>, the same calculation gives
+      <md>\frac{d}{dt}f(\mathbf r(t))=-\|\nabla f(\mathbf r(t))\|^2,</md>
+      and <m>f</m> decreases wherever the gradient is nonzero. Computers use this idea to
+      minimize functions of many variables: take a small step along <m>-\nabla f</m>, compute the
+      gradient again, and repeat. The method is called <term>gradient descent</term>.
     </p>
 
-    <p>
-      For downhill flow,
-      <md>\mathbf r'(t)=-\nabla f(\mathbf r(t)),</md>
-      we get
-      <md>\frac{d}{dt}f(\mathbf r(t))=-\|\nabla f(\mathbf r(t))\|^2.</md>
-      So <m>f</m> decreases unless the gradient is zero.
-    </p>
+    <example xml:id="c9s1-ex-flow-line-oval-bowl">
+      <title>A raindrop in an oval bowl</title>
+      <statement>
+        <p>
+          A bowl has height <m>f(x,y)=x^2+4y^2</m>. A drop of water starts above the point
+          <m>(2,1)</m> and flows downhill along <m>\mathbf r'(t)=-\nabla f(\mathbf r(t))</m>. What
+          path does it draw on the contour map?
+        </p>
+        <p>
+          The gradient is <m>(2x,8y)</m>, so the coordinates satisfy two separate equations,
+          <md>x'=-2x,\qquad y'=-8y.</md>
+          With <m>x(0)=2</m> and <m>y(0)=1</m>, the solutions are
+          <md>x=2e^{-2t},\qquad y=e^{-8t}.</md>
+          Since <m>e^{-2t}=x/2</m>, eliminating <m>t</m> gives
+          <md>\boxed{y=\left(\frac{x}{2}\right)^4=\frac{x^4}{16}.}</md>
+          The bowl is steepest across its narrow direction, so the drop first falls quickly toward
+          the <m>x</m>-axis and then drifts along the valley floor to the lowest point. Check the
+          right angle at the start: the path has slope <m>x^3/4=2</m> at <m>x=2</m>, and the
+          contour through <m>(2,1)</m> has tangent direction <m>(2,-1)</m>, with slope
+          <m>-\tfrac12</m>. The product of the slopes is <m>-1</m>.
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-9-1-steepest-path-crosses-contours">
+      <title>Does water run straight to the bottom?</title>
+      <statement>
+        <p>
+          Two bowls have heights <m>g(x,y)=x^2+y^2</m> and <m>f(x,y)=x^2+2y^2</m>. Both have their
+          lowest point at the origin. In each bowl a drop of water is released at <m>(3,1)</m>.
+          Find the direction in which each drop sets out. Which drop heads straight for the lowest
+          point? Explain the difference using the shapes of the contours.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Water sets out along the negative gradient, which is perpendicular to the contour
+          through the starting point. For which shapes of contour does this perpendicular pass
+          through the center?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>-\nabla g(3,1)</m> and <m>-\nabla f(3,1)</m>. The way from <m>(3,1)</m> to
+          the lowest point has the direction <m>(-3,-1)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Two vectors have the same direction when one is a positive multiple of the other, so
+          compare slopes: the direct way to the origin has slope <m>\frac13</m>. Then sketch the
+          contour of each bowl through <m>(3,1)</m> and its perpendicular at that point.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Follow the straight line from <m>(3,1)</m> along each of your two directions until
+          <m>y=0</m>, and compute <m>x</m> there. The value <m>x=0</m> should appear for the
+          drop you chose and for that drop alone.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
-      This is a beautiful place for the story to pause. Level curves show where the function
-      is constant. Gradient flow lines show the directions where the function changes as fast
-      as possible. But both descriptions lose their direction when
-      <md>\nabla f=\mathbf 0.</md>
-      At such a point, first-order motion goes silent. The point might be the top of a hill,
-      the bottom of a bowl, or a mountain pass. Those silent points are where optimization
-      begins.
+      Level curves show where a function stays constant, and gradient flow lines show where it
+      changes fastest. Both descriptions lose their direction at a point where
+      <m>\nabla f=\mathbf 0</m>. Such a point might be the top of a hill, the bottom of a bowl, or
+      a mountain pass. The search for the largest and smallest values of a function begins there.
     </p>
   </subsection>
 </section>

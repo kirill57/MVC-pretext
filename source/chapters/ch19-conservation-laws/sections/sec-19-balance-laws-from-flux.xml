@@ -19,15 +19,12 @@
     <title>A fixed window in moving dye</title>
 
     <p>
-      Imagine a clear box sitting inside a tank of water. The box is a fixed measuring window:
+      Imagine a clear box sitting inside a tank of water. The box is a fixed measuring window,
+      with lengths in meters:
       <md>E=[0,3]\times[0,1]\times[0,1].</md>
-      Dye flows through the tank. Let
-      <md>\rho(x,y,z,t)</md>
-      be the dye density at time <m>t</m>, measured in grams per cubic meter.
-    </p>
-
-    <p>
-      The amount of dye inside the window is
+      Dye flows through the tank. Let <m>\rho(x,y,z,t)</m> be the dye density at time <m>t</m>
+      seconds, measured in grams per cubic meter. Adding up the density over the window gives the
+      number of grams of dye inside:
       <md>\boxed{A(t)=\iiint_E \rho(x,y,z,t)\,dV.}</md>
     </p>
 
@@ -36,11 +33,13 @@
       <md>\rho(x,y,z,t)=10-t</md>
       and that the dye flux field is
       <md>\mathbf J(x,y,z,t)=(x,0,0).</md>
-      The vector <m>\mathbf J</m> measures dye transported per unit area per unit time.
+      The vector <m>\mathbf J</m> measures the dye transported per unit area per unit time, here
+      in grams per square meter per second. We compute the rate of change of <m>A(t)</m> in two
+      ways: from what is stored inside, and from what crosses the walls.
     </p>
 
     <p>
-      First compute the stored amount:
+      <em>From the inside.</em> The stored amount is
       <md>\boxed{\begin{aligned}
         A(t)
         &amp;=
@@ -49,70 +48,74 @@
         3(10-t).
       \end{aligned}}</md>
       Therefore
-      <md>\boxed{A'(t)=-3.}</md>
-      The window is losing dye at rate <m>3</m>.
+      <md>\boxed{A'(t)=-3,}</md>
+      and the window is losing dye at the rate of <m>3</m> grams per second.
     </p>
 
     <p>
-      Now compute the outward flux across the boundary. Since
-      <md>\mathbf J=(x,0,0),</md>
-      only the left and right faces can contribute.
-    </p>
-
-    <p>
-      On the right face <m>x=3</m>, the outward normal is
-      <md>\widehat{\mathbf n}=(1,0,0),</md>
-      so
-      <md>\mathbf J\cdot\widehat{\mathbf n}=3.</md>
-      The face has area <m>1</m>, so the outward flux through the right face is
-      <md>3.</md>
-    </p>
-
-    <p>
-      On the left face <m>x=0</m>, the outward normal is
-      <md>\widehat{\mathbf n}=(-1,0,0),</md>
-      but
-      <md>\mathbf J=(0,0,0),</md>
-      so the flux is <m>0</m>. The other four faces also have zero flux because their normals are
-      perpendicular to <m>(x,0,0)</m>.
-    </p>
-
-    <p>
-      Thus
+      <em>From the walls.</em> The flux <m>\mathbf J=(x,0,0)</m> points along the
+      <m>x</m>-axis, so dye can cross only the left and right faces. On the right face
+      <m>x=3</m>, the outward normal is <m>\widehat{\mathbf n}=(1,0,0)</m>, so
+      <m>\mathbf J\cdot\widehat{\mathbf n}=3</m>. The face has area <m>1</m>, and the outward flux
+      through it is <m>3</m>. On the left face <m>x=0</m>, the outward normal is
+      <m>\widehat{\mathbf n}=(-1,0,0)</m> and <m>\mathbf J=(0,0,0)</m>, so the flux is
+      <m>0</m>. The other four faces have normals perpendicular to <m>(x,0,0)</m>, so their flux
+      is <m>0</m> as well. Altogether,
       <md>\boxed{\iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS=3.}</md>
     </p>
 
     <p>
-      The two calculations match the bookkeeping rule:
+      Dye leaves through the walls at <m>3</m> grams per second, and the amount inside falls at
+      <m>3</m> grams per second. The two calculations match the bookkeeping rule
       <md>\boxed{\frac{d}{dt}\iiint_E \rho\,dV
         =
         -\iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS.}</md>
-      Outward flux is positive, but it decreases what remains inside. That is why the minus sign
-      is there.
+      The minus sign translates between two conventions. Flux is counted positive when it leaves,
+      and leaving lowers the amount that remains.
     </p>
+
     <exercise xml:id="checkpoint-19-1-why-the-minus-sign">
-      <title>Why a minus sign?</title>
+      <title>Six readings, one rate</title>
       <statement>
         <p>
-          Suppose every reading of <m>\mathbf J\cdot\widehat{\mathbf n}</m> on the boundary is
-          positive. Without computing anything, is the stored amount inside <m>E</m> going up or
-          down at that instant, and why does the balance law need a minus sign in front of the
-          flux to record that?
+          A box in a dye tank has flux meters on its six faces. The outward readings, in grams per
+          second, are <m>4</m> on the right, <m>-1</m> on the left, <m>2</m> on the top,
+          <m>0</m> on the bottom, <m>-3</m> on the front, and <m>5</m> on the back. Dye is neither
+          added nor removed inside the box. Is the stored amount rising or falling, and at what
+          rate? How much does it change in one minute if the readings hold steady?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Picture the arrows: positive normal flux means stuff is heading <em>out</em> through the
-          surface. Ask yourself what leaving does to the count of what is still inside.
+          With no source inside, the stored amount changes only through the faces. An outward
+          reading counts dye that leaves. What does a negative outward reading say about the dye
+          at that face?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Add the six readings with their signs to get the net outward flux. Then apply
+          <m>A'(t)=-(\text{net outward flux})</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Do the accounts a second way. Total the dye that enters each second through some
+          faces, total the dye that leaves through the others, and compute entering minus
+          leaving. This should equal your <m>A'(t)</m>, sign included. The change over a minute
+          is measured in grams.
         </p>
       </hint>
     </exercise>
 
     <figure xml:id="c19s1-fig-balance-law-window">
-      <caption>With no sources or sinks, for a fixed region <m>E</m>, the rate at which the stored quantity
-      decreases is exactly equal to the net outward flux through the boundary <m>\partial E</m>.
-      The negative sign accounts for the fact that a positive outward flux results in a loss of
-      internal density. (Interactive: drag to rotate, scroll to zoom.)</caption>
+      <caption>With no sources or sinks, the stored quantity in a fixed region <m>E</m> decreases
+      at exactly the rate of the net outward flux through the boundary <m>\partial E</m>. The minus
+      sign in the balance law records this: a positive outward flux lowers the amount stored
+      inside. (Interactive: drag to rotate, scroll to zoom.)</caption>
       <image width="70%">
         <shortdescription>A 3D measuring box stores density rho while blue flux enters and red flux leaves through opposite faces.</shortdescription>
         <asymptote>
@@ -150,33 +153,62 @@
   <subsection xml:id="c19s1-subsec-stored-amount-flux-density">
     <title>Stored amount and flux density</title>
 
-    <p>The example contains the main objects.</p>
-
     <p>
-      The density
-      <md>\rho</md>
-      measures how much material is stored per unit volume.
+      The example contains two kinds of density. The density <m>\rho</m> measures how much material
+      is stored per unit volume. The flux density <m>\mathbf J</m> measures how much material is
+      transported through a unit area per unit time.
     </p>
 
     <p>
-      The flux density
-      <md>\mathbf J</md>
-      measures how much material is transported through a unit area per unit time.
-    </p>
-
-    <p>
-      If transport occurs solely by bulk motion, with density <m>\rho</m> and velocity <m>\mathbf v,</m>
-      then the flux density is
+      If transport occurs solely by bulk motion, with density <m>\rho</m> and velocity
+      <m>\mathbf v</m>, then the flux density is
       <md>\boxed{\mathbf J=\rho\mathbf v.}</md>
-      A fast flow in a nearly empty region may carry little material. A slow flow in a dense
-      region may carry a lot. The product <m>\rho\mathbf v</m> measures what is actually being
-      transported.
+      To see why, hold a unit square across the stream. In one second, a column of length
+      <m>\|\mathbf v\|</m> passes through it, and that column carries <m>\rho\|\mathbf v\|</m>
+      units of material. A fast flow in a nearly empty region may carry little. A slow flow in a
+      dense region may carry a lot. The product <m>\rho\mathbf v</m> accounts for both.
     </p>
+
+    <exercise xml:id="checkpoint-19-1-fast-or-dense">
+      <title>Fast air or slow water?</title>
+      <statement>
+        <p>
+          Air of density <m>1.2</m> kilograms per cubic meter blows through a duct at <m>20</m>
+          meters per second. Water of density <m>1000</m> kilograms per cubic meter creeps through a
+          channel of the same cross section at <m>0.05</m> meters per second. Guess which one
+          transports more mass per second through each square meter. Then compute both flux
+          densities, with units.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Hold a frame of one square meter across the stream. In one second a column of material
+          passes through it, as long as the distance traveled in that second. How much mass does
+          the column contain?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Multiply density by speed in each case, and multiply the units too:
+          <m>\dfrac{\text{kg}}{\text{m}^3}\cdot\dfrac{\text{m}}{\text{s}}</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Compute how many times denser the water is, and how many times faster the air is. The
+          first factor divided by the second should equal your water value divided by your air
+          value.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
       For a fixed solid region <m>E</m>, the stored amount is
-      <md>\boxed{\iiint_E \rho\,dV.}</md>
-      The outward flux through the boundary is
+      <md>\boxed{\iiint_E \rho\,dV,}</md>
+      and the outward flux through the boundary is
       <md>\boxed{\iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS.}</md>
     </p>
 
@@ -184,9 +216,7 @@
       <title>Flux density</title>
       <statement>
         <p>
-          A <term>flux density</term> is a vector field
-          <md>\mathbf J</md>
-          whose normal component
+          A <term>flux density</term> is a vector field <m>\mathbf J</m> whose normal component
           <md>\mathbf J\cdot\widehat{\mathbf n}</md>
           measures the amount crossing a unit area per unit time in the normal direction.
         </p>
@@ -194,33 +224,57 @@
     </definition>
 
     <p>
-      The sign convention is important:
+      With <m>\widehat{\mathbf n}</m> pointing outward, the sign of the normal component tells which
+      way the material crosses:
       <md>\begin{array}{c|c}
         \mathbf J\cdot\widehat{\mathbf n}\gt 0 \amp \text{net flow outward}\\[1mm]
         \mathbf J\cdot\widehat{\mathbf n}\lt 0 \amp \text{net flow inward}\\[1mm]
         \mathbf J\cdot\widehat{\mathbf n}=0 \amp \text{no crossing through that surface}
       \end{array}</md>
+      A flux vector tangent to the boundary contributes zero flux, however long it is. The material
+      slides along the wall and stays on its own side.
     </p>
 
-    <p>
-      A vector tangent to the boundary may be large, but it contributes no flux across the
-      boundary. It slides along the boundary instead of crossing it.
-    </p>
     <exercise xml:id="checkpoint-19-1-flow-along-the-wall">
-      <title>Fast flow, no flux?</title>
+      <title>Which current escapes fastest?</title>
       <statement>
         <p>
-          A strong current runs <em>parallel</em> to one face of <m>E</m>, never pointing into or
-          out of it. The flow is fast, yet it contributes nothing to the flux across that face.
-          What feature of <m>\mathbf J\cdot\widehat{\mathbf n}</m> explains how something so
-          vigorous can still cross no boundary?
+          The flat top of a box has outward normal <m>\widehat{\mathbf n}=(0,0,1)</m>. Four
+          experiments give four constant flux densities at the top. In which one does the most
+          material leave the box through each square meter of the top?
         </p>
       </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>\mathbf J=(100,0,0)</m></p></statement>
+          <feedback><p>This is the strongest horizontal current of the four. It runs parallel to the top, so <m>\mathbf J\cdot\widehat{\mathbf n}=0</m> and the flux is zero.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\mathbf J=(0,40,3)</m></p></statement>
+          <feedback><p>The length of this vector is about <m>40</m>, and most of it points along the surface. The normal component is <m>3</m>.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>\mathbf J=(0,0,-60)</m></p></statement>
+          <feedback><p>The magnitude <m>60</m> is large and fully aligned with the normal line. The sign is negative, so the material enters the box.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>\mathbf J=(2,-1,5)</m></p></statement>
+          <feedback><p>The normal component is <m>5</m>, the largest of the four, even though this is the shortest vector.</p></feedback>
+        </choice>
+      </choices>
       <hint>
+        <title>Idea</title>
         <p>
-          The dot product only listens to the part of <m>\mathbf J</m> that lines up with
-          <m>\widehat{\mathbf n}</m>. What is that component when the flow and the normal are at
-          right angles?
+          Split each flux density into a part along the top and a part along the normal. The
+          part along the top slides material over the surface. Which part carries material out
+          of the box?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\mathbf J\cdot(0,0,1)</m> for each choice and keep the sign. A positive
+          value means that material leaves.
         </p>
       </hint>
     </exercise>
@@ -229,12 +283,9 @@
   <subsection xml:id="c19s1-subsec-the-flux-form">
     <title>The flux form</title>
 
-    <p>The same flux can be written in the language of forms.</p>
-
     <p>
-      For a vector field
-      <md>\mathbf J=(J_1,J_2,J_3),</md>
-      the corresponding flux <m>2</m>-form is
+      The same flux can be written in the language of forms. For a vector field
+      <m>\mathbf J=(J_1,J_2,J_3)</m>, the corresponding flux <m>2</m>-form is
       <md>\boxed{\Phi_{\mathbf J}
         =
         J_1\,dy\wedge dz
@@ -249,34 +300,27 @@
     </p>
 
     <p>
-      For the previous example,
-      <md>\mathbf J=(x,0,0),</md>
-      so
+      Test it on the dye. There <m>\mathbf J=(x,0,0)</m>, so
       <md>\Phi_{\mathbf J}=x\,dy\wedge dz.</md>
-      On the right face <m>x=3</m>, this becomes
-      <md>3\,dy\wedge dz.</md>
-      The face has <m>y,z</m>-area <m>1</m>, so its contribution is <m>3</m>. On the left face
-      <m>x=0</m>, the form is zero. The form gives the same outward flux.
+      On the right face <m>x=3</m>, this becomes <m>3\,dy\wedge dz</m>. The face has
+      <m>y,z</m>-area <m>1</m>, so its contribution is <m>3</m>. On the left face <m>x=0</m>, the
+      form is zero. The total is <m>3</m>, the same outward flux as before. Each basic
+      <m>2</m>-form records which oriented area pieces the field crosses:
+      <m>dy\wedge dz</m> watches the faces perpendicular to the <m>x</m>-axis,
+      <m>dz\wedge dx</m> watches those perpendicular to the <m>y</m>-axis, and
+      <m>dx\wedge dy</m> watches those perpendicular to the <m>z</m>-axis.
     </p>
 
     <p>
-      This is why flux forms were worth building. They remember which oriented area pieces a
-      vector field crosses.
-    </p>
-
-    <p>
-      In the plane, the matching formula is simpler. If
-      <md>\mathbf J=(M,N),</md>
-      then the outward flux form on a positively oriented boundary is
-      <md>\boxed{\phi_{\mathbf J}=M\,dy-N\,dx.}</md>
-      Indeed,
+      In the plane, the matching formula has two terms. If <m>\mathbf J=(M,N)</m>, then the outward
+      flux form on a positively oriented boundary is
+      <md>\boxed{\phi_{\mathbf J}=M\,dy-N\,dx,}</md>
+      and
       <md>\int_{\partial R}\phi_{\mathbf J}
         =
         \int_{\partial R}\mathbf J\cdot\widehat{\mathbf n}\,ds.</md>
-      The small vector
-      <md>(dy,-dx)</md>
-      is the outward normal times arclength when <m>\partial R</m> is walked with the region on
-      the left.
+      The reason is that the small vector <m>(dy,-dx)</m> is the outward normal times arclength when
+      <m>\partial R</m> is walked with the region on the left.
     </p>
   </subsection>
 
@@ -284,43 +328,28 @@
     <title>Sources and sinks</title>
 
     <p>
-      Some quantities are not conserved by transport alone. Ink may be injected into water. Heat
-      may be produced by a heater. A chemical reaction may produce a tracked chemical species;
-      total electric charge, unlike an individual species, remains conserved.
+      Transport is one way for a stored amount to change. Creation inside the region is another.
+      Ink may be injected into water. A heater produces heat. A chemical reaction may turn one
+      species into another, so the amount of a single species changes inside the region, while the
+      total electric charge stays conserved.
     </p>
 
     <p>
-      Let
-      <md>s(x,y,z,t)</md>
-      be the source rate per unit volume. Positive <m>s</m> means creation. Negative <m>s</m>
-      means destruction.
-    </p>
-
-    <p>
-      For a fixed solid <m>E</m>, the total source inside <m>E</m> is
-      <md>\iiint_E s\,dV.</md>
-      The full balance law becomes
+      Let <m>s(x,y,z,t)</m> be the source rate per unit volume. Positive <m>s</m> means creation, and
+      negative <m>s</m> means destruction. For a fixed solid <m>E</m>, the total source inside is
+      <m>\iiint_E s\,dV</m>, and the full balance law becomes
       <md>\boxed{\frac{d}{dt}\iiint_E \rho\,dV
         =
         -\iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS
         +
         \iiint_E s\,dV.}</md>
-    </p>
-
-    <p>
-      Equivalently,
-      <md>\boxed{\frac{d}{dt}\iiint_E \rho\,dV
+      Moving the flux to the left gives an equivalent form that reads as one sentence:
+      <md>\boxed{\underbrace{\frac{d}{dt}\iiint_E \rho\,dV}_{\text{accumulation inside}}
         +
-        \iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS
+        \underbrace{\iint_{\partial E}\mathbf J\cdot\widehat{\mathbf n}\,dS}_{\text{outflow through boundary}}
         =
-        \iiint_E s\,dV.}</md>
-    </p>
-
-    <p>
-      The left side says:
-      <md>\text{accumulation inside}+\text{outflow through boundary}.</md>
-      The right side says:
-      <md>\text{creation inside}.</md>
+        \underbrace{\iiint_E s\,dV}_{\text{creation inside}}.}</md>
+      Whatever is created either stays or leaves.
     </p>
 
     <definition xml:id="c19s1-def-integral-balance-law">
@@ -353,73 +382,195 @@
       <title>A source in still water</title>
       <statement>
         <p>
-          Suppose the water is still, so
-          <md>\mathbf J=\mathbf 0.</md>
-          Let
-          <md>s(x,y,z,t)=2</md>
-          inside a box <m>E</m> of volume <m>5</m>. Then the balance law says
+          Dye tablets dissolve evenly in a box <m>E</m> of still water with volume <m>5</m> cubic
+          meters, releasing <m>s=2</m> grams per cubic meter per second. How fast does the amount of
+          dye in the box grow?
+        </p>
+        <p>
+          The water is still, so <m>\mathbf J=\mathbf 0</m> and the boundary term is zero.
+          The balance law becomes
           <md>\frac{d}{dt}\iiint_E \rho\,dV
             =
             \iiint_E 2\,dV
             =
             10.</md>
-          The amount inside increases at rate <m>10</m>. Nothing crossed the boundary. The
-          increase came from a source inside.
+          The amount inside increases at <m>10</m> grams per second, and all of the increase comes
+          from the source.
         </p>
       </statement>
     </example>
+
+    <example xml:id="c19s1-ex-injected-dye">
+      <title>Injection wins over outflow</title>
+      <statement>
+        <p>
+          In the window <m>E=[0,2]\times[0,1]\times[0,1]</m>, the flux density is
+          <m>\mathbf J=(4x,0,0)</m> grams per square meter per second, and dye is injected at the
+          uniform rate <m>s=6</m> grams per cubic meter per second. Is the amount of dye in the
+          window growing or shrinking?
+        </p>
+        <p>
+          Compute the outflow, compute the creation, and compare. Only the right face <m>x=2</m>
+          has flux, equal to <m>8</m> times its area <m>1</m>, so the outflow is <m>8</m> grams per
+          second. The creation is <m>6</m> times the volume <m>2</m>, or <m>12</m> grams per second.
+          The balance law gives
+          <md>\frac{d}{dt}\iiint_E\rho\,dV=-8+12=4.</md>
+          The stored amount grows at <m>4</m> grams per second while <m>8</m> grams per second
+          stream out through the wall.
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-19-1-hidden-source">
+      <title>Find the hidden source</title>
+      <statement>
+        <p>
+          You can watch a chamber with porous walls, of volume <m>2</m> cubic meters, only from outside. The
+          stored amount of a gas rises at <m>6</m> grams per second, while flux meters on the walls
+          report a net outflow of <m>4</m> grams per second. What is the total source inside? If the
+          source is uniform, find <m>s</m> and give its units.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Whatever is created inside either stays or leaves. The balance law says that
+          accumulation plus outflow equals creation, and your two measurements are two of these
+          three quantities.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Decide the sign of each measurement. The stored amount rises, and the net flow through
+          the walls is outward. Put both numbers into the balance law and read off the total
+          source.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          A uniform source has the same value <m>s</m> at every point, so the total source is
+          <m>s</m> times the volume. Divide the units along with the numbers.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Follow the gas created in one second. Take away the <m>4</m> grams that leave through
+          the walls. What remains should match the measured growth of the stored amount.
+        </p>
+      </hint>
+    </exercise>
+
+    <aside xml:id="c19s1-connection-earth-temperature">
+      <title>Connection: taking Earth's temperature with a balance law</title>
+      <p>
+        Sunlight arrives at Earth's distance from the Sun with a power of about <m>1361</m> watts
+        through each square meter held face-on. How warm should the planet be?
+      </p>
+      <p>
+        Surround Earth with a closed surface a little above the atmosphere, and let <m>\rho</m> be
+        energy density. Over many years the stored energy is nearly steady, and the heat rising from
+        Earth's interior is tiny compared with sunlight. The balance law then says that the net flux
+        through the surface is zero: energy in equals energy out.
+      </p>
+      <p>
+        <em>Energy in.</em> The rays are parallel, so near Earth the incoming flux density is a
+        constant field, which has zero divergence. Its flux into the sunlit hemisphere therefore
+        equals its flux through the flat disk that closes the hemisphere. If Earth has radius
+        <m>R</m>, the planet intercepts <m>1361\,\pi R^2</m> watts. Clouds, ice, and land reflect
+        about <m>30</m> percent, which leaves <m>0.70\cdot1361\,\pi R^2</m>.
+      </p>
+      <p>
+        <em>Energy out.</em> A warm body at absolute temperature <m>T</m> radiates
+        <m>\sigma T^4</m> watts from each square meter, where
+        <m>\sigma=5.67\times10^{-8}</m> in these units (a law of physics, quoted without proof). The
+        whole sphere radiates, so the outflow is <m>4\pi R^2\sigma T^4</m>.
+      </p>
+      <p>
+        Set the two equal. The radius cancels:
+        <md>\sigma T^4=\frac{0.70\cdot1361}{4}\approx238,
+          \qquad
+          T\approx255\text{ kelvins}\approx-18^\circ\text{C}.</md>
+        The factor <m>4</m> is pure geometry: a sphere has four times the area of its shadow.
+      </p>
+      <p>
+        The measured average at the ground is about <m>15^\circ</m>C, which is <m>33</m> degrees
+        warmer. The difference is the work of the atmosphere. It lets most sunlight in and absorbs
+        much of the infrared light on its way out, so the energy that finally escapes comes mostly
+        from cold air high above the ground.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c19s1-subsec-fixed-region-assumption">
     <title>What the fixed-region assumption means</title>
 
     <p>
-      The region <m>E</m> in the balance law is fixed in space. It is a window, not a moving blob
-      of material.
+      The region <m>E</m> in the balance law is fixed in space. It is a window through which
+      material passes. To see what that choice means, suppose a cloud of dye drifts to the right with
+      constant velocity. If we follow the cloud itself, the total dye in that moving blob stays
+      constant. The window tells a different story: it first gains dye and then loses it, as the
+      cloud passes through.
     </p>
 
-    <p>This matters.</p>
-
-    <p>
-      Suppose a cloud of dye moves to the right with constant velocity. If we follow the dye cloud
-      itself, the total dye in that moving blob may stay constant. But a fixed window on the table
-      may first gain dye, then lose dye, as the cloud passes through.
-    </p>
     <exercise xml:id="checkpoint-19-1-window-versus-blob">
-      <title>Window or blob?</title>
+      <title>A cloud crosses the window</title>
       <statement>
         <p>
-          The dye in a moving cloud can stay constant while the dye in our fixed window rises and
-          then falls as the cloud drifts by. What is the balance law actually keeping track of
-          here<mdash/>the contents of a fixed place in space, or the contents of a chosen lump of
-          material<mdash/>and why does that choice change the story?
+          A channel has cross section <m>1</m> square meter. At <m>t=0</m> a dye cloud of density
+          <m>4</m> grams per cubic meter fills <m>0\le x\le1</m>, with clear water elsewhere. The
+          cloud drifts right at <m>1</m> meter per second and keeps its shape. Sketch two graphs for
+          <m>0\le t\le4</m>: the amount of dye in the fixed window <m>2\le x\le3</m>, and the amount
+          of dye in the moving cloud.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          The boundary <m>\partial E</m> never moves in our setup. Think about whose perspective
-          you are taking: someone standing still watching one window, or someone riding along with
-          the dye.
+          The window is a place, and the cloud is a set of dye. The window holds dye only where
+          the two overlap. What could change the amount of dye inside the moving cloud?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          At time <m>t</m> the cloud fills <m>t\le x\le t+1</m>. Draw the cloud and the window
+          at <m>t=0,1,2,3,4</m>, and find when the front edge arrives, when the cloud fills the
+          window exactly, and when the back edge leaves.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          While the front edge is inside the window, the overlap has length <m>(t+1)-2</m>.
+          Multiply by the density and the cross section to get the grams of dye. Find the
+          overlap length in the same way while the back edge is inside.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          At each moment the slope of the window graph should equal the inflow through the left
+          wall minus the outflow through the right wall. Where dye crosses a wall, its flux
+          density is <m>\rho v</m>. The window can never hold more dye than the whole cloud.
         </p>
       </hint>
     </exercise>
 
     <p>
-      So the balance law above is a statement for fixed control regions:
+      The balance law above is a statement for fixed control regions:
       <md>\text{watch this place, and count what enters, leaves, or is created there.}</md>
+      This is the viewpoint of the divergence theorem, where the flux passes through a fixed
+      boundary <m>\partial E</m>. A region that moves needs one more term, for the material swept up
+      by its moving boundary, so we keep every control region fixed.
     </p>
 
     <p>
-      That is exactly the viewpoint needed for the divergence theorem. The boundary
-      <m>\partial E</m> is fixed, so flux through it is well-defined. Moving regions require an
-      extra transport correction. Here we use fixed control regions.
-    </p>
-
-    <p>
-      The balance law is still global. It speaks about a whole region <m>E</m>. But if the same
-      balance holds for every small box we could draw inside space, then the law should have a
-      pointwise version. The next step is to shrink the bookkeeping until only one local equation
-      remains.
+      The law speaks about a whole region <m>E</m> at once. If the same balance holds for every small
+      box we could draw in space, then it should also have a version at each point. The next step is
+      to shrink the box until the bookkeeping becomes one local equation.
     </p>
   </subsection>
 </section>

@@ -10,10 +10,8 @@
     <p>
       A vector field in the plane has the form
       <md>\mathbf F(x,y)=(P(x,y),Q(x,y)).</md>
-    </p>
-
-    <p>
-      On a grid:
+      Sample both components on a grid. A grid of <m>25</m> points per axis leaves room to see
+      each arrow:
     </p>
 
     <program language="python">
@@ -26,10 +24,19 @@ P = Pfun(X, Y)
 Q = Qfun(X, Y)
       </code>
     </program>
+
+    <p>
+      Both functions must return arrays of the shape of <c>X</c>. For a constant component, use
+      <c>np.ones_like(X)</c> or <c>np.zeros_like(X)</c>.
+    </p>
   </subsection>
 
   <subsection xml:id="appG-vfield-quiver-plot">
     <title>Quiver plot</title>
+
+    <p>
+      A quiver plot draws the arrow <m>\mathbf F(x,y)</m> at each grid point:
+    </p>
 
     <program language="python">
       <code>
@@ -46,7 +53,8 @@ plt.show()
     <title>Normalized arrows</title>
 
     <p>
-      Sometimes large arrows hide the pattern. Normalize arrows:
+      Large arrows can hide the pattern of the small ones. To see direction alone, divide each
+      arrow by its length. The tiny number in the denominator prevents division by zero:
     </p>
 
     <program language="python">
@@ -62,7 +70,8 @@ plt.show()
     </program>
 
     <p>
-      This shows direction but not magnitude.
+      Every arrow now has nearly the same length. To show speed as well, pass the array
+      <c>speed</c> as a fifth argument of <c>plt.quiver</c>, which colors the arrows.
     </p>
   </subsection>
 
@@ -70,7 +79,7 @@ plt.show()
     <title>Stream plot</title>
 
     <p>
-      Streamlines solve
+      A stream plot draws many flow lines at once. Each one solves
       <md>\mathbf r'(t)=\mathbf F(\mathbf r(t)).</md>
     </p>
 
@@ -85,49 +94,63 @@ plt.show()
 
   <subsection xml:id="appG-vfield-common-vector-fields">
     <title>Common vector fields</title>
-
     <p>
-      Constant field:
-      <md>\mathbf F(x,y)=(1,0).</md>
+      Test a recipe on a field whose picture you can predict.
     </p>
 
-    <p>
-      Radial source:
-      <md>\mathbf F(x,y)=(x,y).</md>
-    </p>
-
-    <p>
-      Radial sink:
-      <md>\mathbf F(x,y)=(-x,-y).</md>
-    </p>
-
-    <p>
-      Rotation:
-      <md>\mathbf F(x,y)=(-y,x).</md>
-    </p>
-
-    <p>
-      Saddle field:
-      <md>\mathbf F(x,y)=(x,-y).</md>
-    </p>
-
-    <p>
-      Inverse radial field:
-      <md>\mathbf F(x,y)=\frac{(x,y)}{x^2+y^2}.</md>
-    </p>
+    <table xml:id="appG-vfield-tab-common-fields">
+      <title>Test fields for a vector field recipe.</title>
+      <tabular>
+        <col width="23%"/>
+        <col width="34%"/>
+        <col width="32%"/>
+        <row header="yes" bottom="minor">
+          <cell><p>Field</p></cell>
+          <cell>Formula</cell>
+          <cell><p>Flow lines</p></cell>
+        </row>
+        <row>
+          <cell><p>constant field</p></cell>
+          <cell><m>\mathbf F(x,y)=(1,0)</m></cell>
+          <cell><p>horizontal lines</p></cell>
+        </row>
+        <row>
+          <cell><p>radial source</p></cell>
+          <cell><m>\mathbf F(x,y)=(x,y)</m></cell>
+          <cell><p>rays leaving the origin</p></cell>
+        </row>
+        <row>
+          <cell><p>radial sink</p></cell>
+          <cell><m>\mathbf F(x,y)=(-x,-y)</m></cell>
+          <cell><p>rays approaching the origin</p></cell>
+        </row>
+        <row>
+          <cell><p>rotation</p></cell>
+          <cell><m>\mathbf F(x,y)=(-y,x)</m></cell>
+          <cell><p>counterclockwise circles</p></cell>
+        </row>
+        <row>
+          <cell><p>saddle field</p></cell>
+          <cell><m>\mathbf F(x,y)=(x,-y)</m></cell>
+          <cell><p>hyperbolas <m>xy=\text{constant}</m></p></cell>
+        </row>
+        <row>
+          <cell><p>inverse radial field</p></cell>
+          <cell><m>\mathbf F(x,y)=\dfrac{(x,y)}{x^2+y^2}</m></cell>
+          <cell><p>rays, for <m>(x,y)\ne(0,0)</m>, with speed <m>1/r</m></p></cell>
+        </row>
+      </tabular>
+    </table>
   </subsection>
 
   <subsection xml:id="appG-vfield-gradient-field">
     <title>Gradient field</title>
 
     <p>
-      For
-      <md>f=f(x,y),</md>
+      The gradient of <m>f(x,y)</m> is the field
       <md>\nabla f=(f_x,f_y).</md>
-    </p>
-
-    <p>
-      Numerically, use <c>np.gradient</c> if <m>f</m> is sampled on a grid:
+      If <m>f</m> is sampled on a grid, <c>np.gradient</c> estimates both partial derivatives. Drawn
+      over the contours with equal axis scales, the arrows cross the level curves at right angles:
     </p>
 
     <program language="python">
@@ -147,9 +170,9 @@ plt.show()
     </program>
 
     <p>
-      The order is important:
-      <md>\texttt{np.gradient(Z, dy, dx)}</md>
-      returns derivatives in the array-axis order, usually <m>y</m> first, then <m>x</m>.
+      Check the order. The call <c>np.gradient(Z, dy, dx)</c> returns derivatives in the order of
+      the array axes. For arrays made by <c>np.meshgrid(x, y)</c>, rows follow <m>y</m>, so the
+      <m>y</m>-derivative comes first.
     </p>
   </subsection>
 
@@ -159,10 +182,7 @@ plt.show()
     <p>
       A vector field in space has the form
       <md>\mathbf F(x,y,z)=(P,Q,R).</md>
-    </p>
-
-    <p>
-      A <m>3</m>-D quiver plot:
+      This recipe draws a three-dimensional quiver plot of a field whose flow lines are helices:
     </p>
 
     <program language="python">
@@ -173,14 +193,14 @@ P, Q, R = -Y, X, np.ones_like(Z)  # helical field (-y, x, 1)
 
 fig = plt.figure()
 ax = fig.add_subplot(projection="3d")
-ax.quiver(X, Y, Z, P, Q, R)
+ax.quiver(X, Y, Z, P, Q, R, length=0.2)
 
 plt.show()
       </code>
     </program>
 
     <p>
-      Use fewer grid points in <m>3</m>-D. Too many arrows quickly become unreadable.
+      Use few grid points in space. Seven per axis already give <m>7^3=343</m> arrows.
     </p>
   </subsection>
 
@@ -188,9 +208,9 @@ plt.show()
     <title>Field line through one point</title>
 
     <p>
-      For
-      <md>\mathbf r'(t)=\mathbf F(\mathbf r(t)),</md>
-      use an ODE solver:
+      To follow one particle from a chosen starting point <m>(x_0,y_0)</m>, solve
+      <md>\mathbf r'(t)=\mathbf F(\mathbf r(t))</md>
+      with an ODE solver:
     </p>
 
     <program language="python">
@@ -211,23 +231,23 @@ plt.show()
   </subsection>
 
   <subsection xml:id="appG-vfield-common-warnings">
-    <title>Common warnings</title>
-
+    <title>Points to check</title>
     <p>
-      Arrow length in a plot may be automatically rescaled.
-    </p>
-
-    <p>
-      A normalized quiver plot hides speed.
-    </p>
-
-    <p>
-      A stream plot may hide sources, sinks, or singularities.
-    </p>
-
-    <p>
-      A vector field with a hole in its domain should not be plotted as if the hole were
-      ordinary.
+      <ul>
+        <li><p>
+          Check the arrow scale. Plotting software may rescale all arrows, so compare lengths
+          within one picture.
+        </p></li>
+        <li><p>Check the speed separately when you normalize the arrows or draw a stream plot.</p></li>
+        <li><p>
+          Check for sources, sinks, and singular points, which a stream plot can hide. Solve
+          <m>\mathbf F=\mathbf 0</m> to locate the equilibria.
+        </p></li>
+        <li><p>
+          Remove grid points at a hole in the domain, for example by setting the arrows there to
+          <c>np.nan</c>, and mark the hole in the picture.
+        </p></li>
+      </ul>
     </p>
   </subsection>
 </section>

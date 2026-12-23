@@ -13,9 +13,10 @@
   </p>
 
   <p>
-    A physical model specifies the density, flux, and sources. The relation between the flux and the field gives a specific equation. Heat, waves, and equilibrium all make different
-    choices, but the same few operators keep appearing:
-    <md>\nabla,\qquad \nabla\cdot,\qquad \Delta.</md>
+    A physical model fills in these three blanks. In particular, a rule that relates the flux to the
+    field turns the general law into a specific equation. Heat, waves, and equilibrium make different
+    choices, and the same few operators keep appearing: the gradient <m>\nabla</m>, the divergence
+    <m>\nabla\cdot</m>, and their combination <m>\Delta</m>, the Laplacian.
   </p>
 
   </introduction>
@@ -24,49 +25,70 @@
     <title>Heat flow and the heat equation</title>
 
     <p>
-      Imagine a thin metal plate on a table. Let
-      <md>u(x,y,t)</md>
-      be its temperature at the point <m>(x,y)</m> and time <m>t</m>.
+      Imagine a thin metal plate on a table, warm in some places and cool in others. Let
+      <m>u(x,y,t)</m> be its temperature at the point <m>(x,y)</m> and time <m>t</m>. How does the
+      pattern of temperatures change by itself?
     </p>
 
     <p>
-      Heat flows from warmer places toward colder places. The gradient
-      <md>\nabla u</md>
-      points in the direction where temperature increases fastest. So heat should flow in the
-      opposite direction.
-    </p>
-
-    <p>
-      This modeling rule is called Fourier's law:
+      Heat flows from warmer places toward colder places. The gradient <m>\nabla u</m> points in the
+      direction where temperature increases fastest, so heat should flow in the opposite direction,
+      and faster where the temperature changes more steeply. This modeling rule is called Fourier's
+      law:
       <md>\boxed{\mathbf J=-k\nabla u.}</md>
       Here <m>k\gt 0</m> is the effective in-plane thermal conductivity: the bulk conductivity multiplied by the plate thickness. A larger <m>k</m> means heat moves more
       easily through the material.
     </p>
 
-    <p>
-      Let <m>c\gt0</m> be the heat capacity per unit area of the thin plate. Then the stored thermal energy per
-      unit area is proportional to temperature:
-      <md>\rho=c u.</md>
-      If there is no internal heat source, the conservation law says
-      <md>(cu)_t+\nabla\cdot\mathbf J=0.</md>
-      Substitute Fourier's law:
-      <md>c u_t+\nabla\cdot(-k\nabla u)=0.</md>
-      If <m>c</m> and <m>k</m> are constant, this becomes
-      <md>c u_t-k\nabla\cdot(\nabla u)=0.</md>
-      The expression
-      <md>\nabla\cdot(\nabla u)</md>
-      is the Laplacian:
-      <md>\boxed{\Delta u=u_{xx}+u_{yy}}</md>
-      in the plane. Therefore
-      <md>c u_t-k\Delta u=0,</md>
-      or
-      <md>\boxed{u_t=\alpha\Delta u,}</md>
-      where
-      <md>\alpha=\frac{k}{c}</md>
-      is called the thermal diffusivity.
-    </p>
+    <exercise xml:id="checkpoint-19-3-which-way-heat">
+      <title>Which way does the heat go?</title>
+      <statement>
+        <p>
+          A plate with <m>k=3</m> has temperature <m>u(x,y)=100-x^2-2y^2</m> at this instant. Predict
+          the general direction of the heat flow at the point <m>(1,-2)</m>. Then compute
+          <m>\mathbf J</m> there.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Heat flows from warm places toward cold ones, opposite to the temperature gradient.
+          Where is this plate hottest, and where does <m>(1,-2)</m> lie as seen from there?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The squared terms only lower the temperature, so the plate is hottest at the origin.
+          Mark <m>(1,-2)</m> and draw your predicted arrow. Then evaluate
+          <m>\nabla u=(-2x,-4y)</m> at the point and multiply by <m>-k</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The isotherm through <m>(1,-2)</m> is the ellipse <m>x^2+2y^2=9</m>, and <m>(4,1)</m>
+          is tangent to it there. Your <m>\mathbf J</m> should be perpendicular to <m>(4,1)</m>,
+          and a short step along <m>\mathbf J</m> should lower <m>u</m>.
+        </p>
+      </hint>
+    </exercise>
 
-    <p>This is the heat equation.</p>
+    <p>
+      Next we need the stored quantity. Let <m>c\gt0</m> be the heat capacity per unit area of the
+      thin plate. Then the stored thermal energy per unit area is proportional to temperature:
+      <m>\rho=c u</m>. If there is no internal heat source, the conservation law says
+      <md>(cu)_t+\nabla\cdot\mathbf J=0.</md>
+      Substitute Fourier's law. If <m>c</m> and <m>k</m> are constant, they move outside the
+      derivatives:
+      <md>c u_t-k\nabla\cdot(\nabla u)=0.</md>
+      The expression <m>\nabla\cdot(\nabla u)</m> is the Laplacian, which in the plane is
+      <md>\boxed{\Delta u=u_{xx}+u_{yy}.}</md>
+      Dividing by <m>c</m> gives the heat equation
+      <md>\boxed{u_t=\alpha\Delta u,}</md>
+      where <m>\alpha=\dfrac{k}{c}</m> is called the thermal diffusivity. It is measured in square
+      meters per second, and it says how quickly temperature differences even out.
+    </p>
 
     <definition xml:id="c19s3-def-heat-equation">
       <title>Heat equation</title>
@@ -86,160 +108,251 @@
     </definition>
 
     <example xml:id="c19s3-ex-warm-bump-on-a-rod">
-      <title>A warm bump on a rod</title>
+      <title>A warm bump fades on a rod</title>
       <statement>
         <p>
-          Consider a thin rod with coordinate <m>0\le x\le1</m>, whose ends are held at
-          temperature <m>0</m>. Let
-          <md>u(x,t)=e^{-\alpha\pi^2t}\sin(\pi x).</md>
-          Then
-          <md>u_t=-\alpha\pi^2e^{-\alpha\pi^2t}\sin(\pi x),</md>
-          while
-          <md>u_{xx}=-\pi^2e^{-\alpha\pi^2t}\sin(\pi x).</md>
-          Therefore
-          <md>u_t=\alpha u_{xx}.</md>
-          So this is a solution of the one-dimensional heat equation.
+          A thin rod <m>0\le x\le1</m> starts with the temperature profile <m>\sin(\pi x)</m>, warmest
+          in the middle, and its ends are held at temperature <m>0</m>. We check that
+          <md>u(x,t)=e^{-\alpha\pi^2t}\sin(\pi x)</md>
+          describes its later temperatures.
         </p>
         <p>
-          The factor
-          <md>e^{-\alpha\pi^2t}</md>
-          shrinks as time passes. The sine-shaped temperature profile fades away. Heat spreads
-          until the rod settles to the boundary temperature.
+          At <m>t=0</m> the formula gives the starting profile, and <m>u=0</m> at both ends for every
+          <m>t</m>. The derivatives are
+          <md>u_t=-\alpha\pi^2e^{-\alpha\pi^2t}\sin(\pi x)</md>
+          and
+          <md>u_{xx}=-\pi^2e^{-\alpha\pi^2t}\sin(\pi x).</md>
+          Therefore <m>u_t=\alpha u_{xx}</m>, and the heat equation holds.
+        </p>
+        <p>
+          The factor <m>e^{-\alpha\pi^2t}</m> shrinks as time passes. The profile keeps its sine shape
+          and fades, as heat drains out through the ends and the rod settles to the boundary
+          temperature.
         </p>
       </statement>
     </example>
 
     <p>
-      The heat equation describes how local energy balance changes temperature. It says that temperature changes because heat
-      flows down its gradient. The Laplacian measures the net effect of that flow.
-    </p>
-
-    <p>
-      To make the neighboring-average interpretation precise, suppose <m>u</m> is <m>C^2</m>
+      What does the Laplacian measure at a single point? Compare the temperature there with the
+      average of four nearby temperatures. Suppose <m>u</m> is <m>C^2</m>
       and hold time fixed. The one-variable second-order Taylor formulas along the two
       coordinate lines give
-      <md>\frac{u(x+h,y)+u(x-h,y)+u(x,y+h)+u(x,y-h)}4-u(x,y)
-      =\frac{h^2}4\Delta u(x,y)+o(h^2).</md>
+      <md>\begin{aligned}
+        \frac{u(x+h,y)+u(x-h,y)+u(x,y+h)+u(x,y-h)}4&amp;-u(x,y)\\
+        &amp;=\frac{h^2}4\Delta u(x,y)+\varepsilon(h)\,h^2,
+      \end{aligned}</md>
+      where <m>\varepsilon(h)\to0</m> as <m>h\to0</m>.
       Thus the sign of a nonzero Laplacian gives the sign of this nearby-average difference
       for sufficiently small <m>h</m>.
     </p>
 
+    <p>
+      A point where <m>\Delta u\gt 0</m> is colder than its surroundings in this averaged sense, so
+      heat flows in and <m>u_t\gt 0</m>. A point where <m>\Delta u\lt 0</m> is warmer than its
+      surroundings, so heat flows out and <m>u_t\lt 0</m>. The heat equation says that every point
+      drifts toward the average of its neighbors, at a rate proportional to the difference.
+    </p>
+
     <exercise xml:id="checkpoint-19-3-laplacian-meaning">
-      <title>What is the Laplacian really telling us?</title>
+      <title>Read the Laplacian from five thermometers</title>
       <statement>
         <p>
-          The heat equation says <m>u_t=\alpha\Delta u</m>. In plain words, what does the sign of
-          <m>\Delta u</m> at a point tell you about how that point compares to its immediate
-          surroundings, and why does that comparison decide whether the point warms up or cools down?
+          Five small thermometers sit on a copper plate, for which <m>\alpha</m> is about <m>1</m>
+          square centimeter per second. The center one reads <m>20^\circ</m>. The four at distance
+          <m>1</m> centimeter to the east, west, north, and south read <m>24^\circ</m>,
+          <m>18^\circ</m>, <m>26^\circ</m>, and <m>16^\circ</m>. Is the center warming or cooling?
+          Estimate the rate.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Think of <m>\Delta u</m> as comparing a point's temperature to the average of nearby
-          points. Heat always moves from warmer to cooler. Which way must heat flow if a point sits
-          below the local average?
+          The heat equation pulls the temperature at a point toward the average of its
+          neighbors. The comparison of the center reading with that average decides the
+          direction of the change.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Average the four outer readings and subtract the center reading. The formula above
+          says that this difference is about <m>\tfrac{h^2}{4}\Delta u</m>, with <m>h=1</m>
+          centimeter.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Solve for <m>\Delta u</m>, in degrees per square centimeter. Then multiply by
+          <m>\alpha</m> to get <m>u_t</m>, and see how the units combine.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Estimate the two second derivatives separately. For <m>u_{xx}</m>, add the east and
+          west readings and subtract twice the center reading. Do the same with north and south
+          for <m>u_{yy}</m>. The two results should add to your <m>\Delta u</m>.
         </p>
       </hint>
     </exercise>
 
-    <p>
-      A point where
-      <md>\Delta u\gt 0</md>
-      is colder than its surroundings in an averaged second-order sense, so heat flows in and
-      <m>u_t\gt 0</m>. A point where
-      <md>\Delta u\lt 0</md>
-      is warmer than its surroundings, so heat flows out and <m>u_t\lt 0</m>.
-    </p>
+    <aside xml:id="c19s3-connection-cellar">
+      <title>Connection: why a deep cellar is warm in winter</title>
+      <p>
+        The ground outside freezes in January and bakes in July. Dig down a few meters and the seasons
+        fade. Dig to about seven meters and they are reversed: the faint warmth of last summer arrives
+        in the middle of winter.
+      </p>
+      <p>
+        Let <m>y</m> be depth in meters, and suppose the surface temperature swings by <m>A</m> degrees
+        about a yearly mean: <m>A\cos(\omega t)</m>. Try a wave that travels downward and fades as it
+        goes:
+        <md>u(y,t)=Ae^{-ky}\cos(\omega t-ky).</md>
+        At <m>y=0</m> it matches the surface. Differentiating once in <m>t</m> and twice in <m>y</m>,
+        and using the product rule, gives
+        <md>u_t=-\omega Ae^{-ky}\sin(\omega t-ky),
+          \qquad
+          u_{yy}=-2k^2Ae^{-ky}\sin(\omega t-ky).</md>
+        So the heat equation <m>u_t=\alpha u_{yy}</m> holds when
+        <m>\omega=2\alpha k^2</m>, that is,
+        <md>k=\sqrt{\frac{\omega}{2\alpha}}.</md>
+      </p>
+      <p>
+        For typical soil, <m>\alpha</m> is about <m>5\times10^{-7}</m> square meters per second. One
+        cycle per year means <m>\omega=2\pi/(3.16\times10^7)\approx1.99\times10^{-7}</m> per second.
+        Then <m>k\approx0.45</m> per meter. The phase <m>ky</m> reaches <m>\pi</m>, half a cycle, at
+        <md>y=\frac{\pi}{k}\approx7\text{ meters}.</md>
+        There the ground is warmest when the surface is coldest. The swing has shrunk by the factor
+        <m>e^{-\pi}\approx0.043</m>, so a yearly swing of <m>15</m> degrees at the surface becomes
+        about two thirds of a degree. A cellar at that depth stays near the yearly mean, which feels
+        warm in winter and cool in summer.
+      </p>
+      <p>
+        The daily cycle is about <m>365</m> times faster, so its <m>k</m> is larger by
+        <m>\sqrt{365}\approx19</m>, and its reversal depth is about <m>37</m> centimeters. Fast changes
+        stay near the surface, and slow ones reach deep.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c19s3-subsec-heat-sources-and-nonconstant-materials">
     <title>Heat sources and nonconstant materials</title>
 
     <p>
-      Allow the material coefficients <m>c</m> and <m>k</m> to vary with position but not
-      with time. If heat is created inside the plate, the balance law is
+      Now place a heater under the plate, and let the material coefficients <m>c</m> and <m>k</m>
+      vary with position while staying constant in time. The balance law with a source is
       <md>(cu)_t+\nabla\cdot\mathbf J=s.</md>
-      Using
-      <md>\mathbf J=-k\nabla u,</md>
-      we get
+      Using Fourier's law <m>\mathbf J=-k\nabla u</m>, we get
       <md>\boxed{c u_t-\nabla\cdot(k\nabla u)=s.}</md>
       If <m>c</m> and <m>k</m> are constant, then
       <md>\boxed{u_t=\alpha\Delta u+\frac{s}{c}.}</md>
-    </p>
-
-    <p>
-      The term
-      <md>\frac{s}{c}</md>
-      is the temperature increase forced by the source.
+      The term <m>\dfrac{s}{c}</m> is the rate at which the source raises the temperature.
     </p>
 
     <example xml:id="c19s3-ex-heater-under-a-plate">
       <title>A heater under a plate</title>
       <statement>
         <p>
-          Suppose a small electric heater under a metal plate produces heat at rate
-          <md>s(x,y,t)=10e^{-x^2-y^2}.</md>
-          This source is strongest near the origin and weak far away. If the plate has constant
-          <m>c</m> and <m>k</m>, its temperature satisfies
+          A small electric heater under a large metal plate produces heat at the rate
+          <md>s(x,y,t)=10e^{-x^2-y^2}</md>
+          watts per unit area. What equation does the temperature satisfy, and how much power does the
+          heater draw?
+        </p>
+        <p>
+          If the plate has constant <m>c</m> and <m>k</m>, its temperature satisfies
           <md>u_t=\alpha\Delta u+\frac{10}{c}e^{-x^2-y^2}.</md>
-          The first term spreads heat. The second term creates heat.
+          The first term spreads heat. The second creates it, mostly near the origin, where the
+          exponential is largest. In polar coordinates the total power is
+          <md>\int_0^{2\pi}\int_0^\infty 10e^{-r^2}\,r\,dr\,d\theta=10\pi\approx31.4\text{ watts}.</md>
+          Integrating <m>s</m> over the plate gives the total creation term of the balance law.
         </p>
       </statement>
     </example>
 
+    <exercise xml:id="checkpoint-19-3-holding-steady">
+      <title>What keeps the middle warm?</title>
+      <statement>
+        <p>
+          A rod <m>0\le x\le1</m> has <m>k=0.5</m>, and its ends are held at temperature <m>0</m>. A
+          heater keeps the temperature at the steady profile <m>u(x)=40x(1-x)</m>. Find the source rate
+          <m>s</m>. Then check that all the heat created each second leaves through the two ends.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A steady temperature means that the stored heat is constant. At every point the heater
+          must replace exactly the heat that the flux carries away.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          In one dimension the balance is <m>cu_t-(ku_x)_x=s</m>. Set <m>u_t=0</m>, expand
+          <m>u=40x-40x^2</m>, and compute <m>u_x</m> and <m>u_{xx}</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The heat created each second is <m>\int_0^1 s\,dx</m>. For the ends, compute
+          <m>J=-ku_x</m> at <m>x=0</m> and at <m>x=1</m>. A positive <m>J</m> points to the
+          right, which is outward at one end and inward at the other.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The profile is symmetric about <m>x=\tfrac12</m>, so the two ends should lose heat at
+          equal rates. The flux should be zero at the warmest point.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
-      The assumption
-      <md>\mathbf J=-k\nabla u</md>
-      is a constitutive law describing the material. Some materials conduct better in one
-      direction than another. Then <m>k</m> is a matrix, and the flux
-      law becomes
+      Fourier's law <m>\mathbf J=-k\nabla u</m> is a constitutive law: a rule, found by experiment,
+      that connects flux to the field for a particular material. Wood conducts heat better along the
+      grain than across it. For such a material <m>k</m> becomes a matrix <m>K</m>, and the flux law
+      becomes
       <md>\mathbf J=-K\nabla u.</md>
-      The conservation law stays the same. The constitutive law, the rule connecting flux to the
-      field, changes.
+      The conservation law stays the same for every material. The constitutive law records what is
+      special about this one.
     </p>
   </subsection>
 
   <subsection xml:id="c19s3-subsec-vibrating-strings-and-the-wave-equation">
     <title>Vibrating strings and the wave equation</title>
 
-    <p>Heat spreads and fades. Waves travel.</p>
-
     <p>
-      The simplest wave model is a stretched string. Let
-      <md>u(x,t)</md>
-      be the vertical displacement of the string at position <m>x</m> and time <m>t</m>.
+      Heat spreads and fades. Waves travel. The simplest wave model is a stretched string, such as a
+      guitar string pulled tight and plucked. Let <m>u(x,t)</m> be the vertical displacement of the
+      string at position <m>x</m> and time <m>t</m>. Newton's law will tell us how it moves.
     </p>
 
     <p>
       Take a short piece of string from <m>x</m> to <m>x+\Delta x</m>. Suppose the tension has
       constant magnitude <m>T</m>, and suppose the slopes are small. The vertical component of
       the tension at the right end is approximately
-      <md>T u_x(x+\Delta x,t).</md>
-      The vertical component at the left end pulls the other way and is approximately
-      <md>T u_x(x,t).</md>
-      So the net vertical force is approximately
+      <m>T u_x(x+\Delta x,t)</m>. The vertical component at the left end pulls the other way and is
+      approximately <m>T u_x(x,t)</m>. So the net vertical force is approximately
       <md>T\bigl(u_x(x+\Delta x,t)-u_x(x,t)\bigr).</md>
-      For small <m>\Delta x</m>,
-      <md>u_x(x+\Delta x,t)-u_x(x,t)\approx u_{xx}(x,t)\Delta x.</md>
-      Thus
+      A straight piece of string has equal slopes at its two ends, and the pulls cancel. A bent piece
+      feels a net force. For small <m>\Delta x</m>,
+      <md>u_x(x+\Delta x,t)-u_x(x,t)\approx u_{xx}(x,t)\Delta x,</md>
+      and thus
       <md>\text{net vertical force}\approx T u_{xx}(x,t)\Delta x.</md>
     </p>
 
     <p>
-      If the string has mass density <m>m</m> per unit length, then the mass of this small piece
-      is
-      <md>m\Delta x.</md>
-      Newton's law gives
+      If the string has mass density <m>m</m> per unit length, then this small piece has mass
+      <m>m\Delta x</m>. Newton's law gives
       <md>m\Delta x\,u_{tt}\approx T u_{xx}\Delta x.</md>
-      Cancel <m>\Delta x</m>:
-      <md>m u_{tt}=T u_{xx}.</md>
-      Therefore
-      <md>\boxed{u_{tt}=c^2u_{xx},}</md>
-      where
-      <md>c^2=\frac{T}{m}.</md>
+      Cancel <m>\Delta x</m> and let it shrink to zero: <m>m u_{tt}=T u_{xx}</m>. Therefore
+      <md>\boxed{u_{tt}=c^2u_{xx},\qquad c^2=\frac{T}{m}.}</md>
+      This is the one-dimensional wave equation. The letter <m>c</m> now stands for a speed, as we are
+      about to see.
     </p>
-
-    <p>This is the one-dimensional wave equation.</p>
 
     <definition xml:id="c19s3-def-wave-equation">
       <title>Wave equation</title>
@@ -256,106 +369,221 @@
     </definition>
 
     <example xml:id="c19s3-ex-a-traveling-wave">
-      <title>A traveling wave</title>
+      <title>A pulse that travels at speed <m>c</m></title>
       <statement>
         <p>
-          Let
-          <md>u(x,t)=f(x-ct),</md>
-          where <m>f</m> is twice differentiable. Then
-          <md>u_t=-c f'(x-ct),</md>
-          and
-          <md>u_{tt}=c^2 f''(x-ct).</md>
-          Also
-          <md>u_x=f'(x-ct),</md>
-          and
-          <md>u_{xx}=f''(x-ct).</md>
-          Therefore
-          <md>u_{tt}=c^2u_{xx}.</md>
-        </p>
-        <p>
-          The shape <m>f</m> travels to the right with speed <m>c</m>. Unlike heat, it does not
-          have to fade just because it moves.
+          Shake one end of a long rope and a pulse runs along it. If the pulse keeps its shape
+          <m>f</m> and moves right at speed <m>c</m>, the displacement is
+          <md>u(x,t)=f(x-ct).</md>
+          Does this motion satisfy the wave equation? Suppose <m>f</m> is twice differentiable. The
+          chain rule gives <m>u_t=-c f'(x-ct)</m> and <m>u_x=f'(x-ct)</m>, and one more derivative of
+          each gives
+          <md>u_{tt}=c^2 f''(x-ct),
+            \qquad
+            u_{xx}=f''(x-ct).</md>
+          Therefore <m>u_{tt}=c^2u_{xx}</m>. Every smooth shape <m>f</m> can travel to the right with
+          speed <m>c</m> and arrive at full height, while a warm bump on a rod fades as it spreads.
         </p>
       </statement>
     </example>
 
     <p>
-      There is also a left-moving wave:
-      <md>u(x,t)=g(x+ct).</md>
-      Indeed, any sum
+      A left-moving pulse <m>u(x,t)=g(x+ct)</m> works for the same reason, since the square of
+      <m>-c</m> equals the square of <m>c</m>. Indeed, any sum
       <md>\boxed{u(x,t)=f(x-ct)+g(x+ct)}</md>
-      solves the one-dimensional wave equation. This formula says that, in one dimension, waves
-      split naturally into right-moving and left-moving pieces.
+      solves the one-dimensional wave equation. Two pulses that meet on a rope pass through each other
+      and continue unchanged.
     </p>
 
-    <exercise xml:id="checkpoint-19-3-heat-versus-wave-time">
-      <title>Why does a wave travel but heat fade?</title>
+    <exercise xml:id="checkpoint-19-3-tighten-the-string">
+      <title>Tighten the string</title>
       <statement>
         <p>
-          The heat equation has a single time derivative, <m>u_t</m>, while the wave equation has a
-          second, <m>u_{tt}</m>. Both share the same spatial operator <m>\Delta u</m>. Why should
-          changing only the order of the time derivative turn a profile that smooths and fades into
-          one that travels and oscillates?
+          A string has tension <m>T=80</m> newtons and mass density <m>m=0.002</m> kilograms per
+          meter. How fast do pulses travel along it? What tension would double that speed?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          A first-order time law sets the <em>rate</em> of change directly, like friction settling
-          toward rest. A second-order time law sets the <em>acceleration</em>, the way Newton's law
-          does. What does a system that stores momentum tend to do when pushed back toward
-          equilibrium?
+          In the wave equation <m>u_{tt}=c^2u_{xx}</m> for the string, <m>c</m> is the speed of
+          a pulse. Tension pulls a bent piece back, and mass makes it slow to respond.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Use <m>c=\sqrt{T/m}</m>. A newton is one kilogram meter per second squared, so
+          <m>T/m</m> has units of speed squared.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the second question, <m>m</m> stays fixed, so <m>T=mc^2</m> is proportional to
+          <m>c^2</m>. By what factor does <m>c^2</m> grow when <m>c</m> doubles?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Put your new tension into <m>\sqrt{T/m}</m>. The result should be exactly twice your
+          first speed.
         </p>
       </hint>
     </exercise>
+
+    <exercise xml:id="checkpoint-19-3-heat-versus-wave-time">
+      <title>Same start, two futures</title>
+      <statement>
+        <p>
+          On <m>0\le x\le\pi</m>, start two systems from the profile <m>\sin(3x)</m>, with ends held at
+          <m>0</m> and <m>\alpha=c=1</m>. One is a warm rod, with
+          <m>u=e^{-9t}\sin(3x)</m>. The other is a string released from rest, with
+          <m>u=\cos(3t)\sin(3x)</m>. Verify that each satisfies its equation. Then describe both
+          profiles at <m>t=\tfrac{\pi}{6}</m> and at <m>t=\tfrac{\pi}{3}</m>. The string is perfectly
+          flat at <m>t=\tfrac{\pi}{6}</m>. What makes it keep moving?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each solution is the fixed shape <m>\sin(3x)</m> multiplied by a factor that depends
+          on <m>t</m> alone. The two futures differ because one law sets <m>u_t</m> and the
+          other sets <m>u_{tt}</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          In both cases <m>u_{xx}=-9u</m>. Compare this with <m>u_t</m> for the rod and with
+          <m>u_{tt}</m> for the string.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Evaluate the factors <m>e^{-9t}</m> and <m>\cos(3t)</m> at the two times, and describe
+          each profile as a multiple of <m>\sin(3x)</m>. For the last question, compute the
+          velocity <m>u_t</m> of the string at <m>t=\tfrac{\pi}{6}</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          From <m>t=\tfrac{\pi}{6}</m> to <m>t=\tfrac{\pi}{3}</m> the time doubles, so the
+          second rod factor should be the square of the first. The string has period
+          <m>\tfrac{2\pi}{3}</m>, so the two times are a quarter and a half of one full swing.
+          Your pictures should fit these stages.
+        </p>
+      </hint>
+    </exercise>
+
+    <aside xml:id="c19s3-connection-fourier">
+      <title>Connection: sharp details fade first</title>
+      <p>
+        A uniformly hot rod has its two ends plunged into ice water. Its temperature profile begins as
+        a plateau with a cliff at each end. The cliffs soften almost at once, while the broad warmth in
+        the middle lingers. The heat equation says exactly how much faster the sharp detail disappears.
+      </p>
+      <p>
+        Take a rod on <m>0\le x\le\pi</m> with ends at temperature <m>0</m> and <m>\alpha=1</m>. For
+        each whole number <m>n</m>, the function
+        <md>e^{-n^2t}\sin(nx)</md>
+        solves <m>u_t=u_{xx}</m>, because both sides equal <m>-n^2e^{-n^2t}\sin(nx)</m>. The wave with
+        <m>n</m> arches fades at the rate <m>n^2</m>. Ten arches fade a hundred times as fast as one.
+      </p>
+      <p>
+        Sums of solutions are solutions, so a jagged start can be built from many waves and each wave
+        then fades at its own rate. The hot rod, starting at temperature <m>1</m>, is
+        <m>\tfrac4\pi</m> times the sum of <m>\sin x</m>, <m>\tfrac13\sin3x</m>,
+        <m>\tfrac15\sin5x</m>, and so on through the odd numbers (a fact we quote). The picture
+        starts from the first eight waves,
+        <md>\frac4\pi\left(\sin x+\frac{\sin3x}{3}+\frac{\sin5x}{5}+\cdots+\frac{\sin15x}{15}\right).</md>
+      </p>
+
+      <image xml:id="c19s3-img-fourier-smoothing" width="62%">
+        <shortdescription>Three temperature profiles on a rod: a jagged plateau, then a rounded plateau, then a single smooth arch.</shortdescription>
+<latex-image>
+        \begin{tikzpicture}[xscale=2.1, yscale=2.3, &gt;=stealth]
+            \draw[-&gt;] (-0.15,0) -- (3.6,0) node[right] {\(x\)};
+            \draw[-&gt;] (0,-0.15) -- (0,1.5) node[above] {\(u\)};
+            \node[below] at (3.1416,0) {\(\pi\)};
+            \draw[gray!70!black, domain=0:3.1416, samples=300]
+                plot (\x,{1.27324*(sin(\x r)+sin(3*\x r)/3+sin(5*\x r)/5+sin(7*\x r)/7+sin(9*\x r)/9+sin(11*\x r)/11+sin(13*\x r)/13+sin(15*\x r)/15)});
+            \draw[very thick, red!65!black, domain=0:3.1416, samples=120]
+                plot (\x,{1.27324*(0.96079*sin(\x r)+0.69768*sin(3*\x r)/3+0.36788*sin(5*\x r)/5+0.14086*sin(7*\x r)/7+0.03916*sin(9*\x r)/9+0.00791*sin(11*\x r)/11)});
+            \draw[very thick, blue!60!black, domain=0:3.1416, samples=100]
+                plot (\x,{1.27324*(0.60653*sin(\x r)+0.01111*sin(3*\x r)/3)});
+            \node[gray!70!black, right] at (3.15,1.12) {\(t=0\)};
+            \node[red!65!black, right] at (3.15,0.86) {\(t=0.04\)};
+            \node[blue!60!black, right] at (3.15,0.60) {\(t=0.5\)};
+        \end{tikzpicture}
+        </latex-image>
+      </image>
+
+      <p>
+        By <m>t=0.5</m> the first wave still has <m>e^{-0.5}\approx61</m> percent of its height. The
+        wave with three arches, already three times smaller at the start, has been multiplied by
+        <m>e^{-4.5}\approx0.011</m>. A single smooth arch remains. Joseph Fourier used sums like this
+        one to study heat, and a theorem that we quote without proof says that every smooth starting
+        profile with ends at <m>0</m> is a sum, usually infinite, of these sine waves.
+      </p>
+      <p>
+        The same waves live on a string. With <m>c=1</m>, the motion <m>\cos(nt)\sin(nx)</m> solves
+        <m>u_{tt}=u_{xx}</m>. Now the number <m>n</m> sets a frequency: the notes are
+        <m>1,2,3,\ldots</m> times the lowest one, and an ideal string keeps every one of them at full
+        size. The mixture of these overtones gives an instrument much of its characteristic sound.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="c19s3-subsec-vibrating-membranes">
     <title>Vibrating membranes</title>
 
     <p>
-      A drumhead is a two-dimensional version of the string. Let
-      <md>u(x,y,t)</md>
-      be its vertical displacement. The membrane tension pulls in both the <m>x</m>- and
-      <m>y</m>-directions. The net vertical force on a small rectangle is controlled by
-      <md>u_{xx}+u_{yy}.</md>
-      Thus the model becomes
-      <md>\boxed{u_{tt}=c^2(u_{xx}+u_{yy})=c^2\Delta u.}</md>
+      A drumhead is a two-dimensional version of the string. Let <m>u(x,y,t)</m> be its vertical
+      displacement, let <m>T</m> be the tension per unit length, and let <m>m</m> be the mass per unit
+      area. On a small rectangle with sides <m>\Delta x</m> and <m>\Delta y</m>, the pair of edges
+      perpendicular to the <m>x</m>-direction acts like the two ends of a string and contributes the
+      force <m>Tu_{xx}\,\Delta x\,\Delta y</m>. The other pair contributes
+      <m>Tu_{yy}\,\Delta x\,\Delta y</m>. The mass is <m>m\,\Delta x\,\Delta y</m>, so Newton's law
+      gives
+      <md>\boxed{u_{tt}=c^2(u_{xx}+u_{yy})=c^2\Delta u,\qquad c^2=\frac Tm.}</md>
     </p>
 
     <example xml:id="c19s3-ex-standing-wave-on-a-square-membrane">
-      <title>A standing wave on a square membrane</title>
+      <title>The lowest note of a square drum</title>
       <statement>
         <p>
-          On the square
-          <md>0\le x\le1,\qquad 0\le y\le1,</md>
-          consider
+          A square drumhead <m>0\le x\le1</m>, <m>0\le y\le1</m> is clamped along its edges. Its
+          simplest vibration keeps one shape while its height oscillates:
           <md>u(x,y,t)=\cos(\omega t)\sin(\pi x)\sin(\pi y).</md>
-          Then
+          This is zero on all four edges. For which angular frequency <m>\omega</m> does it satisfy the
+          wave equation?
+        </p>
+        <p>
+          Two time derivatives give
           <md>u_{tt}=-\omega^2\cos(\omega t)\sin(\pi x)\sin(\pi y).</md>
-          Also
-          <md>u_{xx}=-\pi^2\cos(\omega t)\sin(\pi x)\sin(\pi y),</md>
-          and
-          <md>u_{yy}=-\pi^2\cos(\omega t)\sin(\pi x)\sin(\pi y).</md>
-          So
+          Each pair of space derivatives gives a factor <m>-\pi^2</m>:
+          <md>u_{xx}=u_{yy}=-\pi^2\cos(\omega t)\sin(\pi x)\sin(\pi y),</md>
+          so
           <md>\Delta u=-2\pi^2\cos(\omega t)\sin(\pi x)\sin(\pi y).</md>
-          The wave equation
-          <md>u_{tt}=c^2\Delta u</md>
-          holds exactly when
-          <md>-\omega^2=-2c^2\pi^2,</md>
+          The wave equation <m>u_{tt}=c^2\Delta u</m> holds exactly when <m>-\omega^2=-2c^2\pi^2</m>,
           or
           <md>\boxed{\omega=c\pi\sqrt2.}</md>
         </p>
         <p>
-          This is one normal mode of the square membrane. The shape
-          <md>\sin(\pi x)\sin(\pi y)</md>
-          stays the same while its amplitude oscillates in time.
+          This is one normal mode of the square membrane. A larger wave speed, from a tighter or a
+          lighter drumhead, raises the note. The factor <m>\sqrt2</m> comes from bending in two
+          directions at once: a string of length <m>1</m> with the same <m>c</m> has lowest angular
+          frequency <m>c\pi</m>.
         </p>
       </statement>
     </example>
 
     <p>
-      The wave equation is second order in time. That is one visible difference between heat and
-      waves:
+      The two models share the operator <m>\Delta</m> and differ in the order of the time derivative:
       <md>\begin{array}{c|c|c}
       \text{Equation} \amp \text{Time derivative} \amp \text{Behavior} \\ \hline
       u_t=\alpha\Delta u \amp \text{first order} \amp \text{spreads and smooths}\\[1mm]
@@ -367,26 +595,20 @@
   <subsection xml:id="c19s3-subsec-equilibrium-and-laplaces-equation">
     <title>Equilibrium and Laplace's equation</title>
 
-    <p>Equilibrium means no time change.</p>
-
     <p>
-      For heat, equilibrium means
-      <md>u_t=0.</md>
-      If there are no sources and the material is constant, the heat equation becomes
-      <md>0=\alpha\Delta u,</md>
-      so
+      Leave the warm plate alone long enough and its temperatures stop changing. Equilibrium means
+      that the time derivatives are zero. For heat this is
+      <m>u_t=0</m>. If there are no sources and the material is constant, the heat equation becomes
+      <m>0=\alpha\Delta u</m>, so
       <md>\boxed{\Delta u=0.}</md>
     </p>
 
     <p>
       For a membrane in equilibrium, the displacement is time independent, so <m>u_t=0</m> and hence <m>u_{tt}=0</m>.
-      The wave equation becomes
-      <md>0=c^2\Delta u,</md>
-      so again
+      The wave equation becomes <m>0=c^2\Delta u</m>, so again
       <md>\boxed{\Delta u=0.}</md>
+      A steady plate and a resting drumhead obey the same equation.
     </p>
-
-    <p>This is Laplace's equation.</p>
 
     <definition xml:id="c19s3-def-laplaces-equation">
       <title>Laplace's equation</title>
@@ -407,68 +629,104 @@
       <title>A saddle that is in equilibrium</title>
       <statement>
         <p>
-          Let
-          <md>u(x,y)=x^2-y^2.</md>
-          Then
-          <md>u_{xx}=2,\qquad u_{yy}=-2.</md>
-          Therefore
+          Bend a wire frame so that it follows the saddle <m>u(x,y)=x^2-y^2</m> along its edge, and
+          stretch a membrane across it. In the small-slope model, can the membrane rest in the saddle
+          shape? The second derivatives are
+          <md>u_{xx}=2,\qquad u_{yy}=-2,</md>
+          so
           <md>\Delta u=2-2=0.</md>
-          So <m>u</m> is harmonic.
-        </p>
-        <p>
-          Its graph is a saddle. Equilibrium does not mean <q>flat.</q> It means the upward
-          curvature in one direction is balanced by the downward curvature in another direction.
+          The function is harmonic, and the membrane is in equilibrium. The upward curvature in one
+          direction balances the downward curvature in the other, so the pulls on each small patch
+          cancel.
         </p>
       </statement>
     </example>
+
+    <exercise xml:id="checkpoint-19-3-steady-candidate">
+      <title>Which temperature can hold still?</title>
+      <statement>
+        <p>
+          A plate has no heat sources inside. Which of these temperature patterns could be steady?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p><m>u=x^2+y^2</m></p></statement>
+          <feedback><p>Here <m>\Delta u=4</m>. Every point is colder than the average of its neighbors, so the whole plate is warming.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>u=x^2y</m></p></statement>
+          <feedback><p>Here <m>\Delta u=2y</m>, which is zero only on the line <m>y=0</m>. Laplace's equation has to hold at every point of the plate.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p><m>u=x^3-3xy^2</m></p></statement>
+          <feedback><p>Here <m>u_{xx}=6x</m> and <m>u_{yy}=-6x</m>, and they cancel everywhere.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><m>u=e^{x+y}</m></p></statement>
+          <feedback><p>Both second derivatives equal <m>e^{x+y}</m>, so <m>\Delta u=2e^{x+y}\gt0</m> and the plate is warming.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Steady means <m>u_t=0</m> at every point of the plate. With no sources, what does the
+          heat equation then require of <m>\Delta u</m>?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>u_{xx}+u_{yy}</m> for each pattern, and ask whether the sum is zero at
+          every point <m>(x,y)</m>.
+        </p>
+      </hint>
+    </exercise>
 
     <example xml:id="c19s3-ex-steady-temperature-on-a-rectangle">
       <title>A steady temperature on a rectangle</title>
       <statement>
         <p>
-          Suppose a plate has no heat sources, and its temperature is no longer changing. Then
-          inside the plate
-          <md>\Delta u=0.</md>
-          The boundary temperatures determine the solution. If the left edge is kept hot, the
-          right edge cold, and the top and bottom insulated or prescribed, the interior
-          temperature adjusts until there is no net accumulation of heat anywhere.
+          The left edge of the plate <m>0\le x\le2</m>, <m>0\le y\le1</m> is held at
+          <m>100^\circ</m> and the right edge at <m>0^\circ</m>. The top and bottom edges are
+          insulated, which means that the heat flux across them is zero. The plate has no heat sources,
+          and its temperature has stopped changing. What is it?
         </p>
         <p>
-          The equation
-          <md>\Delta u=0</md>
-          also requires boundary data. Boundary conditions complete the physical
-          problem.
+          Inside the plate <m>\Delta u=0</m>. Try the straight ramp <m>u(x,y)=100-50x</m>. It is
+          harmonic, since both second derivatives are zero. It equals <m>100</m> at <m>x=0</m> and
+          <m>0</m> at <m>x=2</m>. Since <m>u_y=0</m>, the flux has no vertical component, and nothing
+          crosses the insulated top and bottom edges. All the conditions hold. The flux is <m>\mathbf J=(50k,0)</m>, so heat enters on the left and
+          leaves on the right at the same rate.
+        </p>
+        <p>
+          The boundary data did the work of choosing. The equation <m>\Delta u=0</m> has infinitely many
+          solutions, and the conditions on the four edges selected this one.
         </p>
       </statement>
     </example>
 
     <p>
-      That last sentence is essential. Partial differential equations almost never describe a
-      physical situation alone. They need a region, boundary conditions, and often initial
-      conditions.
+      A partial differential equation describes a physical situation once it comes with a region and the
+      right data:
+      <ul>
+        <li><p>for heat, the starting temperature <m>u(x,y,0)</m> and the boundary temperatures or
+          boundary fluxes;</p></li>
+        <li><p>for waves, the starting position <m>u(x,y,0)</m>, the starting velocity
+          <m>u_t(x,y,0)</m>, because the equation is second order in time, and the boundary
+          conditions;</p></li>
+        <li><p>for equilibrium, the boundary data alone.</p></li>
+      </ul>
     </p>
-
-    <p>
-      For heat, one usually needs
-      <md>u(x,y,0)</md>
-      and boundary temperatures or boundary fluxes.
-    </p>
-
-    <p>
-      For waves, one needs both
-      <md>u(x,y,0)</md>
-      and
-      <md>u_t(x,y,0),</md>
-      because the equation is second order in time.
-    </p>
-
-    <p>For equilibrium, there is no initial time, but the boundary data are crucial.</p>
   </subsection>
 
   <subsection xml:id="c19s3-subsec-why-different-systems-share-the-same-mathematics">
     <title>Why different physical systems share the same mathematics</title>
 
-    <p>The heat equation, wave equation, and Laplace equation come from different stories.</p>
+    <p>
+      The heat equation, wave equation, and Laplace equation come from different physical principles,
+      and the same operator <m>\Delta</m> appears in all three.
+    </p>
 
     <table xml:id="c19s3-tab-three-physical-stories">
       <title>Three physical stories behind the same operator.</title>
@@ -489,53 +747,62 @@
     </table>
 
     <p>
-      Yet the same operator appears: <m>\Delta</m>.
-    </p>
-
-    <p>
-      The reason is geometric. The Laplacian measures a kind of net second-order imbalance around
-      a point. In one dimension, that imbalance is just <m>u_{xx}</m>. In two dimensions, there
-      are two independent coordinate directions, so the imbalance is
-      <md>u_{xx}+u_{yy}.</md>
-      In three dimensions, it is
-      <md>u_{xx}+u_{yy}+u_{zz}.</md>
+      The reason is geometric. The Laplacian measures how the value at a point compares with the
+      average of its neighbors. In one dimension this second-order imbalance is <m>u_{xx}</m>. In two
+      dimensions the independent coordinate directions add, giving <m>u_{xx}+u_{yy}</m>, and in three
+      dimensions the sum is <m>u_{xx}+u_{yy}+u_{zz}</m>. A hot spot with <m>\Delta u\lt 0</m> loses
+      heat. A string segment with <m>u_{xx}\lt 0</m> is pulled downward. A membrane with
+      <m>\Delta u=0</m> has its directional curvatures balanced.
     </p>
 
     <exercise xml:id="checkpoint-19-3-why-shared-operator">
-      <title>Why the same operator for different physics?</title>
+      <title>One number, three verdicts</title>
       <statement>
         <p>
-          Heat conservation, Newton's law for a vibrating membrane, and the equilibrium condition
-          are three completely different physical stories, yet each produces the same operator
-          <m>\Delta</m>. What feature common to all three situations forces this shared
-          mathematics, even though the underlying physics is not the same?
+          At a certain point and instant, <m>\Delta u=-8</m>. Say what happens there if <m>u</m> is
+          (a) a temperature with <m>\alpha=\tfrac12</m>, (b) the height of a membrane with wave speed
+          <m>c=3</m>, (c) a candidate for a source-free equilibrium. Then replace <m>u</m> by
+          <m>u+100+5x</m>. Which of the three answers change?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Look at what <m>\Delta u</m> measures geometrically: a net second-order imbalance between
-          a point and its neighbors. Ask what each story is ultimately responding to. Is it the
-          point's value, or how that value compares with the surrounding ones?
+          The Laplacian compares the value at a point with the average of its neighbors. The
+          same number sets a rate of change in (a), an acceleration in (b), and a test for
+          balance in (c).
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Substitute <m>-8</m> into <m>u_t=\alpha\Delta u</m>, into <m>u_{tt}=c^2\Delta u</m>,
+          and into <m>\Delta u=0</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the last part, compute the second derivatives of <m>100+5x</m> and add them to
+          those of <m>u</m>. This gives the Laplacian of the new function.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Test the last part with five readings. Take a center point and its four neighbors at
+          distance <m>h</m>, and add <m>100+5x</m> to each value. See what happens to the
+          difference between the average of the neighbors and the center. Your conclusion should
+          agree.
         </p>
       </hint>
     </exercise>
 
     <p>
-      A hot spot with
-      <md>\Delta u\lt 0</md>
-      loses heat. A string segment with
-      <md>u_{xx}\lt 0</md>
-      is pulled downward. A membrane with
-      <md>\Delta u=0</md>
-      has its directional curvatures balanced.
-    </p>
-
-    <p>
-      The equations in this section used scalar fields: temperature, displacement, potential. But
-      nature also has fields that are already vectorial. Electric fields push charges. Magnetic
-      fields measure flux through surfaces. They do not merely diffuse or vibrate; they create
-      each other's circulation and flux. The final capstone of the forms language is to write
-      those laws in the notation the book has been building from the beginning.
+      The equations in this section used scalar fields: temperature, displacement, potential. Nature
+      also has fields that are vectorial from the start. Electric fields push charges. Magnetic fields
+      thread through surfaces. A change in one creates circulation in the other. The next section
+      writes their laws in the notation the book has been building from the beginning.
     </p>
   </subsection>
 </section>

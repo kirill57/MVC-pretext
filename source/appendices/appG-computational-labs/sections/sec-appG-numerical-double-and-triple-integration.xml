@@ -8,13 +8,10 @@
     <title>Midpoint rule in one variable</title>
 
     <p>
+      Cut <m>[a,b]</m> into <m>N</m> equal pieces of length <m>\Delta x=\frac{b-a}{N}</m>, and
+      let <m>x_i^*</m> be the midpoint of the <m>i</m>th piece. Then
       <md>\int_a^b f(x)\,dx \approx \sum_{i=1}^{N} f(x_i^*)\,\Delta x.</md>
-    </p>
-
-    <p>
-      Here
-      <md>\Delta x=\frac{b-a}{N},</md>
-      and <m>x_i^*</m> is the midpoint of the <m>i</m>th subinterval.
+      For a <m>C^2</m> function, the error is at most a constant times <m>1/N^2</m>.
     </p>
   </subsection>
 
@@ -22,14 +19,18 @@
     <title>Midpoint rule over a rectangle</title>
 
     <p>
-      For
-      <md>R=[a,b]\times[c,d],</md>
+      For <m>R=[a,b]\times[c,d]</m>, sample <m>f</m> at the center of each small rectangle:
       <md>\iint_R f(x,y)\,dA \approx \sum_{i=1}^{M}\sum_{j=1}^{N} f(x_i^*,y_j^*)\,\Delta x\,\Delta y.</md>
     </p>
   </subsection>
 
   <subsection xml:id="appG-numint-code-rectangular-midpoint-rule">
     <title>Code for rectangular midpoint rule</title>
+
+    <p>
+      The function <c>f</c> must accept arrays. The defaults use <m>200</m> pieces in each
+      direction:
+    </p>
 
     <program language="python">
       <code>
@@ -51,13 +52,14 @@ def midpoint_double(f, a, b, c, d, M=200, N=200):
     <title>Region under variable bounds</title>
 
     <p>
-      For
+      When <m>R</m> is described by
       <md>a\le x\le b, \qquad g_1(x)\le y\le g_2(x),</md>
+      Fubini's theorem gives
       <md>\iint_R f\,dA = \int_a^b\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx.</md>
     </p>
 
     <p>
-      Using <c>dblquad</c>:
+      The command <c>dblquad</c> evaluates this iterated integral and returns an error estimate:
     </p>
 
     <program language="python">
@@ -74,29 +76,56 @@ value, error = dblquad(
     </program>
 
     <p>
-      Notice the order in the function:
-      <md>\texttt{lambda y, x}</md>
-      because <c>dblquad</c> uses the inner variable first.
+      Check the order of the arguments. The integrand begins with <c>lambda y, x</c>, because
+      <c>dblquad</c> passes the inner variable first. The limits come in the opposite order, with
+      the outer numbers <c>a, b</c> before the inner functions.
     </p>
+
+    <exercise xml:id="checkpoint-appG-inner-variable-first">
+      <title>Self-check: inner variable first</title>
+      <statement>
+        <p>
+          Which call computes <m>\displaystyle\int_0^2\int_0^x x^2y\,dy\,dx</m>?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice correct="yes">
+          <statement><p><c>dblquad(lambda y, x: x**2*y, 0, 2, lambda x: 0, lambda x: x)</c></p></statement>
+          <feedback><p>The inner variable <m>y</m> comes first in the integrand, and the outer limits come first in the list of limits.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>dblquad(lambda x, y: x**2*y, 0, 2, lambda x: 0, lambda x: x)</c></p></statement>
+          <feedback><p>This call runs and returns <m>\frac{32}{15}</m>. It gives the name <m>x</m> to the inner variable, so it squares the wrong one.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p><c>dblquad(lambda y, x: x**2*y, lambda x: 0, lambda x: x, 0, 2)</c></p></statement>
+          <feedback><p>The two limits after the integrand must be the outer numbers <m>0</m> and <m>2</m>. This call stops with an error.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          <c>dblquad</c> reads an iterated integral from the inside out: the integrand names the
+          inner variable first, and the limits of the inner variable come last.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write down which variable is integrated first and what its limits are. Then compare
+          the order of the names after <c>lambda</c> in the three calls.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="appG-numint-polar-numerical-integration">
     <title>Polar numerical integration</title>
 
     <p>
-      If
-      <md>x=r\cos\theta, \qquad y=r\sin\theta,</md>
-      then
-      <md>dA=r\,dr\,d\theta.</md>
-    </p>
-
-    <p>
-      So
+      In polar coordinates <m>dA=r\,dr\,d\theta</m>, so
       <md>\iint_R f(x,y)\,dA = \iint_{\widetilde R} f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.</md>
-    </p>
-
-    <p>
-      Code pattern:
+      The final factor <c>*r</c> in the integrand is the Jacobian:
     </p>
 
     <program language="python">
@@ -115,8 +144,7 @@ value, error = dblquad(
     <title>Triple integral over a box</title>
 
     <p>
-      For
-      <md>B=[a,b]\times[c,d]\times[e,f],</md>
+      For <m>B=[a,b]\times[c,d]\times[p,q]</m>, sample at the center of each small box:
       <md>\iiint_B F(x,y,z)\,dV \approx \sum F(x_i^*,y_j^*,z_k^*)\,\Delta x\,\Delta y\,\Delta z.</md>
     </p>
   </subsection>
@@ -125,15 +153,15 @@ value, error = dblquad(
     <title>Triple integral with variable bounds</title>
 
     <p>
-      For
-      <md>a\le x\le b,</md>
-      <md>g_1(x)\le y\le g_2(x),</md>
-      <md>h_1(x,y)\le z\le h_2(x,y),</md>
+      When <m>E</m> is described by
+      <md>a\le x\le b,\qquad g_1(x)\le y\le g_2(x),\qquad h_1(x,y)\le z\le h_2(x,y),</md>
+      the integral is
       <md>\iiint_E F\,dV = \int_a^b\int_{g_1(x)}^{g_2(x)} \int_{h_1(x,y)}^{h_2(x,y)} F(x,y,z)\,dz\,dy\,dx.</md>
     </p>
 
     <p>
-      Using <c>tplquad</c>:
+      The command <c>tplquad</c> follows the same pattern, with the limits listed from the outside
+      in:
     </p>
 
     <program language="python">
@@ -152,37 +180,28 @@ value, error = tplquad(
     </program>
 
     <p>
-      Again, the innermost variable comes first.
+      The innermost variable <m>z</m> comes first in the integrand.
     </p>
   </subsection>
 
   <subsection xml:id="appG-numint-cylindrical-numerical-integration">
     <title>Cylindrical numerical integration</title>
-
     <p>
-      <md>dV=r\,dr\,d\theta\,dz.</md>
-    </p>
-
-    <p>
-      <md>F(x,y,z) = F(r\cos\theta,r\sin\theta,z).</md>
-    </p>
-
-    <p>
-      Use the integrand
+      In cylindrical coordinates
+      <md>dV=r\,dr\,d\theta\,dz,</md>
+      so pass <c>tplquad</c> the integrand
       <md>F(r\cos\theta,r\sin\theta,z)\,r.</md>
     </p>
   </subsection>
 
   <subsection xml:id="appG-numint-spherical-numerical-integration">
     <title>Spherical numerical integration</title>
-
     <p>
-      <md>dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta.</md>
-    </p>
-
-    <p>
-      Use the integrand
-      <md>F(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi) \rho^2\sin\phi.</md>
+      In spherical coordinates
+      <md>dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta,</md>
+      so pass <c>tplquad</c> the integrand
+      <md>F(\rho\sin\phi\cos\theta,\rho\sin\phi\sin\theta,\rho\cos\phi)\, \rho^2\sin\phi.</md>
+      Test the setup with <m>F=1</m>, which should return the volume of the region.
     </p>
   </subsection>
 
@@ -190,14 +209,13 @@ value, error = tplquad(
     <title>Monte Carlo estimate</title>
 
     <p>
-      For independent uniformly sampled points <m>(x_i,y_i)</m> in a box <m>B</m>
-      containing <m>R</m>, extend <m>f</m> by zero outside <m>R</m>, calling the result <m>g</m>:
+      An integral equals area times average value, and a random sample estimates an average.
+      Choose <m>N</m> independent, uniformly distributed points <m>(x_i,y_i)</m> in a box
+      <m>B</m> containing <m>R</m>. Let <m>g=f</m> on <m>R</m> and <m>g=0</m> on the rest of
+      <m>B</m>. Then
       <md>\iint_R f\,dA \approx \operatorname{Area}(B) \cdot \frac1N \sum_{i=1}^N g(x_i,y_i).</md>
-      Evaluate <m>f</m> only at sampled points inside <m>R</m>; its formula may be undefined elsewhere.
-    </p>
-
-    <p>
-      Code pattern:
+      The code evaluates <m>f</m> only at sampled points inside <m>R</m>, since its formula may be
+      undefined elsewhere:
     </p>
 
     <program language="python">
@@ -215,31 +233,84 @@ def monte_carlo_double(f, inside, a, b, c, d, N=100000):
     </program>
 
     <p>
-      Monte Carlo is usually slow but useful in irregular regions or high dimensions.
+      The estimate improves slowly as <m>N</m> grows. The method earns its place on irregular
+      regions, where a test for membership replaces the limits of integration, and in high
+      dimensions.
     </p>
+
+    <aside xml:id="appG-connection-monte-carlo">
+      <title>Connection: darts against grids</title>
+      <p>
+        Throw <m>N</m> darts at random into the unit square and count the fraction that lands
+        within distance <m>1</m> of the corner <m>(0,0)</m>. That fraction estimates
+        <m>\frac{\pi}{4}</m>. How good is the estimate?
+      </p>
+      <p>
+        Averaging <m>N</m> independent samples divides the variance <m>\sigma^2</m> of one sample
+        by <m>N</m>, so the typical error is <m>\sigma/\sqrt N</m>. For the darts,
+        <m>\sigma\approx0.41</m>. With <m>10{,}000</m> darts the typical error in
+        <m>\frac{\pi}{4}</m> is about <m>0.004</m>. Each further digit costs a hundred times as
+        many darts.
+      </p>
+      <p>
+        A midpoint grid does better in the plane. With <m>n</m> points per axis its error, for a
+        smooth function, is about a constant times <m>1/n^2</m>. In dimension <m>d</m>, however,
+        <m>n</m> points per axis cost <m>N=n^d</m> evaluations, so the error in terms of
+        <m>N</m> is about <m>N^{-2/d}</m>. The random error is about <m>N^{-1/2}</m> in every
+        dimension. Here is what a million evaluations buy, up to constant factors:
+      </p>
+      <tabular>
+        <row header="yes" bottom="minor">
+          <cell>Dimension</cell>
+          <cell>Points per axis</cell>
+          <cell>Midpoint grid</cell>
+          <cell>Monte Carlo</cell>
+        </row>
+        <row>
+          <cell><m>2</m></cell>
+          <cell><m>1000</m></cell>
+          <cell><m>10^{-6}</m></cell>
+          <cell><m>10^{-3}</m></cell>
+        </row>
+        <row>
+          <cell><m>3</m></cell>
+          <cell><m>100</m></cell>
+          <cell><m>10^{-4}</m></cell>
+          <cell><m>10^{-3}</m></cell>
+        </row>
+        <row>
+          <cell><m>6</m></cell>
+          <cell><m>10</m></cell>
+          <cell><m>10^{-2}</m></cell>
+          <cell><m>10^{-3}</m></cell>
+        </row>
+      </tabular>
+      <p>
+        The exponents <m>\frac2d</m> and <m>\frac12</m> agree at <m>d=4</m>. Below four dimensions
+        this grid wins, and above four chance wins. Physicists integrate over the positions of
+        hundreds of particles, where a grid with ten points per axis is out of reach: ten
+        dimensions already need ten billion evaluations. For another surprise about high
+        dimensions, see <xref ref="c1s5-connection-ball-escapes-box" text="title"/>.
+      </p>
+    </aside>
   </subsection>
 
   <subsection xml:id="appG-numint-common-warnings">
-    <title>Common warnings</title>
-
+    <title>Points to check</title>
     <p>
-      Numerical integration returns an approximation and often an error estimate.
-    </p>
-
-    <p>
-      Singularities require special care.
-    </p>
-
-    <p>
-      Highly oscillatory functions require finer sampling.
-    </p>
-
-    <p>
-      Coordinate changes require Jacobian factors.
-    </p>
-
-    <p>
-      Improper integrals may appear finite on a finite sample but still diverge.
+      <ul>
+        <li><p>
+          Check the accuracy. Repeat the computation with twice as many points, and keep the digits
+          that agree.
+        </p></li>
+        <li><p>Check for singularities, and split the region so that they lie on the boundary of a piece.</p></li>
+        <li><p>Check the oscillation. Use several sample points in every wave of the integrand.</p></li>
+        <li><p>Check that a change of coordinates brought its Jacobian factor.</p></li>
+        <li><p>
+          Check the convergence of an improper integral by hand first. A finite sample always gives
+          a finite number, including when the integral diverges.
+        </p></li>
+      </ul>
     </p>
   </subsection>
 </section>

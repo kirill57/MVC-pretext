@@ -4,12 +4,12 @@
   <title>Solving linear systems</title>
 
   <introduction>
-<p>
+  <p>
     <xref ref="sec-3-determinants-of-linear-transformations"/> ended with the equation
     <md>A\mathbf x=\mathbf b.</md>
-    The determinant told us whether the linear machine <m>A</m> collapses area or volume.
-    Now we use that information in the most practical way: if we know the output
-    <m>\mathbf b</m>, can we recover the input <m>\mathbf x</m>?
+    The determinant told us whether the linear machine <m>A</m> collapses area or volume. Now we
+    turn to the practical question. If we know the output <m>\mathbf b</m>, can we recover the
+    input <m>\mathbf x</m>?
   </p>
 
   </introduction>
@@ -18,20 +18,16 @@
     <title>Two equations and two unknowns</title>
 
     <p>
-      Imagine a small control panel with two knobs. Turning the first knob by <m>x</m> units
-      adds
-      <md>x(2,1)</md>
-      to the two sensor readings. Turning the second knob by <m>y</m> units adds
-      <md>y(1,3).</md>
-      We want the final reading to be
-      <md>(7,8).</md>
-      So we need
+      Imagine a small control panel with two knobs and two sensor readings. Turning the first knob
+      by <m>x</m> units adds <m>x(2,1)</m> to the readings. Turning the second knob by <m>y</m>
+      units adds <m>y(1,3)</m>. How should we set the knobs to make the final reading
+      <m>(7,8)</m>? We need
       <md>x(2,1)+y(1,3)=(7,8).</md>
-      In matrix form,
+      The same condition can be written with a matrix or as two equations:
       <md>
         \begin{pmatrix}
-            2&amp;1\\
-            1&amp;3
+            2\amp1\\
+            1\amp3
         \end{pmatrix}
         \begin{pmatrix}
             x\\y
@@ -39,10 +35,8 @@
         =
         \begin{pmatrix}
             7\\8
-        \end{pmatrix}.
-      </md>
-      Written as equations, this is
-      <md>
+        \end{pmatrix},
+        \qquad\qquad
         \begin{cases}
         2x+y=7,\\
         x+3y=8.
@@ -50,25 +44,11 @@
       </md>
     </p>
 
-    <p>Each equation is a line. A solution is a point <m>(x,y)</m> that lies on both lines.</p>
-
-    <exercise xml:id="checkpoint-3-5-two-lines-meaning">
-      <title>What is each equation saying?</title>
-      <statement>
-        <p>
-          In the system <m>2x+y=7</m> and <m>x+3y=8</m>, what geometric object does each
-          single equation describe? And in that picture, what does a <em>solution</em> of the
-          whole system correspond to?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Think about all the points <m>(x,y)</m> that make just one of the equations true.
-          A solution must satisfy <em>both</em> equations at once, so where must it sit
-          relative to the two objects you described?
-        </p>
-      </hint>
-    </exercise>
+    <p>
+      Each equation describes a line, the set of knob settings that produce the correct value on
+      one sensor. A solution is a point <m>(x,y)</m> that lies on both lines. We call this the row
+      picture, because each line comes from one row of the matrix.
+    </p>
 
     <figure xml:id="c3s5-fig-two-lines">
       <caption>Two independent linear equations in two unknowns meet at one point.</caption>
@@ -94,46 +74,73 @@
     </figure>
 
     <p>
-      We can solve by ordinary elimination. From
-      <md>2x+y=7</md>
-      we get
-      <md>y=7-2x.</md>
-      Substitute into the second equation:
+      To find the point, eliminate one unknown. The first equation gives <m>y=7-2x</m>. Substitute
+      into the second equation:
       <md>
         <mrow>x+3(7-2x) \amp =8,</mrow>
         <mrow>x+21-6x \amp =8,</mrow>
         <mrow>-5x \amp =-13,</mrow>
       </md>
-      so
-      <md>x=\frac{13}{5}.</md>
-      Then
-      <md>y=7-2\left(\frac{13}{5}\right)=\frac95.</md>
-      Thus
+      so <m>x=\frac{13}{5}</m>. Then <m>y=7-2\left(\frac{13}{5}\right)=\frac95</m>, and
       <md>
         \boxed{
             (x,y)=\left(\frac{13}{5},\frac95\right).
         }
       </md>
+      Check with the sensors: <m>2\cdot\frac{13}5+\frac95=\frac{35}5=7</m> and
+      <m>\frac{13}5+3\cdot\frac95=\frac{40}5=8</m>.
     </p>
 
     <p>
-      There is also a column picture. The two columns
-      <md>\mathbf a_1=(2,1),\qquad \mathbf a_2=(1,3)</md>
-      span a parallelogram with signed area
+      There is also a column picture. The two columns <m>\mathbf a_1=(2,1)</m> and
+      <m>\mathbf a_2=(1,3)</m> span a parallelogram with signed area
       <md>
         \det
         \begin{pmatrix}
-            2&amp;1\\
-            1&amp;3
+            2\amp1\\
+            1\amp3
         \end{pmatrix}
         =
         5.
       </md>
-      Since this determinant is not zero, the columns are not on one line. They form a
-      basis of the plane. So every output <m>\mathbf b\in\mathbb R^2</m> has exactly one
-      description
+      Since this determinant is nonzero, the columns point along different lines and form a basis
+      of the plane. So every output <m>\mathbf b\in\mathbb R^2</m> has exactly one description
       <md>\mathbf b=x\mathbf a_1+y\mathbf a_2.</md>
+      In the row picture we look for the point where two lines cross. In the column picture we look
+      for the amounts of two arrows that add up to a target.
     </p>
+
+    <exercise xml:id="checkpoint-3-5-two-lines-meaning">
+      <title>Half right</title>
+      <statement>
+        <p>
+          Someone sets the knobs to <m>(x,y)=(2,3)</m>. In the row picture, does this point lie on
+          the line <m>2x+y=7</m>? On the line <m>x+3y=8</m>? In the column picture, which output does
+          this setting produce, and how does it compare with the target <m>(7,8)</m>?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          In the row picture, each equation tests the point <m>(x,y)</m>. In the column picture,
+          <m>x</m> and <m>y</m> are the amounts of the two columns in a mixture.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Substitute <m>x=2</m> and <m>y=3</m> into the left side of each equation and compare
+          with <m>7</m> and <m>8</m>. Then compute the mixture <m>2(2,1)+3(1,3)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The two pictures must agree. Each coordinate of the output equals the left side of one
+          equation, and it hits its target exactly when the point lies on that line.
+        </p>
+      </hint>
+    </exercise>
 
     <definition xml:id="c3s5-def-linear-system">
       <title>Linear system</title>
@@ -157,32 +164,24 @@
     </definition>
 
     <p>
-      The matrix
+      Every linear system can be written as <m>A\mathbf x=\mathbf b</m>. The matrix <m>A</m> is the
+      <term>coefficient matrix</term>, the vector <m>\mathbf x</m> lists the unknowns, and
+      <m>\mathbf b</m> is the <term>right-hand side</term>. In our example,
       <md>
         A=
         \begin{pmatrix}
-            2&amp;1\\
-            1&amp;3
-        \end{pmatrix}
-      </md>
-      is called the coefficient matrix. The vector
-      <md>
-        \mathbf b=
-        \begin{pmatrix}
-            7\\8
-        \end{pmatrix}
-      </md>
-      is the right-hand side.
-    </p>
-
-    <p>
-      The system is the equation
-      <md>A\mathbf x=\mathbf b,</md>
-      where
-      <md>
+            2\amp1\\
+            1\amp3
+        \end{pmatrix},
+        \qquad
         \mathbf x=
         \begin{pmatrix}
             x\\y
+        \end{pmatrix},
+        \qquad
+        \mathbf b=
+        \begin{pmatrix}
+            7\\8
         \end{pmatrix}.
       </md>
     </p>
@@ -192,12 +191,8 @@
     <title>Three equations and three unknowns</title>
 
     <p>
-      In three dimensions, each linear equation usually describes a plane. A solution of
-      three equations is a point that lies on all three planes.
-    </p>
-
-    <p>
-      Consider
+      In space, a linear equation with nonzero coefficient vector describes a plane. A solution of
+      three equations is a point that lies on all three planes. Consider
       <md>
         \begin{cases}
         x+y+z=6,\\
@@ -205,17 +200,16 @@
         x+2y-z=2.
         \end{cases}
       </md>
-      We solve by eliminating variables.
-    </p>
-
-    <p>
-      Start with the augmented matrix:
+      The plan is to remove <m>x</m> from the second and third equations, then <m>y</m> from the
+      third, so that the last equation contains <m>z</m> alone. The names of the unknowns stay in
+      fixed positions throughout, so we record only the coefficients in an
+      <term>augmented matrix</term>:
       <md>
         \left[
         \begin{array}{ccc|c}
-        1&amp;1&amp;1&amp;6\\
-        2&amp;-1&amp;1&amp;3\\
-        1&amp;2&amp;-1&amp;2
+        1\amp1\amp1\amp6\\
+        2\amp-1\amp1\amp3\\
+        1\amp2\amp-1\amp2
         \end{array}
         \right].
       </md>
@@ -223,96 +217,110 @@
     </p>
 
     <p>
-      Subtract <m>2</m> times the first row from the second row:
-      <md>R_2\leftarrow R_2-2R_1.</md>
-      Subtract the first row from the third row:
-      <md>R_3\leftarrow R_3-R_1.</md>
-      This gives
+      Subtract <m>2</m> times the first row from the second row, and subtract the first row from the
+      third. We write these steps as <m>R_2\leftarrow R_2-2R_1</m> and
+      <m>R_3\leftarrow R_3-R_1</m>. The result is
       <md>
         \left[
         \begin{array}{ccc|c}
-        1&amp;1&amp;1&amp;6\\
-        0&amp;-3&amp;-1&amp;-9\\
-        0&amp;1&amp;-2&amp;-4
+        1\amp1\amp1\amp6\\
+        0\amp-3\amp-1\amp-9\\
+        0\amp1\amp-2\amp-4
         \end{array}
         \right].
       </md>
-      Now swap the second and third rows:
+      Swapping the second and third rows puts the convenient coefficient <m>1</m> in the second
+      position:
       <md>
         \left[
         \begin{array}{ccc|c}
-        1&amp;1&amp;1&amp;6\\
-        0&amp;1&amp;-2&amp;-4\\
-        0&amp;-3&amp;-1&amp;-9
+        1\amp1\amp1\amp6\\
+        0\amp1\amp-2\amp-4\\
+        0\amp-3\amp-1\amp-9
         \end{array}
         \right].
       </md>
-      Add <m>3</m> times the second row to the third:
-      <md>R_3\leftarrow R_3+3R_2.</md>
-      Then
+      Now add <m>3</m> times the second row to the third, <m>R_3\leftarrow R_3+3R_2</m>:
       <md>
         \left[
         \begin{array}{ccc|c}
-        1&amp;1&amp;1&amp;6\\
-        0&amp;1&amp;-2&amp;-4\\
-        0&amp;0&amp;-7&amp;-21
+        1\amp1\amp1\amp6\\
+        0\amp1\amp-2\amp-4\\
+        0\amp0\amp-7\amp-21
         \end{array}
         \right].
       </md>
-      The last row says
-      <md>-7z=-21,</md>
-      so
-      <md>z=3.</md>
-      The second row says
-      <md>y-2z=-4.</md>
-      Using <m>z=3</m>,
-      <md>y-6=-4,</md>
-      so
-      <md>y=2.</md>
-      The first row says
-      <md>x+y+z=6.</md>
-      Thus
-      <md>x+2+3=6,</md>
-      so
-      <md>x=1.</md>
-      Therefore
+    </p>
+
+    <p>
+      Read the equations from the bottom up. This step is called <term>back substitution</term>. The
+      last row says <m>-7z=-21</m>, so <m>z=3</m>. The second row says <m>y-2z=-4</m>, so
+      <m>y=-4+6=2</m>. The first row says <m>x+y+z=6</m>, so <m>x=6-2-3=1</m>. Therefore
       <md>
         \boxed{
             (x,y,z)=(1,2,3).
         }
       </md>
+      The three planes meet in this one point. A quick check in the original equations gives
+      <m>1+2+3=6</m>, <m>2-2+3=3</m>, and <m>1+4-3=2</m>.
     </p>
 
-    <p>Geometrically, the three planes meet in one point.</p>
+    <exercise xml:id="checkpoint-3-5-back-substitute">
+      <title>Finish the elimination</title>
+      <statement>
+        <p>
+          Elimination has brought a system in <m>x,y,z</m> to the form
+          <md>
+            \left[
+            \begin{array}{ccc|c}
+            1\amp2\amp-1\amp3\\
+            0\amp1\amp1\amp4\\
+            0\amp0\amp2\amp6
+            \end{array}
+            \right].
+          </md>
+          Write the three equations it represents and solve them from the bottom up. Check your
+          answer in the first equation.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          In the staircase form, the last equation contains one unknown, and each equation above
+          it adds one more. So the values can be found one at a time from the bottom up.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Translate the rows into equations. The first row says <m>x+2y-z=3</m>. The last row
+          contains <m>z</m> alone, so begin there.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Put your value of <m>z</m> into the second equation to find <m>y</m>. Then put both
+          values into the first equation, and watch the minus sign in front of <m>z</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Substitute your <m>(x,y,z)</m> into all three equations. The left sides should be
+          <m>3</m>, <m>4</m>, and <m>6</m>.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c3s5-row-reduction">
     <title>Row reduction as organized elimination</title>
 
     <p>
-      The previous computation used a simple idea: replace the equations by new equations
-      with the same solutions but fewer variables.
+      The computation above replaced the equations, step by step, with simpler equations that have
+      the same solutions. Three moves were enough.
     </p>
-
-    <p>There are three safe moves.</p>
-
-    <exercise xml:id="checkpoint-3-5-why-row-ops-keep-solutions">
-      <title>Why are these moves safe?</title>
-      <statement>
-        <p>
-          Adding a multiple of one equation to another changes how the system <em>looks</em>,
-          yet it never changes which points <m>(x,y,z)</m> count as solutions. Why not? What
-          is it about this operation that guarantees no solution is gained or lost?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Ask yourself whether you could undo the move and get back exactly what you started
-          with. If a point satisfies the old equations, does it satisfy the new ones, and the
-          other way around too?
-        </p>
-      </hint>
-    </exercise>
 
     <definition xml:id="c3s5-def-elementary-row-operations">
       <title>Elementary row operations</title>
@@ -329,8 +337,8 @@
     </definition>
 
     <p>
-      These operations do not change the solution set. They only rewrite the same
-      information in a more useful form.
+      Each move rewrites the same information in a more useful form, and each can be reversed. That
+      is why the solution set stays the same.
     </p>
 
     <theorem xml:id="c3s5-thm-row-ops-preserve-solutions">
@@ -342,93 +350,169 @@
         </p>
       </statement>
       <proof>
-        <p>Each row is an equation. Swapping rows only changes the order of the equations.</p>
         <p>
-          Multiplying a row by a nonzero number does not change the set of points satisfying
-          that equation. For example,
-          <md>x+2y=5</md>
-          and
-          <md>3x+6y=15</md>
-          have the same solutions.
+          Each row is an equation. Any point that satisfies the old equations also satisfies the new
+          ones, because the new equations are built from the old by swapping, scaling, and adding. It
+          remains to see that each move can be undone by a move of the same kind.
         </p>
         <p>
-          Adding a multiple of one equation to another is reversible. If we replace
-          <md>R_2</md>
-          by
-          <md>R_2+cR_1,</md>
-          then we can recover the old row by replacing the new row by
-          <md>R_2-cR_1.</md>
-          So no information is lost.
+          Swapping the same two rows again undoes a swap. Multiplying a row by a nonzero number
+          <m>c</m> is undone by multiplying it by <m>1/c</m>. For example, <m>x+2y=5</m> and
+          <m>3x+6y=15</m> have the same solutions. Replacing <m>R_2</m> by <m>R_2+cR_1</m> is undone
+          by replacing the new row <m>R_2</m> by <m>R_2-cR_1</m>.
+        </p>
+        <p>
+          So every solution of the new system is also a solution of the old one, and the two
+          solution sets are equal.
         </p>
       </proof>
     </theorem>
 
     <p>
-      The word <em>nonzero</em> is necessary. If we multiply an equation by <m>0</m>, we
-      destroy information. For example,
-      <md>x+y=1</md>
-      has many solutions, but
-      <md>0=0</md>
-      is satisfied by every point in the plane. Multiplying by zero has erased the equation.
+      The word <em>nonzero</em> is necessary. Multiplying the equation <m>x+y=1</m> by <m>0</m>
+      turns it into <m>0=0</m>, which is satisfied by every point in the plane. The line has been
+      erased, and the step cannot be reversed.
+    </p>
+
+    <exercise xml:id="checkpoint-3-5-why-row-ops-keep-solutions">
+      <title>Catch the unsafe moves</title>
+      <statement>
+        <p>
+          The system <m>x+y=3</m>, <m>x-y=1</m> has the single solution <m>(2,1)</m>. Three students
+          rewrite it. Decide whose move is safe. For each unsafe move, find a point that satisfies
+          the new system and fails the original one.
+          <ol marker="(a)">
+            <li><p>Ana replaces <m>R_2</m> by <m>R_2-R_1</m>.</p></li>
+            <li><p>Ben replaces <m>R_1</m> by <m>0\cdot R_1</m>.</p></li>
+            <li><p>Cy replaces both rows at the same moment by the sum <m>R_1+R_2</m>.</p></li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A safe move can be undone. If the original equations can be recovered from the new
+          ones, both systems have the same solutions.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Write out the two new equations for each student. For Ana, the second equation is
+          <m>(x-y)-(x+y)=1-3</m>, and the first one is unchanged.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Count how many different lines the two new equations describe. If only one line is
+          left, every point of it satisfies the new system, so choose one that differs from
+          <m>(2,1)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Substitute each point you chose. It must satisfy both new equations and fail
+          <m>x+y=3</m> or <m>x-y=1</m>. For a move you call safe, name the row operation that
+          brings back the original system.
+        </p>
+      </hint>
+    </exercise>
+
+    <p>
+      Row reduction aims for a staircase shape: the first nonzero entry of each row lies to the right of
+      the first nonzero entry of the row above it, and rows of zeros are at the bottom. Once the matrix
+      has this shape, the first nonzero entry of each row is called a <term>pivot</term>. A variable
+      whose column contains a pivot is determined by the equations. A
+      variable whose column has no pivot is a <term>free variable</term>: it can take any value, and
+      the other variables adjust to it.
     </p>
 
     <p>
-      Row reduction tries to produce a staircase shape. The first nonzero entry in a row is
-      called a <term>pivot</term>. Pivots mark variables that are determined by the equations.
-      Variables without pivots are free to vary.
-    </p>
-
-    <p>
-      For the system
-      <md>
-        \begin{cases}
-        x+y+z=6,\\
-        2x-y+z=3,\\
-        x+2y-z=2,
-        \end{cases}
-      </md>
-      the row-reduced form can be pushed all the way to
+      For the system of three planes above, the reduction can be pushed all the way to
       <md>
         \left[
         \begin{array}{ccc|c}
-        1&amp;0&amp;0&amp;1\\
-        0&amp;1&amp;0&amp;2\\
-        0&amp;0&amp;1&amp;3
+        1\amp0\amp0\amp1\\
+        0\amp1\amp0\amp2\\
+        0\amp0\amp1\amp3
         \end{array}
         \right].
       </md>
-      This means
-      <md>x=1,\qquad y=2,\qquad z=3.</md>
-      Every variable has a pivot, so the solution is a single point.
+      This says <m>x=1</m>, <m>y=2</m>, <m>z=3</m>. Every variable has a pivot, so the solution is a
+      single point.
     </p>
+
+    <example xml:id="c3s5-ex-parabola-through-points">
+      <title>The parabola through three points</title>
+      <statement>
+        <p>
+          Three measurements are recorded as the points <m>(1,2)</m>, <m>(2,3)</m>, and
+          <m>(3,6)</m>. Which parabola <m>p(t)=a+bt+ct^2</m> passes through all three?
+        </p>
+        <p>
+          The curve is quadratic in <m>t</m>, and the conditions are linear in the unknown
+          coefficients <m>a,b,c</m>. Substituting <m>t=1,2,3</m> gives one equation for each point:
+          <md>
+            \begin{cases}
+            a+b+c=2,\\
+            a+2b+4c=3,\\
+            a+3b+9c=6,
+            \end{cases}
+            \qquad
+            \left[
+            \begin{array}{ccc|c}
+            1\amp1\amp1\amp2\\
+            1\amp2\amp4\amp3\\
+            1\amp3\amp9\amp6
+            \end{array}
+            \right].
+          </md>
+          Subtract the first row from the other two, then subtract <m>2</m> times the new second row
+          from the third:
+          <md>
+            \left[
+            \begin{array}{ccc|c}
+            1\amp1\amp1\amp2\\
+            0\amp1\amp3\amp1\\
+            0\amp2\amp8\amp4
+            \end{array}
+            \right]
+            \longrightarrow
+            \left[
+            \begin{array}{ccc|c}
+            1\amp1\amp1\amp2\\
+            0\amp1\amp3\amp1\\
+            0\amp0\amp2\amp2
+            \end{array}
+            \right].
+          </md>
+          Back substitution gives <m>c=1</m>, then <m>b=1-3=-2</m>, then <m>a=2+2-1=3</m>. The
+          parabola is <m>p(t)=3-2t+t^2</m>, and indeed <m>p(1)=2</m>, <m>p(2)=3</m>,
+          <m>p(3)=6</m>. Fitting a curve has become a problem about three planes meeting in a point
+          <m>(a,b,c)</m> of coefficient space.
+        </p>
+      </statement>
+    </example>
   </subsection>
 
   <subsection xml:id="c3s5-cramers-rule">
     <title>Cramer's rule as a geometric formula</title>
 
     <p>
-      Row reduction is efficient. But determinants give another formula, one that explains
-      the geometry.
+      Row reduction is efficient. Determinants give another formula, one that shows where the
+      answer lives in the picture. Return to the system
+      <md>x\mathbf a_1+y\mathbf a_2=\mathbf b,\qquad \mathbf a_1=(2,1),\quad \mathbf a_2=(1,3),\quad \mathbf b=(7,8).</md>
     </p>
 
     <p>
-      Return to the two-dimensional system
-      <md>x(2,1)+y(1,3)=(7,8).</md>
-      Let
-      <md>\mathbf a_1=(2,1),\qquad \mathbf a_2=(1,3),\qquad \mathbf b=(7,8).</md>
-      The equation is
-      <md>x\mathbf a_1+y\mathbf a_2=\mathbf b.</md>
-    </p>
-
-    <p>
-      Draw the given vectors <m>\mathbf a_1</m>, <m>\mathbf a_2</m>, and the
-      target <m>\mathbf b</m> from a common origin. Through the tip of
-      <m>\mathbf b</m>, draw a line parallel to <m>\mathbf a_2</m>; it meets the
-      line in the direction of <m>\mathbf a_1</m> at <m>x\mathbf a_1</m>. A line
-      through <m>\mathbf b</m> parallel to <m>\mathbf a_1</m> similarly locates
-      <m>y\mathbf a_2</m>. These oblique projections complete a parallelogram
-      whose sides are <m>x\mathbf a_1</m> and <m>y\mathbf a_2</m>, with
-      <m>\mathbf b</m> as its diagonal.
+      Draw the given vectors <m>\mathbf a_1</m>, <m>\mathbf a_2</m>, and the target
+      <m>\mathbf b</m> from a common origin. Through the tip of <m>\mathbf b</m>, draw a line
+      parallel to <m>\mathbf a_2</m>. It meets the line in the direction of <m>\mathbf a_1</m> at
+      <m>x\mathbf a_1</m>. A line through <m>\mathbf b</m> parallel to <m>\mathbf a_1</m> locates
+      <m>y\mathbf a_2</m> in the same way. These oblique projections complete a parallelogram whose
+      sides are <m>x\mathbf a_1</m> and <m>y\mathbf a_2</m>, with <m>\mathbf b</m> as its diagonal.
     </p>
 
     <figure xml:id="c3s5-fig-cramer-oblique-projections">
@@ -464,15 +548,12 @@
     </figure>
 
     <p>
-      The first picture shows the linear combination, but its large parallelogram
-      involves both unknown coefficients. To isolate one coefficient, keep the
-      other original column unscaled. The determinant of two plane vectors is
-      the signed area of their parallelogram. In the next picture, each colored
-      dashed arrow repeats a side of the large parallelogram: it carries one
-      scaled vector to <m>\mathbf b</m>. Each gray dashed outline uses that
-      scaled vector and one unscaled original column. Shearing along the colored
-      dashed arrow gives the green parallelogram, with <m>\mathbf b</m> as a
-      side and the same signed area as its gray dashed counterpart.
+      The large parallelogram involves both unknown coefficients. To isolate one of them, keep the
+      other original column unscaled and compare signed areas. In the next picture, each colored
+      dashed arrow repeats a side of the large parallelogram: it carries one scaled vector to
+      <m>\mathbf b</m>. Each gray dashed outline is spanned by that scaled vector and one unscaled
+      original column. Shearing along the colored dashed arrow gives the green parallelogram, which
+      has <m>\mathbf b</m> as a side and the same signed area as its gray dashed counterpart.
     </p>
 
     <figure xml:id="c3s5-fig-cramer-two-shears">
@@ -525,9 +606,9 @@
     </figure>
 
     <p>
-      On the left, adding <m>y\mathbf a_2</m> to <m>x\mathbf a_1</m> moves
-      the latter side parallel to the fixed side <m>\mathbf a_2</m>. The shear
-      preserves signed area. Scaling <m>\mathbf a_1</m> by <m>x</m> then gives
+      On the left, adding <m>y\mathbf a_2</m> to <m>x\mathbf a_1</m> slides that side parallel to the
+      fixed side <m>\mathbf a_2</m>. The shear preserves signed area, and scaling
+      <m>\mathbf a_1</m> by <m>x</m> scales the area by <m>x</m>:
       <md>
         \det[\mathbf b\ \mathbf a_2]
         =\det[x\mathbf a_1\ \mathbf a_2]
@@ -543,8 +624,8 @@
     </p>
 
     <p>
-      On the right, adding <m>x\mathbf a_1</m> to <m>y\mathbf a_2</m> is a
-      shear parallel to the fixed side <m>\mathbf a_1</m>. Thus
+      On the right, adding <m>x\mathbf a_1</m> to <m>y\mathbf a_2</m> is a shear parallel to the
+      fixed side <m>\mathbf a_1</m>. Thus
       <md>
         \det[\mathbf a_1\ \mathbf b]
         =\det[\mathbf a_1\ y\mathbf a_2]
@@ -557,55 +638,42 @@
                   {\det[\mathbf a_1\ \mathbf a_2]}.
         }
       </md>
-      The pictures show positive <m>x</m> and <m>y</m>; signed area makes
-      the formulas valid when either coefficient is negative as well.
+      The pictures show positive <m>x</m> and <m>y</m>. Signed area makes the formulas valid when
+      either coefficient is negative as well.
     </p>
 
     <p>
-      In our example,
-      <md>
-        \det[\mathbf a_1\ \mathbf a_2]
-        =
-        \det
-        \begin{pmatrix}
-            2&amp;1\\
-            1&amp;3
-        \end{pmatrix}
-        =
-        5.
-      </md>
-      Then
+      In our example <m>\det[\mathbf a_1\ \mathbf a_2]=2\cdot3-1\cdot1=5</m>. Then
       <md>
         x
         =
         \frac{
         \det
         \begin{pmatrix}
-            7&amp;1\\
-            8&amp;3
+            7\amp1\\
+            8\amp3
         \end{pmatrix}}
         {5}
         =
         \frac{21-8}{5}
         =
         \frac{13}{5},
-      </md>
-      and
-      <md>
+        \qquad
         y
         =
         \frac{
         \det
         \begin{pmatrix}
-            2&amp;7\\
-            1&amp;8
+            2\amp7\\
+            1\amp8
         \end{pmatrix}}
         {5}
         =
         \frac{16-7}{5}
         =
-        \frac95.
+        \frac95,
       </md>
+      in agreement with elimination.
     </p>
 
     <theorem xml:id="c3s5-thm-cramers-rule-plane">
@@ -625,9 +693,7 @@
                 r\\s
             \end{pmatrix}.
           </md>
-          If
-          <md>\det A\neq0,</md>
-          then the system
+          If <m>\det A\neq0</m>, then the system
           <md>
             A
             \begin{pmatrix}
@@ -662,11 +728,54 @@
       </statement>
     </theorem>
 
+    <exercise xml:id="checkpoint-3-5-cramer-areas">
+      <title>Let the areas answer</title>
+      <statement>
+        <p>
+          Let <m>\mathbf a_1=(3,1)</m> and <m>\mathbf a_2=(1,2)</m>.
+          <ol marker="(a)">
+            <li><p>Use Cramer's rule to solve <m>x\mathbf a_1+y\mathbf a_2=(5,5)</m>.</p></li>
+            <li><p>Now let <m>\mathbf b=4\mathbf a_1</m>. Predict <m>x</m>, <m>y</m>, and the values of <m>\det[\mathbf b\ \mathbf a_2]</m> and <m>\det[\mathbf a_1\ \mathbf b]</m> before computing them.</p></li>
+          </ol>
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Cramer's rule reads each unknown as a ratio of signed areas. Replace one column by the
+          target <m>\mathbf b</m>, and compare with the parallelogram spanned by
+          <m>\mathbf a_1</m> and <m>\mathbf a_2</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute <m>\det[\mathbf a_1\ \mathbf a_2]</m> first. To find <m>x</m>, replace the
+          first column by <m>\mathbf b</m>. To find <m>y</m>, replace the second.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          In (b), the target is already written in terms of the columns, so read the amounts of
+          <m>\mathbf a_1</m> and <m>\mathbf a_2</m> from it. For the areas, ask what happens
+          when one side of a parallelogram is scaled, and when both sides lie on one line.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          In (a), your numbers should give <m>x(3,1)+y(1,2)=(5,5)</m>. In (b), dividing each
+          predicted determinant by <m>\det[\mathbf a_1\ \mathbf a_2]</m> should return your
+          <m>x</m> and your <m>y</m>.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
-      Cramer's rule also works in space. Suppose
-      <m>\det[\mathbf a_1\ \mathbf a_2\ \mathbf a_3]\ne0</m>. If
-      <md>\mathbf b=x\mathbf a_1+y\mathbf a_2+z\mathbf a_3,</md>
-      then
+      Cramer's rule also works in space, with signed volume in place of signed area. Suppose
+      <m>\det[\mathbf a_1\ \mathbf a_2\ \mathbf a_3]\ne0</m> and
+      <m>\mathbf b=x\mathbf a_1+y\mathbf a_2+z\mathbf a_3</m>. Then
       <md>
         \boxed{
             x=
@@ -689,13 +798,12 @@
                  {\det[\mathbf a_1\ \mathbf a_2\ \mathbf a_3]}.
         }
       </md>
-      The proof is the same, with signed volume replacing signed area.
+      The proof is the same as in the plane.
     </p>
 
     <p>
-      Cramer's rule is not usually the fastest way to solve a large system. Row reduction is
-      better for computation. But Cramer's rule reveals the geometry: the coefficient of a
-      column is found by comparing signed areas or signed volumes.
+      Use row reduction when a large system has to be solved quickly. Use Cramer's rule to see the
+      geometry: the coefficient of a column is found by comparing signed areas or signed volumes.
     </p>
   </subsection>
 
@@ -703,37 +811,17 @@
     <title>When there is no solution, one solution, or many solutions</title>
 
     <p>
-      A linear system has only three possible behaviors:
-      <md>
-        \text{no solution},\qquad
-        \text{one solution},\qquad
-        \text{many solutions}.
-      </md>
-      There is no fourth option.
+      How many solutions can a linear system have? The possibilities are none, exactly one, and
+      infinitely many. Two different solutions always bring infinitely many others with them. If
+      <m>A\mathbf p=\mathbf b</m> and <m>A\mathbf q=\mathbf b</m>, then for every number <m>t</m>
+      linearity gives
+      <md>A\bigl(\mathbf p+t(\mathbf q-\mathbf p)\bigr)=\mathbf b+t(\mathbf b-\mathbf b)=\mathbf b,</md>
+      so the whole line through <m>\mathbf p</m> and <m>\mathbf q</m> consists of solutions. Two
+      lines in the plane show all three possibilities.
     </p>
 
-    <p>Two lines in the plane show all three possibilities.</p>
-
-    <exercise xml:id="checkpoint-3-5-geometry-of-three-outcomes">
-      <title>No, one, or infinitely many?</title>
-      <statement>
-        <p>
-          Picture two lines in the plane drawn from a system of two equations in <m>x</m> and
-          <m>y</m>. Describe the arrangement of those lines in each case: when does the system
-          have no solution, when exactly one, and when infinitely many?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          A solution is a point shared by both lines. There are only a few ways two lines can
-          sit together in a plane. How many points do they share when they cross, when they
-          run parallel without meeting, and when they are secretly the same line?
-        </p>
-      </hint>
-    </exercise>
-
     <example xml:id="c3s5-ex-one-solution">
-      <title>One solution</title>
+      <title>One solution: two lines that cross</title>
       <statement>
         <p>
           The system
@@ -743,237 +831,304 @@
             x+3y=8
             \end{cases}
           </md>
-          has one solution:
-          <md>(x,y)=\left(\frac{13}{5},\frac95\right).</md>
-          The two lines cross in one point. The coefficient determinant is nonzero:
-          <md>
-            \det
-            \begin{pmatrix}
-                2&amp;1\\
-                1&amp;3
-            \end{pmatrix}
-            =
-            5.
-          </md>
+          from the control panel has one solution, <m>(x,y)=\left(\frac{13}{5},\frac95\right)</m>. The
+          coefficient determinant is <m>2\cdot3-1\cdot1=5</m>. Because it is nonzero, the coefficient
+          vectors <m>(2,1)</m> and <m>(1,3)</m> point in different directions. They are normal to the
+          two lines, so the lines also have different directions and cross in one point.
         </p>
       </statement>
     </example>
 
     <example xml:id="c3s5-ex-no-solution">
-      <title>No solution</title>
+      <title>No solution: two parallel lines</title>
       <statement>
         <p>
-          The system
+          What happens to the system
           <md>
             \begin{cases}
             x+y=1,\\
             2x+2y=5
             \end{cases}
+            \quad\text{?}
           </md>
-          has no solution.
-        </p>
-        <p>
-          The second left-hand side is twice the first:
-          <md>2x+2y=2(x+y).</md>
-          If <m>x+y=1</m>, then <m>2x+2y=2</m>, not <m>5</m>. Row reduction shows the
-          contradiction:
+          The second left-hand side is twice the first. If <m>x+y=1</m>, then <m>2x+2y=2</m>, and the
+          second equation asks for <m>5</m>. Row reduction brings the contradiction into the open:
           <md>
             \left[
             \begin{array}{cc|c}
-            1&amp;1&amp;1\\
-            2&amp;2&amp;5
+            1\amp1\amp1\\
+            2\amp2\amp5
             \end{array}
             \right]
             \longrightarrow
             \left[
             \begin{array}{cc|c}
-            1&amp;1&amp;1\\
-            0&amp;0&amp;3
+            1\amp1\amp1\\
+            0\amp0\amp3
             \end{array}
             \right].
           </md>
-          The last row says
-          <md>0=3,</md>
-          which is impossible.
+          The last row says <m>0=3</m>, which is impossible, so the system has no solution. The two
+          lines are parallel and distinct.
         </p>
-        <p>Geometrically, the two lines are parallel and distinct.</p>
       </statement>
     </example>
 
     <example xml:id="c3s5-ex-many-solutions">
-      <title>Many solutions</title>
+      <title>Infinitely many solutions: one line described twice</title>
       <statement>
         <p>
-          The system
+          Change the last number of the previous system from <m>5</m> to <m>2</m>:
           <md>
             \begin{cases}
             x+y=1,\\
-            2x+2y=2
+            2x+2y=2.
             \end{cases}
           </md>
-          has many solutions.
-        </p>
-        <p>
-          The second equation is just twice the first. Row reduction gives
+          Now the second equation is twice the first, and row reduction gives
           <md>
             \left[
             \begin{array}{cc|c}
-            1&amp;1&amp;1\\
-            2&amp;2&amp;2
+            1\amp1\amp1\\
+            2\amp2\amp2
             \end{array}
             \right]
             \longrightarrow
             \left[
             \begin{array}{cc|c}
-            1&amp;1&amp;1\\
-            0&amp;0&amp;0
+            1\amp1\amp1\\
+            0\amp0\amp0
             \end{array}
             \right].
           </md>
-          Only one real equation remains:
-          <md>x+y=1.</md>
-          Let
-          <md>y=t.</md>
-          Then
-          <md>x=1-t.</md>
-          So all solutions are
+          One equation remains, <m>x+y=1</m>. The variable <m>y</m> has no pivot, so it is free. Set
+          <m>y=t</m>. Then <m>x=1-t</m>, and all solutions are
           <md>
             \boxed{
                 (x,y)=(1-t,t),\qquad t\in\mathbb R.
             }
           </md>
-          Geometrically, the two equations describe the same line.
+          Both equations describe the same line, and every point of it is a solution.
         </p>
       </statement>
     </example>
 
+    <exercise xml:id="checkpoint-3-5-geometry-of-three-outcomes">
+      <title>Tune the system</title>
+      <statement>
+        <p>
+          The first line is <m>x+2y=3</m>, and you control the numbers <m>k</m> and <m>c</m> in the
+          second line <m>2x+ky=c</m>. Which choices of <m>k</m> and <m>c</m> give exactly one
+          solution? No solution? Infinitely many? Describe the two lines in each case.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Two lines in the plane can cross, run parallel, or coincide. The coefficients
+          <m>(1,2)</m> and <m>(2,k)</m> decide the directions, and the right-hand sides decide
+          the positions.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Subtract <m>2</m> times the first equation from the second. The unknown <m>x</m>
+          disappears, and an equation for <m>y</m> remains whose coefficient depends on
+          <m>k</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The remaining equation has the form <m>py=q</m>, where <m>p</m> depends on <m>k</m>
+          and <m>q</m> depends on <m>c</m>. When can you divide by <m>p</m>? When <m>p=0</m>,
+          what does the equation say for different values of <m>q</m>?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Choose concrete numbers <m>k</m> and <m>c</m> for each of your three cases, draw both
+          lines from their crossings with the axes, and count the common points. The determinant
+          of the coefficients should be zero exactly for the value of <m>k</m> that you singled
+          out.
+        </p>
+      </hint>
+    </exercise>
+
     <p>
-      The same pattern appears in space. Three planes can meet in a point, miss each other,
-      or share a line or plane.
+      The same pattern appears in space. Three planes can meet in a point, share a line or a whole
+      plane, or have no common point at all.
     </p>
 
     <example xml:id="c3s5-ex-line-of-solutions">
-      <title>A line of solutions in space</title>
+      <title>Two planes meet in a line of solutions</title>
       <statement>
         <p>
-          Consider
+          Where do the planes
           <md>
             \begin{cases}
             x+y+z=4,\\
-            x-y+z=2.
+            x-y+z=2
             \end{cases}
           </md>
-          Subtract the second equation from the first:
-          <md>2y=2,</md>
-          so
-          <md>y=1.</md>
-          Then
-          <md>x+z=3.</md>
-          Let
-          <md>z=t.</md>
-          Then
-          <md>x=3-t.</md>
-          The solutions are
+          meet? Subtract the second equation from the first to get <m>2y=2</m>, so <m>y=1</m>. The
+          first equation then becomes <m>x+z=3</m>. The variable <m>z</m> is free. Set <m>z=t</m>,
+          so that <m>x=3-t</m>:
           <md>
             \boxed{
                 (x,y,z)=(3-t,1,t),\qquad t\in\mathbb R.
             }
           </md>
-          This is a line. Geometrically, two nonparallel planes in space usually intersect in
-          a line.
+          This is the line through <m>(3,1,0)</m> with direction <m>(-1,0,1)</m>. The direction is
+          perpendicular to both normal vectors, <m>(1,1,1)</m> and <m>(1,-1,1)</m>, as it must be for
+          a line lying in both planes. Any two planes that are not parallel meet in a line in this
+          way.
         </p>
       </statement>
     </example>
 
-    <p>The determinant gives the cleanest test for square systems.</p>
+    <exercise xml:id="checkpoint-3-5-read-zero-row">
+      <title>Read the last row</title>
+      <statement>
+        <p>
+          Row reduction of a system in <m>x,y,z</m> ends with
+          <md>
+            \left[
+            \begin{array}{ccc|c}
+            1\amp0\amp2\amp5\\
+            0\amp1\amp-1\amp3\\
+            0\amp0\amp0\amp0
+            \end{array}
+            \right].
+          </md>
+          What is the solution set?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p>It is empty, because the last row is zero.</p></statement>
+          <feedback><p>The last row says <m>0=0</m>, which is true for every point. A contradiction would look like <m>0=3</m>, a row of zeros with a nonzero number on the right.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>It is the line <m>(5-2t,\;3+t,\;t)</m>.</p></statement>
+          <feedback><p>The variables <m>x</m> and <m>y</m> have pivots, and <m>z=t</m> is free. One free variable gives a line.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>It is the single point <m>(5,3,0)</m>.</p></statement>
+          <feedback><p>This point is one solution, the one with <m>z=0</m>. Every other value of <m>z</m> gives another solution.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>It is all of <m>\mathbb R^3</m>, because the last row allows everything.</p></statement>
+          <feedback><p>The last row adds no condition, and the first two rows still do. Each of them is a plane, and the solutions lie on both.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each row of the matrix is an equation in <m>x,y,z</m>. A variable with a pivot in its
+          column is determined by the equations, and a variable without a pivot is free.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Translate the three rows into equations. For which points is the last equation true?
+          Then find the variable without a pivot, call it <m>t</m>, and express the other two in
+          terms of <m>t</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <p>For square systems, the determinant gives the cleanest test.</p>
 
     <theorem xml:id="c3s5-thm-nonzero-det-one-solution">
       <title>Nonzero determinant gives one solution</title>
       <statement>
         <p>
           Let <m>A</m> be an <m>n\times n</m> matrix, with <m>n=2</m> or <m>n=3</m>. If
-          <md>\det A\neq0,</md>
-          then for every right-hand side <m>\mathbf b</m>, the system
-          <md>A\mathbf x=\mathbf b</md>
-          has exactly one solution.
+          <m>\det A\neq0</m>, then for every right-hand side <m>\mathbf b</m>, the system
+          <m>A\mathbf x=\mathbf b</m> has exactly one solution.
         </p>
       </statement>
       <proof>
         <p>
-          When <m>\det A\neq0</m>, the linear transformation
-          <md>\mathbf x\longmapsto A\mathbf x</md>
-          does not collapse area in the plane or volume in space. Its columns form a basis of
-          the output space. Therefore every output <m>\mathbf b</m> has a unique coordinate
-          description in those columns:
+          When <m>\det A\neq0</m>, the columns of <m>A</m> span a parallelogram with nonzero area, or
+          a box with nonzero volume. They are therefore independent, and they form a basis of the
+          output space. So every output
+          <m>\mathbf b</m> has a unique coordinate description in those columns:
           <md>\mathbf b=x_1\mathbf a_1+\cdots+x_n\mathbf a_n.</md>
-          Those coordinates are the unique solution of
-          <md>A\mathbf x=\mathbf b.</md>
+          Those coordinates are the unique solution of <m>A\mathbf x=\mathbf b</m>.
         </p>
       </proof>
     </theorem>
 
     <p>
-      The hypothesis
-      <md>\det A\neq0</md>
-      is essential.
-    </p>
-
-    <p>
-      For example, let
+      The hypothesis <m>\det A\neq0</m> is essential. Take
       <md>
         A=
         \begin{pmatrix}
-            1&amp;1\\
-            2&amp;2
-        \end{pmatrix}.
+            1\amp1\\
+            2\amp2
+        \end{pmatrix},
+        \qquad
+        \det A=0.
       </md>
-      Then
-      <md>\det A=0.</md>
-      The system
-      <md>
-        A
-        \begin{pmatrix}
-            x\\y
-        \end{pmatrix}
-        =
-        \begin{pmatrix}
-            1\\2
-        \end{pmatrix}
-      </md>
-      has many solutions, because it is just
-      <md>x+y=1.</md>
-      But the system
-      <md>
-        A
-        \begin{pmatrix}
-            x\\y
-        \end{pmatrix}
-        =
-        \begin{pmatrix}
-            1\\5
-        \end{pmatrix}
-      </md>
-      has no solution, because it says
-      <md>x+y=1</md>
-      and
-      <md>2x+2y=5</md>
-      at the same time.
+      With <m>\mathbf b=(1,2)</m>, both equations describe the line <m>x+y=1</m>, and there are
+      infinitely many solutions. With <m>\mathbf b=(1,5)</m>, the equations are <m>x+y=1</m> and
+      <m>2x+2y=5</m>, and there are none. Determinant zero means collapse. The outputs of <m>A</m>
+      fill only the line spanned by <m>(1,2)</m>. An output off that line is unreachable, and an
+      output on it comes from infinitely many inputs.
     </p>
 
-    <p>
-      So determinant zero does not mean one specific failure. It means collapse. Once a
-      machine collapses the plane or space, some outputs are unreachable and some reachable
-      outputs come from many inputs.
-    </p>
+    <aside xml:id="c3s5-connection-balancing-chemistry">
+      <title>Connection: balancing a flame</title>
+      <p>
+        Propane in a camping stove burns with oxygen and produces carbon dioxide and water. Chemists
+        write
+        <md>x_1\,\mathrm{C_3H_8}+x_2\,\mathrm{O_2}\;\longrightarrow\;x_3\,\mathrm{CO_2}+x_4\,\mathrm{H_2O}</md>
+        and ask for numbers of molecules that make the equation balance. Burning rearranges atoms and
+        keeps each of them. So the count of carbon, of hydrogen, and of oxygen must agree on both
+        sides, and each count is one linear equation:
+        <md>
+          <mrow>\text{carbon:}\quad 3x_1\amp=x_3,</mrow>
+          <mrow>\text{hydrogen:}\quad 8x_1\amp=2x_4,</mrow>
+          <mrow>\text{oxygen:}\quad 2x_2\amp=2x_3+x_4.</mrow>
+        </md>
+      </p>
+      <p>
+        There are three equations and four unknowns. Let <m>x_1=t</m> be the free variable. Then
+        <m>x_3=3t</m>, <m>x_4=4t</m>, and <m>2x_2=6t+4t</m> gives <m>x_2=5t</m>. The solutions form
+        the line
+        <md>(x_1,x_2,x_3,x_4)=t\,(1,5,3,4)</md>
+        in <m>\mathbb R^4</m>. With <m>t=1</m> we get the smallest solution in whole numbers, the one
+        printed in chemistry books:
+        <md>\mathrm{C_3H_8}+5\,\mathrm{O_2}\;\longrightarrow\;3\,\mathrm{CO_2}+4\,\mathrm{H_2O}.</md>
+      </p>
+      <p>
+        The free variable has a meaning: <m>t</m> is the size of the fire. A small burner and a
+        large grill use different amounts in the same proportions, <m>1:5:3:4</m>, because the
+        solution set is a line through the origin.
+      </p>
+      <p>
+        Weights can now be added for free. A carbon atom weighs about <m>12</m> units, hydrogen
+        <m>1</m>, and oxygen <m>16</m>. Take <m>12</m> times the carbon equation, plus <m>1</m> times
+        the hydrogen equation, plus <m>16</m> times the oxygen equation:
+        <md>44x_1+32x_2=44x_3+18x_4.</md>
+        The left side is the weight of the fuel and oxygen, and the right side is the weight of the
+        gases produced. For <m>(1,5,3,4)</m> both sides equal <m>204</m>. The conservation of mass is
+        a linear combination of the rows, a consequence of the conservation of atoms.
+      </p>
+    </aside>
 
     <p>
-      Linear systems are about flat objects: lines, planes, and hyperplanes. But calculus will
-      soon ask about curved objects. Near a point, a curved surface first looks like a plane;
-      that is the linear part. When the plane becomes horizontal and the first-order change
-      vanishes, the next visible shape is quadratic. A bowl, a dome, and a saddle all begin
-      with expressions like
+      Linear systems describe flat objects: lines, planes, and hyperplanes. Calculus will soon ask
+      about curved ones. Near a point, a smooth curved surface first looks like a plane, and that is
+      its linear part. Where the plane is horizontal, the first-order change vanishes, and the next
+      visible shape is quadratic. A bowl, a dome, and a saddle all begin with expressions like
       <md>ax^2+bxy+cy^2.</md>
-      To read those shapes, we need one more matrix idea.
+      Matrices will help us read those shapes too.
     </p>
   </subsection>
 </section>

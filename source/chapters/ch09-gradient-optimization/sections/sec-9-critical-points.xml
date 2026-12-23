@@ -6,8 +6,10 @@
   <introduction>
 <p>
     <xref ref="sec-9-the-gradient-and-level-sets"/> ended at the places where the gradient
-    disappears. A gradient flow line has no direction there. A contour map may pinch, cross, or
-    close up there. For optimization, those points are the first ones we must find.
+    vanishes. A gradient flow line has no direction there, and a contour map may pinch, cross, or
+    close up to a single point. These are the first places to look for the largest and smallest
+    values of a function. This section shows how to find them, what shapes they can have, and
+    which other points belong on the list.
   </p>
 
   </introduction>
@@ -18,67 +20,92 @@
     <p>
       Return to the hill
       <md>h(x,y)=100+4x+3y-x^2-xy-y^2.</md>
-      Its gradient is
-      <md>\nabla h(x,y)=\left(4-2x-y,\ 3-x-2y\right).</md>
-      Set the gradient equal to zero:
-      <md>4-2x-y=0, \qquad 3-x-2y=0.</md>
-      Equivalently,
-      <md>2x+y=4, \qquad x+2y=3.</md>
-      Solving gives
-      <md>y=\frac23, \qquad x=\frac53.</md>
-      So first-order change disappears at
+      Where is its summit? At a summit the ground is level to first order, so we look for the
+      points where the gradient
+      <md>\nabla h(x,y)=\left(4-2x-y,\ 3-x-2y\right)</md>
+      is zero. This gives two linear equations,
+      <md>2x+y=4, \qquad x+2y=3,</md>
+      with the single solution
       <md>P=\left(\frac53,\frac23\right).</md>
+      A point where the gradient is zero is called a <em>critical point</em>. The complete
+      definition appears later in this section.
     </p>
 
     <p>
-      At that point,
-      <md>h(P)=\frac{313}{3}.</md>
-      To see what kind of point it is, write
-      <md>x=\frac53+u, \qquad y=\frac23+v.</md>
-      A direct substitution gives
+      The height at <m>P</m> is <m>h(P)=\frac{313}{3}</m>. To see what kind of point <m>P</m> is,
+      measure positions from <m>P</m> by writing <m>x=\frac53+u</m> and <m>y=\frac23+v</m>. A
+      direct substitution gives
       <md>\boxed{ h\left(\frac53+u,\frac23+v\right) = \frac{313}{3}-(u^2+uv+v^2). }</md>
-      Now
+      Completing the square shows the sign of the change:
       <md>u^2+uv+v^2 = \left(u+\frac12v\right)^2+\frac34v^2.</md>
-      This is always nonnegative, and it is zero only when
-      <md>u=0,\qquad v=0.</md>
-      Therefore every nearby point has height at most
-      <md>\frac{313}{3},</md>
-      with equality only at <m>P</m>. The point <m>P</m> is a local maximum.
+      This is positive for every displacement except <m>u=v=0</m>. Therefore every other point has
+      height less than <m>\frac{313}{3}</m>, and <m>P</m> is the summit.
     </p>
 
     <p>
-      The gradient equation found the candidate. The completed square told us what kind of
-      candidate it was.
+      The gradient equation found the candidate, and the completed square told us what kind of
+      candidate it was. The rest of the chapter follows these two steps.
     </p>
+
+    <exercise xml:id="checkpoint-9-2-find-then-name">
+      <title>Find it, then name it</title>
+      <statement>
+        <p>
+          Let <m>f(x,y)=x^2-4x+y^2+6y+20</m>. Find the point where <m>\nabla f=\mathbf 0</m>. Then
+          complete the squares to decide whether it is a highest point or a lowest point, and give
+          the value of <m>f</m> there.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The equation <m>\nabla f=\mathbf 0</m> finds the candidate. Completed squares show
+          what kind of point it is, because the values that a square can take are limited. What
+          are they?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Solve <m>2x-4=0</m> and <m>2y+6=0</m>. The coordinates you find also belong in the
+          completed squares: write the terms in <m>x</m> as <m>(x-a)^2-a^2</m> and the terms in
+          <m>y</m> as <m>(y-b)^2-b^2</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Put your point into the original formula: the value should equal the constant that
+          remains beside the two squares. Then compare with <m>f(0,0)=20</m>, which should lie
+          on the side of your value that your classification predicts.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c9s2-local-maxima-minima">
     <title>Local maxima and minima</title>
 
     <p>
-      The word <em>local</em> means nearby. A local maximum does not have to be the highest
-      point in the whole domain. It only has to be the highest point in some small region around
-      the point.
+      A landscape has many hilltops, and usually one of them is the highest. The word
+      <em>local</em> means nearby: a local maximum is the highest point within some small region
+      around it, even when a taller hill stands farther away.
     </p>
 
     <definition xml:id="c9s2-def-local-max-min">
       <title>Local maximum and local minimum</title>
       <statement>
         <p>
-          Let
-          <md>f:D\subseteq\mathbb R^n\to\mathbb R.</md>
-          A point <m>\mathbf p\in D</m> is a <term>local maximum</term> of <m>f</m> if there is
-          some radius <m>r\gt 0</m> such that
+          Let <m>f:D\subseteq\mathbb R^n\to\mathbb R</m>. A point <m>\mathbf p\in D</m> is a
+          <term>local maximum</term> of <m>f</m> if there is some radius <m>r\gt 0</m> such that
           <md>f(\mathbf x)\le f(\mathbf p)</md>
-          for every <m>\mathbf x\in D</m> with
-          <md>\|\mathbf x-\mathbf p\|\lt r.</md>
+          for every <m>\mathbf x\in D</m> with <m>\|\mathbf x-\mathbf p\|\lt r</m>.
         </p>
         <p>
           A point <m>\mathbf p\in D</m> is a <term>local minimum</term> of <m>f</m> if there is
           some radius <m>r\gt 0</m> such that
           <md>f(\mathbf x)\ge f(\mathbf p)</md>
-          for every <m>\mathbf x\in D</m> with
-          <md>\|\mathbf x-\mathbf p\|\lt r.</md>
+          for every <m>\mathbf x\in D</m> with <m>\|\mathbf x-\mathbf p\|\lt r</m>.
         </p>
         <p>
           A local maximum or local minimum is called a <term>local extremum</term>.
@@ -87,26 +114,21 @@
     </definition>
 
     <example xml:id="c9s2-ex-quiet-spot">
-      <title>A quiet spot in a sound model</title>
+      <title>A quiet spot in a noisy room</title>
       <statement>
         <p>
-          Suppose the loudness near a quiet spot in a room is modeled by
+          Two machines run in a workshop, and the loudness near one spot in the room is modeled by
           <md>L(x,y)=5+(x-2)^2+3(y+1)^2.</md>
-          At
-          <md>(2,-1),</md>
-          we have
-          <md>L(2,-1)=5.</md>
-          Every other nearby point gives
-          <md>(x-2)^2+3(y+1)^2\gt 0.</md>
-          So
-          <md>L(x,y)\gt 5</md>
-          nearby, except at <m>(2,-1)</m> itself. Thus <m>(2,-1)</m> is a local minimum.
+          Where is the quiet spot? At <m>(2,-1)</m> both squares are zero, so <m>L(2,-1)=5</m>. At
+          every other point <m>(x-2)^2+3(y+1)^2\gt 0</m>, so <m>L(x,y)\gt 5</m>. Thus
+          <m>(2,-1)</m> is a local minimum.
         </p>
         <p>
           The gradient agrees:
-          <md>\nabla L(x,y)=\left(2(x-2),6(y+1)\right),</md>
-          so
-          <md>\nabla L(2,-1)=\mathbf 0.</md>
+          <md>\nabla L(x,y)=\left(2(x-2),6(y+1)\right),\qquad \nabla L(2,-1)=\mathbf 0.</md>
+          The coefficients <m>1</m> and <m>3</m> also describe the shape of the quiet spot. A step
+          in the <m>y</m>-direction adds three times as much loudness as a step of the same length
+          in the <m>x</m>-direction.
         </p>
       </statement>
     </example>
@@ -115,52 +137,25 @@
   <subsection xml:id="c9s2-saddle-points">
     <title>Saddle points</title>
 
-    <p>A critical point does not have to be a maximum or a minimum.</p>
-
     <p>
-      Consider the mountain-pass model
-      <md>S(x,y)=80+x^2-y^2.</md>
-      The gradient is
-      <md>\nabla S(x,y)=(2x,-2y).</md>
-      At the origin,
-      <md>\nabla S(0,0)=\mathbf 0.</md>
-      But the origin is not a local maximum or a local minimum.
-    </p>
-
-    <p>
-      Along the <m>x</m>-axis,
+      A third shape is common in the mountains. A road over a pass climbs from one valley and
+      descends into the next, while the ridges on both sides rise above it. Consider the
+      mountain-pass model
+      <md>S(x,y)=80+x^2-y^2,</md>
+      with gradient <m>\nabla S(x,y)=(2x,-2y)</m>. At the origin
+      <m>\nabla S(0,0)=\mathbf 0</m>. The two axes tell different stories. Along the
+      <m>x</m>-axis,
       <md>S(x,0)=80+x^2,</md>
       which is larger than <m>80</m> when <m>x\ne0</m>. Along the <m>y</m>-axis,
       <md>S(0,y)=80-y^2,</md>
-      which is smaller than <m>80</m> when <m>y\ne0</m>.
+      which is smaller than <m>80</m> when <m>y\ne0</m>. Every small disk around the origin
+      therefore contains higher points and lower points. The origin is a saddle point.
     </p>
-
-    <p>
-      So every small disk around the origin contains points higher than the origin and points
-      lower than the origin. This is a saddle point.
-    </p>
-
-    <exercise xml:id="checkpoint-9-2-zero-gradient-not-enough">
-      <title>Why isn't a zero gradient enough?</title>
-      <statement>
-        <p>
-          We just saw a point where <m>\nabla f=\mathbf 0</m> that is neither a maximum nor a
-          minimum. In your own words, why does <m>\nabla f=\mathbf 0</m> fail to guarantee an
-          extremum, and what feature of a saddle point makes it different from a peak or a valley?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Walk away from the point in two different directions. At a saddle, what happens to the
-          value of <m>f</m> along one direction compared with the other?
-        </p>
-      </hint>
-    </exercise>
 
     <figure xml:id="c9s2-fig-saddle">
       <caption>Near a saddle point, some directions go up and others go down.</caption>
       <image width="60%">
-        <shortdescription>Near a saddle point, some directions go up and others go down.</shortdescription>
+        <shortdescription>Contour map of a saddle. Two crossing lines have level 80. Left and right are higher, above and below are lower.</shortdescription>
 <latex-image>
         \begin{tikzpicture}[scale=0.8, &gt;=stealth]
             \draw[-&gt;] (-3.2,0) -- (3.4,0) node[right] {\(x\)};
@@ -213,30 +208,65 @@
     </definition>
 
     <p>
-      The saddle point is the first warning that
-      <md>\nabla f=\mathbf 0</md>
-      does not mean <q>maximum</q> or <q>minimum.</q> It means that the first-order test has gone
-      silent. We need more information to classify the point.
+      At a peak, at the bottom of a valley, and at a pass, the gradient is zero in all three
+      cases. The equation <m>\nabla f=\mathbf 0</m> says that <m>f</m> is flat to first order. To
+      classify the point we need to know what happens beyond first order.
     </p>
+
+    <exercise xml:id="checkpoint-9-2-zero-gradient-not-enough">
+      <title>Look beyond the two axes</title>
+      <statement>
+        <p>
+          A student studies <m>f(x,y)=x^2+y^2-3xy</m> at its critical point <m>(0,0)</m>. The
+          student writes: <q>Along the <m>x</m>-axis <m>f(x,0)=x^2</m>, and along the
+          <m>y</m>-axis <m>f(0,y)=y^2</m>. Both are positive away from the origin, so the origin is
+          a local minimum.</q> Find a direction that shows the conclusion is wrong, and name the
+          correct type of critical point.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          A local minimum requires <m>f(\mathbf x)\ge f(0,0)</m> at every nearby point, in every
+          direction. The student looked along two lines, and the term <m>-3xy</m> is zero on
+          both of them.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The term <m>-3xy</m> is negative where <m>x</m> and <m>y</m> have the same sign.
+          Restrict <m>f</m> to a line <m>y=mx</m> with <m>m\gt0</m>, collect the coefficient of
+          <m>x^2</m>, and choose a value of <m>m</m> that makes this coefficient negative.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Evaluate <m>f</m> at the point of your line with <m>x=0.1</m> and at <m>(0.1,0)</m>.
+          Compare both values with <m>f(0,0)=0</m>, then read the definition of the type you
+          named and see that it asks for exactly this pattern.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c9s2-critical-points-grad-zero">
     <title>Critical points from <m>\nabla f=0</m></title>
 
     <p>
-      Single-variable calculus had Fermat's theorem: if a differentiable function has a local
-      maximum or minimum at an interior point, then its derivative is zero. The same idea works
-      in several variables by looking at one coordinate slice at a time.
+      Fermat's theorem in single-variable calculus says that a differentiable function with a
+      local maximum or minimum at an interior point has derivative zero there. The same idea works
+      in several variables, one coordinate slice at a time.
     </p>
 
     <theorem xml:id="c9s2-thm-fermat">
       <title>Fermat's theorem for functions of several variables</title>
       <statement>
         <p>
-          Let
-          <md>f:D\subseteq\mathbb R^n\to\mathbb R.</md>
-          Suppose <m>\mathbf p</m> is an interior point of <m>D</m>, and suppose <m>f</m> has a
-          local maximum or local minimum at <m>\mathbf p</m>.
+          Let <m>f:D\subseteq\mathbb R^n\to\mathbb R</m>. Suppose <m>\mathbf p</m> is an interior
+          point of <m>D</m>, and suppose <m>f</m> has a local maximum or local minimum at
+          <m>\mathbf p</m>.
         </p>
         <p>
           If all first partial derivatives of <m>f</m> exist at <m>\mathbf p</m>, then
@@ -247,44 +277,57 @@
       </statement>
       <proof>
         <p>
-          Write
-          <md>\mathbf p=(p_1,\ldots,p_n).</md>
-          Hold every variable fixed except <m>x_i</m>. This gives a one-variable slice through
-          <m>\mathbf p</m>:
+          Write <m>\mathbf p=(p_1,\ldots,p_n)</m>. Hold every variable fixed except <m>x_i</m>.
+          This gives a one-variable slice through <m>\mathbf p</m>:
           <md>g_i(t)=f(p_1,\ldots,p_{i-1},t,p_{i+1},\ldots,p_n).</md>
           Since <m>f</m> has a local maximum or minimum at <m>\mathbf p</m>, the slice <m>g_i</m>
-          has a local maximum or minimum at
-          <md>t=p_i.</md>
-          By the one-variable Fermat theorem,
-          <md>g_i'(p_i)=0.</md>
-          But
-          <md>g_i'(p_i)=f_{x_i}(\mathbf p).</md>
-          So every first partial derivative is zero.
+          has a local maximum or minimum at <m>t=p_i</m>. By the one-variable Fermat theorem,
+          <m>g_i'(p_i)=0</m>. Since <m>g_i'(p_i)=f_{x_i}(\mathbf p)</m>, every first partial
+          derivative is zero.
         </p>
       </proof>
     </theorem>
 
     <p>
-      This theorem gives necessary conditions, not sufficient ones. Local maxima and minima must
-      occur among the points where the first-order test fails, but not every such point is an
-      extremum.
+      The theorem runs in one direction: an interior extremum with partial derivatives has zero
+      gradient. The pass in the previous subsection shows that a zero gradient can also occur at a
+      saddle. So the theorem gives a short list of candidates, and each candidate must then be
+      examined.
     </p>
 
     <exercise xml:id="checkpoint-9-2-why-gradient-zero">
-      <title>Why does the gradient vanish at an interior peak?</title>
+      <title>Rule out a summit</title>
       <statement>
         <p>
-          Suppose <m>f</m> has a local maximum or local minimum at an interior point
-          <m>\mathbf p</m>, and all its first partial derivatives exist there. Why must
-          <m>\nabla f(\mathbf p)=\mathbf 0</m>? Try to explain it in terms of one-variable
-          slices through <m>\mathbf p</m>.
+          At an interior point <m>\mathbf p</m> of a park, surveyors measure
+          <m>h_x(\mathbf p)=0</m> and <m>h_y(\mathbf p)=0.2</m>, where <m>x</m> points east,
+          <m>y</m> points north, and all lengths are in meters. Can <m>\mathbf p</m> be a local
+          maximum of the height? Can it be a local minimum? Support each answer with a specific
+          small step, and estimate the change in height for a step of <m>1</m> meter.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Freeze every variable but one. What kind of point does the resulting single-variable
-          slice have at <m>\mathbf p</m>, and what did Fermat's theorem say about its derivative
-          there?
+          At a local maximum every short step leads to a point that is at most as high. At a
+          local minimum every short step leads to a point that is at least as high. One step
+          that breaks the rule settles the question.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Look at the north-south slice through <m>\mathbf p</m>, whose slope is <m>0.2</m>.
+          Estimate the change in height, slope times distance, for a short step north and for a
+          short step south.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Your two estimates for <m>1</m> meter should be opposite numbers, in meters. Compare
+          each of them with both rules: a maximum allows no step that goes up, and a minimum
+          allows no step that goes down.
         </p>
       </hint>
     </exercise>
@@ -293,82 +336,123 @@
       <title>Critical point</title>
       <statement>
         <p>
-          Let
-          <md>f:D\subseteq\mathbb R^n\to\mathbb R.</md>
-          An interior point <m>\mathbf p\in D</m> is called a <term>critical point</term> of
-          <m>f</m> if either
+          Let <m>f:D\subseteq\mathbb R^n\to\mathbb R</m>. An interior point
+          <m>\mathbf p\in D</m> is called a <term>critical point</term> of <m>f</m> if either
           <md>\nabla f(\mathbf p)=\mathbf 0,</md>
           or one of the first partial derivatives fails to exist at <m>\mathbf p</m>.
         </p>
         <p>
           When <m>f</m> is differentiable, the critical points are exactly the interior points
-          where
-          <md>\nabla f=\mathbf 0.</md>
+          where <m>\nabla f=\mathbf 0</m>.
         </p>
       </statement>
     </definition>
 
     <p>
-      The definition includes points where derivatives fail to exist because extrema can hide
-      there.
+      The second case is in the definition because extrema can occur where the graph has a sharp
+      point or a crease.
     </p>
 
     <example xml:id="c9s2-ex-sharp-peak">
       <title>A sharp peak</title>
       <statement>
         <p>
-          The function
-          <md>f(x,y)=-|x|-|y|</md>
-          has a local maximum at the origin. But
-          <md>f_x(0,0)</md>
-          does not exist, since along the <m>x</m>-axis
-          <md>f(h,0)=-|h|.</md>
-          The one-variable derivative of <m>-|h|</m> at <m>0</m> does not exist.
+          The graph of <m>f(x,y)=-|x|-|y|</m> is a pyramid with its tip above the origin. The
+          values are at most <m>0</m>, and <m>f(0,0)=0</m>, so the origin is a local maximum.
         </p>
         <p>
-          So the origin must still be checked in an optimization problem, even though
-          <md>\nabla f(0,0)</md>
-          does not exist.
-        </p>
-      </statement>
-    </example>
-
-    <p>The next examples show the roles of the interior-point and derivative-existence assumptions.</p>
-
-    <example xml:id="c9s2-ex-interior">
-      <title>Why the point must be interior</title>
-      <statement>
-        <p>
-          Let
-          <md>f(x,y)=x</md>
-          on the closed disk
-          <md>D=\{(x,y):x^2+y^2\le1\}.</md>
-          The maximum value occurs at
-          <md>(1,0),</md>
-          because no point in the disk has <m>x\gt 1</m>. But
-          <md>\nabla f(1,0)=(1,0),</md>
-          not <m>\mathbf 0</m>.
-        </p>
-        <p>
-          The point <m>(1,0)</m> is a boundary point, not an interior
-          point. At the boundary, many directions are not allowed. The function would increase if
-          we moved farther east, but the disk does not allow that move.
+          Along the <m>x</m>-axis, <m>f(h,0)=-|h|</m>, and the one-variable derivative of
+          <m>-|h|</m> at <m>0</m> does not exist. So <m>f_x(0,0)</m> does not exist, and
+          <m>\nabla f(0,0)</m> is undefined. The origin is a critical point by the second part of
+          the definition. A search that only solved <m>\nabla f=\mathbf 0</m> would miss the peak.
         </p>
       </statement>
     </example>
 
     <example xml:id="c9s2-ex-partials-exist">
-      <title>Why the partial derivatives must exist</title>
+      <title>A roof ridge: one partial derivative fails</title>
       <statement>
         <p>
-          The function
-          <md>f(x,y)=-|x|-|y|</md>
-          has a local maximum at the origin, but the first partial derivatives do not exist
-          there. So Fermat's theorem does not apply.
+          A roof has height <m>f(x,y)=6-|x|-y^2</m>. Find its critical points and its highest
+          point.
         </p>
         <p>
-          The theorem says: if the derivatives exist at an interior local extremum, then they
-          must be zero. If the derivatives do not exist, the point is still a candidate.
+          The partial derivative <m>f_y=-2y</m> exists everywhere. The partial derivative
+          <m>f_x</m> equals <m>-1</m> for <m>x\gt0</m> and <m>1</m> for <m>x\lt0</m>, so it is
+          never zero, and it fails to exist when <m>x=0</m>. Every point <m>(0,b)</m> of the ridge
+          is therefore a critical point.
+        </p>
+        <p>
+          Now compare values. At <m>(0,b)</m> the height is <m>6-b^2</m>, and moving along the
+          ridge toward <m>y=0</m> raises it. So the only maximum is <m>(0,0)</m>, with height
+          <m>6</m>, even though <m>f_x(0,0)</m> does not exist. Fermat's theorem asks for all the
+          partial derivatives to exist. When one is missing, the point stays on the list of
+          candidates and we compare values directly.
+        </p>
+      </statement>
+    </example>
+
+    <exercise xml:id="checkpoint-9-2-cone-tip">
+      <title>The tip of a cone</title>
+      <statement>
+        <p>
+          Let <m>f(x,y)=\sqrt{x^2+y^2}</m>, whose graph is a cone standing on its tip. Which
+          statement about the origin is correct?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p>It is an ordinary point, because <m>\nabla f</m> is never zero.</p></statement>
+          <feedback><p>It is true that <m>\nabla f</m> is never zero. The definition of a critical point has a second part, which covers points where a partial derivative fails to exist.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>It is a critical point and a local minimum.</p></statement>
+          <feedback><p>Along the <m>x</m>-axis <m>f(x,0)=|x|</m>, so <m>f_x(0,0)</m> does not exist, and <m>f\ge0=f(0,0)</m> everywhere.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>It is a critical point with <m>\nabla f(0,0)=\mathbf 0</m>.</p></statement>
+          <feedback><p>The slice <m>f(x,0)=|x|</m> has a corner at <m>0</m>, so <m>f_x(0,0)</m> does not exist, and the gradient is undefined there.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>It is a saddle point, because the derivative fails there.</p></statement>
+          <feedback><p>A saddle needs nearby values above and below <m>f(0,0)=0</m>. Every value of <m>f</m> is at least <m>0</m>.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The definition of a critical point has two parts: the gradient is zero, or a partial
+          derivative fails to exist. The type of the point is a separate question about nearby
+          values.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Look at the slice <m>f(x,0)=|x|</m> and decide whether <m>f_x(0,0)</m> exists. Then
+          compare <m>f(0,0)</m> with nearby values, using that <m>f(x,y)</m> is the distance
+          from <m>(x,y)</m> to the origin.
+        </p>
+      </hint>
+    </exercise>
+
+    <p>
+      Fermat's theorem also asks for an interior point. The next example shows the role of that
+      hypothesis.
+    </p>
+
+    <example xml:id="c9s2-ex-interior">
+      <title>A maximum on the edge of a disk</title>
+      <statement>
+        <p>
+          Let <m>f(x,y)=x</m> on the closed disk <m>D=\{(x,y):x^2+y^2\le1\}</m>. Every point of the
+          disk has <m>x\le1</m>, so the maximum value is <m>1</m>, at <m>(1,0)</m>. The gradient
+          there is <m>\nabla f(1,0)=(1,0)</m>, which is different from <m>\mathbf 0</m>.
+        </p>
+        <p>
+          The point <m>(1,0)</m> lies on the boundary of the disk. The function would increase if
+          we moved farther east, and the disk ends there. An extremum at a boundary point can have
+          a nonzero gradient, because the directions of increase lead out of the domain.
         </p>
       </statement>
     </example>
@@ -377,41 +461,28 @@
   <subsection xml:id="c9s2-finding-reading-critical">
     <title>Finding and reading critical points</title>
 
-    <p>Here is a small example where the critical equation finds more than one point.</p>
-
     <p>
-      Let
+      A function can have several critical points of different types. Let
       <md>f(x,y)=x^3-3x+y^2.</md>
       Then
       <md>f_x(x,y)=3x^2-3, \qquad f_y(x,y)=2y.</md>
-      Set both equal to zero:
-      <md>3x^2-3=0, \qquad 2y=0.</md>
-      Thus
-      <md>x=\pm1, \qquad y=0.</md>
-      The critical points are
+      Setting both equal to zero gives <m>x=\pm1</m> and <m>y=0</m>, so the critical points are
       <md>(1,0) \qquad\text{and}\qquad (-1,0).</md>
     </p>
 
     <p>
-      At <m>(1,0)</m>, write
-      <md>x=1+u,\qquad y=v.</md>
-      Then
+      To read the point <m>(1,0)</m>, write <m>x=1+u</m> and <m>y=v</m>. Then
       <md>
         <mrow>f(1+u,v) \amp =(1+u)^3-3(1+u)+v^2</mrow>
         <mrow>\amp =-2+3u^2+u^3+v^2</mrow>
         <mrow>\amp =-2+u^2(3+u)+v^2.</mrow>
       </md>
-      For <m>|u|\lt 1</m>,
-      <md>3+u\gt 0.</md>
-      So nearby,
-      <md>f(1+u,v)\ge -2,</md>
-      with equality only at <m>u=v=0</m>. Thus <m>(1,0)</m> is a local minimum.
+      For <m>|u|\lt 1</m> the factor <m>3+u</m> is positive, so <m>f(1+u,v)\ge -2</m>, with
+      equality only at <m>u=v=0</m>. Thus <m>(1,0)</m> is a local minimum.
     </p>
 
     <p>
-      At <m>(-1,0)</m>, write
-      <md>x=-1+u,\qquad y=v.</md>
-      Then
+      At <m>(-1,0)</m>, write <m>x=-1+u</m> and <m>y=v</m>. Then
       <md>
         <mrow>f(-1+u,v) \amp =(-1+u)^3-3(-1+u)+v^2</mrow>
         <mrow>\amp =2-3u^2+u^3+v^2.</mrow>
@@ -419,66 +490,192 @@
       Along the line <m>u=0</m>,
       <md>f(-1,v)=2+v^2,</md>
       which is larger than <m>2</m> for <m>v\ne0</m>. Along the line <m>v=0</m>,
-      <md>f(-1+u,0)=2-3u^2+u^3.</md>
-      For small nonzero <m>u</m>, this is less than <m>2</m>. So <m>(-1,0)</m> is a saddle point.
+      <md>f(-1+u,0)=2-3u^2+u^3,</md>
+      which is less than <m>2</m> for small nonzero <m>u</m>. So <m>(-1,0)</m> is a saddle point.
     </p>
 
-    <p>
-      This classification was possible by hand, but it took separate local algebra around each
-      point. The next sections will build a faster tool for this job.
-    </p>
-  </subsection>
-
-  <subsection xml:id="c9s2-boundary-points-separately">
-    <title>Boundary points must be checked separately</title>
-
-    <p>
-      Critical points are interior candidates. Boundary points have their own rules, because not
-      every direction is available.
-    </p>
-
-    <p>
-      A rectangular roof is described by
-      <md>0\le x\le 4, \qquad 0\le y\le 3.</md>
-      Suppose sunlight intensity on the roof is modeled by
-      <md>B(x,y)=3x+2y.</md>
-      The gradient is
-      <md>\nabla B=(3,2),</md>
-      so there are no interior critical points.
-    </p>
-
-    <p>
-      But the function still has a maximum and a minimum on the rectangle. Since
-      <md>B(x,y)</md>
-      increases as <m>x</m> increases and also as <m>y</m> increases, the minimum occurs at
-      <md>(0,0),</md>
-      and the maximum occurs at
-      <md>(4,3).</md>
-      The values are
-      <md>B(0,0)=0, \qquad B(4,3)=18.</md>
-    </p>
-
-    <p>
-      The maximum is not detected by
-      <md>\nabla B=\mathbf 0</md>
-      because the maximum occurs at a corner. The direction of increasing sunlight points
-      northeast, but at the corner <m>(4,3)</m> the roof ends.
-    </p>
-
-    <exercise xml:id="checkpoint-9-2-why-boundary-separate">
-      <title>Why examine the boundary on its own?</title>
+    <exercise xml:id="checkpoint-9-2-local-or-global">
+      <title>Lowest nearby, or lowest of all?</title>
       <statement>
         <p>
-          The condition <m>\nabla f=\mathbf 0</m> found no candidates here, yet the maximum is
-          real and sits on the boundary. Why can a maximum or minimum live at a boundary point
-          even when <m>\nabla f</m> is never zero, so that boundary points must be examined
-          separately from interior critical points?
+          The function <m>f(x,y)=x^3-3x+y^2</m> has a local minimum at <m>(1,0)</m> with value
+          <m>-2</m>. Find a point where <m>f</m> is less than <m>-100</m>. Does <m>f</m> have a
+          smallest value on the whole plane?
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Fermat's theorem needs the point to be interior, so that motion is allowed in every
-          direction. At a boundary point, which directions are no longer available to you?
+          A local minimum is compared with nearby points only. Far from <m>(1,0)</m> the term
+          with the highest power decides the size of <m>f</m>. Where is that term very negative?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Set <m>y=0</m>, since <m>y^2</m> can only raise the value. Then compute <m>x^3-3x</m>
+          for <m>x=-2</m>, <m>x=-3</m>, and so on, and watch how the values develop.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          For the second question, suppose a friend names a number <m>m</m> and calls it the
+          smallest value of <m>f</m>. Can you always answer with a point on the negative
+          <m>x</m>-axis where <m>f</m> is below <m>m</m>?
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Substitute your point into the full formula <m>x^3-3x+y^2</m>. For negative <m>x</m>
+          the term <m>-3x</m> is positive and works against you, so a cube slightly below
+          <m>-100</m> is too weak. The total must be below <m>-100</m>.
+        </p>
+      </hint>
+    </exercise>
+
+    <p>
+      Often the two equations are coupled. Then the algebra needs care, because dividing by an
+      expression that can be zero loses solutions.
+    </p>
+
+    <example xml:id="c9s2-ex-coupled-system">
+      <title>Solving a coupled system and keeping every solution</title>
+      <statement>
+        <p>
+          Find the critical points of <m>f(x,y)=x^3+y^3-3xy</m>.
+        </p>
+        <p>
+          Setting the partial derivatives equal to zero gives
+          <md>3x^2-3y=0,\qquad 3y^2-3x=0.</md>
+          The first equation says <m>y=x^2</m>. Substitute this into the second:
+          <md>x^4-x=0,\qquad\text{so}\qquad x(x^3-1)=0.</md>
+          Factoring keeps both possibilities, <m>x=0</m> and <m>x=1</m>. (Dividing the equation
+          <m>x^4=x</m> by <m>x</m> would lose the first one.) Since <m>y=x^2</m>, the critical
+          points are
+          <md>\boxed{(0,0)\qquad\text{and}\qquad(1,1).}</md>
+          Check them in the original equations: both sides of <m>x^2=y</m> and <m>y^2=x</m> agree
+          at each point. We will classify these two points in
+          <xref ref="c9s4-ex-coupled-classified"/>, after we have a faster tool.
+        </p>
+      </statement>
+    </example>
+
+    <p>
+      Classifying <m>(1,0)</m> and <m>(-1,0)</m> above took a separate piece of algebra at each
+      point. The next two sections build a test that reads the type of a critical point from its
+      second derivatives.
+    </p>
+
+    <aside xml:id="c9s2-connection-soap-film-meeting-point">
+      <title>Connection: the best meeting point for three towns</title>
+      <p>
+        Three towns <m>A</m>, <m>B</m>, <m>C</m> want to build roads to one common junction
+        <m>P</m>, using as little road as possible. We must minimize
+        <md>f(P)=\|P-A\|+\|P-B\|+\|P-C\|.</md>
+        The sum is large when <m>P</m> is far away, so a smallest value exists, and it occurs at a
+        critical point.
+      </p>
+      <p>
+        Differentiating <m>\sqrt{(x-a_1)^2+(y-a_2)^2}</m> shows that the gradient of the distance
+        <m>\|P-A\|</m> is the unit vector <m>\mathbf u=(P-A)/\|P-A\|</m>, which points from
+        <m>A</m> toward <m>P</m>. Let <m>\mathbf v</m> and
+        <m>\mathbf w</m> be the unit vectors from <m>B</m> and from <m>C</m>. At a critical point
+        away from the towns,
+        <md>\nabla f=\mathbf u+\mathbf v+\mathbf w=\mathbf 0.</md>
+        Three unit vectors that add to zero leave little freedom. Take the dot product of the
+        equation with each of the three vectors in turn:
+        <md>
+          <mrow>1+\mathbf u\cdot\mathbf v+\mathbf u\cdot\mathbf w \amp= 0,</mrow>
+          <mrow>\mathbf u\cdot\mathbf v+1+\mathbf v\cdot\mathbf w \amp= 0,</mrow>
+          <mrow>\mathbf u\cdot\mathbf w+\mathbf v\cdot\mathbf w+1 \amp= 0.</mrow>
+        </md>
+        Subtracting the equations in pairs shows that the three dot products are equal, so each one is
+        <m>-\tfrac12</m>. The angle with cosine <m>-\tfrac12</m> is <m>120^\circ</m>. The three
+        roads meet at equal angles of <m>120^\circ</m>, wherever the towns are.
+      </p>
+      <p>
+        The other critical points are the towns themselves, where a distance has the sharp tip of
+        a cone and the gradient fails to exist. They matter too. When one angle of the triangle is
+        <m>120^\circ</m> or more, the best junction is the town at that corner (a fact we quote
+        without proof).
+      </p>
+      <p>
+        How much does the junction save? For towns at the corners of an equilateral triangle with
+        side <m>1</m> km, two sides of the triangle use <m>2</m> km of road. The junction at the
+        center uses <m>3\cdot\frac{1}{\sqrt3}=\sqrt3\approx1.73</m> km.
+      </p>
+      <p>
+        Soap finds the same answer. Hold two parallel glass plates apart with three pins and dip
+        them in soapy water. The film stretches between the plates in vertical walls, and surface
+        tension reduces its area, which is the length of the network times the gap between the
+        plates. The walls settle into a <m>\mathsf Y</m> with three angles of <m>120^\circ</m>.
+      </p>
+    </aside>
+  </subsection>
+
+  <subsection xml:id="c9s2-boundary-points-separately">
+    <title>Boundary points need their own check</title>
+
+    <p>
+      Critical points are the interior candidates. At a boundary point some directions lead out of
+      the domain, so a separate search is needed there. For example, a rectangular roof is
+      described by
+      <md>0\le x\le 4, \qquad 0\le y\le 3,</md>
+      and the sunlight intensity on it is modeled by <m>B(x,y)=3x+2y</m>. The gradient
+      <m>\nabla B=(3,2)</m> is the same nonzero vector everywhere, so there are no interior
+      critical points.
+    </p>
+
+    <p>
+      The function still has a maximum and a minimum on the rectangle. Since <m>B</m> increases
+      with <m>x</m> and also with <m>y</m>, the minimum occurs at the corner <m>(0,0)</m> and the
+      maximum at the corner <m>(4,3)</m>, with values
+      <md>B(0,0)=0, \qquad B(4,3)=18.</md>
+      The direction of increasing sunlight points toward the northeast. At <m>(4,3)</m> the roof
+      ends, so every step that would increase <m>B</m> leaves the roof.
+    </p>
+
+    <exercise xml:id="checkpoint-9-2-why-boundary-separate">
+      <title>Let the gradient point to the corner</title>
+      <statement>
+        <p>
+          On the same roof, <m>0\le x\le4</m> and <m>0\le y\le3</m>, suppose the intensity is
+          <m>B(x,y)=3x-2y+5</m>. Use the gradient to predict which corner is brightest and which is
+          darkest. Then compute the values at all four corners to check. At the brightest corner,
+          which small steps stay on the roof, and what do they do to <m>B</m>?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The gradient of this <m>B</m> is the same arrow at every point of the roof, and
+          <m>B</m> grows as you move along it. Where does a walk that follows the arrow have to
+          end, and where does a walk against it end?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The gradient is <m>(3,-2)</m>. Its first component tells you which end of
+          <m>0\le x\le4</m> is brighter, and its second component tells you which end of
+          <m>0\le y\le3</m> is brighter. Combine the two choices.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          At the brightest corner, <m>dx</m> can have only one sign if the step stays on the
+          roof, and so can <m>dy</m>. Find these signs and put them into <m>dB=3\,dx-2\,dy</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          For a function of the form <m>ax+by+c</m>, the values at two opposite corners of a
+          rectangle have the same sum as the values at the other two corners. Test your four
+          values this way, and compare the largest and smallest with your prediction.
         </p>
       </hint>
     </exercise>
@@ -502,17 +699,54 @@
     </table>
 
     <p>
-      For a rectangular boundary, this usually means checking four edges and four corners. For a
-      circular boundary, it means optimizing along a circle. For a surface constraint, it means
-      something subtler: the gradient of <m>f</m> may not be zero, but it must be perpendicular
-      to every motion allowed by the constraint.
+      When the region is closed and bounded and the function is continuous, the Extreme Value
+      Theorem (<xref ref="c6s4-thm-extreme-value-theorem"/>) guarantees that a largest and a
+      smallest value exist. Then the plan is short: list all the candidates, evaluate the function
+      at each one, and compare.
+    </p>
+
+    <example xml:id="c9s2-ex-hot-plate">
+      <title>The hottest and coldest points of a round plate</title>
+      <statement>
+        <p>
+          A metal plate occupies the disk <m>x^2+y^2\le1</m>, and its temperature is
+          <m>T(x,y)=x^2+2y^2-x</m>. Find the hottest and coldest points.
+        </p>
+        <p>
+          <em>Interior.</em> The gradient <m>\nabla T=(2x-1,4y)</m> is zero at
+          <m>\left(\tfrac12,0\right)</m>, which is inside the disk. There
+          <m>T=\tfrac14-\tfrac12=-\tfrac14</m>.
+        </p>
+        <p>
+          <em>Boundary.</em> On the rim, <m>y^2=1-x^2</m>, so the temperature depends on <m>x</m>
+          alone:
+          <md>T=x^2+2(1-x^2)-x=2-x-x^2,\qquad -1\le x\le1.</md>
+          Its derivative <m>-1-2x</m> is zero at <m>x=-\tfrac12</m>, where
+          <m>T=2+\tfrac12-\tfrac14=\tfrac94</m> and <m>y=\pm\tfrac{\sqrt3}{2}</m>. At the ends of
+          the interval, <m>T=2</m> when <m>x=-1</m> and <m>T=0</m> when <m>x=1</m>.
+        </p>
+        <p>
+          <em>Compare.</em> The candidate values are <m>-\tfrac14</m>, <m>\tfrac94</m>, <m>2</m>, and
+          <m>0</m>. So
+          <md>\boxed{\text{coldest: }-\tfrac14\text{ at }\left(\tfrac12,0\right),\qquad
+          \text{hottest: }\tfrac94\text{ at }\left(-\tfrac12,\pm\tfrac{\sqrt3}{2}\right).}</md>
+          The coldest point is an interior critical point, and the hottest points lie on the rim.
+        </p>
+      </statement>
+    </example>
+
+    <p>
+      For a rectangle, the boundary search usually means four edges and four corners. For a disk,
+      it means optimizing along a circle, as in the example. A constraint curve or surface that
+      resists such a substitution calls for a new idea: at a constrained extremum the gradient of
+      <m>f</m> is perpendicular to every motion that the constraint allows.
+      <xref ref="sec-9-constrained-optimization-and-lagrange-multipliers"/> develops it.
     </p>
 
     <p>
-      We have found the first-order candidates. To distinguish peaks, valleys, and saddles,
-      we examine the second-order part of the local approximation. In one variable,
-      that information was <m>f''</m>. In two variables, it becomes a matrix of second partials:
-      the Hessian.
+      First we finish the interior story. To distinguish peaks, valleys, and saddles, we examine
+      the second-order part of the local approximation. In one variable that information was
+      <m>f''</m>. In two variables it becomes a matrix of second partial derivatives, the Hessian.
     </p>
   </subsection>
 </section>

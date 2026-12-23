@@ -6,7 +6,7 @@
   <introduction>
     <p>
       <xref ref="ch19-conservation-laws"/> turned Stokes' theorem into a modeling tool. The
-      theorem said that boundary measurements and interior derivatives are two forms of the same
+      theorem says that boundary measurements and interior derivatives are two forms of the same
       information:
       <md>
         \int_{\partial M}\omega=\int_M d\omega.
@@ -54,28 +54,18 @@
     </md>
 </p>
 
-    <p>When</p>
     <p>
-<md>
-      \mathbf J=\rho\mathbf v
-    </md>
-</p>
-    <p>and</p>
-    <p>
-<md>
-      s=0,
-    </md>
-</p>
-    <p>this becomes the continuity equation:</p>
-    <p>
-<md>
-      \boxed{
-      \rho_t+\nabla\cdot(\rho\mathbf v)=0.
-      }
-    </md>
-</p>
+      When <m>\mathbf J=\rho\mathbf v</m> and <m>s=0</m>, this becomes the continuity equation:
+      <md>
+        \boxed{
+        \rho_t+\nabla\cdot(\rho\mathbf v)=0.
+        }
+      </md>
+    </p>
 
-    <p>The main equations of the chapter fit this pattern.</p>
+    <p>
+      The other equations of the chapter come from choosing a flux, a force law, or a steady state.
+    </p>
 
     <p>
 <md>
@@ -105,12 +95,56 @@
       \end{array}
     </md>
 </p>
+
+    <exercise xml:id="checkpoint-19-6-which-law">
+      <title>Name the equation from the behavior</title>
+      <statement>
+        <p>
+          You film a one-dimensional field <m>u(x,t)</m>. It starts at rest as a single hump. Then the
+          hump splits into two humps of half the height, which move apart at equal speeds and keep their
+          shapes. Which equation governs the field?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p>The heat equation <m>u_t=\alpha u_{xx}</m></p></statement>
+          <feedback><p>Under the heat equation a single hump spreads out in place, becoming lower and wider.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The transport equation <m>u_t+cu_x=0</m></p></statement>
+          <feedback><p>Its solutions <m>f(x-ct)</m> move in one direction only, at full height.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>Laplace's equation <m>u_{xx}=0</m></p></statement>
+          <feedback><p>This describes a state that stays the same for all time. In one dimension its solutions are straight lines.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>The wave equation <m>u_{tt}=c^2u_{xx}</m></p></statement>
+          <feedback><p>The motion is <m>\tfrac12f(x-ct)+\tfrac12f(x+ct)</m>, a right-moving and a left-moving half.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each equation on the list has its own typical behavior. For the film, note the number
+          of directions of travel, the shape of the moving humps, and their height.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Let <m>f</m> be the starting hump. Write the later picture as a half-size copy of
+          <m>f</m> moving right at speed <m>c</m> plus a half-size copy moving left. Then test
+          this formula in the candidate equations with the chain rule.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c19s6-formula-dictionary">
     <title>Formula dictionary</title>
 
-    <p>For reference, here are the main translations between vector calculus and forms.</p>
+    <p>These are the main translations between vector calculus and forms.</p>
 
     <p>
 <md>
@@ -143,46 +177,35 @@
     </md>
 </p>
 
-    <p>The repeated pattern is:</p>
     <p>
-<md>
-      \boxed{
-      \text{field as form}
-      \quad\longrightarrow\quad
-      d(\text{field as form})
-      \quad\longrightarrow\quad
-      \text{source, curl, or divergence.}
-      }
-    </md>
-</p>
+      The row with <m>\mathbf J\cdot\widehat{\mathbf n}\,dS</m> writes a field as a form. The other rows
+      apply <m>d</m> to a function or a form:
+      <md>
+        \boxed{
+        \text{field as form}
+        \quad\longrightarrow\quad
+        d(\text{field as form})
+        \quad\longrightarrow\quad
+        \text{gradient, curl, divergence, or source.}
+        }
+      </md>
+    </p>
   </subsection>
 
   <subsection xml:id="c19s6-project-pipe-network">
     <title>Project 1: conservation of mass in a pipe network</title>
 
     <p>
-      A small water system has three tanks connected by pipes. Let
+      A small water system has three tanks connected by pipes. Let <m>M_1(t)</m>, <m>M_2(t)</m>, and
+      <m>M_3(t)</m> be the masses of water in the tanks, in kilograms, with <m>t</m> in minutes. Water
+      flows around the loop at the rates
       <md>
-        M_1(t),\quad M_2(t),\quad M_3(t)
+        q_{12}=0.4M_1,\qquad q_{23}=0.3M_2,\qquad q_{31}=0.2M_3,
       </md>
-      be the mass of water in the tanks.
-    </p>
-
-    <p>
-      Water flows from tank <m>1</m> to tank <m>2</m> at rate
-      <md>
-        q_{12}=0.4M_1,
-      </md>
-      from tank <m>2</m> to tank <m>3</m> at rate
-      <md>
-        q_{23}=0.3M_2,
-      </md>
-      and from tank <m>3</m> back to tank <m>1</m> at rate
-      <md>
-        q_{31}=0.2M_3.
-      </md>
-      An external pump adds water to tank <m>1</m> at rate <m>5</m>, and water leaves tank
-      <m>3</m> at rate <m>2</m>.
+      where <m>q_{12}</m> runs from tank <m>1</m> to tank <m>2</m>, <m>q_{23}</m> from tank <m>2</m> to
+      tank <m>3</m>, and <m>q_{31}</m> from tank <m>3</m> back to tank <m>1</m>. An external pump adds
+      water to tank <m>1</m> at <m>5</m> kilograms per minute, and water leaves the system from tank
+      <m>3</m> at <m>2</m> kilograms per minute.
     </p>
 
     <p>
@@ -199,15 +222,8 @@
       </li>
       <li>
         <p>
-          Show that
-          <md>
-            M_1+M_2+M_3
-          </md>
-          changes at rate
-          <md>
-            3.
-          </md>
-          Explain why the internal pipe flows cancel in the total balance.
+          Add the three equations. Show that <m>M_1+M_2+M_3</m> grows at <m>3</m> kilograms per minute,
+          and identify the two terms in which each internal flow appears and cancels.
         </p>
       </li>
       <li>
@@ -226,24 +242,62 @@
 </p>
 
     <p>
-      This project is deliberately finite. It uses tanks instead of a continuum. The same logic
-      becomes
+      The project replaces a continuum by three tanks. If the tanks are replaced by more and more tiny
+      regions, the same bookkeeping becomes
       <md>
-        \rho_t+\nabla\cdot\mathbf J=s
+        \rho_t+\nabla\cdot\mathbf J=s.
       </md>
-      when the tanks shrink to tiny regions.
     </p>
+
+    <exercise xml:id="checkpoint-19-6-steady-tanks">
+      <title>Where does the water settle?</title>
+      <statement>
+        <p>
+          In Project 1, set the pump rate to <m>2</m> kilograms per minute and suppose the system holds
+          <m>55</m> kilograms in total. Find the steady masses in the three tanks, and check that each
+          tank gains as much as it loses.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Steady means that the mass in each tank is constant, so each tank receives as much
+          water per minute as it sends out. The water itself keeps moving around the loop.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Tank <m>2</m> gives <m>0.4M_1=0.3M_2</m>. Write the same kind of equation for tank
+          <m>1</m>, which receives water from the pump and from tank <m>3</m>. Express
+          <m>M_2</m> and <m>M_3</m> in terms of <m>M_1</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          The balance of tank <m>1</m> is <m>2+0.2M_3=0.4M_1</m>. Put your expressions for
+          <m>M_2</m> and <m>M_3</m> into <m>M_1+M_2+M_3=55</m>, which leaves one linear equation
+          for <m>M_1</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The balance of tank <m>3</m> was not needed so far, so it is an independent test. Its
+          inflow <m>0.3M_2</m> should equal <m>0.2M_3</m> plus the <m>2</m> kilograms per minute
+          that leave the system.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c19s6-project-heat-plate">
     <title>Project 2: heat diffusion on a plate</title>
 
     <p>
-      A square metal plate occupies
-      <md>
-        0\le x\le1,\qquad 0\le y\le1.
-      </md>
-      Its boundary is held at temperature <m>0</m>. The initial temperature is
+      A square metal plate occupies <m>0\le x\le1</m>, <m>0\le y\le1</m>. Its boundary is held at
+      temperature <m>0</m>, and the initial temperature is
       <md>
         u(x,y,0)=\sin(\pi x)\sin(\pi y).
       </md>
@@ -266,11 +320,8 @@
       </li>
       <li>
         <p>
-          Explain why the factor
-          <md>
-            e^{-2\alpha\pi^2t}
-          </md>
-          shrinks in time.
+          Trace the factor <m>e^{-2\alpha\pi^2t}</m>. Which second derivatives produce the
+          <m>2\pi^2</m>, and what does the factor say about the temperature after a long time?
         </p>
       </li>
       <li>
@@ -279,6 +330,7 @@
           <md>
             H(t)=\int_0^1\int_0^1 u(x,y,t)\,dy\,dx.
           </md>
+          Check that <m>H(0)=4/\pi^2\approx0.405</m>.
         </p>
       </li>
       <li>
@@ -287,13 +339,14 @@
           <md>
             u(x,y,0)=\sin(3\pi x)\sin(\pi y).
           </md>
-          Find the exponential decay rate. Which pattern fades faster?
+          Find the exponential decay rate. Which pattern fades faster, and by what factor do the two
+          rates differ?
         </p>
       </li>
       <li>
         <p>
           Give a physical explanation: why should a temperature pattern with sharper spatial
-          oscillation smooth out faster?
+          oscillation smooth out faster? Use the distance between neighboring hot and cold spots.
         </p>
       </li>
     </ol>
@@ -301,7 +354,8 @@
 
     <p>
       This project connects the Laplacian with smoothing. The second derivatives detect sharp
-      bending, and sharp bending drives faster heat flow.
+      bending, and sharp bending drives faster heat flow. The aside
+      <xref ref="c19s3-connection-fourier" text="title"/> shows the same effect on a rod.
     </p>
   </subsection>
 
@@ -309,11 +363,7 @@
     <title>Project 3: incompressible vector fields and stream functions</title>
 
     <p>
-      In the plane, let
-      <md>
-        \psi(x,y)
-      </md>
-      have continuous second partial derivatives, and define
+      In the plane, let <m>\psi(x,y)</m> have continuous second partial derivatives, and define
       <md>
         \boxed{
         \mathbf v=(\psi_y,-\psi_x).
@@ -326,49 +376,35 @@
 <ol>
       <li>
         <p>
-          Verify directly that
-          <md>
-            \nabla\cdot\mathbf v=0.
-          </md>
+          Verify directly that <m>\nabla\cdot\mathbf v=0</m>.
         </p>
       </li>
       <li>
         <p>
-          Take
-          <md>
-            \psi(x,y)=\sin x\sin y.
-          </md>
-          Compute
-          <md>
-            \mathbf v=(\psi_y,-\psi_x).
-          </md>
+          Take <m>\psi(x,y)=\sin x\sin y</m>. Compute <m>\mathbf v=(\psi_y,-\psi_x)</m>, and sketch the
+          field on the square <m>0\le x\le\pi</m>, <m>0\le y\le\pi</m>.
         </p>
       </li>
       <li>
         <p>
           Show that the velocity field is tangent to the level curves of <m>\psi</m>. That is,
-          show
-          <md>
-            \mathbf v\cdot\nabla\psi=0.
-          </md>
+          show <m>\mathbf v\cdot\nabla\psi=0</m>.
         </p>
       </li>
       <li>
         <p>
-          Explain why a particle following this flow stays on one level curve of <m>\psi</m>.
+          Let <m>\mathbf r(t)</m> be the path of a particle in this flow. Use the chain rule on
+          <m>\psi(\mathbf r(t))</m> to explain why the particle stays on one level curve of
+          <m>\psi</m>.
         </p>
       </li>
       <li>
         <p>
-          Compute the scalar curl of <m>\mathbf v</m>:
+          Compute the scalar curl of <m>\mathbf v=(P,Q)</m>:
           <md>
             \operatorname{curl}_{\mathrm{plane}}\mathbf v
             =
-            Q_x-P_y,
-          </md>
-          where
-          <md>
-            \mathbf v=(P,Q).
+            Q_x-P_y.
           </md>
           Show that
           <md>
@@ -380,8 +416,8 @@
 </p>
 
     <p>
-      The function <m>\psi</m> is called a <term>stream function</term>. Away from points where <m>\nabla\psi=\mathbf0</m>, its regular level curves are streamlines of the incompressible flow. At a critical point the velocity is zero, giving an equilibrium particle. This is another place where a scalar field secretly
-      organizes a vector field.
+      The function <m>\psi</m> is called a <term>stream function</term>. Away from points where <m>\nabla\psi=\mathbf0</m>, its regular level curves are streamlines of the incompressible flow. At a critical point the velocity is zero, and a particle placed there stays at rest. One scalar field
+      organizes the whole vector field.
     </p>
   </subsection>
 
@@ -389,7 +425,7 @@
     <title>Project 4: Maxwell's equations in forms and vectors</title>
 
     <p>
-      This project is a translation exercise. Let
+      This project translates between the two languages. Let
       <md>
         \mathcal E=E_1\,dx+E_2\,dy+E_3\,dz
       </md>
@@ -403,63 +439,37 @@
 <ol>
       <li>
         <p>
-          Compute
-          <md>
-            d\mathcal E.
-          </md>
-          Write its three coefficients next to the components of
-          <md>
-            \nabla\times\mathbf E.
-          </md>
+          Compute <m>d\mathcal E</m>. Write its three coefficients next to the components of
+          <m>\nabla\times\mathbf E</m>.
         </p>
       </li>
       <li>
         <p>
-          Compute
-          <md>
-            d\mathcal B.
-          </md>
-          Show that its coefficient is
-          <md>
-            \nabla\cdot\mathbf B.
-          </md>
+          Compute <m>d\mathcal B</m>. Show that its coefficient is <m>\nabla\cdot\mathbf B</m>.
         </p>
       </li>
       <li>
         <p>
-          Translate
-          <md>
-            d\mathcal E+\mathcal B_t=0
-          </md>
-          into vector notation.
+          Translate <m>d\mathcal E+\mathcal B_t=0</m> into vector notation.
         </p>
       </li>
       <li>
         <p>
-          Translate
-          <md>
-            d\mathcal B=0
-          </md>
-          into vector notation.
+          Translate <m>d\mathcal B=0</m> into vector notation.
         </p>
       </li>
       <li>
         <p>
-          Explain why applying <m>d</m> to
-          <md>
-            d\mathcal E+\mathcal B_t=0
-          </md>
-          does not produce a new equation. Use
-          <md>
-            d^2=0.
-          </md>
+          Apply <m>d</m> to <m>d\mathcal E+\mathcal B_t=0</m> and use <m>d^2=0</m>. Show that the result
+          already follows from <m>d\mathcal B=0</m>, so it adds nothing new to the system.
         </p>
       </li>
     </ol>
 </p>
 
     <p>
-      Connect the vector formulas and the forms formulas through the geometry they describe.
+      Finish by describing, for each law, the curve, surface, or solid on which it is measured, and
+      point to the degree of the form that tells you so.
     </p>
   </subsection>
 
@@ -467,43 +477,25 @@
     <title>Project 5: harmonic functions and boundary data</title>
 
     <p>
-      Let
-      <md>
-        R=[0,1]\times[0,1].
-      </md>
-      A steady temperature <m>u</m> on <m>R</m> satisfies
-      <md>
-        \Delta u=0.
-      </md>
+      Let <m>R=[0,1]\times[0,1]</m>. A steady temperature <m>u</m> on <m>R</m> satisfies
+      <m>\Delta u=0</m>.
     </p>
 
     <p>
 <ol>
       <li>
         <p>
-          Check that
-          <md>
-            u_1(x,y)=x
-          </md>
-          is harmonic.
+          Check that <m>u_1(x,y)=x</m> is harmonic.
         </p>
       </li>
       <li>
         <p>
-          Check that
-          <md>
-            u_2(x,y)=y
-          </md>
-          is harmonic.
+          Check that <m>u_2(x,y)=y</m> is harmonic.
         </p>
       </li>
       <li>
         <p>
-          Check that
-          <md>
-            u_3(x,y)=xy
-          </md>
-          is harmonic.
+          Check that <m>u_3(x,y)=xy</m> is harmonic.
         </p>
       </li>
       <li>
@@ -521,20 +513,24 @@
         </p>
       </li>
       <li>
-        <p>Explain why linear combinations of harmonic functions are harmonic.</p>
+        <p>
+          Show in general that a linear combination of harmonic functions is harmonic, by computing
+          <m>\Delta(au+bv)</m>.
+        </p>
       </li>
       <li>
         <p>
-          Use the maximum principle to explain why a harmonic function on <m>R</m> cannot have a
-          strict interior maximum unless it is constant.
+          Use the maximum principle to explain why the hottest point of a nonconstant harmonic function
+          on <m>R</m>, continuous up to the edge, lies on the boundary. Then find the hottest and coldest
+          points of <m>u=20+30x+10y-20xy</m> on the square.
         </p>
       </li>
     </ol>
 </p>
 
     <p>
-      This project shows one of the reasons Laplace's equation is manageable: it is linear.
-      Solutions can be added and scaled.
+      Laplace's equation is linear, so its solutions can be added and scaled. That is what lets us
+      build a general boundary temperature from simple ones.
     </p>
   </subsection>
 
@@ -542,17 +538,13 @@
     <title>Final reflection: from local change to global balance</title>
 
     <p>
-      The first chapter began with points, vectors, and displacements. At that stage, a vector was
-      only an instruction:
+      The first chapter began with points, vectors, and displacements, where a vector was an
+      instruction:
       <md>
         \text{move this far in these directions.}
       </md>
-      By the end of the book, the same geometric discipline has grown into a language for fields
-      and laws.
-    </p>
-
-    <p>
-      A <m>1</m>-form measures along curves. A <m>2</m>-form measures through surfaces. A
+      By the end of the book, the same geometry has grown into a language for fields and laws. A
+      <m>1</m>-form measures along curves. A <m>2</m>-form measures through surfaces. A
       <m>3</m>-form measures throughout solids. The exterior derivative moves from one degree to
       the next:
       <md>
@@ -566,11 +558,7 @@
     </p>
 
     <p>
-      <xref ref="ch19-conservation-laws"/> added the last ingredient: time.
-    </p>
-
-    <p>
-      Once time enters, Stokes' theorem becomes a bookkeeping machine. What is stored inside a
+      <xref ref="ch19-conservation-laws"/> added time. What is stored inside a
       region changes because something crosses the boundary or because something is created inside:
       <md>
         \frac{d}{dt}\int_E \rho\,dV
@@ -583,23 +571,16 @@
       <md>
         \rho_t+\nabla\cdot\mathbf J=s.
       </md>
-    </p>
-
-    <p>That one sentence contains a large part of applied mathematics.</p>
-
-    <p>
-      Heat chooses
-      <md>
-        \mathbf J=-k\nabla u.
-      </md>
+      Much of applied mathematics consists of choosing the terms in this sentence. Heat chooses
+      <m>\mathbf J=-k\nabla u</m>.
       Waves choose a force law tied to curvature. Equilibrium sets time change to zero. Maxwell's
       equations choose electric and magnetic forms whose derivatives encode charge, current, flux,
       and circulation.
     </p>
 
     <p>
-      The book's central promise was that multivariable calculus is more than a list of formulas.
-      It is a way to move between local and global information:
+      Multivariable calculus, as this book has presented it, is a way to move between local and global
+      information:
     </p>
 
     <p>
@@ -619,10 +600,9 @@
 </p>
 
     <p>
-      That is why the same theorem appears under so many names: the Fundamental Theorem of
+      This explains why one theorem appears under so many names: the Fundamental Theorem of
       Calculus, Green's theorem, Stokes' theorem, the divergence theorem, and finally the
-      generalized Stokes theorem. They share the same boundary-and-interior structure. They are the same idea learning to
-      speak in higher dimensions.
+      generalized Stokes theorem. Each relates an interior to its boundary, in its own dimension.
     </p>
   </subsection>
 </section>

@@ -1,13 +1,14 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <!-- Converted from multivariable_calculus/chapters/ch14-greens-theorem.tex, Section 14.6.
      Status: CONVERTED. --><section xmlns:xi="http://www.w3.org/2001/XInclude" xml:id="sec-14-warning-examples">
-  <title>Warning examples</title>
+  <title>Testing the hypotheses</title>
 
   <introduction>
 <p>
-    The proof in <xref ref="sec-14-why-green-s-theorem-is-true"/> was
-    built from rectangles, cancellation, and limiting curved boundaries. Each hypothesis in
-    Green's theorem protects one of those steps. The examples below show how each hypothesis enters the calculation.
+    The proof in <xref ref="sec-14-why-green-s-theorem-is-true"/> was built from rectangles,
+    cancellation, and limits along curved boundaries. Each hypothesis in Green's theorem
+    supports one of those steps. In this section we change one hypothesis at a time and compute
+    what happens.
   </p>
 
   </introduction>
@@ -16,114 +17,103 @@
     <title>Reversing orientation changes the sign</title>
 
     <p>
-      Take the unit square
-      <md>R=[0,1]\times[0,1],</md>
-      and the form
-      <md>\omega=x\,dy.</md>
-      Then
-      <md>d\omega=dx\wedge dy,</md>
-      so
+      Take the unit square <m>R=[0,1]\times[0,1]</m> and the form <m>\omega=x\,dy</m>. Then
+      <m>d\omega=dx\wedge dy</m>, so
       <md>\int_R d\omega=\operatorname{Area}(R)=1.</md>
     </p>
 
     <p>
       Now compute the boundary integral with positive orientation. The bottom and top edges have
-      <m>dy=0</m>. The left edge has <m>x=0</m>. Only the right edge contributes. There,
-      <md>x=1, \qquad 0\le y\le1.</md>
-      So
-      <md>\oint_{\partial R}x\,dy = \int_0^1 1\,dy = 1.</md>
-      This matches Green's theorem.
+      <m>dy=0</m>, and the left edge has <m>x=0</m>. Only the right edge contributes. There
+      <m>x=1</m> and <m>y</m> goes from <m>0</m> to <m>1</m>, so
+      <md>\oint_{\partial R}x\,dy = \int_0^1 1\,dy = 1,</md>
+      which matches Green's theorem.
     </p>
 
     <p>
-      If we walk the same boundary clockwise, the right edge is walked downward:
-      <md>1\ge y\ge0.</md>
-      The integral becomes
+      If we walk the same boundary clockwise, the right edge is walked downward and the integral
+      becomes
       <md>\int_1^0 1\,dy=-1.</md>
-      The interior integral is still
-      <md>\int_R dx\wedge dy=1.</md>
-      So the clockwise boundary gives the wrong sign:
+      The interior integral keeps its value <m>1</m>. In general,
       <md>\boxed{\int_{-\partial R}\omega=-\int_{\partial R}\omega.}</md>
+      The rule that keeps the signs right is short: walk with the region on your left.
     </p>
 
-    <p>
-      Positive orientation means
-      the region stays on the left.
-    </p>
+    <exercise xml:id="checkpoint-14-6-gps-track">
+      <title>A negative reading from a GPS track</title>
+      <statement>
+        <p>
+          A surveyor walks once around the edge of a meadow. The path is a simple closed curve,
+          with <m>x</m> measured east and <m>y</m> measured north in meters. The recorded track
+          gives <m>\oint x\,dy=-850</m> square meters. What follows?
+        </p>
+      </statement>
+      <choices randomize="no">
+        <choice>
+          <statement><p>The track contains an error, because an area is positive.</p></statement>
+          <feedback><p>The integral is a signed quantity. It equals the area for a counterclockwise walk and minus the area for a clockwise walk.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The meadow lies in a region where <m>x</m> is negative.</p></statement>
+          <feedback><p>Moving the origin changes <m>x</m> by a constant <m>c</m>, and <m>\oint c\,dy=0</m> around a closed curve. The position of the meadow leaves the integral unchanged.</p></feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>The surveyor walked clockwise, and the area is <m>850</m> square meters.</p></statement>
+          <feedback><p>With the meadow on the right, the orientation is negative and the integral is minus the area.</p></feedback>
+        </choice>
+        <choice>
+          <statement><p>The surveyor walked counterclockwise, and the area is <m>850</m> square meters.</p></statement>
+          <feedback><p>A counterclockwise walk keeps the meadow on the left and gives <m>+850</m>.</p></feedback>
+        </choice>
+      </choices>
+      <hint>
+        <title>Idea</title>
+        <p>
+          For a positively oriented boundary, <m>\oint x\,dy</m> is the area inside. What
+          happens to a line integral when the same curve is traveled the other way?
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compare the sign of the reading with the sign that an area must have. For the choice
+          about the position of the meadow, replace <m>x</m> by <m>x+c</m> and compute
+          <m>\oint c\,dy</m> around a closed curve.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c14s6-a-singularity-inside-cannot-be-hidden">
-    <title>A singularity inside the region cannot be hidden</title>
+    <title>A singularity inside the region carries circulation</title>
 
     <p>
-      Now return to the angle form
-      <md>\alpha=\frac{-y\,dx+x\,dy}{x^2+y^2}.</md>
-      It is defined on the punctured plane
-      <md>\mathbb R^2\setminus\{(0,0)\},</md>
-      but not at the origin.
+      Return to the angle form
+      <md>\alpha=\frac{-y\,dx+x\,dy}{x^2+y^2},</md>
+      defined on the punctured plane <m>\mathbb R^2\setminus\{(0,0)\}</m>. There
+      <md>P(x,y)=\frac{-y}{x^2+y^2}, \qquad Q(x,y)=\frac{x}{x^2+y^2},</md>
+      and a direct calculation gives
+      <md>Q_x=\frac{y^2-x^2}{(x^2+y^2)^2}=P_y.</md>
+      So <m>Q_x-P_y=0</m>, and <m>d\alpha=0</m> on the punctured plane.
     </p>
 
     <p>
-      Where it is defined, write
-      <md>P(x,y)=\frac{-y}{x^2+y^2}, \qquad Q(x,y)=\frac{x}{x^2+y^2}.</md>
-      A direct calculation gives
-      <md>Q_x=\frac{y^2-x^2}{(x^2+y^2)^2}</md>
-      and
-      <md>P_y=\frac{y^2-x^2}{(x^2+y^2)^2}.</md>
-      Thus
-      <md>Q_x-P_y=0</md>
-      away from the origin, so
-      <md>d\alpha=0</md>
-      on the punctured plane.
-    </p>
-
-    <p>
-      Now integrate around the unit circle
-      <md>C:\quad x=\cos t,\qquad y=\sin t,\qquad 0\le t\le2\pi,</md>
-      oriented counterclockwise. Then
-      <md>dx=-\sin t\,dt, \qquad dy=\cos t\,dt.</md>
-      The numerator becomes
+      Now integrate around the unit circle <m>C</m>, given by <m>x=\cos t</m>,
+      <m>y=\sin t</m>, <m>0\le t\le2\pi</m>. The numerator becomes
       <md>
         <mrow>-y\,dx+x\,dy \amp= -(\sin t)(-\sin t\,dt)+(\cos t)(\cos t\,dt)</mrow>
         <mrow>\amp= \sin^2t\,dt+\cos^2t\,dt</mrow>
-        <mrow>\amp= dt.</mrow>
+        <mrow>\amp= dt,</mrow>
       </md>
-      The denominator is
-      <md>x^2+y^2=1.</md>
-      Therefore
+      and the denominator is <m>x^2+y^2=1</m>. Therefore
       <md>\boxed{\oint_C\alpha = \int_0^{2\pi}dt = 2\pi.}</md>
     </p>
 
     <p>
-      If we tried to apply Green's theorem to the disk bounded by <m>C</m>, we would be tempted to
-      write
-      <md>\oint_C\alpha = \iint_{\text{disk}}0\,dA = 0.</md>
-      But the boundary integral is <m>2\pi</m>.
-    </p>
-    <exercise xml:id="checkpoint-14-6-singularity-domain">
-      <title>Where does the disk argument break?</title>
-      <statement>
-        <p>
-          We found <m>d\alpha=0</m> at every point where <m>\alpha</m> is defined, yet
-          <m>\oint_C\alpha=2\pi</m> rather than <m>0</m>. Which exact hypothesis of Green's theorem
-          fails for the disk bounded by <m>C</m>, and why is it not enough that <m>d\alpha=0</m>
-          at every point except the origin?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          Read the theorem's domain requirement literally: it asks for the form to be defined and
-          smooth on <em>all</em> of the region, not just on most of it. Where does <m>\alpha</m>
-          live, and what single point sits inside the disk?
-        </p>
-      </hint>
-    </exercise>
-
-    <p>
-      The missing hypothesis is not small. Green's theorem requires the form to be defined with
-      continuous first partial derivatives on an open region containing the whole disk. The origin
-      is inside the disk, and <m>\alpha</m> is not defined there. The circulation is hiding at that
-      missing point.
+      Green's theorem requires the form to have continuous first partial derivatives on an open
+      region containing the whole disk. The origin is inside the disk, and <m>\alpha</m> is
+      undefined there. One missing point is enough to break the hypothesis, and one missing point
+      carries the entire circulation <m>2\pi</m>.
     </p>
 
     <figure xml:id="c14s6-fig-singularity-circulation">
@@ -156,44 +146,62 @@
         </latex-image>
       </image>
     </figure>
-  </subsection>
 
-  <subsection xml:id="c14s6-a-hole-must-be-included-in-the-boundary">
-    <title>A hole must be included in the boundary</title>
-
-    <p>A hole is not only missing area. It is also an extra boundary curve.</p>
-
-    <exercise xml:id="checkpoint-14-6-hole-extra-boundary">
-      <title>Why isn't the area enough?</title>
+    <exercise xml:id="checkpoint-14-6-singularity-domain">
+      <title>Move the singular point</title>
       <statement>
         <p>
-          Suppose you only adjusted for the missing area of the hole but kept integrating over the
-          outer circle alone. Why would Green's theorem still disagree with you? In terms of the
-          cancellation idea from the proof, what does the inner curve do that no other piece of the
-          boundary can undo?
+          Let
+          <md>\gamma=\frac{-(y-1)\,dx+(x-2)\,dy}{(x-2)^2+(y-1)^2},</md>
+          the angle form centered at <m>(2,1)</m>. It satisfies <m>d\gamma=0</m> wherever it is
+          defined. Find <m>\oint\gamma</m> around the counterclockwise circles
+          <m>x^2+y^2=1</m> and <m>x^2+y^2=9</m>. For each one, say whether Green's theorem applies
+          to the disk inside.
         </p>
       </statement>
       <hint>
+        <title>Idea</title>
         <p>
-          Picture slicing the annulus into rectangles. Interior edges pair up and cancel, but the
-          edge hugging the hole has no neighbor on the other side. What happens to a boundary piece
-          that never finds a partner?
+          Green's theorem applies to a disk when the form is smooth on the whole closed disk.
+          Here the form is smooth except at one point, <m>(2,1)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          Compute the distance from <m>(2,1)</m> to the origin and compare it with the radii
+          <m>1</m> and <m>3</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          If the singular point lies inside a circle, remove a small disk centered at it. On the
+          region between, <m>d\gamma=0</m>, so the large circle and the small one, both
+          counterclockwise, give the same value. Around the small circle, <m>\gamma</m> is the
+          change of angle about <m>(2,1)</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Stand at <m>(2,1)</m> and keep your eyes on a walker who goes once around the circle.
+          Your total turn, counted positive counterclockwise, should equal your answer.
         </p>
       </hint>
     </exercise>
+  </subsection>
+
+  <subsection xml:id="c14s6-a-hole-must-be-included-in-the-boundary">
+    <title>A hole adds a boundary curve</title>
 
     <p>
-      Let <m>A</m> be the annulus
-      <md>1\le x^2+y^2\le4.</md>
-      Use the area-measuring boundary <m>1</m>-form
-      <md>\omega=x\,dy.</md>
-      Since
-      <md>d\omega=dx\wedge dy,</md>
-      Green's theorem predicts
+      A hole removes area, and it also adds a curve to the boundary. Let <m>A</m> be the annulus
+      <m>1\le x^2+y^2\le4</m>, and use the area-measuring <m>1</m>-form <m>\omega=x\,dy</m>. Since
+      <m>d\omega=dx\wedge dy</m>, Green's theorem predicts
       <md>\oint_{\partial A}x\,dy = \operatorname{Area}(A) = 4\pi-\pi = 3\pi.</md>
+      The boundary of <m>A</m> has two pieces.
     </p>
-
-    <p>The boundary of <m>A</m> has two pieces:</p>
 
     <table xml:id="c14s6-tab-annulus-boundary">
       <title>The two boundary components of the annulus.</title>
@@ -217,41 +225,23 @@
     </table>
 
     <p>
-      For the outer circle,
-      <md>x=2\cos t, \qquad y=2\sin t, \qquad 0\le t\le2\pi.</md>
-      Then
-      <md>dy=2\cos t\,dt,</md>
-      so
+      For the outer circle, <m>x=2\cos t</m>, <m>y=2\sin t</m>, <m>0\le t\le2\pi</m>, and
+      <m>dy=2\cos t\,dt</m>, so
       <md>
         <mrow>\int_{C_{\mathrm{out}}}x\,dy \amp= \int_0^{2\pi}(2\cos t)(2\cos t)\,dt</mrow>
         <mrow>\amp= 4\int_0^{2\pi}\cos^2t\,dt</mrow>
         <mrow>\amp= 4\pi.</mrow>
       </md>
-    </p>
-
-    <p>
-      For the inner boundary, positive orientation is clockwise. Use
-      <md>x=\cos t, \qquad y=-\sin t, \qquad 0\le t\le2\pi.</md>
-      Then
-      <md>dy=-\cos t\,dt,</md>
-      and
+      For the inner circle, positive orientation is clockwise. Use <m>x=\cos t</m>,
+      <m>y=-\sin t</m>, <m>0\le t\le2\pi</m>. Then <m>dy=-\cos t\,dt</m>, and
       <md>
         <mrow>\int_{C_{\mathrm{in}}}x\,dy \amp= \int_0^{2\pi}(\cos t)(-\cos t)\,dt</mrow>
         <mrow>\amp= -\pi.</mrow>
       </md>
-    </p>
-
-    <p>
       Therefore
       <md>\boxed{\oint_{\partial A}x\,dy = 4\pi-\pi = 3\pi.}</md>
-      This matches the area of the annulus.
-    </p>
-
-    <p>
-      If we used only the outer circle, we would get
-      <md>4\pi,</md>
-      the area of the filled disk of radius <m>2</m>, not the area of the annulus. The inner
-      boundary subtracts the missing disk.
+      This matches the area of the annulus. The outer circle alone gives <m>4\pi</m>, the area of
+      the filled disk of radius <m>2</m>, and the inner circle subtracts the missing disk.
     </p>
 
     <figure xml:id="c14s6-fig-annulus-boundary">
@@ -281,9 +271,53 @@
     </figure>
 
     <p>
-      This is the same cancellation idea from the proof. A hole creates a boundary that does not
-      cancel with a neighboring piece. It must be counted.
+      This is the cancellation idea from the proof. The edges around a hole lack a neighbor on the
+      other side, so they survive the cancellation and belong to the boundary.
     </p>
+
+    <exercise xml:id="checkpoint-14-6-hole-extra-boundary">
+      <title>A courtyard in a square building</title>
+      <statement>
+        <p>
+          A building fills the square <m>[0,4]\times[0,4]</m> except for a rectangular courtyard
+          <m>[1,2]\times[1,3]</m>. Find the floor area of the building directly. Then compute
+          <m>\oint x\,dy</m> over the outer walls alone, and over the courtyard walls with their
+          positive orientation. Confirm that the boundary formula gives the floor area.
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The courtyard walls are part of the boundary of the building. Positive orientation
+          means that the floor of the building stays on your left, on the outer walls and on the
+          courtyard walls.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The floor area is the area of the square minus the area of the courtyard. In
+          <m>\oint x\,dy</m> only vertical walls contribute, and each one gives its <m>x</m>
+          times the signed change in <m>y</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Around the courtyard the building stays on your left when you walk clockwise. Then the
+          wall <m>x=1</m> is walked up from <m>y=1</m> to <m>y=3</m>, and the wall <m>x=2</m> is
+          walked down.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          The outer and the courtyard contributions together should give the floor area that you
+          found directly. The courtyard contribution should be negative, because it takes floor
+          away.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c14s6-a-jump-inside-is-a-hidden-edge">
@@ -291,161 +325,214 @@
 
     <p>
       Green's theorem also requires <m>P</m> and <m>Q</m> to have continuous first partial
-      derivatives. A jump inside the region behaves like a boundary we forgot to draw.
-    </p>
-
-    <p>
-      Let
-      <md>R=[-1,1]\times[0,1],</md>
-      and define
+      derivatives. A jump inside the region behaves like a boundary we forgot to draw. Let
+      <m>R=[-1,1]\times[0,1]</m> and define
       <md>\omega=Q(x,y)\,dy, \qquad Q(x,y)= \begin{cases} 0, \amp x\le0,\\ 1, \amp x\gt0. \end{cases}</md>
-      The form jumps across the vertical line
-      <md>x=0.</md>
-      It is not <m>C^1</m>.
+      The coefficient jumps across the segment <m>x=0</m>, so <m>\omega</m> fails to be
+      <m>C^1</m> on <m>R</m>.
     </p>
-    <exercise xml:id="checkpoint-14-6-jump-hidden-edge">
-      <title>What does the jump act like?</title>
-      <statement>
-        <p>
-          The coefficient <m>Q</m> has <m>Q_x=0</m> everywhere it is differentiable, so the naive
-          interior integral is <m>0</m>, yet the boundary integral is <m>1</m>. Which hypothesis of
-          Green's theorem does the jump violate, and why does the section describe the line
-          <m>x=0</m> as a <q>hidden edge</q> rather than an ordinary interior point?
-        </p>
-      </statement>
-      <hint>
-        <p>
-          The theorem assumes <m>P</m> and <m>Q</m> are <m>C^1</m> on the whole region. Ask yourself
-          what the missing contribution would look like if you redrew the region's boundary to run
-          along the jump line.
-        </p>
-      </hint>
-    </exercise>
 
     <p>
       Compute the boundary integral. On the bottom and top edges, <m>dy=0</m>. On the left edge,
       <m>Q=0</m>. On the right edge, <m>Q=1</m>, and <m>y</m> goes from <m>0</m> to <m>1</m>. Thus
       <md>\boxed{\oint_{\partial R}\omega=1.}</md>
+      On each open half of <m>R</m> the curl is <m>0</m>, so the two halves contribute <m>0</m> to
+      the interior integral.
     </p>
 
     <p>
-      Away from the jump line,
-      <md>Q_x=0.</md>
-      If we illegally pretended that
-      <md>d\omega=0</md>
-      everywhere, then the interior integral would be
-      <md>\iint_R 0\,dA=0.</md>
-      That is not the boundary integral.
+      To see where the missing <m>1</m> lives, cut <m>R</m> along the jump and apply the theorem to
+      each half, using the value of <m>Q</m> from that side. The left half walks the segment
+      <m>x=0</m> upward with <m>Q=0</m> and collects <m>0</m>. The right half walks it downward
+      with <m>Q=1</m> and collects <m>-1</m>. For a continuous coefficient these two would cancel.
+      Here they add to <m>-1</m>, and that is exactly what balances the outer boundary:
+      <md>\oint_{\partial R}\omega+(-1)=0.</md>
+      If <m>Q</m> is the upward speed of a flow, the picture is a moving stream sliding past still
+      water, and all of the spin sits in the line between them.
     </p>
 
-    <p>
-      The missing contribution lives on the internal jump line. Smoothness prevents a hidden edge
-      from appearing inside the region.
-    </p>
+    <exercise xml:id="checkpoint-14-6-jump-hidden-edge">
+      <title>Measure a hidden edge</title>
+      <statement>
+        <p>
+          On <m>R=[-1,1]\times[0,4]</m> let <m>\omega=Q\,dy</m>, where <m>Q=2</m> for
+          <m>x\le0</m> and <m>Q=5</m> for <m>x\gt0</m>. Compute <m>\oint_{\partial R}\omega</m>.
+          Then write a formula for the circulation when the left value is <m>q_1</m>, the right
+          value is <m>q_2</m>, and the height is <m>H</m>. For which values does Green's theorem
+          hold with zero curl inside?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          The coefficient is constant on each side of the segment <m>x=0</m>, so the curl is
+          <m>0</m> on both halves. Any circulation must come from the difference between the two
+          halves.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          On the top and bottom <m>dy=0</m>. The right side is walked up a height of <m>4</m>
+          with <m>Q=5</m>, and the left side is walked down the same height with <m>Q=2</m>.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Repeat the computation with <m>q_2</m>, <m>q_1</m>, and <m>H</m> in place of the
+          numbers. With zero curl inside, Green's theorem predicts circulation <m>0</m>. Ask
+          when your formula gives this.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Put <m>q_1=0</m>, <m>q_2=1</m>, <m>H=1</m> into your formula. It should return the
+          circulation <m>1</m> of the example in the text. The values <m>2</m>, <m>5</m>,
+          <m>4</m> should return your first answer.
+        </p>
+      </hint>
+    </exercise>
   </subsection>
 
   <subsection xml:id="c14s6-a-boundary-too-rough-for-the-theorem">
-    <title>A boundary can be too rough for the theorem as stated</title>
+    <title>Boundaries beyond the reach of the theorem</title>
 
     <p>
-      The boundary condition also matters. Green's theorem in this chapter is stated for boundaries
-      made from finitely many piecewise smooth simple closed curves. That condition guarantees that
-      <md>\int_{\partial R}\omega</md>
-      is a finite sum of ordinary line integrals.
+      Green's theorem in this chapter is stated for boundaries made from finitely many piecewise
+      smooth simple closed curves. That condition guarantees that
+      <m>\int_{\partial R}\omega</m> is a finite sum of ordinary line integrals.
     </p>
 
     <p>
-      Consider a square pond from which infinitely many tiny circular islands have been removed. Let
-      the outer square be
-      <md>S=[0,1]\times[0,1],</md>
-      and remove disjoint disks
+      Consider a square pond with infinitely many tiny circular islands. Let the outer square be
+      <m>S=[0,1]\times[0,1]</m>. Take closed disks
       <md>D_1,D_2,D_3,\ldots</md>
-      lying inside the square. Suppose their areas add to a finite number:
+      in the interior of the square, no two of which meet, and suppose that they accumulate only at
+      points of <m>\partial S</m> and that
       <md>\sum_{n=1}^{\infty}\operatorname{Area}(D_n)\lt 1.</md>
-      The remaining region is
-      <md>R=S\setminus\bigcup_{n=1}^{\infty}D_n.</md>
+      Remove the interiors of the disks. The remaining region is
+      <md>R=S\setminus\bigcup_{n=1}^{\infty}\operatorname{int}D_n.</md>
     </p>
 
     <p>
-      For the form
-      <md>\omega=x\,dy,</md>
-      we have
-      <md>d\omega=dx\wedge dy.</md>
-      For a finite number of removed disks, Green's theorem says
+      Use the form <m>\omega=x\,dy</m>, with <m>d\omega=dx\wedge dy</m>. If only the first
+      <m>N</m> disks are removed, Green's theorem applies to the remaining region <m>R_N</m> and
+      says
       <md>\oint_{\partial R_N}x\,dy = 1-\sum_{n=1}^{N}\operatorname{Area}(D_n),</md>
-      because the outer square contributes <m>1</m>, and each clockwise inner circle subtracts the
+      because the outer square contributes <m>1</m> and each clockwise inner circle subtracts the
       area of its disk.
     </p>
 
     <p>
-      If there are infinitely many islands, the expected answer would be
+      With infinitely many islands, the expected answer is
       <md>1-\sum_{n=1}^{\infty}\operatorname{Area}(D_n).</md>
-      But now the boundary is not a finite collection of curves. It has infinitely many components:
+      Now the boundary has infinitely many components:
       <md>\partial S,\quad \partial D_1,\quad \partial D_2,\quad \partial D_3,\ldots</md>
-      The boundary integral is no longer a finite sum of line integrals. It needs an infinite series
-      of boundary contributions, and convergence has to be checked.
+      The boundary integral has become an infinite series, and its convergence must be checked
+      before the formula has a meaning. The word <q>finitely</q> in the theorem marks the line
+      between what we proved and what needs this extra step.
     </p>
 
-    <p>
-      So the elementary theorem stops before this example. The formula may still be true under extra
-      assumptions, but it is no longer covered by the statement we proved. The word <q>finitely</q>
-      is protecting us from an infinite boundary sum hidden in the notation
-      <md>\int_{\partial R}.</md>
-    </p>
+    <exercise xml:id="checkpoint-14-6-infinite-islands">
+      <title>Sum infinitely many islands</title>
+      <statement>
+        <p>
+          Let <m>D_n</m> be the disk with center <m>\left(\frac1{2^n},\frac12\right)</m> and radius
+          <m>\frac1{2^{n+2}}</m>, for <m>n=1,2,3,\ldots</m>. Remove all of these disks from the unit
+          square <m>S=[0,1]\times[0,1]</m>. Check that neighboring disks are disjoint. Then add the
+          contribution of <m>\partial S</m> and the contributions of all the circles to
+          <m>\oint x\,dy</m>. Which phrase in the statement of Green's theorem is violated by this
+          region?
+        </p>
+      </statement>
+      <hint>
+        <title>Idea</title>
+        <p>
+          Each island, walked clockwise, subtracts its area from the contribution of the outer
+          square. With infinitely many islands the boundary integral becomes an infinite series.
+        </p>
+      </hint>
+      <hint>
+        <title>First step</title>
+        <p>
+          The centers of <m>D_n</m> and <m>D_{n+1}</m> are <m>\frac1{2^{n+1}}</m> apart. Compare
+          this distance with the sum of the two radii, using a common denominator.
+        </p>
+      </hint>
+      <hint>
+        <title>Next step</title>
+        <p>
+          Square the radius to get the area of <m>D_n</m>. The areas form a geometric series
+          with first term <m>\frac{\pi}{64}</m> and ratio <m>\frac14</m>. Then go through the
+          hypotheses of the theorem and count the boundary curves of this region.
+        </p>
+      </hint>
+      <hint>
+        <title>Check</title>
+        <p>
+          Add the areas of the first three islands with a calculator. The sum of your series
+          should be a little larger than this number. The total should be positive and below
+          <m>1</m>, the area of the square.
+        </p>
+      </hint>
+    </exercise>
 
     <p>
-      An even rougher boundary, such as a snowflake-shaped curve with infinite length and no ordinary
-      tangent at most points, creates a different problem: the line integral along the boundary may
-      not be defined by the piecewise smooth parametrizations introduced in
-      <xref ref="ch13-vector-fields-line-integrals"/>.
+      Other boundaries are rougher still. Join three copies of the curve in
+      <xref ref="c3s7-connection-koch" text="title"/> into a snowflake. It encloses a finite
+      area, and its boundary has infinite length and lacks a tangent direction. The line integrals of
+      <xref ref="ch13-vector-fields-line-integrals"/> were defined with piecewise smooth
+      parametrizations, so an integral around such a curve requires a new definition.
     </p>
   </subsection>
 
   <subsection xml:id="c14s6-what-the-warnings-have-in-common">
-    <title>What the warnings have in common</title>
+    <title>What the test cases have in common</title>
 
-    <p>Each warning points back to the proof.</p>
+    <p>
+      Each test case points back to one step of the proof, and the table shows what to check
+      before applying the formula.
+    </p>
 
     <table xml:id="c14s6-tab-warnings-summary">
-      <title>Each warning traced back to the step it breaks.</title>
+      <title>Each test case traced back to a step of the proof.</title>
       <tabular>
+        <col width="40%"/>
+        <col width="53%"/>
         <row header="yes" bottom="medium">
-          <cell>What goes wrong</cell>
-          <cell>Where the proof breaks</cell>
+          <cell><p>What changes</p></cell>
+          <cell><p>Effect on the proof</p></cell>
         </row>
         <row>
-          <cell>orientation is reversed</cell>
-          <cell>the surviving boundary has the wrong sign</cell>
+          <cell><p>orientation is reversed</p></cell>
+          <cell><p>the surviving boundary has the wrong sign</p></cell>
         </row>
         <row>
-          <cell>a singularity lies inside</cell>
-          <cell>the form is not defined on the region</cell>
+          <cell><p>a singularity lies inside</p></cell>
+          <cell><p>the form is undefined at a point of the region</p></cell>
         </row>
         <row>
-          <cell>a hole is ignored</cell>
-          <cell>an uncanceled boundary component is missing</cell>
+          <cell><p>a hole is ignored</p></cell>
+          <cell><p>an uncanceled boundary component is left out</p></cell>
         </row>
         <row>
-          <cell>the coefficients jump</cell>
-          <cell>there is a hidden internal edge</cell>
+          <cell><p>the coefficients jump</p></cell>
+          <cell><p>an internal edge fails to cancel</p></cell>
         </row>
         <row>
-          <cell>the boundary is too rough</cell>
-          <cell>the boundary integral is not a finite smooth sum</cell>
+          <cell><p>the boundary is too rough</p></cell>
+          <cell><p>the boundary integral needs a limit or a new definition</p></cell>
         </row>
       </tabular>
     </table>
 
     <p>
-      The proof explains what to check before applying the formula.
-    </p>
-
-    <p>
-      Green's theorem is a theorem about flat regions. But its real message is larger: boundary
-      measurements can equal interior measurements of a derivative. The next time that pattern
-      appears, the inside will not be a plane region. It will be a surface in space. Then even the
-      word <q>boundary</q> will need care, because a surface has two sides, and choosing one side
-      will decide the sign of everything that crosses it.
+      Green's theorem concerns flat regions, and its pattern reaches further: a boundary
+      measurement equals the interior accumulation of a derivative. When the pattern returns, the
+      inside will be a surface in space. A surface has two sides, and choosing one of them will
+      fix the sign of everything that crosses it.
     </p>
   </subsection>
 </section>
